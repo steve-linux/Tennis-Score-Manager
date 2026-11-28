@@ -96,7 +96,7 @@ bash installa_tsm.sh
 
 ### 3.1 How the app is organised (app 2.6)
 
-At the **first start** the app asks the language, the role (who uses it), your name, how you'll use it and, for the club office, the club; you can skip it and do it again from **More › App introduction**. You pick **one role** and its tabs are at the bottom; change it from **More › Settings**, at the top (the data stays). **Each feature lives in one role only** (7.9): You plays, the Coach follows the students, the Club runs the office. With the **You** role:
+At the **first start** the app asks **What do you want to do today?** (*Score a match*, *Follow my students*, *Run a club*: the role; the language is the phone's and can be changed at the top), your name, how you'll use it and, for the club office, the club; you can skip it and do it again from **More › App introduction**. You pick **one role** and its tabs are at the bottom; change it from **More › Settings**, at the top (the data stays). **Each feature lives in one role only** (7.9): You plays, the Coach follows the students, the Club runs the office. With the **You** role:
 
 - **Play**: **New match** (at the top **Resume match**, which opens the list of suspended matches to pick from, with a bin to delete one, and, while it is empty, **Like last time**: same players, court and rules, straight to the coin toss; *Change mode or rules* opens them again), below it two side-by-side boxes, **Club matches** (tournament, team and challenge matches ready to play, with their number) and **Friends tournament** (Americano, Mexicano) and, under **This phone**, the scoreboard, **Film the match with an umpire** (camera phone), **Film without an umpire** and **TSM Arena** (tennis on the TV with the wristbands). At the top the status of the devices (wristbands, straps, camera, TV): tap it to connect them.
 - **Club** (only after your club's invitation, 7.18): the news from the notice board and the chats, **Book a court**, your bookings, **Looking for a partner** and the club chat.
@@ -121,6 +121,7 @@ At the **first start** the app asks the language, the role (who uses it), your n
 - **How do I put lessons and bookings in the phone's calendar?** **Add to calendar** in **Lesson schedule** (Coach › Today) and in **Your bookings** (Club): importing again updates them, with no duplicates (7.6).
 - **I can't find a feature.** It may be switched off: **More › Settings › Role and features** (7.9). Under **About** you also see *The features you use most*.
 - **The voice doesn't speak, or speaks badly.** **More › Settings › Umpire's voice › Test voice**; if the language is missing, **Install voice** (4).
+- **Can I see my next appointment without opening the app?** Yes: add the **TSM widget** to the Home screen (long-press the Home screen › Widgets): it shows the next lesson or booking and has **New match**.
 
 ## 4. The voice (works without internet)
 
@@ -269,6 +270,7 @@ The cheapest way to let the players score: two **Bluetooth selfie remotes** (the
 - **The screen must stay on with the app in front** (during the match the app keeps it on by itself). Unlike the wristbands, the keys of a Bluetooth keyboard only reach the visible app: with the screen locked or another app open they don't count. For long matches keep the phone charging.
 - If a remote disconnects during the match (switched off, flat, too far) the orange box shows *REMOTE 1 DISCONNECTED*, and *CONNECTED* when it is back. Many remotes go to sleep after a few minutes without clicks: the first click wakes them up and is sometimes lost. If the voice doesn't call the point, press again.
 - Range: about ten metres, like Bluetooth headphones; with the phone near the net, at mid-court, both ends are covered. Battery: usually a CR2032 coin cell that lasts for months.
+- **Wear OS watch as a wristband**: the **TSM** watch app (module `wear`, no Google Play Services) shows up on the phone as a wristband: connect it from **Devices** like the others, a tap on **Point** gives the point to whoever wears it, **Undo** removes the last one, and the score shows on your wrist. One vibration = received, two = the phone isn't listening.
 
 ### 6.4 Stroke recognition (firmware 2.4, app 2.5)
 
@@ -361,6 +363,7 @@ To train with the heart rate strap without a match: **Train** › **Workout with
 - **Summary**: duration, average and maximum heart rate, calories, **HRV (RMSSD)** from the beat-to-beat intervals sent by the strap (needs about thirty clean beats; compare it with your own similar workouts, not with other people's), **recovery in 1 minute** (the more it drops, the better), heart rate chart, heart rate zones and, for each lap, duration, average, maximum and recovery.
 - **CSV** (second by second, with the lap and the recovery minute) and a one-page **PDF** with chart, zone pie and laps, to share.
 - Workouts stay on the same screen, separate from matches; they can be reopened or deleted. The heart rate also arrives from the second phone (6.6) and recording continues with the screen off.
+- **Save to Health Connect** (in a workout's details): tennis session, heart rate and calories also in Samsung Health, Google Fit and the like; the first time Health Connect asks for permission. Saving again updates it, without doubling.
 
 ### 7.2 Progress (app 2.5)
 
@@ -466,6 +469,7 @@ A phone on a tripod films the server; the wristband on the wrist recognises the 
 - **Coach from PC** (*More › Coach from PC*): like the Club office from PC (7.20), the home computer opens a page served by the phone, on the same network, after pairing with a QR or code. Only the coach's data is there: **Students** (the card with diary, notes, assessment, tests, ranking and tournaments, results, packs with PDF receipts and the report), **Schedule** (the month or week calendar with private lessons, course lessons and students' tournaments, or the list with those to mark as done), **My courses** (the register, roll call by clicking a lesson, PDF and Excel) and **Monthly summary** (with the year's receipts in Excel). Every page can be printed; the data stays on the phone. In *My courses* there are also **New course** and, in your own courses (in blue), **Edit** and **Remove**. In *Students* there are **New student** and, on the card, **Edit** (name, contacts, parent and consent); with the same first and last name as an existing player, that player becomes the student. From the PC too, **New course** asks for the number of lessons and works out the end; in the **Agenda** and in the register national holidays are in red with their name. Picking students has search with a drop-down list and groups. In the PC **Agenda**, **Commitment** adds a busy day (click the orange label to change or remove it); the list shows your commitments and the lessons that fall on them.
 - **Calendar, reminders and progress card**: **Add to calendar** puts in the phone's calendar a lesson (from the lesson), a course's lessons every week (**Calendar** in the course), a student's tournament and the match of a call-up received. **Reminders** (Settings, on by default) tell you the evening before about tomorrow's lessons, a course's attendance still to send and, to whoever is called up, the match of the day. **Send the progress card** (student's card) sends them assessment, goals, tests, ranking, next lessons and lessons left: the student opens it with TSM and finds it in *Progress › From my coach* (diary and notes stay yours).
 - **Add to calendar** (in **Lesson schedule**): upcoming lessons in a file for the phone's calendar (Google, Samsung, Outlook); importing it again updates them, with no duplicates. The same for your own bookings in **Club › Your bookings**.
+- **Notes visible to the student**: when editing a note, *Visible to the student* puts it in the **progress card** you send (marked 👁 in the list); the others stay yours. The card also has their practised strokes with the latest percentages. It travels as a file, no server.
 
 ### 7.7 Players: the database (app 2.5)
 
@@ -516,7 +520,7 @@ Everyone who plays or practises is a **player** in the database, with an ID that
   - The **?** at the top of many screens opens the guide right at that screen's section.
 - **The role button**, top right on the first screen (e.g. **You ▾**), always shows the active role: tap it and pick **You**, **Coach** or **Club** to switch at once, without going through Settings.
 - If you had more roles turned on, you stay in the one you were using: the others are found by changing role, nothing is deleted.
-- **First start**: language, role, your name (first name, last name, nickname), how you use the app (with *You*), the club (with *Club*), your data with the **automatic backup** (on by default) and the **backup reminder** (if you turn the automatic one off, every 30 days the first screen reminds you to make one); both are also in Backup and data.
+- **First start**: **What do you want to do today?** (the role, with the phone's language that can be changed at the top), your name (first name, last name, nickname), how you use the app (with *You*), the club (with *Club*), your data with the **automatic backup** (on by default) and the **backup reminder** (if you turn the automatic one off, every 30 days the first screen reminds you to make one); both are also in Backup and data.
 
 ### 7.10 Guided drills (app 2.6)
 
@@ -645,6 +649,7 @@ With the **Club** role, under **Tournaments › Teams and leagues**.
   - **Pairing** the office works only from the club network (with the `http://…:8080` address), never from the internet.
   - If a phone on 4G/5G cannot get through, the club line is probably behind **CGNAT** (common with fixed-wireless and mobile lines): the internet address shown by the router differs from the one a *what is my IP* website gives. Then ask the provider for a **public IP** (often free), or use a tunnel (Tailscale Funnel, Cloudflare Tunnel: third-party services) or a small rented server.
   - `sudo ./setup-https.sh --remove` turns internet access off.
+- **Payment link**: if you write a link in *How to pay* (PayPal.me, Satispay, bank), players get **💳 Pay** under their paid bookings (with PayPal.me the amount is already filled in). No automatic collection: the link opens and they pay there.
 
 ### 7.19 Challenge ladder (app 2.6)
 

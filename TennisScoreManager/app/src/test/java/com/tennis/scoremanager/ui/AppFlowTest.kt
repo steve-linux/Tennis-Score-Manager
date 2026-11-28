@@ -34,7 +34,7 @@ import java.util.concurrent.TimeUnit
 @RunWith(RobolectricTestRunner::class)
 // Senza Conscrypt: Robolectric lo metterebbe come provider TLS di tutta la JVM e cambierebbe l'HTTPS dei test che girano dopo (DeskTest).
 @ConscryptMode(ConscryptMode.Mode.OFF)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "it-w411dp-h914dp-xxhdpi")
 class AppFlowTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 

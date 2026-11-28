@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+
+    <string name="point">Point</string>
+    <string name="undo">Undo</string>
+    <string name="waiting">Waiting for the phone…</string>
+    <string name="linked">Linked to the phone</string>
+    <string name="needs_bluetooth">Bluetooth permission needed</string>
+    <string name="no_bluetooth">Bluetooth off or not supported</string>
+</resources>

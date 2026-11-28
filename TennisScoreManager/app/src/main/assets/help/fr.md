@@ -1,6 +1,6 @@
 ## 3.1 Comment l'appli est organisée
 
-Au **premier démarrage**, l'appli demande la langue, le rôle (qui l'utilise), votre nom, comment vous l'utiliserez et, pour le secrétariat, le club ; on peut passer et recommencer depuis **Plus › Présentation de l'appli**. On choisit **un seul rôle** et ses onglets sont en bas ; il se change depuis **Plus › Réglages**, tout en haut (les données restent). **Chaque fonction se trouve dans un seul rôle** (7.9) : Vous joue, l'Entraîneur suit les élèves, le Club tient le secrétariat. Avec le rôle **Vous** :
+Au **premier démarrage**, l'appli demande **Que voulez-vous faire aujourd'hui ?** (*Compter un match*, *Suivre mes élèves*, *Gérer un club* : le rôle ; la langue est celle du téléphone et se change en haut), votre nom, comment vous l'utiliserez et, pour le secrétariat, le club ; on peut passer et recommencer depuis **Plus › Présentation de l'appli**. On choisit **un seul rôle** et ses onglets sont en bas ; il se change depuis **Plus › Réglages**, tout en haut (les données restent). **Chaque fonction se trouve dans un seul rôle** (7.9) : Vous joue, l'Entraîneur suit les élèves, le Club tient le secrétariat. Avec le rôle **Vous** :
 
 - **Jouer** : **Nouveau match** (en haut **Reprendre un match**, qui ouvre la liste des matchs suspendus à choisir, avec la corbeille pour en supprimer un, et, tant qu'il est vide, **Comme la dernière fois** : mêmes joueurs, court et règles, directement au tirage au sort ; *Changer de mode ou de règles* les rouvre), dessous deux cadres côte à côte, **Matchs du club** (tournois, équipes et défis prêts à jouer, avec leur nombre) et **Tournoi entre amis** (Americano, Mexicano) et, sous **Ce téléphone**, le tableau, **Filmer le match avec l'arbitre** (téléphone-caméra), **Filmer sans arbitre** et **TSM Arena** (le tennis sur la télé avec les bracelets). En haut, l'état des appareils (bracelets, ceintures, caméra, TV) : un toucher pour les connecter.
 - **Club** (seulement après l'invitation de votre club, 7.18) : les nouvelles du tableau du club et des discussions, **Réserver un terrain**, vos réservations, **Je cherche un partenaire** et la discussion du club.
@@ -25,6 +25,7 @@ Au **premier démarrage**, l'appli demande la langue, le rôle (qui l'utilise), 
 - **Comment mettre leçons et réservations dans le calendrier du téléphone ?** **Ajouter au calendrier** dans **Agenda des cours** (Entraîneur › Aujourd'hui) et dans **Vos réservations** (Club) : en l'important à nouveau tout se met à jour, sans doublons (7.6).
 - **Je ne trouve pas une fonction.** Elle est peut-être désactivée : **Plus › Réglages › Rôle et fonctions** (7.9). Dans **À propos**, vous voyez aussi *Les fonctions que vous utilisez le plus*.
 - **La voix ne parle pas, ou parle mal.** **Plus › Réglages › Voix de l'arbitre › Tester la voix** ; si la langue manque, **Installer la voix** (4).
+- **Puis-je voir mon prochain rendez-vous sans ouvrir l'appli ?** Oui : ajoutez le **widget TSM** à l'écran d'accueil (appui long sur l'écran d'accueil › Widgets) : il montre la prochaine leçon ou réservation et a **Nouveau match**.
 
 ## 4. La voix (fonctionne sans internet)
 
@@ -156,6 +157,7 @@ La solution la plus économique pour laisser les joueurs marquer : deux **télé
 - **L'écran doit rester allumé avec l'application au premier plan** (pendant le match, l'application le garde allumé toute seule). Contrairement aux bracelets, les touches d'un clavier Bluetooth n'arrivent qu'à l'application visible : écran verrouillé ou autre application ouverte, elles ne comptent pas. Pour les longs matchs, laissez le téléphone en charge.
 - Si une télécommande se déconnecte pendant le match (éteinte, pile vide, trop loin), l'encadré orange affiche *TÉLÉCOMMANDE 1 DÉCONNECTÉE*, puis *CONNECTÉE* à son retour. Beaucoup de télécommandes se mettent en veille après quelques minutes sans clic : le premier clic les réveille et se perd parfois. Si la voix n'annonce pas le point, appuyez de nouveau.
 - Portée : une dizaine de mètres, comme un casque Bluetooth ; avec le téléphone près du filet, au milieu du court, les deux côtés sont couverts. Pile : en général une CR2032, qui dure des mois.
+- **Montre Wear OS comme bracelet** : l'appli **TSM** pour la montre (module `wear`, sans Google Play Services) apparaît sur le téléphone comme un bracelet : on la connecte depuis **Appareils** comme les autres, une touche sur **Point** donne le point à celui qui la porte, **Annuler** enlève le dernier, et le score s'affiche au poignet. Une vibration = reçu, deux = le téléphone n'écoute pas.
 
 ### 6.4 Reconnaissance des coups
 
@@ -248,6 +250,7 @@ Pour s'entraîner avec la ceinture cardio sans match : **S'entraîner** › **En
 - **Récapitulatif** : durée, fréquence moyenne et maximale, calories, **VFC (RMSSD)** à partir des intervalles entre battements envoyés par la ceinture (il faut une trentaine de battements propres ; comparez-la à vos entraînements similaires, pas à ceux des autres), **récupération en 1 minute** (plus elle baisse, mieux c'est), graphique, zones cardio et, pour chaque tour, durée, moyenne, maximum et récupération.
 - **CSV** (seconde par seconde, avec le tour et la minute de récupération) et **PDF** d'une page avec graphique, camembert des zones et tours, à partager.
 - Les entraînements restent sur le même écran, à part des matchs ; on les rouvre ou les supprime. La fréquence arrive aussi du second téléphone (6.6) et l'enregistrement continue écran éteint.
+- **Enregistrer dans Health Connect** (dans le détail d'un entraînement) : séance de tennis, pouls et calories aussi dans Samsung Health, Google Fit, etc. ; la première fois, Health Connect demande l'autorisation. Enregistré à nouveau, il se met à jour sans doublon.
 
 ### 7.2 Progrès
 
@@ -353,6 +356,7 @@ Un téléphone sur trépied filme le serveur ; le bracelet au poignet reconnaît
 - **Entraîneur depuis le PC** (*Plus › Entraîneur depuis le PC*) : comme le Secrétariat depuis le PC (7.20), l'ordinateur de la maison ouvre une page servie par le téléphone, sur le même réseau, après l'appairage par QR ou code. Il n'y a que les données de l'entraîneur : **Élèves** (la fiche avec journal, notes, évaluation, tests, classement et tournois, résultats, forfaits avec les reçus PDF et le rapport), **Agenda** (le calendrier du mois ou de la semaine avec cours particuliers, séances des cours et tournois des élèves, ou la liste avec ceux à marquer comme faits), **Mes cours** (le registre, l'appel en cliquant sur une séance, PDF et Excel) et **Récapitulatif du mois** (avec les reçus de l'année en Excel). Chaque page s'imprime ; les données restent sur le téléphone. Dans *Mes cours* il y a aussi **Nouveau cours** et, dans vos cours (en bleu), **Modifier** et **Retirer**. Dans *Élèves* il y a **Nouvel élève** et, dans la fiche, **Modifier** (nom, contacts, parent et consentement) ; avec les mêmes nom et prénom qu'un joueur existant, c'est lui qui devient élève. Depuis le PC aussi, **Nouveau cours** demande le nombre de séances et calcule la fin ; dans l'**Agenda** et le registre, les jours fériés nationaux sont en rouge avec leur nom. Le choix des élèves a la recherche avec liste déroulante et les groupes. Dans l'**Agenda** du PC, **Indisponibilité** ajoute un jour occupé (un clic sur l'étiquette orange pour la changer ou l'enlever) ; la liste montre tes indisponibilités et les séances qui tombent dessus.
 - **Agenda, rappels et fiche de progrès** : **Ajouter à l'agenda** met dans l'agenda du téléphone un cours (depuis le cours), les séances d'un cours chaque semaine (**Agenda** dans le cours), un tournoi de l'élève et le match d'une convocation reçue. Les **rappels** (Réglages, activés par défaut) préviennent la veille des cours du lendemain, des présences d'un cours encore à envoyer et, pour qui est convoqué, du match du jour. **Envoyer la fiche de progrès** (fiche de l'élève) lui envoie évaluation, objectifs, tests, classement, prochains cours et cours restants : l'élève l'ouvre avec TSM et la trouve dans *Progrès › De mon entraîneur* (le journal et les notes restent à vous).
 - **Ajouter au calendrier** (dans **Agenda des cours**) : les prochaines leçons dans un fichier pour le calendrier du téléphone (Google, Samsung, Outlook) ; en l'important à nouveau elles se mettent à jour, sans doublons. Pareil pour vos réservations dans **Club › Vos réservations**.
+- **Notes visibles par l'élève** : en modifiant une note, *Visible par l'élève* la met dans la **fiche de progrès** que vous lui envoyez (marquée 👁 dans la liste) ; les autres restent à vous. La fiche contient aussi ses coups travaillés avec les derniers pourcentages. Elle voyage comme fichier, sans serveur.
 
 ### 7.7 Joueurs : la base
 
@@ -403,7 +407,7 @@ Chaque personne qui joue ou s'entraîne est un **joueur** de la base, avec un id
   - Le **?** en haut de nombreux écrans ouvre le guide à la section de cet écran.
 - **Le bouton du rôle**, en haut à droite du premier écran (ex. **Vous ▾**), montre toujours le rôle actif : touchez-le et choisissez **Vous**, **Entraîneur** ou **Club** pour changer tout de suite, sans passer par les Réglages.
 - Qui avait activé plusieurs rôles reste dans celui qu'il utilisait : les autres se retrouvent en changeant de rôle, rien n'est effacé.
-- **Premier démarrage** : langue, rôle, votre nom (prénom, nom, surnom), comment vous utilisez l'appli (avec *Vous*), le club (avec *Club*), vos données avec la **sauvegarde automatique** (activée par défaut) et le **rappel de sauvegarde** (si vous éteignez l'automatique, tous les 30 jours le premier écran vous rappelle d'en faire une) ; on les retrouve dans Sauvegarde et données.
+- **Premier démarrage** : **Que voulez-vous faire aujourd'hui ?** (le rôle, avec la langue du téléphone qui se change en haut), votre nom (prénom, nom, surnom), comment vous utilisez l'appli (avec *Vous*), le club (avec *Club*), vos données avec la **sauvegarde automatique** (activée par défaut) et le **rappel de sauvegarde** (si vous éteignez l'automatique, tous les 30 jours le premier écran vous rappelle d'en faire une) ; on les retrouve dans Sauvegarde et données.
 
 ### 7.10 Exercices guidés
 
@@ -532,6 +536,7 @@ Avec le rôle **Club**, dans **Tournois › Équipes et championnats**.
   - L'**appairage** du secrétariat se fait seulement depuis le réseau du club (avec l'adresse `http://…:8080`), jamais depuis internet.
   - Si un téléphone en 4G/5G n'arrive pas au serveur, la ligne du club est sans doute derrière un **CGNAT** (fréquent avec les box 4G/5G) : l'adresse internet affichée par la box diffère de celle qu'indique un site *quelle est mon IP*. Demandez alors au fournisseur une **IP publique** (souvent gratuite), ou utilisez un tunnel (Tailscale Funnel, Cloudflare Tunnel : services tiers) ou un petit serveur loué.
   - `sudo ./setup-https.sh --remove` coupe l'accès depuis internet.
+- **Lien de paiement** : si vous écrivez un lien dans *Comment payer* (PayPal.me, Satispay, banque), les joueurs ont **💳 Payer** sous leurs réservations payantes (avec PayPal.me le montant est déjà rempli). Pas d'encaissement automatique : le lien s'ouvre et on paie là.
 
 ### 7.19 Classement à défis
 

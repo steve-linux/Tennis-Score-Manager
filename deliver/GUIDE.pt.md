@@ -96,7 +96,7 @@ bash installa_tsm.sh
 
 ### 3.1 Como o app está organizado (app 2.6)
 
-Na **primeira vez** o app pergunta o idioma, o papel (quem o usa), o seu nome, como vai usá-lo e, para a secretaria, o clube; dá para pular e refazer em **Mais › Apresentação do app**. Escolhe-se **um só papel** e embaixo ficam as suas abas; muda-se em **Mais › Configurações**, no topo (os dados ficam). **Cada função fica num só papel** (7.9): Você joga, o Treinador acompanha os alunos, o Clube cuida da secretaria. Com o papel **Você**:
+Na **primeira vez** o app pergunta **O que você quer fazer hoje?** (*Marcar uma partida*, *Acompanhar meus alunos*, *Administrar um clube*: o papel; o idioma é o do telefone e muda-se no topo), o seu nome, como vai usá-lo e, para a secretaria, o clube; dá para pular e refazer em **Mais › Apresentação do app**. Escolhe-se **um só papel** e embaixo ficam as suas abas; muda-se em **Mais › Configurações**, no topo (os dados ficam). **Cada função fica num só papel** (7.9): Você joga, o Treinador acompanha os alunos, o Clube cuida da secretaria. Com o papel **Você**:
 
 - **Jogar**: **Nova partida** (no alto **Retomar partida**, que abre a lista das partidas suspensas para escolher, com a lixeira para apagar uma, e, enquanto está vazia, **Como da última vez**: mesmos jogadores, quadra e regras, direto para o sorteio; *Mudar modo ou regras* reabre-as), abaixo dois quadros lado a lado, **Partidas do clube** (torneios, equipes e desafios prontos para jogar, com o número) e **Torneio entre amigos** (Americano, Mexicano) e, em **Este telefone**, o placar, **Filmar a partida com árbitro** (telefone-câmera), **Filmar sem árbitro** e **TSM Arena** (tênis na TV com as pulseiras). No alto o estado dos dispositivos (pulseiras, cintas, câmera, TV): um toque para conectá-los.
 - **Clube** (só depois do convite do seu clube, 7.18): as novidades do mural e das conversas, **Reservar quadra**, as suas reservas, **Procuro parceiro** e o chat do clube.
@@ -121,6 +121,7 @@ Na **primeira vez** o app pergunta o idioma, o papel (quem o usa), o seu nome, c
 - **Como coloco aulas e reservas no calendário do telefone?** **Adicionar ao calendário** em **Agenda das aulas** (Treinador › Hoje) e em **As tuas reservas** (Clube): importando de novo se atualiza, sem duplicatas (7.6).
 - **Não encontro uma função.** Talvez esteja desligada: **Mais › Configurações › Papel e funções** (7.9). Em **Sobre o app** você vê também *As funções que você mais usa*.
 - **A voz não fala, ou fala mal.** **Mais › Configurações › Voz do árbitro › Testar voz**; se faltar o idioma, **Instalar voz** (4).
+- **Posso ver o próximo compromisso sem abrir o app?** Sim: adicione o **widget TSM** à tela inicial (toque longo na tela inicial › Widgets): mostra a próxima aula ou reserva e tem **Nova partida**.
 
 ## 4. A voz (funciona sem internet)
 
@@ -269,6 +270,7 @@ O jeito mais barato de deixar os jogadores marcarem os pontos: dois **controles 
 - **A tela precisa ficar acesa com o app na frente** (durante a partida o app a mantém acesa sozinho). Diferente das pulseiras, as teclas de um teclado Bluetooth só chegam ao app visível: com a tela bloqueada ou outro app aberto elas não contam. Em partidas longas, deixe o telefone carregando.
 - Se um controle se desconecta durante a partida (desligado, sem bateria, longe demais) o quadro laranja mostra *CONTROLE 1 DESCONECTADO*, e *CONECTADO* quando volta. Muitos controles dormem depois de alguns minutos sem clique: o primeiro clique os desperta e às vezes se perde. Se a voz não anunciar o ponto, aperte de novo.
 - Alcance: uns dez metros, como um fone Bluetooth; com o telefone perto da rede, no meio da quadra, os dois lados ficam cobertos. Bateria: em geral uma CR2032, que dura meses.
+- **Relógio Wear OS como pulseira**: o app **TSM** para o relógio (módulo `wear`, sem Google Play Services) aparece no telefone como uma pulseira: conecta-se em **Dispositivos** como as outras, um toque em **Ponto** dá o ponto a quem o usa, **Desfazer** tira o último, e o placar aparece no pulso. Uma vibração = recebido, duas = o telefone não está ouvindo.
 
 ### 6.4 Reconhecimento de golpes (firmware 2.4, app 2.5)
 
@@ -361,6 +363,7 @@ Para treinar com a cinta cardíaca sem partida: **Treinar** › **Treino com a c
 - **Resumo**: duração, frequência média e máxima, calorias, **VFC (RMSSD)** a partir dos intervalos entre batimentos enviados pela cinta (são precisos uns trinta batimentos limpos; compare com os seus treinos parecidos, não com os dos outros), **recuperação em 1 minuto** (quanto mais cai, melhor), gráfico, zonas cardíacas e, para cada volta, duração, média, máximo e recuperação.
 - **CSV** (segundo a segundo, com a volta e o minuto de recuperação) e **PDF** de uma página com gráfico, pizza das zonas e voltas, para compartilhar.
 - Os treinos ficam na mesma tela, separados das partidas; podem ser reabertos ou excluídos. A frequência chega também do segundo telefone (6.6) e a gravação continua com a tela apagada.
+- **Salvar no Health Connect** (no detalhe de um treino): sessão de tênis, batimentos e calorias também no Samsung Health, Google Fit e similares; na primeira vez o Health Connect pede permissão. Salvo de novo se atualiza, sem duplicar.
 
 ### 7.2 Progressos (app 2.5)
 
@@ -466,6 +469,7 @@ Um telefone no tripé filma quem saca; a pulseira no pulso reconhece o saque e c
 - **Treinador no PC** (*Mais › Treinador no PC*): como a Secretaria no PC (7.20), o computador de casa abre uma página servida pelo telefone, na mesma rede, depois de emparelhar com QR ou código. Só estão os dados do treinador: **Alunos** (a ficha com diário, notas, avaliação, testes, ranking e torneios, resultados, pacotes com os recibos em PDF e o relatório), **Agenda** (o calendário do mês ou da semana com aulas particulares, aulas dos cursos e torneios dos alunos, ou a lista com as que falta marcar como feitas), **Os meus cursos** (o registo, a chamada clicando numa aula, PDF e Excel) e **Resumo do mês** (com os recibos do ano em Excel). Cada página imprime-se; os dados ficam no telefone. Em *Os meus cursos* há também **Novo curso** e, nos seus cursos (a azul), **Editar** e **Remover**. Em *Alunos* há **Novo aluno** e, na ficha, **Editar** (nome, contactos, responsável e consentimento); com o mesmo nome e apelido de um jogador que já existe, é esse que passa a aluno. Também no PC, **Novo curso** pede o número de aulas e calcula o fim; na **Agenda** e no registo os feriados nacionais aparecem a vermelho com o nome. A escolha de alunos tem pesquisa com lista pendente e grupos. Na **Agenda** do PC, **Compromisso** junta um dia ocupado (clique na etiqueta laranja para o mudar ou tirar); a lista mostra os teus compromissos e as aulas que calham neles.
 - **Calendário, lembretes e ficha de progresso**: **Adicionar ao calendário** põe no calendário do telefone uma aula (a partir da aula), as aulas de um curso todas as semanas (**Calendário** no curso), um torneio do aluno e a partida de uma convocação recebida. Os **lembretes** (Configurações, ligados por defeito) avisam na véspera das aulas de amanhã, das presenças de um curso por enviar e, a quem está convocado, da partida do dia. **Enviar a ficha de progresso** (ficha do aluno) envia-lhe avaliação, objetivos, testes, ranking, próximas aulas e aulas restantes: o aluno abre-a com o TSM e encontra-a em *Progresso › Do meu treinador* (o diário e as notas ficam seus).
 - **Adicionar ao calendário** (em **Agenda das aulas**): as próximas aulas num arquivo para o calendário do telefone (Google, Samsung, Outlook); importando de novo elas se atualizam, sem duplicatas. O mesmo para as suas reservas em **Clube › As tuas reservas**.
+- **Notas visíveis para o aluno**: ao editar uma nota, *Visível para o aluno* coloca-a na **ficha de progresso** que você manda (marcada com 👁 na lista); as outras ficam suas. A ficha traz também os golpes treinados com as últimas percentagens. Viaja como arquivo, sem servidor.
 
 ### 7.7 Jogadores: o banco (app 2.5)
 
@@ -516,7 +520,7 @@ Cada pessoa que joga ou treina é um **jogador** do banco, com um identificador 
   - O **?** no alto de muitas telas abre o guia justamente na seção daquela tela.
 - **O botão do papel**, no canto superior direito da primeira tela (ex. **Você ▾**), mostra sempre o papel ativo: toque nele e escolha **Você**, **Treinador** ou **Clube** para mudar na hora, sem passar pelas Configurações.
 - Quem tinha vários papéis ligados fica no que estava a usar: os outros encontram-se mudando de papel, nada é apagado.
-- **Primeira vez**: idioma, papel, o seu nome (nome, sobrenome, apelido), como você usa o app (com *Você*), o clube (com *Clube*), os seus dados com o **backup automático** (ligado por padrão) e o **lembrete de backup** (se você desligar o automático, a cada 30 dias a primeira tela lembra de fazer um); estão também em Backup e dados.
+- **Primeira vez**: **O que você quer fazer hoje?** (o papel, com o idioma do telefone que muda no topo), o seu nome (nome, sobrenome, apelido), como você usa o app (com *Você*), o clube (com *Clube*), os seus dados com o **backup automático** (ligado por padrão) e o **lembrete de backup** (se você desligar o automático, a cada 30 dias a primeira tela lembra de fazer um); estão também em Backup e dados.
 
 ### 7.10 Exercícios guiados (app 2.6)
 
@@ -645,6 +649,7 @@ Com o papel **Clube**, em **Torneios › Equipes e campeonatos**.
   - O **emparelhamento** da secretaria só se faz a partir da rede do clube (com o endereço `http://…:8080`), nunca pela internet.
   - Se um telemóvel em 4G/5G não chega, a linha do clube está provavelmente atrás de **CGNAT** (acontece com muitas linhas sem fios e móveis): o endereço de internet que o router mostra é diferente do que um site *qual é o meu IP* indica. Então pede-se ao fornecedor um **IP público** (muitas vezes grátis), ou usa-se um túnel (Tailscale Funnel, Cloudflare Tunnel: serviços de terceiros) ou um pequeno servidor alugado.
   - `sudo ./setup-https.sh --remove` tira o acesso pela internet.
+- **Link de pagamento**: se em *Como se paga* você escrever um link (PayPal.me, Satispay, banco), os jogadores têm **💳 Pagar** embaixo das reservas pagas (com PayPal.me o valor já vem preenchido). Sem cobrança automática: o link abre e paga-se lá.
 
 ### 7.19 Classificação por desafios (app 2.6)
 

@@ -89,6 +89,11 @@ object PtStrings : Strings {
     override val relayPreparing = "Preparando a rede…"
     override val relayShowBoard = "Mostrar o placar"
     override val workoutTitle = "Treino"
+    override val hcInstall = "Primeiro é preciso atualizar ou instalar o Health Connect"
+    override val hcMissing = "O Health Connect não está neste telefone"
+    override val hcFailed = "O Health Connect não aceitou o treino"
+    override val hcSaved = "Salvo no Health Connect"
+    override val hcSave = "Salvar no Health Connect"
     override val workoutHint = "Frequência cardíaca com a cinta, sem partida: voltas, VFC e recuperação."
     override val workoutPickStrap = "Escolha a cinta abaixo: molhe os eletrodos e coloque-a."
     override val workoutStart = "Iniciar"
@@ -1189,6 +1194,11 @@ object PtStrings : Strings {
     override val backupReminder = "Lembrete de backup"
     override val backupReminderHint = "A cada 30 dias, na primeira tela, lembra você de salvar um backup."
     override val onbRolesTitle = "Quem usa o app?"
+    override val onbTodayHint = "Muda quando quiser pelo botão no canto superior direito: os dados ficam."
+    override val onbTaskClub = "Administrar um clube"
+    override val onbTaskCoach = "Acompanhar meus alunos"
+    override val onbTaskPlay = "Marcar uma partida"
+    override val onbToday = "O que você quer fazer hoje?"
     override val onbClubTitle = "O seu clube"
     override val onbPrivacyTitle = "Seus dados"
     override val onbPrivacyText = "Partidas, jogadores, vídeos e notas ficam neste telefone: sem conta, sem servidor. Se você acompanha alunos (inclusive menores), peça o consentimento para filmá-los e guardar os dados; você pode apagar quando quiser. Todos os dias o app faz uma cópia em Documentos; de vez em quando guarde uma também fora do telefone (Mais › Configurações › Backup e dados)."
@@ -1804,6 +1814,7 @@ object PtStrings : Strings {
     override val srvNotice = "Reservar até (minutos antes)"
     override val srvCourts = "Quadras reserváveis online"
     override val srvPayInfo = "Como se paga (os jogadores leem)"
+    override val srvPayLinkHint = "Com um link (PayPal.me, Satispay, banco) os jogadores têm o botão Pagar ao lado das reservas."
     override val srvPlayers: (Int) -> String = { "Jogadores ligados: $it" }
     override val srvInviteHow = "Para convidar um jogador: abre a sua ficha e toca em Convite para reservar online."
     override val srvInvite = "Convite para reservar online"
@@ -1862,6 +1873,7 @@ object PtStrings : Strings {
     override val pbPrice = "Preço"
     override val pbFreePrice = "grátis"
     override val pbPay: (String) -> String = { "Pagamento: $it" }
+    override val pbPayNow = "Pagar"
     override val pbClosed = "As reservas online estão fechadas agora: vê-se a agenda mas não se reserva."
     override val pbRules: (Int, Int) -> String = { a, b -> "Reservas até $a dias antes, no máximo $b reservas de cada vez." }
     override val pbCancelRule: (Int) -> String = { "Cancelas sozinho até $it horas antes." }
@@ -2436,6 +2448,9 @@ object PtStrings : Strings {
     override val coGoalTarget = "Golpes dentro (%)"
     override val coGoalWindow = "Na média das últimas sessões"
     override val coAgenda = "Agenda das aulas"
+    override val widgetNone = "Nada programado"
+    override val widgetBooking: (String) -> String = { x -> "Próxima reserva: $x" }
+    override val widgetLesson: (String) -> String = { x -> "Próxima aula: $x" }
     override val a11yClear = "Apagar o texto"
     override val a11yMenu = "Mais ações"
     override val a11yNext = "Próximo"
@@ -2975,6 +2990,9 @@ object PtStrings : Strings {
     override val cnMental = "Cabeça"
     override val cnCount: (Int) -> String = { if (it == 1) "1 anotação" else "$it anotações" }
     override val cnDelete = "Apagar anotação"
+    override val pcStrokes = "Treino de golpes"
+    override val pcNotes = "Do seu treinador"
+    override val cnShared = "Visível para o aluno (vai na ficha de progresso)"
     override val cnDeleteAsk = "Apagar esta anotação? Não dá para desfazer."
     override val cnReport = "Resumo"
     override val cnReportTitle: (String) -> String = { "Anotações do treinador sobre $it" }

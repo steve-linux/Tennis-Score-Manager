@@ -91,6 +91,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Password
 import com.tennis.scoremanager.ui.SectionCard
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.core.net.toUri
 
 private const val B_TIME_W = 52
 private const val B_CELL_W = 104
@@ -420,6 +421,15 @@ private fun BookingView(c: MatchController, onAddClub: () -> Unit) {
                         Text("${b.court} · ${ct.whenText(b.start)}–${ct.time(b.start + b.minutes * 60_000L)}", color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
                         Text(listOfNotNull(if (b.cents > 0) Fees.money(b.cents, locale) else s.pbFreePrice, s.pbLights.takeIf { b.lights }, s.pbHeating.takeIf { b.heating }).joinToString(" · "),
                             color = TsmColors.TextDim, fontSize = 13.sp)
+                        // Il link per pagare scritto dalla segreteria (PayPal.me con l'importo già messo): sotto il prezzo.
+                        com.tennis.scoremanager.data.PayLink.find(m.payInfo)?.takeIf { b.cents > 0 }?.let { link ->
+                            Text(
+                                "💳 " + s.pbPayNow, color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 14.sp,
+                                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable {
+                                    runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, com.tennis.scoremanager.data.PayLink.withAmount(link, b.cents).toUri())) }
+                                }.padding(vertical = 6.dp),
+                            )
+                        }
                     }
                     // L'invito a chi gioca: su WhatsApp (o dove si vuole) col campo, il giorno e l'ora già scritti.
                     TextButton(onClick = {

@@ -48,9 +48,11 @@ mkdir -p "$DEST/app/src/main/java/com/tennis/scoremanager/ui"
 mkdir -p "$DEST/app/src/main/java/com/tennis/scoremanager/ui/screens"
 mkdir -p "$DEST/app/src/main/java/com/tennis/scoremanager/video"
 mkdir -p "$DEST/app/src/main/java/com/tennis/scoremanager/voice"
+mkdir -p "$DEST/app/src/main/java/com/tennis/scoremanager/widget"
 mkdir -p "$DEST/app/src/main/java/com/tennis/scoremanager/workout"
 mkdir -p "$DEST/app/src/main/res/drawable"
 mkdir -p "$DEST/app/src/main/res/drawable-nodpi"
+mkdir -p "$DEST/app/src/main/res/layout"
 mkdir -p "$DEST/app/src/main/res/mipmap-anydpi"
 mkdir -p "$DEST/app/src/main/res/raw"
 mkdir -p "$DEST/app/src/main/res/values"
@@ -89,6 +91,17 @@ mkdir -p "$DEST/server/deploy/iso/config/package-lists"
 mkdir -p "$DEST/server/src/main/kotlin/com/tennis/scoremanager/server"
 mkdir -p "$DEST/server/src/main/resources/web"
 mkdir -p "$DEST/server/src/test/kotlin/com/tennis/scoremanager/server"
+mkdir -p "$DEST/wear"
+mkdir -p "$DEST/wear/src/main"
+mkdir -p "$DEST/wear/src/main/java/com/tennis/scoremanager/wear"
+mkdir -p "$DEST/wear/src/main/res/drawable"
+mkdir -p "$DEST/wear/src/main/res/values"
+mkdir -p "$DEST/wear/src/main/res/values-de"
+mkdir -p "$DEST/wear/src/main/res/values-en"
+mkdir -p "$DEST/wear/src/main/res/values-es"
+mkdir -p "$DEST/wear/src/main/res/values-fr"
+mkdir -p "$DEST/wear/src/main/res/values-pt"
+mkdir -p "$DEST/wear/src/test/java/com/tennis/scoremanager/wear"
 
 # ---------------------------------------------------------------- app/build.gradle.kts
 cat > "$DEST/app/build.gradle.kts" << 'TSM_EOF'
@@ -186,6 +199,8 @@ dependencies {
     implementation(libs.media3.ui)
     implementation(libs.media3.transformer)  // montaggio degli highlights sul telefono
     implementation(libs.media3.effect)
+    // Health Connect: gli allenamenti con la fascia anche in Samsung Health, Google Fit... (libreria AndroidX, libera).
+    implementation(libs.health.connect)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
@@ -280,6 +295,10 @@ cat > "$DEST/app/src/main/AndroidManifest.xml" << 'TSM_EOF'
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Assistente inquadratura: una vibrazione quando il telefono è in posizione. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Health Connect: solo scrivere gli allenamenti con la fascia, quando lo si chiede dal dettaglio -->
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
+    <uses-permission android:name="android.permission.health.WRITE_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.WRITE_TOTAL_CALORIES_BURNED" />
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="tiramisu" />
@@ -367,6 +386,25 @@ cat > "$DEST/app/src/main/AndroidManifest.xml" << 'TSM_EOF'
 
         <!-- Sulla TV (Android TV): l'app compare tra le altre e si apre come tabellone, che trova da solo il telefono in
              rete (annuncio _tsm._tcp) e passa a TSM Arena quando il telefono la apre. Niente indirizzi da scrivere. -->
+        <!-- Health Connect chiede all'app perché vuole quei permessi: si apre l'app (i dati restano sul telefono) -->
+        <activity-alias
+            android:name=".HealthRationale"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".HealthPermissionUsage"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
         <activity-alias
             android:name=".tv.TvLauncher"
             android:exported="true"
@@ -454,6 +492,13 @@ cat > "$DEST/app/src/main/AndroidManifest.xml" << 'TSM_EOF'
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <!-- Il widget della schermata Home: prossimo impegno e Nuova partita -->
+        <receiver android:name=".widget.TsmWidget" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_tsm_info" />
+        </receiver>
     </application>
 </manifest>
 TSM_EOF
@@ -8000,6 +8045,7 @@ const APP_I18N = {
     pbOffline: "Il server del circolo non risponde: riprova tra poco. Si riaccende da solo appena torna.",
     pbOfflineShort: "Server del circolo non raggiungibile",
     pbPay: (it) => `Pagamento: ${it}`,
+    pbPayNow: "Paga",
     pbPinActive: (it) => `Rientri con il numero che finisce per ${it} e il tuo PIN.`,
     pbPinChange: "Cambia PIN",
     pbPinHint: "Scegli un PIN: se cambi telefono o esci, rientri da solo, senza chiedere un nuovo invito.",
@@ -8310,6 +8356,7 @@ const APP_I18N = {
     srvOpenHint: "Spente: i giocatori vedono il planning ma non prenotano",
     srvPair: "Abbina",
     srvPayInfo: "Come si paga (lo leggono i giocatori)",
+    srvPayLinkHint: "Con un link (PayPal.me, Satispay, banca) i giocatori hanno il tasto Paga accanto alle prenotazioni.",
     srvPinReset: "Azzera il PIN",
     srvPinResetDone: "PIN azzerato: il socio rientra con un nuovo invito e se ne sceglie un altro.",
     srvPinSet: "Ha scelto un PIN: rientra da solo con numero e PIN.",
@@ -8945,6 +8992,7 @@ const APP_I18N = {
     pbOffline: "The club server does not answer: try again shortly. It switches back on by itself when it returns.",
     pbOfflineShort: "Club server not reachable",
     pbPay: (it) => `Payment: ${it}`,
+    pbPayNow: "Pay",
     pbPinActive: (it) => `You sign in with the number ending in ${it} and your PIN.`,
     pbPinChange: "Change PIN",
     pbPinHint: "Choose a PIN: if you change phone or sign out, you get back in yourself, without asking for a new invitation.",
@@ -9255,6 +9303,7 @@ const APP_I18N = {
     srvOpenHint: "Off: players see the schedule but cannot book",
     srvPair: "Pair",
     srvPayInfo: "How to pay (players read this)",
+    srvPayLinkHint: "With a link (PayPal.me, Satispay, bank) players get a Pay button next to their bookings.",
     srvPinReset: "Reset the PIN",
     srvPinResetDone: "PIN reset: the member signs back in with a new invitation and chooses another one.",
     srvPinSet: "Has chosen a PIN: signs back in with number and PIN.",
@@ -9890,6 +9939,7 @@ const APP_I18N = {
     pbOffline: "Le serveur du club ne répond pas : réessayez bientôt. Tout se réactive tout seul dès son retour.",
     pbOfflineShort: "Serveur du club injoignable",
     pbPay: (it) => `Paiement : ${it}`,
+    pbPayNow: "Payer",
     pbPinActive: (it) => `Vous entrez avec le numéro qui finit par ${it} et votre PIN.`,
     pbPinChange: "Changer le PIN",
     pbPinHint: "Choisissez un PIN : si vous changez de téléphone ou vous déconnectez, vous revenez seul, sans demander une nouvelle invitation.",
@@ -10200,6 +10250,7 @@ const APP_I18N = {
     srvOpenHint: "Désactivées : les joueurs voient le planning sans réserver",
     srvPair: "Appairer",
     srvPayInfo: "Comment payer (les joueurs le lisent)",
+    srvPayLinkHint: "Avec un lien (PayPal.me, Satispay, banque), les joueurs ont un bouton Payer à côté de leurs réservations.",
     srvPinReset: "Réinitialiser le PIN",
     srvPinResetDone: "PIN réinitialisé : le membre revient avec une nouvelle invitation et en choisit un autre.",
     srvPinSet: "A choisi un PIN : revient seul avec numéro et PIN.",
@@ -10835,6 +10886,7 @@ const APP_I18N = {
     pbOffline: "Der Vereinsserver antwortet nicht: Versuch es gleich noch einmal. Sobald er zurück ist, schaltet sich alles wieder ein.",
     pbOfflineShort: "Vereinsserver nicht erreichbar",
     pbPay: (it) => `Bezahlung: ${it}`,
+    pbPayNow: "Bezahlen",
     pbPinActive: (it) => `Du meldest dich mit der Nummer auf ${it} und deiner PIN an.`,
     pbPinChange: "PIN ändern",
     pbPinHint: "Wähle eine PIN: Wenn du das Telefon wechselst oder dich abmeldest, kommst du selbst wieder hinein, ohne neue Einladung.",
@@ -11145,6 +11197,7 @@ const APP_I18N = {
     srvOpenHint: "Aus: Spieler sehen den Plan, buchen aber nicht",
     srvPair: "Koppeln",
     srvPayInfo: "Wie bezahlt wird (lesen die Spieler)",
+    srvPayLinkHint: "Mit einem Link (PayPal.me, Satispay, Bank) haben die Spieler neben ihren Buchungen die Taste Bezahlen.",
     srvPinReset: "PIN zurücksetzen",
     srvPinResetDone: "PIN zurückgesetzt: Das Mitglied kommt mit einer neuen Einladung hinein und wählt eine neue.",
     srvPinSet: "Hat eine PIN gewählt: meldet sich selbst mit Nummer und PIN an.",
@@ -11780,6 +11833,7 @@ const APP_I18N = {
     pbOffline: "El servidor del club no responde: inténtalo en un rato. Se vuelve a activar solo en cuanto vuelva.",
     pbOfflineShort: "Servidor del club no disponible",
     pbPay: (it) => `Pago: ${it}`,
+    pbPayNow: "Pagar",
     pbPinActive: (it) => `Entras con el número que acaba en ${it} y tu PIN.`,
     pbPinChange: "Cambiar PIN",
     pbPinHint: "Elige un PIN: si cambias de teléfono o sales, vuelves a entrar solo, sin pedir una nueva invitación.",
@@ -12090,6 +12144,7 @@ const APP_I18N = {
     srvOpenHint: "Apagadas: los jugadores ven el planning pero no reservan",
     srvPair: "Emparejar",
     srvPayInfo: "Cómo se paga (lo leen los jugadores)",
+    srvPayLinkHint: "Con un enlace (PayPal.me, Satispay, banco) los jugadores tienen el botón Pagar junto a sus reservas.",
     srvPinReset: "Restablecer el PIN",
     srvPinResetDone: "PIN restablecido: el socio vuelve a entrar con una nueva invitación y elige otro.",
     srvPinSet: "Ha elegido un PIN: vuelve a entrar solo con número y PIN.",
@@ -12725,6 +12780,7 @@ const APP_I18N = {
     pbOffline: "O servidor do clube não responde: tente daqui a pouco. Volta a ligar-se sozinho assim que voltar.",
     pbOfflineShort: "Servidor do clube indisponível",
     pbPay: (it) => `Pagamento: ${it}`,
+    pbPayNow: "Pagar",
     pbPinActive: (it) => `Entra com o número que termina em ${it} e o seu PIN.`,
     pbPinChange: "Mudar o PIN",
     pbPinHint: "Escolha um PIN: se trocar de telefone ou sair, volta a entrar sozinho, sem pedir um novo convite.",
@@ -13035,6 +13091,7 @@ const APP_I18N = {
     srvOpenHint: "Desligadas: os jogadores veem a agenda mas não reservam",
     srvPair: "Emparelhar",
     srvPayInfo: "Como se paga (os jogadores leem)",
+    srvPayLinkHint: "Com um link (PayPal.me, Satispay, banco) os jogadores têm o botão Pagar ao lado das reservas.",
     srvPinReset: "Repor o PIN",
     srvPinResetDone: "PIN reposto: o sócio volta a entrar com um novo convite e escolhe outro.",
     srvPinSet: "Escolheu um PIN: volta a entrar sozinho com número e PIN.",
@@ -24012,7 +24069,7 @@ TSM_EOF
 cat > "$DEST/app/src/main/assets/help/de.md" << 'TSM_EOF'
 ## 3.1 Wie die App aufgebaut ist
 
-Beim **ersten Start** fragt die App nach der Sprache, der Rolle (wer sie nutzt), deinem Namen, wie du sie nutzen wirst und, fürs Büro, nach dem Verein; man kann überspringen und es unter **Mehr › App-Einführung** wiederholen. Man wählt **eine einzige Rolle**, unten stehen ihre Reiter; gewechselt wird unter **Mehr › Einstellungen**, ganz oben (die Daten bleiben). **Jede Funktion steht in nur einer Rolle** (7.9): Du spielst, der Trainer betreut die Schüler, der Verein führt das Büro. Mit der Rolle **Du**:
+Beim **ersten Start** fragt die App **Was möchtest du heute tun?** (*Ein Match zählen*, *Meine Schüler betreuen*, *Einen Verein führen*: die Rolle; die Sprache ist die des Telefons und lässt sich oben ändern), deinem Namen, wie du sie nutzen wirst und, fürs Büro, nach dem Verein; man kann überspringen und es unter **Mehr › App-Einführung** wiederholen. Man wählt **eine einzige Rolle**, unten stehen ihre Reiter; gewechselt wird unter **Mehr › Einstellungen**, ganz oben (die Daten bleiben). **Jede Funktion steht in nur einer Rolle** (7.9): Du spielst, der Trainer betreut die Schüler, der Verein führt das Büro. Mit der Rolle **Du**:
 
 - **Spielen**: **Neues Match** (oben **Match fortsetzen**, das die Liste der unterbrochenen Matches zur Auswahl öffnet, mit dem Papierkorb zum Löschen, und, solange es leer ist, **Wie beim letzten Mal**: gleiche Spieler, Platz und Regeln, direkt zum Münzwurf; *Modus oder Regeln ändern* öffnet sie wieder), darunter zwei Kästen nebeneinander, **Vereinsmatches** (spielbereite Turnier-, Mannschafts- und Forderungsmatches, mit Anzahl) und **Turnier unter Freunden** (Americano, Mexicano) und, unter **Dieses Telefon**, die Anzeigetafel, **Match mit Schiedsrichter filmen** (Kamera-Telefon), **Ohne Schiedsrichter filmen** und **TSM Arena** (Tennis am Fernseher mit den Armbändern). Oben der Stand der Geräte (Armbänder, Gurte, Kamera, TV): antippen, um sie zu verbinden.
 - **Verein** (erst nach der Einladung deines Vereins, 7.18): die Neuigkeiten vom Vereinsbrett und aus den Chats, **Platz buchen**, deine Buchungen, **Partner gesucht** und der Vereinschat.
@@ -24037,6 +24094,7 @@ Beim **ersten Start** fragt die App nach der Sprache, der Rolle (wer sie nutzt),
 - **Wie kommen Stunden und Buchungen in den Kalender des Telefons?** **Zum Kalender hinzufügen** im **Stundenplan** (Trainer › Heute) und in **Deine Buchungen** (Verein): erneut importiert wird aktualisiert, ohne Doppelte (7.6).
 - **Ich finde eine Funktion nicht.** Vielleicht ist sie ausgeschaltet: **Mehr › Einstellungen › Rolle und Funktionen** (7.9). Unter **Über die App** siehst du auch *Die Funktionen, die du am meisten nutzt*.
 - **Die Stimme spricht nicht oder schlecht.** **Mehr › Einstellungen › Stimme des Schiedsrichters › Stimme testen**; fehlt die Sprache, **Stimme installieren** (4).
+- **Kann ich den nächsten Termin sehen, ohne die App zu öffnen?** Ja: Füge das **TSM-Widget** zum Startbildschirm hinzu (lange auf den Startbildschirm drücken › Widgets): Es zeigt die nächste Stunde oder Buchung und hat **Neues Match**.
 
 ## 4. Die Stimme (funktioniert ohne Internet)
 
@@ -24168,6 +24226,7 @@ Die günstigste Lösung, damit die Spieler selbst zählen: zwei **Bluetooth-Self
 - **Der Bildschirm muss mit der App im Vordergrund an bleiben** (während des Matches hält die App ihn selbst an). Anders als bei den Armbändern kommen die Tasten einer Bluetooth-Tastatur nur bei der sichtbaren App an: Bei gesperrtem Bildschirm oder einer anderen geöffneten App zählen sie nicht. Bei langen Matches das Telefon laden lassen.
 - Trennt sich eine Fernbedienung während des Matches (aus, leer, zu weit weg), zeigt der orange Kasten *FERNBEDIENUNG 1 GETRENNT* und *VERBUNDEN*, wenn sie zurück ist. Viele Fernbedienungen schlafen nach einigen Minuten ohne Klick ein: Der erste Klick weckt sie und geht manchmal verloren. Sagt die Stimme den Punkt nicht an, noch einmal drücken.
 - Reichweite: etwa zehn Meter, wie Bluetooth-Kopfhörer; mit dem Telefon am Netz, in Platzmitte, sind beide Seiten abgedeckt. Batterie: meist eine Knopfzelle CR2032, die monatelang hält.
+- **Wear-OS-Uhr als Armband**: Die **TSM**-App für die Uhr (Modul `wear`, ohne Google Play Services) erscheint am Telefon als Armband: Man verbindet sie unter **Geräte** wie die anderen, ein Tipp auf **Punkt** gibt dem Träger den Punkt, **Zurück** nimmt den letzten zurück, und der Stand erscheint am Handgelenk. Einmal Vibrieren = angekommen, zweimal = das Telefon hört nicht zu.
 
 ### 6.4 Schlagerkennung
 
@@ -24260,6 +24319,7 @@ Zum Trainieren mit dem Brustgurt ohne Match: **Trainieren** › **Training mit d
 - **Zusammenfassung**: Dauer, durchschnittliche und maximale Herzfrequenz, Kalorien, **HRV (RMSSD)** aus den Schlagabständen, die der Gurt sendet (braucht etwa dreißig saubere Schläge; vergleiche sie mit deinen ähnlichen Trainings, nicht mit denen anderer), **Erholung in 1 Minute** (je stärker sie sinkt, desto besser), Verlauf, Herzfrequenzzonen und für jede Runde Dauer, Durchschnitt, Maximum und Erholung.
 - **CSV** (Sekunde für Sekunde, mit Runde und Erholungsminute) und ein einseitiges **PDF** mit Verlauf, Zonen-Torte und Runden zum Teilen.
 - Trainings bleiben auf demselben Bildschirm, getrennt von den Matches; man kann sie wieder öffnen oder löschen. Die Herzfrequenz kommt auch vom zweiten Telefon (6.6), und die Aufzeichnung läuft bei ausgeschaltetem Bildschirm weiter.
+- **In Health Connect speichern** (in den Details eines Trainings): Tennis-Einheit, Puls und Kalorien auch in Samsung Health, Google Fit und ähnlichen; beim ersten Mal fragt Health Connect nach der Erlaubnis. Erneut gespeichert wird aktualisiert, nicht verdoppelt.
 
 ### 7.2 Fortschritte
 
@@ -24365,6 +24425,7 @@ Ein Telefon auf dem Stativ filmt den Aufschläger; das Armband am Handgelenk erk
 - **Trainer am PC** (*Mehr › Trainer am PC*): wie das Büro am PC (7.20) öffnet der Computer zu Hause eine Seite, die das Telefon im selben Netz bereitstellt, nach der Kopplung per QR oder Code. Es gibt nur die Daten des Trainers: **Schüler** (die Karte mit Tagebuch, Notizen, Bewertung, Tests, Rangliste und Turnieren, Ergebnissen, Paketen mit PDF-Quittungen und dem Bericht), **Stundenplan** (der Kalender für Monat oder Woche mit Privatstunden, Kursstunden und Turnieren der Schüler, oder die Liste mit den noch als erledigt zu markierenden), **Meine Kurse** (die Liste, Anwesenheit per Klick auf eine Stunde, PDF und Excel) und **Monatsübersicht** (mit den Quittungen des Jahres in Excel). Jede Seite lässt sich drucken; die Daten bleiben auf dem Telefon. Unter *Meine Kurse* gibt es auch **Neuer Kurs** und bei deinen eigenen Kursen (blau) **Bearbeiten** und **Entfernen**. Unter *Schüler* gibt es **Neuer Schüler** und in der Karte **Bearbeiten** (Name, Kontakte, Eltern und Einwilligung); mit demselben Vor- und Nachnamen wie ein vorhandener Spieler wird dieser zum Schüler. Auch am PC fragt **Neuer Kurs** nach der Anzahl der Stunden und berechnet das Ende; im **Kalender** und in der Liste stehen gesetzliche Feiertage rot mit Namen. Die Schülerauswahl hat eine Suche mit Aufklappliste und Gruppen. Im **Kalender** am PC fügt **Termin** einen belegten Tag hinzu (Klick auf die orange Beschriftung zum Ändern oder Entfernen); die Liste zeigt deine Termine und die Stunden, die darauf fallen.
 - **Kalender, Erinnerungen und Fortschrittskarte**: **Zum Kalender hinzufügen** trägt in den Telefonkalender eine Stunde ein (aus der Stunde), die Stunden eines Kurses jede Woche (**Kalender** im Kurs), ein Turnier des Schülers und das Match einer erhaltenen Einladung. Die **Erinnerungen** (Einstellungen, standardmäßig an) melden am Vorabend die Stunden von morgen, noch zu schickende Kursanwesenheit und, wer eingeladen ist, das Match des Tages. **Fortschrittskarte schicken** (Karte des Schülers) schickt ihm Bewertung, Ziele, Tests, Rangliste, nächste Stunden und übrige Stunden: der Schüler öffnet sie mit TSM und findet sie unter *Fortschritte › Von meinem Trainer* (Tagebuch und Notizen bleiben bei dir).
 - **Zum Kalender hinzufügen** (im **Stundenplan**): die nächsten Stunden in einer Datei für den Kalender des Telefons (Google, Samsung, Outlook); erneut importiert werden sie aktualisiert, ohne Doppelte. Genauso die eigenen Buchungen unter **Verein › Deine Buchungen**.
+- **Für den Schüler sichtbare Notizen**: Beim Bearbeiten einer Notiz legt *Für den Schüler sichtbar* sie in die **Fortschrittskarte**, die du ihm schickst (in der Liste mit 👁 markiert); die anderen bleiben deine. Die Karte enthält auch seine trainierten Schläge mit den letzten Prozenten. Sie reist als Datei, ohne Server.
 
 ### 7.7 Spieler: die Datenbank
 
@@ -24415,7 +24476,7 @@ Jede Person, die spielt oder trainiert, ist ein **Spieler** der Datenbank, mit e
   - Das **?** oben in vielen Bildschirmen öffnet die Anleitung genau beim Abschnitt dieses Bildschirms.
 - **Die Rollen-Taste** oben rechts auf dem ersten Bildschirm (z. B. **Du ▾**) zeigt immer die aktive Rolle: antippen und **Du**, **Trainer** oder **Verein** wählen, um sofort zu wechseln, ohne über die Einstellungen zu gehen.
 - Wer mehrere Rollen eingeschaltet hatte, bleibt in der, die er gerade nutzte: die anderen findet man durch Rollenwechsel wieder, nichts wird gelöscht.
-- **Erster Start**: Sprache, Rolle, dein Name (Vorname, Nachname, Spitzname), wie du die App nutzt (mit *Du*), der Verein (mit *Verein*), deine Daten mit der **automatischen Sicherung** (standardmäßig an) und der **Erinnerung an die Sicherung** (wenn du die automatische ausschaltest, erinnert dich der erste Bildschirm alle 30 Tage daran); beides steht auch unter Sicherung und Daten.
+- **Erster Start**: **Was möchtest du heute tun?** (die Rolle, mit der Sprache des Telefons, oben änderbar), dein Name (Vorname, Nachname, Spitzname), wie du die App nutzt (mit *Du*), der Verein (mit *Verein*), deine Daten mit der **automatischen Sicherung** (standardmäßig an) und der **Erinnerung an die Sicherung** (wenn du die automatische ausschaltest, erinnert dich der erste Bildschirm alle 30 Tage daran); beides steht auch unter Sicherung und Daten.
 
 ### 7.10 Geführte Übungen
 
@@ -24544,6 +24605,7 @@ Mit der Rolle **Verein**, unter **Turniere › Mannschaften und Ligen**.
   - Das **Koppeln** des Büros geht nur aus dem Vereinsnetz (mit der Adresse `http://…:8080`), nie aus dem Internet.
   - Kommt ein Handy über 4G/5G nicht durch, hängt die Vereinsleitung wohl hinter **CGNAT** (häufig bei LTE-/5G-Anschlüssen): Die Internetadresse im Router unterscheidet sich von der, die eine *Wie ist meine IP*-Seite zeigt. Dann beim Anbieter eine **öffentliche IP** verlangen (oft kostenlos), oder einen Tunnel (Tailscale Funnel, Cloudflare Tunnel: Dienste Dritter) oder einen kleinen Mietserver nutzen.
   - `sudo ./setup-https.sh --remove` schaltet den Zugang aus dem Internet ab.
+- **Zahlungslink**: Wenn du unter *Wie man zahlt* einen Link schreibst (PayPal.me, Satispay, Bank), haben die Spieler **💳 Bezahlen** unter ihren kostenpflichtigen Buchungen (bei PayPal.me ist der Betrag schon eingetragen). Kein automatisches Inkasso: Der Link öffnet sich und man zahlt dort.
 
 ### 7.19 Forderungsrangliste
 
@@ -24670,7 +24732,7 @@ TSM_EOF
 cat > "$DEST/app/src/main/assets/help/en.md" << 'TSM_EOF'
 ## 3.1 How the app is organised
 
-At the **first start** the app asks the language, the role (who uses it), your name, how you'll use it and, for the club office, the club; you can skip it and do it again from **More › App introduction**. You pick **one role** and its tabs are at the bottom; change it from **More › Settings**, at the top (the data stays). **Each feature lives in one role only** (7.9): You plays, the Coach follows the students, the Club runs the office. With the **You** role:
+At the **first start** the app asks **What do you want to do today?** (*Score a match*, *Follow my students*, *Run a club*: the role; the language is the phone's and can be changed at the top), your name, how you'll use it and, for the club office, the club; you can skip it and do it again from **More › App introduction**. You pick **one role** and its tabs are at the bottom; change it from **More › Settings**, at the top (the data stays). **Each feature lives in one role only** (7.9): You plays, the Coach follows the students, the Club runs the office. With the **You** role:
 
 - **Play**: **New match** (at the top **Resume match**, which opens the list of suspended matches to pick from, with a bin to delete one, and, while it is empty, **Like last time**: same players, court and rules, straight to the coin toss; *Change mode or rules* opens them again), below it two side-by-side boxes, **Club matches** (tournament, team and challenge matches ready to play, with their number) and **Friends tournament** (Americano, Mexicano) and, under **This phone**, the scoreboard, **Film the match with an umpire** (camera phone), **Film without an umpire** and **TSM Arena** (tennis on the TV with the wristbands). At the top the status of the devices (wristbands, straps, camera, TV): tap it to connect them.
 - **Club** (only after your club's invitation, 7.18): the news from the notice board and the chats, **Book a court**, your bookings, **Looking for a partner** and the club chat.
@@ -24695,6 +24757,7 @@ At the **first start** the app asks the language, the role (who uses it), your n
 - **How do I put lessons and bookings in the phone's calendar?** **Add to calendar** in **Lesson schedule** (Coach › Today) and in **Your bookings** (Club): importing again updates them, with no duplicates (7.6).
 - **I can't find a feature.** It may be switched off: **More › Settings › Role and features** (7.9). Under **About** you also see *The features you use most*.
 - **The voice doesn't speak, or speaks badly.** **More › Settings › Umpire's voice › Test voice**; if the language is missing, **Install voice** (4).
+- **Can I see my next appointment without opening the app?** Yes: add the **TSM widget** to the Home screen (long-press the Home screen › Widgets): it shows the next lesson or booking and has **New match**.
 
 ## 4. The voice (works without internet)
 
@@ -24826,6 +24889,7 @@ The cheapest way to let the players score: two **Bluetooth selfie remotes** (the
 - **The screen must stay on with the app in front** (during the match the app keeps it on by itself). Unlike the wristbands, the keys of a Bluetooth keyboard only reach the visible app: with the screen locked or another app open they don't count. For long matches keep the phone charging.
 - If a remote disconnects during the match (switched off, flat, too far) the orange box shows *REMOTE 1 DISCONNECTED*, and *CONNECTED* when it is back. Many remotes go to sleep after a few minutes without clicks: the first click wakes them up and is sometimes lost. If the voice doesn't call the point, press again.
 - Range: about ten metres, like Bluetooth headphones; with the phone near the net, at mid-court, both ends are covered. Battery: usually a CR2032 coin cell that lasts for months.
+- **Wear OS watch as a wristband**: the **TSM** watch app (module `wear`, no Google Play Services) shows up on the phone as a wristband: connect it from **Devices** like the others, a tap on **Point** gives the point to whoever wears it, **Undo** removes the last one, and the score shows on your wrist. One vibration = received, two = the phone isn't listening.
 
 ### 6.4 Stroke recognition
 
@@ -24918,6 +24982,7 @@ To train with the heart rate strap without a match: **Train** › **Workout with
 - **Summary**: duration, average and maximum heart rate, calories, **HRV (RMSSD)** from the beat-to-beat intervals sent by the strap (needs about thirty clean beats; compare it with your own similar workouts, not with other people's), **recovery in 1 minute** (the more it drops, the better), heart rate chart, heart rate zones and, for each lap, duration, average, maximum and recovery.
 - **CSV** (second by second, with the lap and the recovery minute) and a one-page **PDF** with chart, zone pie and laps, to share.
 - Workouts stay on the same screen, separate from matches; they can be reopened or deleted. The heart rate also arrives from the second phone (6.6) and recording continues with the screen off.
+- **Save to Health Connect** (in a workout's details): tennis session, heart rate and calories also in Samsung Health, Google Fit and the like; the first time Health Connect asks for permission. Saving again updates it, without doubling.
 
 ### 7.2 Progress
 
@@ -25023,6 +25088,7 @@ A phone on a tripod films the server; the wristband on the wrist recognises the 
 - **Coach from PC** (*More › Coach from PC*): like the Club office from PC (7.20), the home computer opens a page served by the phone, on the same network, after pairing with a QR or code. Only the coach's data is there: **Students** (the card with diary, notes, assessment, tests, ranking and tournaments, results, packs with PDF receipts and the report), **Schedule** (the month or week calendar with private lessons, course lessons and students' tournaments, or the list with those to mark as done), **My courses** (the register, roll call by clicking a lesson, PDF and Excel) and **Monthly summary** (with the year's receipts in Excel). Every page can be printed; the data stays on the phone. In *My courses* there are also **New course** and, in your own courses (in blue), **Edit** and **Remove**. In *Students* there are **New student** and, on the card, **Edit** (name, contacts, parent and consent); with the same first and last name as an existing player, that player becomes the student. From the PC too, **New course** asks for the number of lessons and works out the end; in the **Agenda** and in the register national holidays are in red with their name. Picking students has search with a drop-down list and groups. In the PC **Agenda**, **Commitment** adds a busy day (click the orange label to change or remove it); the list shows your commitments and the lessons that fall on them.
 - **Calendar, reminders and progress card**: **Add to calendar** puts in the phone's calendar a lesson (from the lesson), a course's lessons every week (**Calendar** in the course), a student's tournament and the match of a call-up received. **Reminders** (Settings, on by default) tell you the evening before about tomorrow's lessons, a course's attendance still to send and, to whoever is called up, the match of the day. **Send the progress card** (student's card) sends them assessment, goals, tests, ranking, next lessons and lessons left: the student opens it with TSM and finds it in *Progress › From my coach* (diary and notes stay yours).
 - **Add to calendar** (in **Lesson schedule**): upcoming lessons in a file for the phone's calendar (Google, Samsung, Outlook); importing it again updates them, with no duplicates. The same for your own bookings in **Club › Your bookings**.
+- **Notes visible to the student**: when editing a note, *Visible to the student* puts it in the **progress card** you send (marked 👁 in the list); the others stay yours. The card also has their practised strokes with the latest percentages. It travels as a file, no server.
 
 ### 7.7 Players: the database
 
@@ -25073,7 +25139,7 @@ Everyone who plays or practises is a **player** in the database, with an ID that
   - The **?** at the top of many screens opens the guide right at that screen's section.
 - **The role button**, top right on the first screen (e.g. **You ▾**), always shows the active role: tap it and pick **You**, **Coach** or **Club** to switch at once, without going through Settings.
 - If you had more roles turned on, you stay in the one you were using: the others are found by changing role, nothing is deleted.
-- **First start**: language, role, your name (first name, last name, nickname), how you use the app (with *You*), the club (with *Club*), your data with the **automatic backup** (on by default) and the **backup reminder** (if you turn the automatic one off, every 30 days the first screen reminds you to make one); both are also in Backup and data.
+- **First start**: **What do you want to do today?** (the role, with the phone's language that can be changed at the top), your name (first name, last name, nickname), how you use the app (with *You*), the club (with *Club*), your data with the **automatic backup** (on by default) and the **backup reminder** (if you turn the automatic one off, every 30 days the first screen reminds you to make one); both are also in Backup and data.
 
 ### 7.10 Guided drills
 
@@ -25202,6 +25268,7 @@ With the **Club** role, under **Tournaments › Teams and leagues**.
   - **Pairing** the office works only from the club network (with the `http://…:8080` address), never from the internet.
   - If a phone on 4G/5G cannot get through, the club line is probably behind **CGNAT** (common with fixed-wireless and mobile lines): the internet address shown by the router differs from the one a *what is my IP* website gives. Then ask the provider for a **public IP** (often free), or use a tunnel (Tailscale Funnel, Cloudflare Tunnel: third-party services) or a small rented server.
   - `sudo ./setup-https.sh --remove` turns internet access off.
+- **Payment link**: if you write a link in *How to pay* (PayPal.me, Satispay, bank), players get **💳 Pay** under their paid bookings (with PayPal.me the amount is already filled in). No automatic collection: the link opens and they pay there.
 
 ### 7.19 Challenge ladder
 
@@ -25327,7 +25394,7 @@ TSM_EOF
 cat > "$DEST/app/src/main/assets/help/es.md" << 'TSM_EOF'
 ## 3.1 Cómo está organizada la app
 
-En el **primer arranque** la app pregunta el idioma, el rol (quién la usa), tu nombre, cómo la vas a usar y, para la secretaría, el club; se puede saltar y repetir desde **Más › Presentación de la app**. Se elige **un solo rol** y abajo están sus pestañas; se cambia desde **Más › Ajustes**, arriba del todo (los datos se quedan). **Cada función está en un solo rol** (7.9): Tú juega, el Entrenador sigue a los alumnos, el Club lleva la secretaría. Con el rol **Tú**:
+En el **primer arranque** la app pregunta **¿Qué quieres hacer hoy?** (*Llevar el marcador de un partido*, *Seguir a mis alumnos*, *Gestionar un club*: el rol; el idioma es el del teléfono y se cambia arriba), tu nombre, cómo la vas a usar y, para la secretaría, el club; se puede saltar y repetir desde **Más › Presentación de la app**. Se elige **un solo rol** y abajo están sus pestañas; se cambia desde **Más › Ajustes**, arriba del todo (los datos se quedan). **Cada función está en un solo rol** (7.9): Tú juega, el Entrenador sigue a los alumnos, el Club lleva la secretaría. Con el rol **Tú**:
 
 - **Jugar**: **Nuevo partido** (arriba **Reanudar partido**, que abre la lista de partidos suspendidos para elegir, con la papelera para borrar uno, y, mientras está vacío, **Como la última vez**: mismos jugadores, pista y reglas, directo al sorteo; *Cambiar modo o reglas* las vuelve a abrir), debajo dos recuadros juntos, **Partidos del club** (torneos, equipos y desafíos listos para jugar, con su número) y **Torneo entre amigos** (Americano, Mexicano) y, bajo **Este teléfono**, el marcador, **Grabar el partido con árbitro** (teléfono-cámara), **Grabar sin árbitro** y **TSM Arena** (tenis en la tele con las pulseras). Arriba el estado de los dispositivos (pulseras, bandas, cámara, TV): un toque para conectarlos.
 - **Club** (solo después de la invitación de tu club, 7.18): las novedades del tablón y de los chats, **Reservar pista**, tus reservas, **Busco compañero** y el chat del club.
@@ -25352,6 +25419,7 @@ En el **primer arranque** la app pregunta el idioma, el rol (quién la usa), tu 
 - **¿Cómo pongo clases y reservas en el calendario del teléfono?** **Añadir al calendario** en **Agenda de clases** (Entrenador › Hoy) y en **Tus reservas** (Club): al importarlo de nuevo se actualiza, sin duplicados (7.6).
 - **No encuentro una función.** Quizá está apagada: **Más › Ajustes › Rol y funciones** (7.9). En **Acerca de** ves también *Las funciones que más usas*.
 - **La voz no habla, o habla mal.** **Más › Ajustes › Voz del árbitro › Probar voz**; si falta el idioma, **Instalar voz** (4).
+- **¿Puedo ver mi próxima cita sin abrir la app?** Sí: añade el **widget TSM** a la pantalla de inicio (mantén pulsada la pantalla de inicio › Widgets): muestra la próxima clase o reserva y tiene **Nuevo partido**.
 
 ## 4. La voz (funciona sin internet)
 
@@ -25483,6 +25551,7 @@ El sistema más económico para que los jugadores se anoten los puntos: dos **ma
 - **La pantalla debe seguir encendida con la app delante** (durante el partido la app la mantiene encendida sola). A diferencia de las pulseras, las teclas de un teclado Bluetooth solo llegan a la app visible: con la pantalla bloqueada u otra app abierta no cuentan. En partidos largos, deja el teléfono cargando.
 - Si un mando se desconecta durante el partido (apagado, sin pila, demasiado lejos) el recuadro naranja muestra *MANDO 1 DESCONECTADO*, y *CONECTADO* cuando vuelve. Muchos mandos se duermen tras unos minutos sin clics: el primer clic los despierta y a veces se pierde. Si la voz no canta el punto, pulsa otra vez.
 - Alcance: unos diez metros, como unos auriculares Bluetooth; con el teléfono junto a la red, en el centro de la pista, se cubren los dos lados. Pila: normalmente una CR2032, que dura meses.
+- **Reloj Wear OS como pulsera**: la app **TSM** para el reloj (módulo `wear`, sin Google Play Services) aparece en el teléfono como una pulsera: se conecta desde **Dispositivos** como las demás, un toque en **Punto** da el punto a quien lo lleva, **Deshacer** quita el último, y el marcador se ve en la muñeca. Una vibración = recibido, dos = el teléfono no escucha.
 
 ### 6.4 Reconocimiento de golpes
 
@@ -25575,6 +25644,7 @@ Para entrenar con la banda de pecho sin partido: **Entrenar** › **Entrenamient
 - **Resumen**: duración, pulso medio y máximo, calorías, **VFC (RMSSD)** a partir de los intervalos entre latidos que manda la banda (hacen falta unos treinta latidos limpios; compárala con tus entrenamientos parecidos, no con los de otros), **recuperación en 1 minuto** (cuanto más baja, mejor), gráfico, zonas cardíacas y, por cada vuelta, duración, media, máximo y recuperación.
 - **CSV** (segundo a segundo, con la vuelta y el minuto de recuperación) y **PDF** de una página con gráfico, tarta de zonas y vueltas, para compartir.
 - Los entrenamientos quedan en la misma pantalla, aparte de los partidos; se reabren o se eliminan. El pulso llega también desde el segundo teléfono (6.6) y la grabación sigue con la pantalla apagada.
+- **Guardar en Health Connect** (en el detalle de un entrenamiento): sesión de tenis, pulso y calorías también en Samsung Health, Google Fit y similares; la primera vez Health Connect pide permiso. Guardado de nuevo se actualiza, sin duplicarse.
 
 ### 7.2 Progresos
 
@@ -25680,6 +25750,7 @@ Un teléfono en un trípode graba a quien saca; la pulsera en la muñeca reconoc
 - **Entrenador desde el PC** (*Más › Entrenador desde el PC*): como la Secretaría desde el PC (7.20), el ordenador de casa abre una página servida por el teléfono, en la misma red, tras emparejar con QR o código. Solo están los datos del entrenador: **Alumnos** (la ficha con diario, notas, evaluación, pruebas, clasificación y torneos, resultados, paquetes con los recibos en PDF y el informe), **Agenda** (el calendario del mes o de la semana con clases particulares, clases de los cursos y torneos de los alumnos, o la lista con las que hay que marcar como hechas), **Mis cursos** (el registro, pasar lista pulsando una clase, PDF y Excel) y **Resumen del mes** (con los recibos del año en Excel). Cada página se imprime; los datos se quedan en el teléfono. En *Mis cursos* están también **Nuevo curso** y, en tus cursos (en azul), **Editar** y **Quitar**. En *Alumnos* están **Nuevo alumno** y, en la ficha, **Editar** (nombre, contactos, padre o madre y consentimiento); con el mismo nombre y apellido que un jugador que ya existe, ese pasa a ser alumno. También desde el PC, **Nuevo curso** pide el número de clases y calcula el fin; en la **Agenda** y en el registro los festivos nacionales salen en rojo con su nombre. La elección de alumnos tiene búsqueda con lista desplegable y grupos. En la **Agenda** del PC, **Compromiso** añade un día ocupado (clic en la etiqueta naranja para cambiarlo o quitarlo); la lista muestra tus compromisos y las clases que caen en ellos.
 - **Calendario, recordatorios y ficha de progresos**: **Añadir al calendario** pone en el calendario del teléfono una clase (desde la clase), las clases de un curso cada semana (**Calendario** en el curso), un torneo del alumno y el partido de una convocatoria recibida. Los **recordatorios** (Ajustes, activados por defecto) avisan la noche antes de las clases de mañana, de la asistencia de un curso por enviar y, a quien está convocado, del partido del día. **Enviar la ficha de progresos** (ficha del alumno) le envía evaluación, objetivos, pruebas, clasificación, próximas clases y clases que quedan: el alumno la abre con TSM y la encuentra en *Progresos › De mi entrenador* (el diario y las notas siguen siendo tuyos).
 - **Añadir al calendario** (en **Agenda de clases**): las próximas clases en un archivo para el calendario del teléfono (Google, Samsung, Outlook); al importarlo de nuevo se actualizan, sin duplicados. Lo mismo para tus reservas en **Club › Tus reservas**.
+- **Notas visibles para el alumno**: al editar una nota, *Visible para el alumno* la pone en la **ficha de progreso** que le mandas (marcada con 👁 en la lista); las demás son tuyas. La ficha incluye también sus golpes entrenados con los últimos porcentajes. Viaja como archivo, sin servidor.
 
 ### 7.7 Jugadores: la base
 
@@ -25730,7 +25801,7 @@ Cada persona que juega o entrena es un **jugador** de la base, con un identifica
   - El **?** de arriba en muchas pantallas abre la guía justo en la sección de esa pantalla.
 - **El botón del rol**, arriba a la derecha en la primera pantalla (p. ej. **Tú ▾**), muestra siempre el rol activo: tócalo y elige **Tú**, **Entrenador** o **Club** para cambiar al instante, sin pasar por Ajustes.
 - Quien tenía varios roles activados se queda en el que estaba usando: los demás se encuentran cambiando de rol, no se borra nada.
-- **Primer arranque**: idioma, rol, tu nombre (nombre, apellido, apodo), cómo usas la app (con *Tú*), el club (con *Club*), tus datos con la **copia automática** (activada de serie) y el **recordatorio de copia** (si apagas la automática, cada 30 días la primera pantalla te recuerda hacer una); están también en Copia de seguridad y datos.
+- **Primer arranque**: **¿Qué quieres hacer hoy?** (el rol, con el idioma del teléfono que se cambia arriba), tu nombre (nombre, apellido, apodo), cómo usas la app (con *Tú*), el club (con *Club*), tus datos con la **copia automática** (activada de serie) y el **recordatorio de copia** (si apagas la automática, cada 30 días la primera pantalla te recuerda hacer una); están también en Copia de seguridad y datos.
 
 ### 7.10 Ejercicios guiados
 
@@ -25859,6 +25930,7 @@ Con el rol **Club**, en **Torneos › Equipos y ligas**.
   - El **emparejamiento** de la secretaría solo se hace desde la red del club (con la dirección `http://…:8080`), nunca desde internet.
   - Si un teléfono con 4G/5G no llega, la línea del club está probablemente tras un **CGNAT** (pasa con muchas líneas inalámbricas y móviles): la dirección de internet que muestra el router no coincide con la que da una web de *cuál es mi IP*. Entonces se pide al proveedor una **IP pública** (a menudo gratis), o se usa un túnel (Tailscale Funnel, Cloudflare Tunnel: servicios de terceros) o un pequeño servidor alquilado.
   - `sudo ./setup-https.sh --remove` quita el acceso desde internet.
+- **Enlace de pago**: si en *Cómo se paga* escribes un enlace (PayPal.me, Satispay, banco), los jugadores tienen **💳 Pagar** bajo sus reservas de pago (con PayPal.me el importe ya está puesto). Sin cobro automático: el enlace se abre y se paga allí.
 
 ### 7.19 Clasificación por desafíos
 
@@ -25984,7 +26056,7 @@ TSM_EOF
 cat > "$DEST/app/src/main/assets/help/fr.md" << 'TSM_EOF'
 ## 3.1 Comment l'appli est organisée
 
-Au **premier démarrage**, l'appli demande la langue, le rôle (qui l'utilise), votre nom, comment vous l'utiliserez et, pour le secrétariat, le club ; on peut passer et recommencer depuis **Plus › Présentation de l'appli**. On choisit **un seul rôle** et ses onglets sont en bas ; il se change depuis **Plus › Réglages**, tout en haut (les données restent). **Chaque fonction se trouve dans un seul rôle** (7.9) : Vous joue, l'Entraîneur suit les élèves, le Club tient le secrétariat. Avec le rôle **Vous** :
+Au **premier démarrage**, l'appli demande **Que voulez-vous faire aujourd'hui ?** (*Compter un match*, *Suivre mes élèves*, *Gérer un club* : le rôle ; la langue est celle du téléphone et se change en haut), votre nom, comment vous l'utiliserez et, pour le secrétariat, le club ; on peut passer et recommencer depuis **Plus › Présentation de l'appli**. On choisit **un seul rôle** et ses onglets sont en bas ; il se change depuis **Plus › Réglages**, tout en haut (les données restent). **Chaque fonction se trouve dans un seul rôle** (7.9) : Vous joue, l'Entraîneur suit les élèves, le Club tient le secrétariat. Avec le rôle **Vous** :
 
 - **Jouer** : **Nouveau match** (en haut **Reprendre un match**, qui ouvre la liste des matchs suspendus à choisir, avec la corbeille pour en supprimer un, et, tant qu'il est vide, **Comme la dernière fois** : mêmes joueurs, court et règles, directement au tirage au sort ; *Changer de mode ou de règles* les rouvre), dessous deux cadres côte à côte, **Matchs du club** (tournois, équipes et défis prêts à jouer, avec leur nombre) et **Tournoi entre amis** (Americano, Mexicano) et, sous **Ce téléphone**, le tableau, **Filmer le match avec l'arbitre** (téléphone-caméra), **Filmer sans arbitre** et **TSM Arena** (le tennis sur la télé avec les bracelets). En haut, l'état des appareils (bracelets, ceintures, caméra, TV) : un toucher pour les connecter.
 - **Club** (seulement après l'invitation de votre club, 7.18) : les nouvelles du tableau du club et des discussions, **Réserver un terrain**, vos réservations, **Je cherche un partenaire** et la discussion du club.
@@ -26009,6 +26081,7 @@ Au **premier démarrage**, l'appli demande la langue, le rôle (qui l'utilise), 
 - **Comment mettre leçons et réservations dans le calendrier du téléphone ?** **Ajouter au calendrier** dans **Agenda des cours** (Entraîneur › Aujourd'hui) et dans **Vos réservations** (Club) : en l'important à nouveau tout se met à jour, sans doublons (7.6).
 - **Je ne trouve pas une fonction.** Elle est peut-être désactivée : **Plus › Réglages › Rôle et fonctions** (7.9). Dans **À propos**, vous voyez aussi *Les fonctions que vous utilisez le plus*.
 - **La voix ne parle pas, ou parle mal.** **Plus › Réglages › Voix de l'arbitre › Tester la voix** ; si la langue manque, **Installer la voix** (4).
+- **Puis-je voir mon prochain rendez-vous sans ouvrir l'appli ?** Oui : ajoutez le **widget TSM** à l'écran d'accueil (appui long sur l'écran d'accueil › Widgets) : il montre la prochaine leçon ou réservation et a **Nouveau match**.
 
 ## 4. La voix (fonctionne sans internet)
 
@@ -26140,6 +26213,7 @@ La solution la plus économique pour laisser les joueurs marquer : deux **télé
 - **L'écran doit rester allumé avec l'application au premier plan** (pendant le match, l'application le garde allumé toute seule). Contrairement aux bracelets, les touches d'un clavier Bluetooth n'arrivent qu'à l'application visible : écran verrouillé ou autre application ouverte, elles ne comptent pas. Pour les longs matchs, laissez le téléphone en charge.
 - Si une télécommande se déconnecte pendant le match (éteinte, pile vide, trop loin), l'encadré orange affiche *TÉLÉCOMMANDE 1 DÉCONNECTÉE*, puis *CONNECTÉE* à son retour. Beaucoup de télécommandes se mettent en veille après quelques minutes sans clic : le premier clic les réveille et se perd parfois. Si la voix n'annonce pas le point, appuyez de nouveau.
 - Portée : une dizaine de mètres, comme un casque Bluetooth ; avec le téléphone près du filet, au milieu du court, les deux côtés sont couverts. Pile : en général une CR2032, qui dure des mois.
+- **Montre Wear OS comme bracelet** : l'appli **TSM** pour la montre (module `wear`, sans Google Play Services) apparaît sur le téléphone comme un bracelet : on la connecte depuis **Appareils** comme les autres, une touche sur **Point** donne le point à celui qui la porte, **Annuler** enlève le dernier, et le score s'affiche au poignet. Une vibration = reçu, deux = le téléphone n'écoute pas.
 
 ### 6.4 Reconnaissance des coups
 
@@ -26232,6 +26306,7 @@ Pour s'entraîner avec la ceinture cardio sans match : **S'entraîner** › **En
 - **Récapitulatif** : durée, fréquence moyenne et maximale, calories, **VFC (RMSSD)** à partir des intervalles entre battements envoyés par la ceinture (il faut une trentaine de battements propres ; comparez-la à vos entraînements similaires, pas à ceux des autres), **récupération en 1 minute** (plus elle baisse, mieux c'est), graphique, zones cardio et, pour chaque tour, durée, moyenne, maximum et récupération.
 - **CSV** (seconde par seconde, avec le tour et la minute de récupération) et **PDF** d'une page avec graphique, camembert des zones et tours, à partager.
 - Les entraînements restent sur le même écran, à part des matchs ; on les rouvre ou les supprime. La fréquence arrive aussi du second téléphone (6.6) et l'enregistrement continue écran éteint.
+- **Enregistrer dans Health Connect** (dans le détail d'un entraînement) : séance de tennis, pouls et calories aussi dans Samsung Health, Google Fit, etc. ; la première fois, Health Connect demande l'autorisation. Enregistré à nouveau, il se met à jour sans doublon.
 
 ### 7.2 Progrès
 
@@ -26337,6 +26412,7 @@ Un téléphone sur trépied filme le serveur ; le bracelet au poignet reconnaît
 - **Entraîneur depuis le PC** (*Plus › Entraîneur depuis le PC*) : comme le Secrétariat depuis le PC (7.20), l'ordinateur de la maison ouvre une page servie par le téléphone, sur le même réseau, après l'appairage par QR ou code. Il n'y a que les données de l'entraîneur : **Élèves** (la fiche avec journal, notes, évaluation, tests, classement et tournois, résultats, forfaits avec les reçus PDF et le rapport), **Agenda** (le calendrier du mois ou de la semaine avec cours particuliers, séances des cours et tournois des élèves, ou la liste avec ceux à marquer comme faits), **Mes cours** (le registre, l'appel en cliquant sur une séance, PDF et Excel) et **Récapitulatif du mois** (avec les reçus de l'année en Excel). Chaque page s'imprime ; les données restent sur le téléphone. Dans *Mes cours* il y a aussi **Nouveau cours** et, dans vos cours (en bleu), **Modifier** et **Retirer**. Dans *Élèves* il y a **Nouvel élève** et, dans la fiche, **Modifier** (nom, contacts, parent et consentement) ; avec les mêmes nom et prénom qu'un joueur existant, c'est lui qui devient élève. Depuis le PC aussi, **Nouveau cours** demande le nombre de séances et calcule la fin ; dans l'**Agenda** et le registre, les jours fériés nationaux sont en rouge avec leur nom. Le choix des élèves a la recherche avec liste déroulante et les groupes. Dans l'**Agenda** du PC, **Indisponibilité** ajoute un jour occupé (un clic sur l'étiquette orange pour la changer ou l'enlever) ; la liste montre tes indisponibilités et les séances qui tombent dessus.
 - **Agenda, rappels et fiche de progrès** : **Ajouter à l'agenda** met dans l'agenda du téléphone un cours (depuis le cours), les séances d'un cours chaque semaine (**Agenda** dans le cours), un tournoi de l'élève et le match d'une convocation reçue. Les **rappels** (Réglages, activés par défaut) préviennent la veille des cours du lendemain, des présences d'un cours encore à envoyer et, pour qui est convoqué, du match du jour. **Envoyer la fiche de progrès** (fiche de l'élève) lui envoie évaluation, objectifs, tests, classement, prochains cours et cours restants : l'élève l'ouvre avec TSM et la trouve dans *Progrès › De mon entraîneur* (le journal et les notes restent à vous).
 - **Ajouter au calendrier** (dans **Agenda des cours**) : les prochaines leçons dans un fichier pour le calendrier du téléphone (Google, Samsung, Outlook) ; en l'important à nouveau elles se mettent à jour, sans doublons. Pareil pour vos réservations dans **Club › Vos réservations**.
+- **Notes visibles par l'élève** : en modifiant une note, *Visible par l'élève* la met dans la **fiche de progrès** que vous lui envoyez (marquée 👁 dans la liste) ; les autres restent à vous. La fiche contient aussi ses coups travaillés avec les derniers pourcentages. Elle voyage comme fichier, sans serveur.
 
 ### 7.7 Joueurs : la base
 
@@ -26387,7 +26463,7 @@ Chaque personne qui joue ou s'entraîne est un **joueur** de la base, avec un id
   - Le **?** en haut de nombreux écrans ouvre le guide à la section de cet écran.
 - **Le bouton du rôle**, en haut à droite du premier écran (ex. **Vous ▾**), montre toujours le rôle actif : touchez-le et choisissez **Vous**, **Entraîneur** ou **Club** pour changer tout de suite, sans passer par les Réglages.
 - Qui avait activé plusieurs rôles reste dans celui qu'il utilisait : les autres se retrouvent en changeant de rôle, rien n'est effacé.
-- **Premier démarrage** : langue, rôle, votre nom (prénom, nom, surnom), comment vous utilisez l'appli (avec *Vous*), le club (avec *Club*), vos données avec la **sauvegarde automatique** (activée par défaut) et le **rappel de sauvegarde** (si vous éteignez l'automatique, tous les 30 jours le premier écran vous rappelle d'en faire une) ; on les retrouve dans Sauvegarde et données.
+- **Premier démarrage** : **Que voulez-vous faire aujourd'hui ?** (le rôle, avec la langue du téléphone qui se change en haut), votre nom (prénom, nom, surnom), comment vous utilisez l'appli (avec *Vous*), le club (avec *Club*), vos données avec la **sauvegarde automatique** (activée par défaut) et le **rappel de sauvegarde** (si vous éteignez l'automatique, tous les 30 jours le premier écran vous rappelle d'en faire une) ; on les retrouve dans Sauvegarde et données.
 
 ### 7.10 Exercices guidés
 
@@ -26516,6 +26592,7 @@ Avec le rôle **Club**, dans **Tournois › Équipes et championnats**.
   - L'**appairage** du secrétariat se fait seulement depuis le réseau du club (avec l'adresse `http://…:8080`), jamais depuis internet.
   - Si un téléphone en 4G/5G n'arrive pas au serveur, la ligne du club est sans doute derrière un **CGNAT** (fréquent avec les box 4G/5G) : l'adresse internet affichée par la box diffère de celle qu'indique un site *quelle est mon IP*. Demandez alors au fournisseur une **IP publique** (souvent gratuite), ou utilisez un tunnel (Tailscale Funnel, Cloudflare Tunnel : services tiers) ou un petit serveur loué.
   - `sudo ./setup-https.sh --remove` coupe l'accès depuis internet.
+- **Lien de paiement** : si vous écrivez un lien dans *Comment payer* (PayPal.me, Satispay, banque), les joueurs ont **💳 Payer** sous leurs réservations payantes (avec PayPal.me le montant est déjà rempli). Pas d'encaissement automatique : le lien s'ouvre et on paie là.
 
 ### 7.19 Classement à défis
 
@@ -26641,7 +26718,7 @@ TSM_EOF
 cat > "$DEST/app/src/main/assets/help/it.md" << 'TSM_EOF'
 ## 3.1 Come è organizzata l'app
 
-Alla **prima accensione** l'app chiede la lingua, il ruolo (chi la usa), il tuo nome, come la userai e, per la segreteria, il circolo; si può saltare e rifare da **Altro › Presentazione dell'app**. Si sceglie **un ruolo solo** e in basso ci sono le sue schede; si cambia da **Altro › Impostazioni**, in cima (i dati restano). **Ogni funzione sta in un ruolo solo** (7.9): Tu gioca, l'Allenatore segue gli allievi, il Circolo fa la segreteria. Col ruolo **Tu**:
+Alla **prima accensione** l'app chiede **Cosa vuoi fare oggi?** (*Segnare una partita*, *Seguire i miei allievi*, *Gestire un circolo*: il ruolo; la lingua è quella del telefono e si cambia lì in cima), il tuo nome, come la userai e, per la segreteria, il circolo; si può saltare e rifare da **Altro › Presentazione dell'app**. Si sceglie **un ruolo solo** e in basso ci sono le sue schede; si cambia da **Altro › Impostazioni**, in cima (i dati restano). **Ogni funzione sta in un ruolo solo** (7.9): Tu gioca, l'Allenatore segue gli allievi, il Circolo fa la segreteria. Col ruolo **Tu**:
 
 - **Gioca**: **Nuova partita** (in cima **Riprendi partita**, che apre l'elenco delle partite sospese da scegliere, col cestino per eliminarne una, e, finché è vuota, **Come l'ultima volta**: stessi giocatori, campo e regole, e si va dritti al sorteggio; *Cambia modalità o regole* le riapre), sotto due riquadri affiancati, **Partite del circolo** (tornei, squadre e sfide pronte da giocare, col numero) e **Torneo tra amici** (Americano, Mexicano) e, sotto **Questo telefono**, il tabellone, **Filma la partita con l'arbitro** (telefono-telecamera), **Filma senza arbitro** e **TSM Arena** (tennis sulla TV coi braccialetti). In alto lo stato dei dispositivi (braccialetti, fasce, telecamera, TV): toccandolo si va a collegarli.
 - **Circolo** (solo dopo l'invito del tuo circolo, 7.18): le novità della bacheca e delle chat, **Prenota un campo**, le tue prenotazioni, **Cerco compagno** e la chat del circolo.
@@ -26666,6 +26743,7 @@ Alla **prima accensione** l'app chiede la lingua, il ruolo (chi la usa), il tuo 
 - **Come metto lezioni e prenotazioni nel calendario del telefono?** **Aggiungi al calendario** in **Agenda delle lezioni** (Allenatore › Oggi) e in **Le tue prenotazioni** (Circolo): reimportandolo si aggiorna, senza doppioni (7.6).
 - **Non trovo una funzione.** Forse è spenta: **Altro › Impostazioni › Ruolo e funzioni** (7.9). In **Informazioni** vedi anche *Le funzioni che usi di più*.
 - **La voce non parla, o parla male.** **Altro › Impostazioni › Voce dell'arbitro › Prova voce**; se manca la lingua, **Installa voce** (4).
+- **Posso vedere il prossimo impegno senza aprire l'app?** Sì: aggiungi il **widget TSM** alla schermata Home (tieni premuto sulla Home › Widget): mostra la prossima lezione o prenotazione e ha **Nuova partita**.
 
 ## 4. La voce (funziona senza internet)
 
@@ -26797,6 +26875,7 @@ Il sistema più economico per far segnare i punti ai giocatori: due **telecomand
 - **Lo schermo deve restare acceso con l'app davanti** (in partita l'app lo tiene acceso da sola). A differenza dei braccialetti, i tasti di una tastiera Bluetooth arrivano solo all'app visibile: a schermo bloccato o con un'altra app aperta non contano. Per partite lunghe tieni il telefono in carica.
 - Se un telecomando si scollega in partita (spento, scarico, troppo lontano) il riquadro arancione mostra *TELECOMANDO 1 SCOLLEGATO*, e *COLLEGATO* quando torna. Molti telecomandi si addormentano dopo qualche minuto senza clic: il primo clic li risveglia e a volte va perso. Se la voce non dice il punto, premi ancora.
 - Portata: una decina di metri, come le cuffie Bluetooth; col telefono vicino alla rete, a metà campo, si coprono entrambi i lati. Pila: di solito una CR2032, che dura mesi.
+- **Orologio Wear OS come braccialetto**: l'app **TSM** per l'orologio (modulo `wear`, senza Google Play Services) si fa trovare dal telefono come un braccialetto: si collega da **Dispositivi** come gli altri, un tocco su **Punto** dà il punto a chi lo porta, **Annulla** toglie l'ultimo, e sul polso si vede il punteggio. Una vibrazione = arrivato, due = il telefono non ascolta.
 
 ### 6.4 Riconoscimento dei colpi
 
@@ -26889,6 +26968,7 @@ Per allenarsi con la fascia cardio senza una partita: **Allenati** › **Allenam
 - **Riepilogo**: durata, battito medio e massimo, calorie, **HRV (RMSSD)** dagli intervalli tra un battito e l'altro mandati dalla fascia (servono almeno una trentina di battiti puliti; confrontala con i tuoi allenamenti simili, non con quelli degli altri), **recupero in 1 minuto** (più scende, meglio è), grafico del battito, zone cardio e, per ogni giro, durata, media, massimo e recupero.
 - **CSV** (secondo per secondo, con il giro e il minuto di recupero) e **PDF** di una pagina con grafico, torta delle zone e giri, da condividere.
 - Gli allenamenti restano nella stessa schermata, a parte dalle partite; si riaprono o si eliminano. Il battito arriva anche dal secondo telefono (6.6) e la registrazione continua a schermo spento.
+- **Salva in Health Connect** (nel dettaglio di un allenamento): sessione di tennis, battito e calorie anche in Samsung Health, Google Fit e simili; la prima volta Health Connect chiede il permesso. Salvato di nuovo si aggiorna, non si raddoppia.
 
 ### 7.2 Progressi
 
@@ -26994,6 +27074,7 @@ Un telefono sul cavalletto riprende chi serve; il braccialetto al polso riconosc
 - **Allenatore da PC** (*Altro › Allenatore da PC*): come la Segreteria da PC (7.20), il computer di casa apre una pagina servita dal telefono, sulla stessa rete, dopo l'abbinamento con QR o codice. Ci sono solo i dati dell'allenatore: **Allievi** (la scheda con diario, note, valutazione, test, classifica e tornei, risultati, pacchetti con le ricevute in PDF e il report), **Agenda** (il calendario del mese o della settimana con lezioni private, lezioni dei corsi e tornei degli allievi, oppure l'elenco con quelle da segnare come fatte), **I miei corsi** (il registro, l'appello cliccando una lezione, PDF ed Excel) e **Riepilogo del mese** (con le ricevute dell'anno in Excel). Ogni pagina si stampa; i dati restano sul telefono. In *I miei corsi* ci sono anche **Nuovo corso** e, nei tuoi corsi (in azzurro), **Modifica** e **Togli**. In *Allievi* ci sono **Nuovo allievo** e, nella scheda, **Modifica** (nome, contatti, genitore e consenso); con lo stesso nome e cognome di un giocatore che c'è già, diventa allievo lui. Anche da PC il **Nuovo corso** chiede il numero di lezioni e calcola la fine; nell'**Agenda** e nel registro le feste nazionali sono in rosso col loro nome. La scelta degli allievi ha la ricerca con l'elenco a tendina e i gruppi. Nell'**Agenda** del PC **Impegno** aggiunge un giorno occupato (un clic sulla scritta arancione per cambiarlo o toglierlo); nell'elenco ci sono i tuoi impegni e le lezioni che ci cadono.
 - **Calendario, promemoria e scheda progressi**: **Aggiungi al calendario** mette nel calendario del telefono una lezione (dalla lezione), le lezioni di un corso ogni settimana (**Calendario** nel corso), un torneo dell'allievo e la partita di una convocazione ricevuta. I **promemoria** (Impostazioni, accesi di serie) avvisano la sera prima delle lezioni di domani, le presenze di un corso ancora da mandare e, a chi è convocato, la partita del giorno. **Manda la scheda progressi** (scheda dell'allievo) gli manda valutazione, obiettivi, test, classifica, prossime lezioni e lezioni rimaste: l'allievo la apre con TSM e la trova in *Progressi › Dal mio allenatore* (il diario e le note restano tue).
 - **Aggiungi al calendario** (in **Agenda delle lezioni**): le prossime lezioni in un file per il calendario del telefono (Google, Samsung, Outlook); reimportandolo si aggiorna, senza doppioni. Lo stesso per le proprie prenotazioni in **Circolo › Le tue prenotazioni**.
+- **Note visibili all'allievo**: nella modifica di una nota, *Visibile all'allievo* la mette nella **scheda progressi** che gli mandi (segnata con 👁 nell'elenco); le altre restano tue. Nella scheda ci sono anche i suoi colpi allenati con le ultime percentuali. Viaggia come file, senza server.
 
 ### 7.7 Giocatori: il database
 
@@ -27044,7 +27125,7 @@ Ogni persona che gioca o si allena è un **giocatore** del database, con un iden
   - Il **?** in alto in molte schermate apre la guida proprio alla sezione di quella schermata.
 - **Il pulsante del ruolo**, in alto a destra nella prima schermata (es. **Tu ▾**), mostra sempre il ruolo attivo: toccalo e scegli **Tu**, **Allenatore** o **Circolo** per cambiare subito, senza passare dalle Impostazioni.
 - Chi aveva acceso più ruoli resta in quello che stava usando: gli altri si ritrovano cambiando ruolo, niente si cancella.
-- **Prima apertura**: lingua, ruolo, il tuo nome (nome, cognome, soprannome), come usi l'app (con *Tu*), il circolo (con *Circolo*), i tuoi dati con il **backup automatico** (acceso di serie) e il **promemoria del backup** (se spegni quello automatico, ogni 30 giorni la prima schermata ti ricorda di farne uno); li trovi anche in Backup e dati.
+- **Prima apertura**: **Cosa vuoi fare oggi?** (il ruolo, con la lingua del telefono che si cambia in cima), il tuo nome (nome, cognome, soprannome), come usi l'app (con *Tu*), il circolo (con *Circolo*), i tuoi dati con il **backup automatico** (acceso di serie) e il **promemoria del backup** (se spegni quello automatico, ogni 30 giorni la prima schermata ti ricorda di farne uno); li trovi anche in Backup e dati.
 
 ### 7.10 Esercizi guidati
 
@@ -27173,6 +27254,7 @@ Col ruolo **Circolo**, in **Tornei › Squadre e campionati**.
   - L'**abbinamento** della segreteria si fa solo dalla rete del circolo (con l'indirizzo `http://…:8080`), mai da internet.
   - Se dal telefono col 4G/5G non si arriva, la linea del circolo è probabilmente dietro **CGNAT** (succede con molte linee FWA e mobili): l'indirizzo internet che mostra il router è diverso da quello che dà un sito come *mio-ip* in rete. Allora si chiede al provider un **IP pubblico** (spesso gratis), oppure si usa un tunnel (Tailscale Funnel, Cloudflare Tunnel: servizi di terzi) o un piccolo server in affitto.
   - `sudo ./setup-https.sh --remove` toglie l'accesso da internet.
+- **Link di pagamento**: se in *Come si paga* scrivi un link (PayPal.me, Satispay, banca), i giocatori hanno **💳 Paga** sotto le loro prenotazioni a pagamento (con PayPal.me l'importo è già messo). Niente incasso automatico: il link si apre e si paga lì.
 
 ### 7.19 Classifica a sfida
 
@@ -27298,7 +27380,7 @@ TSM_EOF
 cat > "$DEST/app/src/main/assets/help/pt.md" << 'TSM_EOF'
 ## 3.1 Como o app está organizado
 
-Na **primeira vez** o app pergunta o idioma, o papel (quem o usa), o seu nome, como vai usá-lo e, para a secretaria, o clube; dá para pular e refazer em **Mais › Apresentação do app**. Escolhe-se **um só papel** e embaixo ficam as suas abas; muda-se em **Mais › Configurações**, no topo (os dados ficam). **Cada função fica num só papel** (7.9): Você joga, o Treinador acompanha os alunos, o Clube cuida da secretaria. Com o papel **Você**:
+Na **primeira vez** o app pergunta **O que você quer fazer hoje?** (*Marcar uma partida*, *Acompanhar meus alunos*, *Administrar um clube*: o papel; o idioma é o do telefone e muda-se no topo), o seu nome, como vai usá-lo e, para a secretaria, o clube; dá para pular e refazer em **Mais › Apresentação do app**. Escolhe-se **um só papel** e embaixo ficam as suas abas; muda-se em **Mais › Configurações**, no topo (os dados ficam). **Cada função fica num só papel** (7.9): Você joga, o Treinador acompanha os alunos, o Clube cuida da secretaria. Com o papel **Você**:
 
 - **Jogar**: **Nova partida** (no alto **Retomar partida**, que abre a lista das partidas suspensas para escolher, com a lixeira para apagar uma, e, enquanto está vazia, **Como da última vez**: mesmos jogadores, quadra e regras, direto para o sorteio; *Mudar modo ou regras* reabre-as), abaixo dois quadros lado a lado, **Partidas do clube** (torneios, equipes e desafios prontos para jogar, com o número) e **Torneio entre amigos** (Americano, Mexicano) e, em **Este telefone**, o placar, **Filmar a partida com árbitro** (telefone-câmera), **Filmar sem árbitro** e **TSM Arena** (tênis na TV com as pulseiras). No alto o estado dos dispositivos (pulseiras, cintas, câmera, TV): um toque para conectá-los.
 - **Clube** (só depois do convite do seu clube, 7.18): as novidades do mural e das conversas, **Reservar quadra**, as suas reservas, **Procuro parceiro** e o chat do clube.
@@ -27323,6 +27405,7 @@ Na **primeira vez** o app pergunta o idioma, o papel (quem o usa), o seu nome, c
 - **Como coloco aulas e reservas no calendário do telefone?** **Adicionar ao calendário** em **Agenda das aulas** (Treinador › Hoje) e em **As tuas reservas** (Clube): importando de novo se atualiza, sem duplicatas (7.6).
 - **Não encontro uma função.** Talvez esteja desligada: **Mais › Configurações › Papel e funções** (7.9). Em **Sobre o app** você vê também *As funções que você mais usa*.
 - **A voz não fala, ou fala mal.** **Mais › Configurações › Voz do árbitro › Testar voz**; se faltar o idioma, **Instalar voz** (4).
+- **Posso ver o próximo compromisso sem abrir o app?** Sim: adicione o **widget TSM** à tela inicial (toque longo na tela inicial › Widgets): mostra a próxima aula ou reserva e tem **Nova partida**.
 
 ## 4. A voz (funciona sem internet)
 
@@ -27454,6 +27537,7 @@ O jeito mais barato de deixar os jogadores marcarem os pontos: dois **controles 
 - **A tela precisa ficar acesa com o app na frente** (durante a partida o app a mantém acesa sozinho). Diferente das pulseiras, as teclas de um teclado Bluetooth só chegam ao app visível: com a tela bloqueada ou outro app aberto elas não contam. Em partidas longas, deixe o telefone carregando.
 - Se um controle se desconecta durante a partida (desligado, sem bateria, longe demais) o quadro laranja mostra *CONTROLE 1 DESCONECTADO*, e *CONECTADO* quando volta. Muitos controles dormem depois de alguns minutos sem clique: o primeiro clique os desperta e às vezes se perde. Se a voz não anunciar o ponto, aperte de novo.
 - Alcance: uns dez metros, como um fone Bluetooth; com o telefone perto da rede, no meio da quadra, os dois lados ficam cobertos. Bateria: em geral uma CR2032, que dura meses.
+- **Relógio Wear OS como pulseira**: o app **TSM** para o relógio (módulo `wear`, sem Google Play Services) aparece no telefone como uma pulseira: conecta-se em **Dispositivos** como as outras, um toque em **Ponto** dá o ponto a quem o usa, **Desfazer** tira o último, e o placar aparece no pulso. Uma vibração = recebido, duas = o telefone não está ouvindo.
 
 ### 6.4 Reconhecimento de golpes
 
@@ -27546,6 +27630,7 @@ Para treinar com a cinta cardíaca sem partida: **Treinar** › **Treino com a c
 - **Resumo**: duração, frequência média e máxima, calorias, **VFC (RMSSD)** a partir dos intervalos entre batimentos enviados pela cinta (são precisos uns trinta batimentos limpos; compare com os seus treinos parecidos, não com os dos outros), **recuperação em 1 minuto** (quanto mais cai, melhor), gráfico, zonas cardíacas e, para cada volta, duração, média, máximo e recuperação.
 - **CSV** (segundo a segundo, com a volta e o minuto de recuperação) e **PDF** de uma página com gráfico, pizza das zonas e voltas, para compartilhar.
 - Os treinos ficam na mesma tela, separados das partidas; podem ser reabertos ou excluídos. A frequência chega também do segundo telefone (6.6) e a gravação continua com a tela apagada.
+- **Salvar no Health Connect** (no detalhe de um treino): sessão de tênis, batimentos e calorias também no Samsung Health, Google Fit e similares; na primeira vez o Health Connect pede permissão. Salvo de novo se atualiza, sem duplicar.
 
 ### 7.2 Progressos
 
@@ -27651,6 +27736,7 @@ Um telefone no tripé filma quem saca; a pulseira no pulso reconhece o saque e c
 - **Treinador no PC** (*Mais › Treinador no PC*): como a Secretaria no PC (7.20), o computador de casa abre uma página servida pelo telefone, na mesma rede, depois de emparelhar com QR ou código. Só estão os dados do treinador: **Alunos** (a ficha com diário, notas, avaliação, testes, ranking e torneios, resultados, pacotes com os recibos em PDF e o relatório), **Agenda** (o calendário do mês ou da semana com aulas particulares, aulas dos cursos e torneios dos alunos, ou a lista com as que falta marcar como feitas), **Os meus cursos** (o registo, a chamada clicando numa aula, PDF e Excel) e **Resumo do mês** (com os recibos do ano em Excel). Cada página imprime-se; os dados ficam no telefone. Em *Os meus cursos* há também **Novo curso** e, nos seus cursos (a azul), **Editar** e **Remover**. Em *Alunos* há **Novo aluno** e, na ficha, **Editar** (nome, contactos, responsável e consentimento); com o mesmo nome e apelido de um jogador que já existe, é esse que passa a aluno. Também no PC, **Novo curso** pede o número de aulas e calcula o fim; na **Agenda** e no registo os feriados nacionais aparecem a vermelho com o nome. A escolha de alunos tem pesquisa com lista pendente e grupos. Na **Agenda** do PC, **Compromisso** junta um dia ocupado (clique na etiqueta laranja para o mudar ou tirar); a lista mostra os teus compromissos e as aulas que calham neles.
 - **Calendário, lembretes e ficha de progresso**: **Adicionar ao calendário** põe no calendário do telefone uma aula (a partir da aula), as aulas de um curso todas as semanas (**Calendário** no curso), um torneio do aluno e a partida de uma convocação recebida. Os **lembretes** (Configurações, ligados por defeito) avisam na véspera das aulas de amanhã, das presenças de um curso por enviar e, a quem está convocado, da partida do dia. **Enviar a ficha de progresso** (ficha do aluno) envia-lhe avaliação, objetivos, testes, ranking, próximas aulas e aulas restantes: o aluno abre-a com o TSM e encontra-a em *Progresso › Do meu treinador* (o diário e as notas ficam seus).
 - **Adicionar ao calendário** (em **Agenda das aulas**): as próximas aulas num arquivo para o calendário do telefone (Google, Samsung, Outlook); importando de novo elas se atualizam, sem duplicatas. O mesmo para as suas reservas em **Clube › As tuas reservas**.
+- **Notas visíveis para o aluno**: ao editar uma nota, *Visível para o aluno* coloca-a na **ficha de progresso** que você manda (marcada com 👁 na lista); as outras ficam suas. A ficha traz também os golpes treinados com as últimas percentagens. Viaja como arquivo, sem servidor.
 
 ### 7.7 Jogadores: o banco
 
@@ -27701,7 +27787,7 @@ Cada pessoa que joga ou treina é um **jogador** do banco, com um identificador 
   - O **?** no alto de muitas telas abre o guia justamente na seção daquela tela.
 - **O botão do papel**, no canto superior direito da primeira tela (ex. **Você ▾**), mostra sempre o papel ativo: toque nele e escolha **Você**, **Treinador** ou **Clube** para mudar na hora, sem passar pelas Configurações.
 - Quem tinha vários papéis ligados fica no que estava a usar: os outros encontram-se mudando de papel, nada é apagado.
-- **Primeira vez**: idioma, papel, o seu nome (nome, sobrenome, apelido), como você usa o app (com *Você*), o clube (com *Clube*), os seus dados com o **backup automático** (ligado por padrão) e o **lembrete de backup** (se você desligar o automático, a cada 30 dias a primeira tela lembra de fazer um); estão também em Backup e dados.
+- **Primeira vez**: **O que você quer fazer hoje?** (o papel, com o idioma do telefone que muda no topo), o seu nome (nome, sobrenome, apelido), como você usa o app (com *Você*), o clube (com *Clube*), os seus dados com o **backup automático** (ligado por padrão) e o **lembrete de backup** (se você desligar o automático, a cada 30 dias a primeira tela lembra de fazer um); estão também em Backup e dados.
 
 ### 7.10 Exercícios guiados
 
@@ -27830,6 +27916,7 @@ Com o papel **Clube**, em **Torneios › Equipes e campeonatos**.
   - O **emparelhamento** da secretaria só se faz a partir da rede do clube (com o endereço `http://…:8080`), nunca pela internet.
   - Se um telemóvel em 4G/5G não chega, a linha do clube está provavelmente atrás de **CGNAT** (acontece com muitas linhas sem fios e móveis): o endereço de internet que o router mostra é diferente do que um site *qual é o meu IP* indica. Então pede-se ao fornecedor um **IP público** (muitas vezes grátis), ou usa-se um túnel (Tailscale Funnel, Cloudflare Tunnel: serviços de terceiros) ou um pequeno servidor alugado.
   - `sudo ./setup-https.sh --remove` tira o acesso pela internet.
+- **Link de pagamento**: se em *Como se paga* você escrever um link (PayPal.me, Satispay, banco), os jogadores têm **💳 Pagar** embaixo das reservas pagas (com PayPal.me o valor já vem preenchido). Sem cobrança automática: o link abre e paga-se lá.
 
 ### 7.19 Classificação por desafios
 
@@ -28958,6 +29045,9 @@ class MainActivity : ComponentActivity() {
             when {
                 target == "inbox" -> controller.mailbox.openInbox()
                 target == "lessons" -> controller.coaching.openLessons()
+                // Dal widget della schermata Home.
+                target == "new_match" -> { controller.home(); controller.go(Screen.SETUP) }
+                target == "book" -> controller.go(Screen.BOOK_COURT)
                 target.startsWith("course:") -> controller.coaching.openCoachCourse(target.removePrefix("course:"))
             }
             return
@@ -29066,6 +29156,8 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         controller.onBackground()
+        // Lasciando l'app il widget mostra subito lezioni e prenotazioni aggiornate.
+        runCatching { com.tennis.scoremanager.widget.TsmWidget.update(this) }
     }
 }
 TSM_EOF
@@ -37244,7 +37336,7 @@ class CoachArea(
     fun progressCardFile(studentId: String): File? {
         val st = playerById(studentId) ?: return null
         val club = coachBook.value.courses.maxByOrNull { it.card.issuedAt }?.card?.club.orEmpty().ifBlank { storage.clubName }
-        val card = com.tennis.scoremanager.data.ProgressCards.build(coachBook.value, serveSessions.value, st.id, st.name, me()?.name ?: storage.myName, club, System.currentTimeMillis())
+        val card = com.tennis.scoremanager.data.ProgressCards.build(coachBook.value, serveSessions.value, st.id, st.name, me()?.name ?: storage.myName, club, System.currentTimeMillis(), notes = st.coachNotes)
         val dir = File(app.cacheDir, "share/cards").apply { mkdirs() }
         return runCatching { File(dir, com.tennis.scoremanager.data.ProgressCards.fileName(strings.pcTitle, st.name)).apply { writeText(com.tennis.scoremanager.data.ProgressCards.encode(card)) } }.getOrNull()
     }
@@ -39061,7 +39153,11 @@ enum class NoteTag { SERVE, FOREHAND, BACKHAND, VOLLEY, TACTICS, FITNESS, MENTAL
 
 /** Una nota dell'allenatore su un allievo: quando ([at]), cosa e, se detto, di cosa parla. */
 @Serializable
-data class CoachNote(val id: String, val at: Long, val text: String, val tag: NoteTag? = null)
+data class CoachNote(
+    val id: String, val at: Long, val text: String, val tag: NoteTag? = null,
+    /** Il maestro la fa vedere all'allievo: va nella scheda progressi che gli manda (le altre restano sue). */
+    val shared: Boolean = false,
+)
 
 /** Le note dell'allenatore come elenco: dal testo di prima, per giorno e mese, filtri e resoconto. */
 object CoachNotes {
@@ -42926,6 +43022,37 @@ object OfficeBackup {
 }
 TSM_EOF
 
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/data/PayLink.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/data/PayLink.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.data
+
+/**
+ * Il link per pagare scritto dalla segreteria nelle informazioni di pagamento ("PayPal: paypal.me/tcprova", un link
+ * di Satispay o della banca): se c'è, il giocatore ha il tasto Paga accanto alle sue prenotazioni. Niente incasso
+ * automatico: il link si apre e si paga lì.
+ */
+object PayLink {
+    private val URL = Regex("""https?://[^\s<>"']+""", RegexOption.IGNORE_CASE)
+    private val PAYPAL = Regex("""(?<![\w.])(?:www\.)?paypal\.me/[\w.-]+""", RegexOption.IGNORE_CASE)
+
+    /** Il primo link (con https davanti se manca); null se non ce n'è. */
+    fun find(payInfo: String): String? {
+        URL.find(payInfo)?.let { return it.value.trimEnd('.', ',', ';', ')') }
+        PAYPAL.find(payInfo)?.let { return "https://" + it.value.trimEnd('.', ',', ';', ')') }
+        return null
+    }
+
+    /** Per PayPal.me si può aggiungere l'importo in fondo (paypal.me/nome/12.50EUR): così il giocatore non lo scrive. */
+    fun withAmount(link: String, cents: Int): String =
+        if (cents > 0 && Regex("""^https://(?:www\.)?paypal\.me/[\w.-]+/?$""", RegexOption.IGNORE_CASE).matches(link))
+            link.trimEnd('/') + "/" + "%d.%02dEUR".format(java.util.Locale.ROOT, cents / 100, cents % 100)
+        else link
+}
+TSM_EOF
+
 # ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/data/PdfReport.kt
 cat > "$DEST/app/src/main/java/com/tennis/scoremanager/data/PdfReport.kt" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
@@ -43616,14 +43743,23 @@ package com.tennis.scoremanager.data
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+/** Una nota che il maestro ha scelto di far vedere all'allievo. */
+@Serializable
+data class PcNote(val at: Long, val text: String, val tag: NoteTag? = null)
+
+/** Un colpo allenato: quante sessioni e la percentuale di colpi dentro nelle ultime (dalla più vecchia). */
+@Serializable
+data class PcStroke(val stroke: TrainedStroke, val sessions: Int, val pcts: List<Int> = emptyList())
+
 /** Un obiettivo come lo vede l'allievo: colpo, percentuale voluta, a che punto è, raggiunto quando. */
 @Serializable
 data class PcGoal(val stroke: TrainedStroke, val target: Int, val now: Int? = null, val reachedAt: Long? = null)
 
 /**
  * La scheda progressi che l'allenatore manda all'allievo (un file .tsm): valutazioni tecniche, test fisici, obiettivi,
- * classifica, tornei in programma, prossime lezioni e lezioni rimaste. Niente diario né note dell'allenatore, che
- * restano sue. L'allievo la apre con TSM e la ritrova in Progressi; una scheda più nuova sostituisce la vecchia.
+ * classifica, tornei in programma, prossime lezioni e lezioni rimaste, l'allenamento dei colpi e solo le note che il
+ * maestro ha segnato "visibile all'allievo" (il diario e le altre note restano sue). L'allievo la apre con TSM e la
+ * ritrova in Progressi; una scheda più nuova sostituisce la vecchia. Viaggia come file, senza server.
  */
 @Serializable
 data class ProgressCard(
@@ -43641,6 +43777,8 @@ data class ProgressCard(
     val events: List<StudentEvent> = emptyList(),
     val nextLessons: List<Long> = emptyList(),
     val lessonsLeft: Int? = null,
+    val notes: List<PcNote> = emptyList(),
+    val strokes: List<PcStroke> = emptyList(),
 )
 
 object ProgressCards {
@@ -43651,7 +43789,10 @@ object ProgressCards {
     fun decode(text: String): ProgressCard? = runCatching { json.decodeFromString(ProgressCard.serializer(), text) }.getOrNull()?.takeIf { it.tsm == KIND }
 
     /** La scheda di [student] da quello che l'allenatore ha nel telefono. */
-    fun build(book: CoachBook, sessions: List<ServeSession>, student: String, name: String, coach: String, club: String, now: Long): ProgressCard {
+    fun build(
+        book: CoachBook, sessions: List<ServeSession>, student: String, name: String, coach: String, club: String, now: Long,
+        notes: List<CoachNote> = emptyList(),
+    ): ProgressCard {
         val bal = Coaching.balance(book, student)
         return ProgressCard(
             issuedAt = now, coach = coach, club = club, student = student, studentName = name,
@@ -43662,6 +43803,12 @@ object ProgressCards {
             events = book.events.filter { it.student == student && it.at >= now - 86_400_000L }.sortedBy { it.at },
             nextLessons = Coaching.upcoming(Coaching.lessonsOf(book, student), now).take(5).map { it.start },
             lessonsLeft = bal.left.takeIf { bal.bought > 0 },
+            notes = notes.filter { it.shared }.sortedByDescending { it.at }.take(20).map { PcNote(it.at, it.text, it.tag) },
+            strokes = TrainedStroke.entries.mapNotNull { t ->
+                val mine = sessions.filter { it.student == student && it.stroke == t }.sortedBy { it.startedAt }
+                if (mine.isEmpty()) null
+                else PcStroke(t, mine.size, mine.mapNotNull { ServeTraining.count(it.serves).pct }.takeLast(8))
+            },
         )
     }
 
@@ -59555,6 +59702,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
@@ -59715,7 +59863,8 @@ fun CoachNotesSection(c: MatchController, st: PlayerProfile) {
             ) {
                 Text("🕐 ${noteTime(n.at)}", color = TsmColors.TextDim, fontSize = 13.sp, modifier = Modifier.width(72.dp))
                 Column(Modifier.weight(1f)) {
-                    n.tag?.let { Text(noteTagLabel(s, it), color = area, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+                    val label = listOfNotNull(n.tag?.let { noteTagLabel(s, it) }, if (n.shared) "👁" else null).joinToString("  ")
+                    if (label.isNotEmpty()) Text(label, color = area, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     Text(n.text, color = TsmColors.TextMain, fontSize = 14.sp)
                 }
             }
@@ -59744,6 +59893,7 @@ private fun NoteEditDialog(c: MatchController, n: CoachNote, onSave: (CoachNote)
     val s = LocalStrings.current
     var text by remember(n.id) { mutableStateOf(n.text) }
     var tag by remember(n.id) { mutableStateOf(n.tag) }
+    var shared by remember(n.id) { mutableStateOf(n.shared) }
     var askDelete by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -59755,10 +59905,11 @@ private fun NoteEditDialog(c: MatchController, n: CoachNote, onSave: (CoachNote)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (t in NoteTag.entries) TagChip(noteTagLabel(s, t), tag == t) { tag = if (tag == t) null else t }
                 }
+                SwitchRow(Icons.Filled.Visibility, s.cnShared, null, shared) { shared = it }
                 TextButton(onClick = { askDelete = true }) { Text(s.cnDelete, color = TsmColors.Danger) }
             }
         },
-        confirmButton = { TextButton(enabled = text.isNotBlank(), onClick = { onSave(n.copy(text = text.trim(), tag = tag)) }) { Text(s.ok) } },
+        confirmButton = { TextButton(enabled = text.isNotBlank(), onClick = { onSave(n.copy(text = text.trim(), tag = tag, shared = shared)) }) { Text(s.ok) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(s.back) } },
     )
     if (askDelete) AlertDialog(
@@ -63446,8 +63597,11 @@ import com.tennis.scoremanager.model.Lang
 /** Come si userà l'app: decide la modalità di serie e la scheda da cui si parte. */
 private enum class Use { REFEREE, BANDS, TRAIN, VIDEO }
 
-/** I passi della prima apertura; alcuni solo per certi ruoli. */
-private enum class Step { LANG, ROLES, YOU, USE, CLUB, PRIVACY }
+/**
+ * I passi della prima apertura; alcuni solo per certi ruoli. Il primo è "Cosa vuoi fare oggi?" (la lingua è quella
+ * del telefono e si cambia lì sopra, in piccolo).
+ */
+private enum class Step { ROLES, YOU, USE, CLUB, PRIVACY }
 
 /**
  * Prima accensione: lingua, come si userà l'app e il proprio nome, a tutto schermo. Si può saltare; alla fine
@@ -63458,6 +63612,13 @@ fun OnboardingFlow(c: MatchController, onDone: () -> Unit) {
     val s = LocalStrings.current
     val o by c.options.collectAsState()
     var step by remember { mutableIntStateOf(0) }
+    // La prima volta l'app parla la lingua del telefono (se è una delle sei): niente passo apposta.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (!c.storage.onboarded) {
+            val sys = java.util.Locale.getDefault().language
+            Lang.entries.firstOrNull { it.code == sys }?.let { l -> if (l != o.lang) c.updateOptions { it.copy(lang = l) } }
+        }
+    }
     var use by remember { mutableStateOf<Use?>(null) }
     // Il ruolo (Tu, Allenatore o Circolo), il circolo e il promemoria del backup.
     var role by remember { mutableStateOf(c.activeRole.value) }
@@ -63533,17 +63694,14 @@ fun OnboardingFlow(c: MatchController, onDone: () -> Unit) {
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when (current) {
-                    Step.LANG -> {
-                        Text(s.onbLang, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        // Ogni lingua è scritta in sé stessa: si ritrova anche se l'app parte in una lingua che non si legge.
-                        Segmented(Lang.entries.map { SegOption("${it.flag}  ${it.label}") }, o.lang.ordinal, { i -> c.updateOptions { it.copy(lang = Lang.entries[i]) } }, columns = 2)
+                    Step.ROLES -> {
+                        // La lingua in piccolo, in cima: ognuna scritta in sé stessa, si ritrova anche se non si legge quella di adesso.
+                        Segmented(Lang.entries.map { SegOption(it.flag) }, o.lang.ordinal, { i -> c.updateOptions { it.copy(lang = Lang.entries[i]) } })
+                        Text(s.onbToday, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                        RolePicker(role, tasks = true) { role = it }
+                        Text(s.onbTodayHint, color = TsmColors.TextDim, fontSize = 13.sp)
                         // Solo la prima volta: chi aveva già l'app (e l'ha reinstallata) riprende i suoi dati da una copia.
                         if (!c.storage.onboarded) FirstStartRestore(c)
-                    }
-                    Step.ROLES -> {
-                        Text(s.onbRolesTitle, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        Text(s.rolesHint, color = TsmColors.TextDim, fontSize = 13.sp)
-                        RolePicker(role) { role = it }
                     }
                     Step.CLUB -> {
                         Text(s.onbClubTitle, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 18.sp)
@@ -64240,6 +64398,17 @@ fun MyCoachSection(c: MatchController) {
         for (e in p.events.filter { it.at >= System.currentTimeMillis() - 86_400_000L }) Text("${shortDate(e.at, lang)} · ${e.name}" + (e.place.ifBlank { null }?.let { " · $it" } ?: ""), color = TsmColors.TextMain, fontSize = 14.sp)
         p.nextLessons.firstOrNull { it > System.currentTimeMillis() }?.let { Text(s.pcNext("${Reports.date(it, lang)} ${Reports.time(it, lang)}"), color = TsmColors.TextMain, fontSize = 14.sp) }
         p.lessonsLeft?.let { Text(s.pcLessonsLeft(it), color = if (it <= 1) TsmColors.Orange else TsmColors.TextDim, fontSize = 13.sp) }
+        // L'allenamento dei colpi con il maestro: le ultime percentuali di colpi dentro.
+        if (p.strokes.isNotEmpty()) {
+            Text(s.pcStrokes, color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            for (st in p.strokes) Text("${strokeLabel(s, st.stroke)} · ${st.sessions}" + (if (st.pcts.isNotEmpty()) "  " + st.pcts.joinToString(" → ") { "$it%" } else ""),
+                color = TsmColors.TextMain, fontSize = 14.sp)
+        }
+        // Le note che il maestro ha scelto di farti vedere.
+        if (p.notes.isNotEmpty()) {
+            Text(s.pcNotes, color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            for (n in p.notes) Text("${shortDate(n.at, lang)} · " + (n.tag?.let { noteTagLabel(s, it) + ": " } ?: "") + n.text, color = TsmColors.TextMain, fontSize = 14.sp)
+        }
     }
 }
 TSM_EOF
@@ -65119,12 +65288,13 @@ import com.tennis.scoremanager.Role
 
 /** I tre ruoli, se ne sceglie uno: alla prima apertura e in Impostazioni › Ruolo. */
 @Composable
-fun RolePicker(selected: Role, onChange: (Role) -> Unit) {
+fun RolePicker(selected: Role, tasks: Boolean = false, onChange: (Role) -> Unit) {
     val s = LocalStrings.current
+    // [tasks]: alla prima apertura i ruoli si scelgono per quello che si vuole fare ("Segnare una partita"...).
     for ((r, title, hint) in listOf(
-        Triple(Role.PLAYER, s.moreProfile, s.roleYouHint),
-        Triple(Role.COACH, s.roleCoach, s.roleCoachHint),
-        Triple(Role.CLUB, s.roleClub, s.roleClubHint),
+        Triple(Role.PLAYER, if (tasks) s.onbTaskPlay else s.moreProfile, s.roleYouHint),
+        Triple(Role.COACH, if (tasks) s.onbTaskCoach else s.roleCoach, s.roleCoachHint),
+        Triple(Role.CLUB, if (tasks) s.onbTaskClub else s.roleClub, s.roleClubHint),
     )) {
         val icon = when (r) { Role.PLAYER -> Icons.Filled.Person; Role.COACH -> Icons.Filled.School; Role.CLUB -> Icons.Filled.Business }
         val on = r == selected
@@ -66303,6 +66473,11 @@ interface Strings {
     val relayPreparing: String
     val relayShowBoard: String
     val workoutTitle: String
+    val hcInstall: String
+    val hcMissing: String
+    val hcFailed: String
+    val hcSaved: String
+    val hcSave: String
     val workoutHint: String
     val workoutPickStrap: String
     val workoutStart: String
@@ -67434,6 +67609,11 @@ interface Strings {
     val backupReminder: String
     val backupReminderHint: String
     val onbRolesTitle: String
+    val onbTodayHint: String
+    val onbTaskClub: String
+    val onbTaskCoach: String
+    val onbTaskPlay: String
+    val onbToday: String
     val onbClubTitle: String
     val onbPrivacyTitle: String
     val onbPrivacyText: String
@@ -68051,6 +68231,7 @@ interface Strings {
     val srvNotice: String
     val srvCourts: String
     val srvPayInfo: String
+    val srvPayLinkHint: String
     val srvPlayers: (Int) -> String
     val srvInviteHow: String
     val srvInvite: String
@@ -68110,6 +68291,7 @@ interface Strings {
     val pbPrice: String
     val pbFreePrice: String
     val pbPay: (String) -> String
+    val pbPayNow: String
     val pbClosed: String
     val pbRules: (Int, Int) -> String
     val pbCancelRule: (Int) -> String
@@ -68711,6 +68893,9 @@ interface Strings {
     val coGoalTarget: String
     val coGoalWindow: String
     val coAgenda: String
+    val widgetNone: String
+    val widgetBooking: (String) -> String
+    val widgetLesson: (String) -> String
     val a11yClear: String
     val a11yMenu: String
     val a11yNext: String
@@ -69247,6 +69432,9 @@ interface Strings {
     val cnMental: String
     val cnCount: (Int) -> String
     val cnDelete: String
+    val pcStrokes: String
+    val pcNotes: String
+    val cnShared: String
     val cnDeleteAsk: String
     val cnReport: String
     val cnReportTitle: (String) -> String
@@ -69393,6 +69581,11 @@ object ItStrings : Strings {
     override val relayPreparing = "Preparazione della rete…"
     override val relayShowBoard = "Mostra il tabellone"
     override val workoutTitle = "Allenamento"
+    override val hcInstall = "Per usarlo va aggiornato o installato Health Connect"
+    override val hcMissing = "Health Connect non c'è su questo telefono"
+    override val hcFailed = "Health Connect non ha accettato l'allenamento"
+    override val hcSaved = "Salvato in Health Connect"
+    override val hcSave = "Salva in Health Connect"
     override val workoutHint = "Battito con la fascia cardio, senza partita: giri, HRV e recupero."
     override val workoutPickStrap = "Scegli la fascia qui sotto: bagna gli elettrodi e indossala."
     override val workoutStart = "Avvia"
@@ -70492,6 +70685,11 @@ object ItStrings : Strings {
     override val backupReminder = "Promemoria del backup"
     override val backupReminderHint = "Ogni 30 giorni, nella prima schermata, ti ricorda di salvare un backup."
     override val onbRolesTitle = "Chi usa l'app?"
+    override val onbTodayHint = "Si cambia quando vuoi dal pulsante in alto a destra: i dati restano."
+    override val onbTaskClub = "Gestire un circolo"
+    override val onbTaskCoach = "Seguire i miei allievi"
+    override val onbTaskPlay = "Segnare una partita"
+    override val onbToday = "Cosa vuoi fare oggi?"
     override val onbClubTitle = "Il tuo circolo"
     override val onbPrivacyTitle = "I tuoi dati"
     override val onbPrivacyText = "Partite, giocatori, video e note restano su questo telefono: nessun account, nessun server. Se segui allievi (anche minorenni), chiedi il loro consenso a riprenderli e a tenerne i dati; li puoi cancellare quando vuoi. Ogni giorno l'app ne fa una copia in Documenti; ogni tanto mettine una anche fuori dal telefono (Altro › Impostazioni › Backup e dati)."
@@ -71107,6 +71305,7 @@ object ItStrings : Strings {
     override val srvNotice = "Prenota fino a (minuti prima)"
     override val srvCourts = "Campi prenotabili online"
     override val srvPayInfo = "Come si paga (lo leggono i giocatori)"
+    override val srvPayLinkHint = "Con un link (PayPal.me, Satispay, banca) i giocatori hanno il tasto Paga accanto alle prenotazioni."
     override val srvPlayers: (Int) -> String = { "Giocatori collegati: $it" }
     override val srvInviteHow = "Per invitare un giocatore: apri la sua scheda e tocca Invito per prenotare online."
     override val srvInvite = "Invito per prenotare online"
@@ -71165,6 +71364,7 @@ object ItStrings : Strings {
     override val pbPrice = "Prezzo"
     override val pbFreePrice = "gratis"
     override val pbPay: (String) -> String = { "Pagamento: $it" }
+    override val pbPayNow = "Paga"
     override val pbClosed = "Le prenotazioni online in questo momento sono chiuse: si vede il planning ma non si prenota."
     override val pbRules: (Int, Int) -> String = { a, b -> "Prenoti fino a $a giorni avanti, al massimo $b prenotazioni per volta." }
     override val pbCancelRule: (Int) -> String = { "Disdici da solo fino a $it ore prima." }
@@ -71735,6 +71935,9 @@ object ItStrings : Strings {
     override val coGoalTarget = "Colpi dentro (%)"
     override val coGoalWindow = "Sulla media delle ultime sessioni"
     override val coAgenda = "Agenda delle lezioni"
+    override val widgetNone = "Nessun impegno in programma"
+    override val widgetBooking: (String) -> String = { x -> "Prossima prenotazione: $x" }
+    override val widgetLesson: (String) -> String = { x -> "Prossima lezione: $x" }
     override val a11yClear = "Cancella il testo"
     override val a11yMenu = "Altre azioni"
     override val a11yNext = "Successivo"
@@ -72274,6 +72477,9 @@ object ItStrings : Strings {
     override val cnMental = "Testa"
     override val cnCount: (Int) -> String = { if (it == 1) "1 nota" else "$it note" }
     override val cnDelete = "Elimina nota"
+    override val pcStrokes = "Allenamento dei colpi"
+    override val pcNotes = "Dal tuo maestro"
+    override val cnShared = "Visibile all'allievo (va nella scheda progressi)"
     override val cnDeleteAsk = "Eliminare questa nota? Non si può annullare."
     override val cnReport = "Resoconto"
     override val cnReportTitle: (String) -> String = { "Note dell'allenatore su $it" }
@@ -72428,6 +72634,11 @@ object EnStrings : Strings {
     override val relayPreparing = "Setting up the network…"
     override val relayShowBoard = "Show the scoreboard"
     override val workoutTitle = "Workout"
+    override val hcInstall = "Health Connect needs to be updated or installed first"
+    override val hcMissing = "Health Connect is not on this phone"
+    override val hcFailed = "Health Connect did not accept the workout"
+    override val hcSaved = "Saved to Health Connect"
+    override val hcSave = "Save to Health Connect"
     override val workoutHint = "Heart rate with the chest strap, no match: laps, HRV and recovery."
     override val workoutPickStrap = "Pick the strap below: wet the electrodes and put it on."
     override val workoutStart = "Start"
@@ -73527,6 +73738,11 @@ object EnStrings : Strings {
     override val backupReminder = "Backup reminder"
     override val backupReminderHint = "Every 30 days, on the first screen, it reminds you to save a backup."
     override val onbRolesTitle = "Who uses the app?"
+    override val onbTodayHint = "Change it any time with the button at the top right: your data stays."
+    override val onbTaskClub = "Run a club"
+    override val onbTaskCoach = "Follow my students"
+    override val onbTaskPlay = "Score a match"
+    override val onbToday = "What do you want to do today?"
     override val onbClubTitle = "Your club"
     override val onbPrivacyTitle = "Your data"
     override val onbPrivacyText = "Matches, players, videos and notes stay on this phone: no account, no server. If you coach students (even minors), ask for their consent to film them and keep their data; you can delete it whenever you like. Every day the app copies them to Documents; now and then keep a copy off the phone too (More › Settings › Backup and data)."
@@ -74142,6 +74358,7 @@ object EnStrings : Strings {
     override val srvNotice = "Book up to (minutes before)"
     override val srvCourts = "Courts bookable online"
     override val srvPayInfo = "How to pay (players read this)"
+    override val srvPayLinkHint = "With a link (PayPal.me, Satispay, bank) players get a Pay button next to their bookings."
     override val srvPlayers: (Int) -> String = { "Connected players: $it" }
     override val srvInviteHow = "To invite a player: open their card and tap Invite to book online."
     override val srvInvite = "Invite to book online"
@@ -74200,6 +74417,7 @@ object EnStrings : Strings {
     override val pbPrice = "Price"
     override val pbFreePrice = "free"
     override val pbPay: (String) -> String = { "Payment: $it" }
+    override val pbPayNow = "Pay"
     override val pbClosed = "Online booking is closed right now: you can see the schedule but not book."
     override val pbRules: (Int, Int) -> String = { a, b -> "You can book up to $a days ahead, at most $b bookings at a time." }
     override val pbCancelRule: (Int) -> String = { "You can cancel yourself up to $it hours before." }
@@ -74771,6 +74989,9 @@ object EnStrings : Strings {
     override val coGoalTarget = "Shots in (%)"
     override val coGoalWindow = "On the average of the last sessions"
     override val coAgenda = "Lesson schedule"
+    override val widgetNone = "Nothing scheduled"
+    override val widgetBooking: (String) -> String = { x -> "Next booking: $x" }
+    override val widgetLesson: (String) -> String = { x -> "Next lesson: $x" }
     override val a11yClear = "Clear text"
     override val a11yMenu = "More actions"
     override val a11yNext = "Next"
@@ -75310,6 +75531,9 @@ object EnStrings : Strings {
     override val cnMental = "Mental"
     override val cnCount: (Int) -> String = { if (it == 1) "1 note" else "$it notes" }
     override val cnDelete = "Delete note"
+    override val pcStrokes = "Stroke practice"
+    override val pcNotes = "From your coach"
+    override val cnShared = "Visible to the student (goes in the progress card)"
     override val cnDeleteAsk = "Delete this note? It cannot be undone."
     override val cnReport = "Summary"
     override val cnReportTitle: (String) -> String = { "Coach's notes on $it" }
@@ -75486,6 +75710,11 @@ object DeStrings : Strings {
     override val relayPreparing = "Netz wird eingerichtet…"
     override val relayShowBoard = "Anzeigetafel zeigen"
     override val workoutTitle = "Training"
+    override val hcInstall = "Health Connect muss zuerst aktualisiert oder installiert werden"
+    override val hcMissing = "Health Connect ist auf diesem Telefon nicht vorhanden"
+    override val hcFailed = "Health Connect hat das Training nicht angenommen"
+    override val hcSaved = "In Health Connect gespeichert"
+    override val hcSave = "In Health Connect speichern"
     override val workoutHint = "Herzfrequenz mit dem Brustgurt, ohne Match: Runden, HRV und Erholung."
     override val workoutPickStrap = "Wähle unten den Gurt: Elektroden befeuchten und anlegen."
     override val workoutStart = "Starten"
@@ -76585,6 +76814,11 @@ object DeStrings : Strings {
     override val backupReminder = "Erinnerung an die Sicherung"
     override val backupReminderHint = "Alle 30 Tage erinnert dich der erste Bildschirm daran, eine Sicherung zu speichern."
     override val onbRolesTitle = "Wer nutzt die App?"
+    override val onbTodayHint = "Jederzeit über die Taste oben rechts änderbar: die Daten bleiben."
+    override val onbTaskClub = "Einen Verein führen"
+    override val onbTaskCoach = "Meine Schüler betreuen"
+    override val onbTaskPlay = "Ein Match zählen"
+    override val onbToday = "Was möchtest du heute tun?"
     override val onbClubTitle = "Dein Verein"
     override val onbPrivacyTitle = "Deine Daten"
     override val onbPrivacyText = "Matches, Spieler, Videos und Notizen bleiben auf diesem Telefon: kein Konto, kein Server. Wenn du Schüler betreust (auch Minderjährige), frage nach ihrer Zustimmung, sie zu filmen und ihre Daten zu behalten; du kannst sie jederzeit löschen. Jeden Tag legt die App eine Kopie in Dokumente ab; bewahre ab und zu auch eine außerhalb des Telefons auf (Mehr › Einstellungen › Sicherung und Daten)."
@@ -77200,6 +77434,7 @@ object DeStrings : Strings {
     override val srvNotice = "Buchen bis (Minuten vorher)"
     override val srvCourts = "Online buchbare Plätze"
     override val srvPayInfo = "Wie bezahlt wird (lesen die Spieler)"
+    override val srvPayLinkHint = "Mit einem Link (PayPal.me, Satispay, Bank) haben die Spieler neben ihren Buchungen die Taste Bezahlen."
     override val srvPlayers: (Int) -> String = { "Verbundene Spieler: $it" }
     override val srvInviteHow = "Um einen Spieler einzuladen: Öffne seine Karte und tippe auf Einladung zum Online-Buchen."
     override val srvInvite = "Einladung zum Online-Buchen"
@@ -77258,6 +77493,7 @@ object DeStrings : Strings {
     override val pbPrice = "Preis"
     override val pbFreePrice = "kostenlos"
     override val pbPay: (String) -> String = { "Bezahlung: $it" }
+    override val pbPayNow = "Bezahlen"
     override val pbClosed = "Online-Buchungen sind gerade geschlossen: Der Plan ist sichtbar, aber buchen geht nicht."
     override val pbRules: (Int, Int) -> String = { a, b -> "Buchbar bis $a Tage im Voraus, höchstens $b Buchungen gleichzeitig." }
     override val pbCancelRule: (Int) -> String = { "Selbst stornieren bis $it Stunden vorher." }
@@ -77832,6 +78068,9 @@ object DeStrings : Strings {
     override val coGoalTarget = "Schläge im Feld (%)"
     override val coGoalWindow = "Im Schnitt der letzten Einheiten"
     override val coAgenda = "Stundenplan"
+    override val widgetNone = "Nichts geplant"
+    override val widgetBooking: (String) -> String = { x -> "Nächste Buchung: $x" }
+    override val widgetLesson: (String) -> String = { x -> "Nächste Stunde: $x" }
     override val a11yClear = "Text löschen"
     override val a11yMenu = "Weitere Aktionen"
     override val a11yNext = "Weiter"
@@ -78371,6 +78610,9 @@ object DeStrings : Strings {
     override val cnMental = "Kopf"
     override val cnCount: (Int) -> String = { if (it == 1) "1 Notiz" else "$it Notizen" }
     override val cnDelete = "Notiz löschen"
+    override val pcStrokes = "Schlagtraining"
+    override val pcNotes = "Von deinem Trainer"
+    override val cnShared = "Für den Schüler sichtbar (kommt in die Fortschrittskarte)"
     override val cnDeleteAsk = "Diese Notiz löschen? Das lässt sich nicht rückgängig machen."
     override val cnReport = "Übersicht"
     override val cnReportTitle: (String) -> String = { "Trainernotizen zu $it" }
@@ -78536,6 +78778,11 @@ object EsStrings : Strings {
     override val relayPreparing = "Preparando la red…"
     override val relayShowBoard = "Mostrar el marcador"
     override val workoutTitle = "Entrenamiento"
+    override val hcInstall = "Primero hay que actualizar o instalar Health Connect"
+    override val hcMissing = "Health Connect no está en este teléfono"
+    override val hcFailed = "Health Connect no ha aceptado el entrenamiento"
+    override val hcSaved = "Guardado en Health Connect"
+    override val hcSave = "Guardar en Health Connect"
     override val workoutHint = "Pulso con la banda de pecho, sin partido: vueltas, VFC y recuperación."
     override val workoutPickStrap = "Elige la banda aquí abajo: moja los electrodos y póntela."
     override val workoutStart = "Iniciar"
@@ -79636,6 +79883,11 @@ object EsStrings : Strings {
     override val backupReminder = "Recordatorio de copia"
     override val backupReminderHint = "Cada 30 días, en la primera pantalla, te recuerda guardar una copia."
     override val onbRolesTitle = "¿Quién usa la app?"
+    override val onbTodayHint = "Se cambia cuando quieras con el botón de arriba a la derecha: los datos se quedan."
+    override val onbTaskClub = "Gestionar un club"
+    override val onbTaskCoach = "Seguir a mis alumnos"
+    override val onbTaskPlay = "Llevar el marcador de un partido"
+    override val onbToday = "¿Qué quieres hacer hoy?"
     override val onbClubTitle = "Tu club"
     override val onbPrivacyTitle = "Tus datos"
     override val onbPrivacyText = "Partidos, jugadores, vídeos y notas se quedan en este teléfono: sin cuenta, sin servidor. Si sigues a alumnos (también menores), pide su consentimiento para grabarlos y guardar sus datos; puedes borrarlos cuando quieras. Cada día la app hace una copia en Documentos; de vez en cuando guarda una también fuera del teléfono (Más › Ajustes › Copia de seguridad y datos)."
@@ -80251,6 +80503,7 @@ object EsStrings : Strings {
     override val srvNotice = "Reservar hasta (minutos antes)"
     override val srvCourts = "Pistas reservables en línea"
     override val srvPayInfo = "Cómo se paga (lo leen los jugadores)"
+    override val srvPayLinkHint = "Con un enlace (PayPal.me, Satispay, banco) los jugadores tienen el botón Pagar junto a sus reservas."
     override val srvPlayers: (Int) -> String = { "Jugadores conectados: $it" }
     override val srvInviteHow = "Para invitar a un jugador: abre su ficha y toca Invitación para reservar en línea."
     override val srvInvite = "Invitación para reservar en línea"
@@ -80309,6 +80562,7 @@ object EsStrings : Strings {
     override val pbPrice = "Precio"
     override val pbFreePrice = "gratis"
     override val pbPay: (String) -> String = { "Pago: $it" }
+    override val pbPayNow = "Pagar"
     override val pbClosed = "Las reservas en línea están cerradas ahora: se ve el planning pero no se reserva."
     override val pbRules: (Int, Int) -> String = { a, b -> "Reservas hasta $a días antes, como mucho $b reservas a la vez." }
     override val pbCancelRule: (Int) -> String = { "Anulas tú mismo hasta $it horas antes." }
@@ -80883,6 +81137,9 @@ object EsStrings : Strings {
     override val coGoalTarget = "Golpes dentro (%)"
     override val coGoalWindow = "Sobre la media de las últimas sesiones"
     override val coAgenda = "Agenda de clases"
+    override val widgetNone = "Nada programado"
+    override val widgetBooking: (String) -> String = { x -> "Próxima reserva: $x" }
+    override val widgetLesson: (String) -> String = { x -> "Próxima clase: $x" }
     override val a11yClear = "Borrar el texto"
     override val a11yMenu = "Más acciones"
     override val a11yNext = "Siguiente"
@@ -81422,6 +81679,9 @@ object EsStrings : Strings {
     override val cnMental = "Cabeza"
     override val cnCount: (Int) -> String = { if (it == 1) "1 nota" else "$it notas" }
     override val cnDelete = "Borrar nota"
+    override val pcStrokes = "Entrenamiento de golpes"
+    override val pcNotes = "De tu entrenador"
+    override val cnShared = "Visible para el alumno (va en la ficha de progreso)"
     override val cnDeleteAsk = "¿Borrar esta nota? No se puede deshacer."
     override val cnReport = "Resumen"
     override val cnReportTitle: (String) -> String = { "Notas del entrenador sobre $it" }
@@ -81590,6 +81850,11 @@ object FrStrings : Strings {
     override val relayPreparing = "Préparation du réseau…"
     override val relayShowBoard = "Afficher le tableau de score"
     override val workoutTitle = "Entraînement"
+    override val hcInstall = "Il faut d'abord mettre à jour ou installer Health Connect"
+    override val hcMissing = "Health Connect n'est pas sur ce téléphone"
+    override val hcFailed = "Health Connect n'a pas accepté l'entraînement"
+    override val hcSaved = "Enregistré dans Health Connect"
+    override val hcSave = "Enregistrer dans Health Connect"
     override val workoutHint = "Fréquence cardiaque avec la ceinture, sans match : tours, VFC et récupération."
     override val workoutPickStrap = "Choisissez la ceinture ci-dessous : mouillez les électrodes et mettez-la."
     override val workoutStart = "Démarrer"
@@ -82689,6 +82954,11 @@ object FrStrings : Strings {
     override val backupReminder = "Rappel de sauvegarde"
     override val backupReminderHint = "Tous les 30 jours, sur le premier écran, il vous rappelle d'enregistrer une sauvegarde."
     override val onbRolesTitle = "Qui utilise l'appli ?"
+    override val onbTodayHint = "On change quand on veut avec le bouton en haut à droite : les données restent."
+    override val onbTaskClub = "Gérer un club"
+    override val onbTaskCoach = "Suivre mes élèves"
+    override val onbTaskPlay = "Compter un match"
+    override val onbToday = "Que voulez-vous faire aujourd'hui ?"
     override val onbClubTitle = "Votre club"
     override val onbPrivacyTitle = "Vos données"
     override val onbPrivacyText = "Matchs, joueurs, vidéos et notes restent sur ce téléphone : pas de compte, pas de serveur. Si vous suivez des élèves (même mineurs), demandez leur accord pour les filmer et garder leurs données ; vous pouvez les effacer quand vous voulez. Chaque jour l'app en fait une copie dans Documents ; de temps en temps, gardez-en une aussi hors du téléphone (Plus › Réglages › Sauvegarde et données)."
@@ -83304,6 +83574,7 @@ object FrStrings : Strings {
     override val srvNotice = "Réserver jusqu'à (minutes avant)"
     override val srvCourts = "Terrains réservables en ligne"
     override val srvPayInfo = "Comment payer (les joueurs le lisent)"
+    override val srvPayLinkHint = "Avec un lien (PayPal.me, Satispay, banque), les joueurs ont un bouton Payer à côté de leurs réservations."
     override val srvPlayers: (Int) -> String = { "Joueurs connectés : $it" }
     override val srvInviteHow = "Pour inviter un joueur : ouvrez sa fiche et touchez Invitation à réserver en ligne."
     override val srvInvite = "Invitation à réserver en ligne"
@@ -83362,6 +83633,7 @@ object FrStrings : Strings {
     override val pbPrice = "Prix"
     override val pbFreePrice = "gratuit"
     override val pbPay: (String) -> String = { "Paiement : $it" }
+    override val pbPayNow = "Payer"
     override val pbClosed = "Les réservations en ligne sont fermées pour le moment : on voit le planning mais on ne réserve pas."
     override val pbRules: (Int, Int) -> String = { a, b -> "Réservation jusqu'à $a jours à l'avance, $b réservations au maximum à la fois." }
     override val pbCancelRule: (Int) -> String = { "Annulation par vous-même jusqu'à $it heures avant." }
@@ -83936,6 +84208,9 @@ object FrStrings : Strings {
     override val coGoalTarget = "Coups dans le court (%)"
     override val coGoalWindow = "Sur la moyenne des dernières séances"
     override val coAgenda = "Agenda des cours"
+    override val widgetNone = "Rien de prévu"
+    override val widgetBooking: (String) -> String = { x -> "Prochaine réservation : $x" }
+    override val widgetLesson: (String) -> String = { x -> "Prochaine leçon : $x" }
     override val a11yClear = "Effacer le texte"
     override val a11yMenu = "Autres actions"
     override val a11yNext = "Suivant"
@@ -84475,6 +84750,9 @@ object FrStrings : Strings {
     override val cnMental = "Le mental"
     override val cnCount: (Int) -> String = { if (it == 1) "1 note affichée" else "$it notes affichées" }
     override val cnDelete = "Supprimer la note"
+    override val pcStrokes = "Entraînement des coups"
+    override val pcNotes = "De votre entraîneur"
+    override val cnShared = "Visible par l'élève (va dans la fiche de progrès)"
     override val cnDeleteAsk = "Supprimer cette note ? Impossible d'annuler."
     override val cnReport = "Compte rendu"
     override val cnReportTitle: (String) -> String = { "Notes de l'entraîneur sur $it" }
@@ -84643,6 +84921,11 @@ object PtStrings : Strings {
     override val relayPreparing = "Preparando a rede…"
     override val relayShowBoard = "Mostrar o placar"
     override val workoutTitle = "Treino"
+    override val hcInstall = "Primeiro é preciso atualizar ou instalar o Health Connect"
+    override val hcMissing = "O Health Connect não está neste telefone"
+    override val hcFailed = "O Health Connect não aceitou o treino"
+    override val hcSaved = "Salvo no Health Connect"
+    override val hcSave = "Salvar no Health Connect"
     override val workoutHint = "Frequência cardíaca com a cinta, sem partida: voltas, VFC e recuperação."
     override val workoutPickStrap = "Escolha a cinta abaixo: molhe os eletrodos e coloque-a."
     override val workoutStart = "Iniciar"
@@ -85743,6 +86026,11 @@ object PtStrings : Strings {
     override val backupReminder = "Lembrete de backup"
     override val backupReminderHint = "A cada 30 dias, na primeira tela, lembra você de salvar um backup."
     override val onbRolesTitle = "Quem usa o app?"
+    override val onbTodayHint = "Muda quando quiser pelo botão no canto superior direito: os dados ficam."
+    override val onbTaskClub = "Administrar um clube"
+    override val onbTaskCoach = "Acompanhar meus alunos"
+    override val onbTaskPlay = "Marcar uma partida"
+    override val onbToday = "O que você quer fazer hoje?"
     override val onbClubTitle = "O seu clube"
     override val onbPrivacyTitle = "Seus dados"
     override val onbPrivacyText = "Partidas, jogadores, vídeos e notas ficam neste telefone: sem conta, sem servidor. Se você acompanha alunos (inclusive menores), peça o consentimento para filmá-los e guardar os dados; você pode apagar quando quiser. Todos os dias o app faz uma cópia em Documentos; de vez em quando guarde uma também fora do telefone (Mais › Configurações › Backup e dados)."
@@ -86358,6 +86646,7 @@ object PtStrings : Strings {
     override val srvNotice = "Reservar até (minutos antes)"
     override val srvCourts = "Quadras reserváveis online"
     override val srvPayInfo = "Como se paga (os jogadores leem)"
+    override val srvPayLinkHint = "Com um link (PayPal.me, Satispay, banco) os jogadores têm o botão Pagar ao lado das reservas."
     override val srvPlayers: (Int) -> String = { "Jogadores ligados: $it" }
     override val srvInviteHow = "Para convidar um jogador: abre a sua ficha e toca em Convite para reservar online."
     override val srvInvite = "Convite para reservar online"
@@ -86416,6 +86705,7 @@ object PtStrings : Strings {
     override val pbPrice = "Preço"
     override val pbFreePrice = "grátis"
     override val pbPay: (String) -> String = { "Pagamento: $it" }
+    override val pbPayNow = "Pagar"
     override val pbClosed = "As reservas online estão fechadas agora: vê-se a agenda mas não se reserva."
     override val pbRules: (Int, Int) -> String = { a, b -> "Reservas até $a dias antes, no máximo $b reservas de cada vez." }
     override val pbCancelRule: (Int) -> String = { "Cancelas sozinho até $it horas antes." }
@@ -86990,6 +87280,9 @@ object PtStrings : Strings {
     override val coGoalTarget = "Golpes dentro (%)"
     override val coGoalWindow = "Na média das últimas sessões"
     override val coAgenda = "Agenda das aulas"
+    override val widgetNone = "Nada programado"
+    override val widgetBooking: (String) -> String = { x -> "Próxima reserva: $x" }
+    override val widgetLesson: (String) -> String = { x -> "Próxima aula: $x" }
     override val a11yClear = "Apagar o texto"
     override val a11yMenu = "Mais ações"
     override val a11yNext = "Próximo"
@@ -87529,6 +87822,9 @@ object PtStrings : Strings {
     override val cnMental = "Cabeça"
     override val cnCount: (Int) -> String = { if (it == 1) "1 anotação" else "$it anotações" }
     override val cnDelete = "Apagar anotação"
+    override val pcStrokes = "Treino de golpes"
+    override val pcNotes = "Do seu treinador"
+    override val cnShared = "Visível para o aluno (vai na ficha de progresso)"
     override val cnDeleteAsk = "Apagar esta anotação? Não dá para desfazer."
     override val cnReport = "Resumo"
     override val cnReportTitle: (String) -> String = { "Anotações do treinador sobre $it" }
@@ -88402,6 +88698,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Password
 import com.tennis.scoremanager.ui.SectionCard
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.core.net.toUri
 
 private const val B_TIME_W = 52
 private const val B_CELL_W = 104
@@ -88731,6 +89028,15 @@ private fun BookingView(c: MatchController, onAddClub: () -> Unit) {
                         Text("${b.court} · ${ct.whenText(b.start)}–${ct.time(b.start + b.minutes * 60_000L)}", color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
                         Text(listOfNotNull(if (b.cents > 0) Fees.money(b.cents, locale) else s.pbFreePrice, s.pbLights.takeIf { b.lights }, s.pbHeating.takeIf { b.heating }).joinToString(" · "),
                             color = TsmColors.TextDim, fontSize = 13.sp)
+                        // Il link per pagare scritto dalla segreteria (PayPal.me con l'importo già messo): sotto il prezzo.
+                        com.tennis.scoremanager.data.PayLink.find(m.payInfo)?.takeIf { b.cents > 0 }?.let { link ->
+                            Text(
+                                "💳 " + s.pbPayNow, color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 14.sp,
+                                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable {
+                                    runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, com.tennis.scoremanager.data.PayLink.withAmount(link, b.cents).toUri())) }
+                                }.padding(vertical = 6.dp),
+                            )
+                        }
                     }
                     // L'invito a chi gioca: su WhatsApp (o dove si vuole) col campo, il giorno e l'ora già scritti.
                     TextButton(onClick = {
@@ -89431,7 +89737,7 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
                             rules = rules.copy(courts = if (courts.all { it in list }) emptyList() else courts.filter { it in list })
                         }
                     }
-                    OutlinedTextField(pay, { pay = it }, label = { Text(s.srvPayInfo) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(pay, { pay = it }, label = { Text(s.srvPayInfo) }, supportingText = { Text(s.srvPayLinkHint, fontSize = 12.sp) }, modifier = Modifier.fillMaxWidth())
                     GhostButton(s.srvUnpair, Icons.Filled.LinkOff, { unpair = true }, Modifier.fillMaxWidth(), enabled = !busy)
                 }
                 msg?.let { Text(it, color = if (it == s.srvSynced) TsmColors.Ok else TsmColors.Orange, fontSize = 13.sp) }
@@ -102373,6 +102679,7 @@ import com.tennis.scoremanager.ui.SectionCard
 import com.tennis.scoremanager.ui.TsmColors
 import com.tennis.scoremanager.ui.WorkoutStrapCard
 import com.tennis.scoremanager.workout.WorkoutPhase
+import kotlinx.coroutines.launch
 
 /**
  * Allenamento con la fascia cardio, senza partita: Avvia / Pausa / Giro / Fine, poi un minuto di recupero e il
@@ -102519,9 +102826,34 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
                 c.workoutArea.workoutShareIntent(w, pdf = true)?.let { context.startActivity(it) }
             }, Modifier.weight(1f))
         }
+        HealthConnectButton(w)
         // Niente conferma: l'avviso in basso ha "Annulla" per 6 secondi.
         GhostButton(s.delete, Icons.Filled.Delete, { c.workoutArea.deleteWorkout(w.id) }, Modifier.fillMaxWidth())
     }
+}
+
+/**
+ * Salva l'allenamento in Health Connect (Samsung Health, Google Fit...): la prima volta chiede i permessi di scrittura.
+ * Salvato di nuovo si aggiorna, non si raddoppia.
+ */
+@Composable
+private fun HealthConnectButton(w: com.tennis.scoremanager.data.WorkoutRecord) {
+    val s = LocalStrings.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val hc = com.tennis.scoremanager.workout.HealthExport
+    fun toast(text: String) = android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show()
+    fun save() = scope.launch { toast(if (hc.export(context, w, s.workoutTitle)) s.hcSaved else s.hcFailed) }
+    val ask = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.health.connect.client.PermissionController.createRequestPermissionResultContract(),
+    ) { granted -> if (granted.containsAll(hc.PERMISSIONS)) save() }
+    GhostButton(s.hcSave, androidx.compose.material.icons.Icons.Filled.MonitorHeart, {
+        when (hc.status(context)) {
+            com.tennis.scoremanager.workout.HealthExport.Status.UNAVAILABLE -> toast(s.hcMissing)
+            com.tennis.scoremanager.workout.HealthExport.Status.NEEDS_INSTALL -> toast(s.hcInstall)
+            com.tennis.scoremanager.workout.HealthExport.Status.READY -> scope.launch { if (hc.hasPermissions(context)) save() else ask.launch(hc.PERMISSIONS) }
+        }
+    }, Modifier.fillMaxWidth())
 }
 TSM_EOF
 
@@ -111040,6 +111372,154 @@ internal object VoiceZip {
 }
 TSM_EOF
 
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/widget/TsmWidget.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/widget/TsmWidget.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.widget
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.widget.RemoteViews
+import com.tennis.scoremanager.MainActivity
+import com.tennis.scoremanager.R
+import com.tennis.scoremanager.data.Coaching
+import com.tennis.scoremanager.data.Notices
+import com.tennis.scoremanager.data.Reports
+import com.tennis.scoremanager.data.Storage
+import com.tennis.scoremanager.service.RemindersJob
+import com.tennis.scoremanager.ui.stringsFor
+
+/**
+ * Il widget della schermata Home: il prossimo impegno (la prossima lezione dell'allenatore o la prossima
+ * prenotazione del campo) e il tasto "Nuova partita". Si aggiorna ogni mezz'ora e ogni volta che si lascia l'app.
+ */
+class TsmWidget : AppWidgetProvider() {
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = update(context)
+
+    companion object {
+        fun update(context: Context) {
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(ComponentName(context, TsmWidget::class.java))
+            if (ids.isEmpty()) return
+            val storage = Storage(context)
+            val lang = storage.options.lang
+            val s = stringsFor(lang)
+            val now = System.currentTimeMillis()
+            fun at(t: Long) = "${Notices.day(t, lang)}, ${Reports.time(t, lang)}"
+            // La lezione più vicina e la prenotazione più vicina: si mostra quella che viene prima.
+            val lesson = Coaching.upcoming(storage.loadCoachBook().lessons, now).firstOrNull()
+            val booking = storage.loadBookingAccounts().flatMap { it.mine?.values.orEmpty() }.filter { it.start > now }.minByOrNull { it.start }
+            val (text, target) = when {
+                lesson != null && (booking == null || lesson.start <= booking.start) ->
+                    s.widgetLesson(listOfNotNull(at(lesson.start), lesson.place.ifBlank { null }).joinToString(" · ")) to "lessons"
+                booking != null -> s.widgetBooking(booking.label) to "book"
+                else -> s.widgetNone to null
+            }
+            fun open(code: Int, what: String?): PendingIntent = PendingIntent.getActivity(
+                context, code,
+                Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    .apply { what?.let { putExtra(RemindersJob.EXTRA_TARGET, it) } },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            val views = RemoteViews(context.packageName, R.layout.widget_tsm).apply {
+                setTextViewText(R.id.widget_next, text)
+                setTextViewText(R.id.widget_new, s.newMatch)
+                setOnClickPendingIntent(R.id.widget_root, open(7401, target))
+                setOnClickPendingIntent(R.id.widget_new, open(7402, "new_match"))
+            }
+            manager.updateAppWidget(ids, views)
+        }
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/workout/HealthExport.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/workout/HealthExport.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.workout
+
+import android.content.Context
+import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.ExerciseSessionRecord
+import androidx.health.connect.client.records.HeartRateRecord
+import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
+import androidx.health.connect.client.records.metadata.Device
+import androidx.health.connect.client.records.metadata.Metadata
+import androidx.health.connect.client.units.Energy
+import com.tennis.scoremanager.data.HeartStats
+import com.tennis.scoremanager.data.WorkoutRecord
+import java.time.Instant
+import java.time.ZoneId
+
+/**
+ * Un allenamento con la fascia in Health Connect (e da lì in Samsung Health, Google Fit...): la sessione di tennis,
+ * il battito secondo per secondo e le calorie, se c'è il profilo per calcolarle. Ogni record porta l'id
+ * dell'allenamento: salvandolo di nuovo si aggiorna, non si raddoppia. Health Connect è un'app del telefono;
+ * senza (Android vecchi) il tasto lo dice e basta.
+ */
+object HealthExport {
+    val PERMISSIONS = setOf(
+        HealthPermission.getWritePermission(ExerciseSessionRecord::class),
+        HealthPermission.getWritePermission(HeartRateRecord::class),
+        HealthPermission.getWritePermission(TotalCaloriesBurnedRecord::class),
+    )
+
+    enum class Status { READY, NEEDS_INSTALL, UNAVAILABLE }
+
+    fun status(ctx: Context): Status = when (HealthConnectClient.getSdkStatus(ctx)) {
+        HealthConnectClient.SDK_AVAILABLE -> Status.READY
+        HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED -> Status.NEEDS_INSTALL
+        else -> Status.UNAVAILABLE
+    }
+
+    suspend fun hasPermissions(ctx: Context): Boolean =
+        HealthConnectClient.getOrCreate(ctx).permissionController.getGrantedPermissions().containsAll(PERMISSIONS)
+
+    /** Scrive l'allenamento [w] (titolo [title]); true = fatto. */
+    suspend fun export(ctx: Context, w: WorkoutRecord, title: String): Boolean {
+        val client = HealthConnectClient.getOrCreate(ctx)
+        val start = Instant.ofEpochMilli(w.startedAt)
+        val endMs = if (w.endedAt > w.startedAt) w.endedAt else w.startedAt + w.durationS * 1000L
+        val end = Instant.ofEpochMilli(maxOf(endMs, w.startedAt + 60_000L))
+        val zone = ZoneId.systemDefault().rules
+        val so = zone.getOffset(start)
+        val eo = zone.getOffset(end)
+        val device = Device(type = Device.TYPE_PHONE)
+        fun meta(kind: String) = Metadata.activelyRecorded(device = device, clientRecordId = "tsm-${w.id}-$kind", clientRecordVersion = 1L)
+        val records = mutableListOf<androidx.health.connect.client.records.Record>(
+            ExerciseSessionRecord(
+                startTime = start, startZoneOffset = so, endTime = end, endZoneOffset = eo, metadata = meta("session"),
+                exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_TENNIS, title = title,
+            ),
+        )
+        // Il battito: un campione per ogni valore della fascia, dentro la sessione.
+        val samples = (0 until w.heart.size).mapNotNull { i ->
+            val t = start.plusSeconds(w.heart.t[i].toLong())
+            if (t.isAfter(end) || w.heart.bpm[i] !in 30..250) null else HeartRateRecord.Sample(t, w.heart.bpm[i].toLong())
+        }
+        if (samples.isNotEmpty()) records += HeartRateRecord(
+            startTime = start, startZoneOffset = so, endTime = end, endZoneOffset = eo, samples = samples, metadata = meta("heart"),
+        )
+        // Le calorie solo se si possono calcolare (età, peso e sesso nella scheda del giocatore).
+        w.heart.profile?.let { p -> HeartStats.kcal(w.heart, p) }?.takeIf { it > 0 }?.let { kcal ->
+            records += TotalCaloriesBurnedRecord(
+                startTime = start, startZoneOffset = so, endTime = end, endZoneOffset = eo, energy = Energy.kilocalories(kcal.toDouble()), metadata = meta("kcal"),
+            )
+        }
+        return runCatching { client.insertRecords(records) }.isSuccess
+    }
+}
+TSM_EOF
+
 # ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/workout/WorkoutSession.kt
 cat > "$DEST/app/src/main/java/com/tennis/scoremanager/workout/WorkoutSession.kt" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
@@ -112504,6 +112984,66 @@ cat > "$DEST/app/src/main/res/drawable/ic_stat_tennis.xml" << 'TSM_EOF'
         android:fillColor="#FFFFFFFF"
         android:pathData="M12,2A10,10 0,1 0,12 22A10,10 0,1 0,12 2ZM5.2,6.3C7.5,8.6 7.5,15.4 5.2,17.7A8,8 0,0 1,5.2 6.3ZM18.8,6.3A8,8 0,0 1,18.8 17.7C16.5,15.4 16.5,8.6 18.8,6.3Z" />
 </vector>
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/main/res/drawable/widget_bg.xml
+cat > "$DEST/app/src/main/res/drawable/widget_bg.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#F0151D2E" />
+    <corners android:radius="24dp" />
+</shape>
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/main/res/drawable/widget_button.xml
+cat > "$DEST/app/src/main/res/drawable/widget_button.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFC6F432" />
+    <corners android:radius="16dp" />
+</shape>
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/main/res/layout/widget_tsm.xml
+cat > "$DEST/app/src/main/res/layout/widget_tsm.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Il widget della schermata Home: il prossimo impegno (lezione o prenotazione) e "Nuova partita". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/widget_next"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:textColor="#FFF1F5FB"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/widget_new"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/widget_button"
+        android:gravity="center"
+        android:textColor="#FF15210A"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+</LinearLayout>
 TSM_EOF
 
 # ---------------------------------------------------------------- app/src/main/res/mipmap-anydpi/ic_launcher.xml
@@ -121525,6 +122065,25 @@ cat > "$DEST/app/src/main/res/xml/network_security_config.xml" << 'TSM_EOF'
 </network-security-config>
 TSM_EOF
 
+# ---------------------------------------------------------------- app/src/main/res/xml/widget_tsm_info.xml
+cat > "$DEST/app/src/main/res/xml/widget_tsm_info.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedAttribute"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_tsm"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/app_name" />
+TSM_EOF
+
 # ---------------------------------------------------------------- app/src/test/java/com/tennis/scoremanager/NavigatorTest.kt
 cat > "$DEST/app/src/test/java/com/tennis/scoremanager/NavigatorTest.kt" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
@@ -125004,6 +125563,32 @@ class OfficeBackupTest {
 }
 TSM_EOF
 
+# ---------------------------------------------------------------- app/src/test/java/com/tennis/scoremanager/data/PayLinkTest.kt
+cat > "$DEST/app/src/test/java/com/tennis/scoremanager/data/PayLinkTest.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class PayLinkTest {
+    @Test fun findsTheLinkInTheText() {
+        assertEquals("https://paypal.me/tcprova", PayLink.find("In segreteria o con PayPal: paypal.me/tcprova."))
+        assertEquals("https://www.satispay.com/app/pay/abc", PayLink.find("Satispay https://www.satispay.com/app/pay/abc, grazie"))
+        assertNull(PayLink.find("In contanti in segreteria"))
+    }
+
+    @Test fun paypalGetsTheAmount() {
+        assertEquals("https://paypal.me/tcprova/12.50EUR", PayLink.withAmount("https://paypal.me/tcprova", 1250))
+        assertEquals("https://paypal.me/tcprova", PayLink.withAmount("https://paypal.me/tcprova", 0))
+        assertEquals("https://www.satispay.com/app/pay/abc", PayLink.withAmount("https://www.satispay.com/app/pay/abc", 1250))
+    }
+}
+TSM_EOF
+
 # ---------------------------------------------------------------- app/src/test/java/com/tennis/scoremanager/data/PlayerStatsTest.kt
 cat > "$DEST/app/src/test/java/com/tennis/scoremanager/data/PlayerStatsTest.kt" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
@@ -125260,6 +125845,38 @@ class ProfileCardsTest {
         // Per telefono, se il nome non c'è.
         val byPhone = PlayerProfile("y", "Luchino", phone = "333 1234567")
         assertEquals(byPhone, ProfileCards.find(listOf(byPhone), sp.copy(lastName = "Rossi")))
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/test/java/com/tennis/scoremanager/data/ProgressCardNotesTest.kt
+cat > "$DEST/app/src/test/java/com/tennis/scoremanager/data/ProgressCardNotesTest.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Nella scheda per l'allievo vanno solo le note segnate "visibile all'allievo", e i suoi colpi allenati. */
+class ProgressCardNotesTest {
+    @Test fun onlySharedNotesAndTheStudentsStrokes() {
+        val notes = listOf(
+            CoachNote("a", 1_000L, "Ottimo il servizio", NoteTag.entries.first(), shared = true),
+            CoachNote("b", 2_000L, "Solo per me: stanco"),
+        )
+        val sessions = listOf(
+            ServeSession("s1", 10L, student = "p1", stroke = TrainedStroke.SERVE),
+            ServeSession("s2", 20L, student = "altro", stroke = TrainedStroke.SERVE),
+        )
+        val card = ProgressCards.build(CoachBook(), sessions, "p1", "Rossi", "Maestro", "TC", 5_000L, notes = notes)
+        assertEquals(listOf("Ottimo il servizio"), card.notes.map { it.text })
+        assertEquals(1, card.strokes.single().sessions)
+        // Il file si rilegge, anche quello di prima senza note.
+        assertEquals(card, ProgressCards.decode(ProgressCards.encode(card)))
+        assertTrue(ProgressCards.decode(ProgressCards.encode(card.copy(notes = emptyList())))!!.notes.isEmpty())
     }
 }
 TSM_EOF
@@ -129405,7 +130022,7 @@ import java.util.concurrent.TimeUnit
 @RunWith(RobolectricTestRunner::class)
 // Senza Conscrypt: Robolectric lo metterebbe come provider TLS di tutta la JVM e cambierebbe l'HTTPS dei test che girano dopo (DeskTest).
 @ConscryptMode(ConscryptMode.Mode.OFF)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "it-w411dp-h914dp-xxhdpi")
 class AppFlowTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
@@ -129552,7 +130169,7 @@ import org.robolectric.annotation.ConscryptMode
 @RunWith(RobolectricTestRunner::class)
 // Senza Conscrypt: Robolectric lo metterebbe come provider TLS di tutta la JVM e cambierebbe l'HTTPS dei test che girano dopo (DeskTest).
 @ConscryptMode(ConscryptMode.Mode.OFF)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-xxhdpi", application = Application::class)
+@Config(sdk = [35], qualifiers = "it-w411dp-h914dp-xxhdpi", application = Application::class)
 class StartupTest {
     @get:Rule val rule = createComposeRule()
 
@@ -129629,17 +130246,17 @@ class StartupTest {
         }
         rule.waitForIdle()
         val s = stringsFor(c.options.value.lang)
-        // Tu: lingua, ruolo, nome, uso, dati = 5 passi; sul primo non c'è Indietro.
-        rule.onNode(hasText("1 / 5")).assertExists()
+        // Tu: cosa vuoi fare (con la lingua), nome, uso, dati = 4 passi; sul primo non c'è Indietro.
+        rule.onNode(hasText("1 / 4")).assertExists()
         rule.onAllNodes(hasText(s.back)).assertCountEquals(0)
-        repeat(4) {
+        repeat(3) {
             rule.onAllNodes(hasText(s.next))[0].performSemanticsAction(SemanticsActions.OnClick)
             rule.waitForIdle()
         }
-        rule.onNode(hasText("5 / 5")).assertExists()
+        rule.onNode(hasText("4 / 4")).assertExists()
         rule.onAllNodes(hasText(s.back))[0].performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
-        rule.onNode(hasText("4 / 5")).assertExists()
+        rule.onNode(hasText("3 / 4")).assertExists()
     }
 }
 TSM_EOF
@@ -135108,6 +135725,7 @@ rootEncoder = "2.8.1"
 litertFdroid = "1.4.1-fdroid"
 litertApi = "1.4.1"
 media3 = "1.11.1"
+healthConnect = "1.1.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -135135,6 +135753,7 @@ media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", versi
 media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3" }
 media3-transformer = { group = "androidx.media3", name = "media3-transformer", version.ref = "media3" }
 media3-effect = { group = "androidx.media3", name = "media3-effect", version.ref = "media3" }
+health-connect = { group = "androidx.health.connect", name = "connect-client", version.ref = "healthConnect" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -142116,6 +142735,510 @@ include(":app")
 include(":courtcore")
 // Il server del circolo per le prenotazioni dei giocatori: facoltativo, gira su un Raspberry Pi o su un PC.
 include(":server")
+// TSM sull'orologio (Wear OS): fa da braccialetto, senza Google Play Services.
+include(":wear")
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/.gitignore
+cat > "$DEST/wear/.gitignore" << 'TSM_EOF'
+/build
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/build.gradle.kts
+cat > "$DEST/wear/build.gradle.kts" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// TSM sull'orologio (Wear OS): l'orologio fa da braccialetto. Annuncia via Bluetooth lo stesso servizio dei
+// braccialetti TSM, così il telefono lo collega come gli altri: un tocco dà il punto, il punteggio arriva sul polso.
+// Niente Google Play Services (per F-Droid): solo il Bluetooth di Android.
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace = "com.tennis.scoremanager.wear"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "io.github.steve_linux.tsm.wear"
+        // Wear OS 3 (Android 11) e successivi.
+        minSdk = 30
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    testOptions { unitTests.isReturnDefaultValues = true }
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+}
+
+kotlin {
+    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+}
+
+dependencies {
+    testImplementation(libs.junit)
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/AndroidManifest.xml
+cat > "$DEST/wear/src/main/AndroidManifest.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
+
+    <!-- Fare da braccialetto: farsi trovare dal telefono (pubblicità) e parlargli -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:icon="@drawable/ic_watch"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.DeviceDefault">
+        <!-- Funziona da sola: non serve un'app compagna sul telefono oltre a TSM -->
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <activity android:name=".WatchActivity" android:exported="true" android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchActivity.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchActivity.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import android.Manifest
+import android.app.Activity
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.view.Gravity
+import android.view.WindowManager
+import android.widget.LinearLayout
+import android.widget.TextView
+
+/**
+ * Lo schermo dell'orologio: il punteggio che manda il telefono, un tasto grande PUNTO e uno piccolo ANNULLA.
+ * Resta acceso finché è aperta (come il telefono in partita); chiudendola il telefono vede il braccialetto spento.
+ */
+class WatchActivity : Activity() {
+    private lateinit var band: WatchBand
+    private lateinit var big: TextView
+    private lateinit var line: TextView
+    private lateinit var status: TextView
+    // Su Android 11 (Wear OS 3 dei primi orologi) il Bluetooth non chiede permessi a parte.
+    private val perms = if (android.os.Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT) else emptyArray()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        fun round(color: Int) = GradientDrawable().apply { setColor(color); cornerRadius = 200f }
+        status = TextView(this).apply { setTextColor(Color.parseColor("#9AA8BD")); textSize = 12f; gravity = Gravity.CENTER }
+        big = TextView(this).apply { setTextColor(Color.WHITE); textSize = 34f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; text = "–" }
+        line = TextView(this).apply { setTextColor(Color.parseColor("#C6F432")); textSize = 12f; gravity = Gravity.CENTER; maxLines = 2 }
+        val point = TextView(this).apply {
+            text = getString(R.string.point); textSize = 20f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER
+            setTextColor(Color.parseColor("#15210A")); background = round(Color.parseColor("#C6F432"))
+            setOnClickListener { tap(WatchProtocol.EVT_POINT) }
+        }
+        val undo = TextView(this).apply {
+            text = getString(R.string.undo); textSize = 13f; gravity = Gravity.CENTER
+            setTextColor(Color.WHITE); background = round(Color.parseColor("#1E2940"))
+            setOnClickListener { tap(WatchProtocol.EVT_UNDO) }
+        }
+        val dp = resources.displayMetrics.density
+        setContentView(LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setBackgroundColor(Color.parseColor("#0B1220"))
+            setPadding((22 * dp).toInt(), (18 * dp).toInt(), (22 * dp).toInt(), (14 * dp).toInt())
+            addView(status)
+            addView(big)
+            addView(line)
+            addView(point, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (64 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
+            addView(undo, LinearLayout.LayoutParams((110 * dp).toInt(), (34 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
+        })
+        band = WatchBand(this, onScreen = { sc -> runOnUiThread { show(sc) } }, onLink = { on -> runOnUiThread { status.text = getString(if (on) R.string.linked else R.string.waiting) } })
+        if (perms.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) begin() else requestPermissions(perms, 1)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) begin() else status.text = getString(R.string.needs_bluetooth)
+    }
+
+    private fun begin() {
+        status.text = getString(if (band.start()) R.string.waiting else R.string.no_bluetooth)
+    }
+
+    private fun show(sc: WatchProtocol.Screen) {
+        big.text = sc.big
+        line.text = listOfNotNull(sc.line.ifBlank { null }, if (sc.serving == true) "●" else null).joinToString("  ")
+    }
+
+    private fun tap(type: Int) {
+        val ok = band.send(type)
+        // Una vibrazione corta se il telefono c'è, due se nessuno ascolta.
+        getSystemService(Vibrator::class.java)?.vibrate(
+            if (ok) VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE) else VibrationEffect.createWaveform(longArrayOf(0, 60, 80, 60), -1),
+        )
+    }
+
+    override fun onDestroy() {
+        // Il telefono vede il braccialetto spento (come quando lo si spegne col tasto).
+        runCatching { band.send(WatchProtocol.EVT_POWER_OFF, WatchProtocol.OFF_KEY) }
+        band.stop()
+        super.onDestroy()
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchBand.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchBand.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothGatt
+import android.bluetooth.BluetoothGattCharacteristic
+import android.bluetooth.BluetoothGattDescriptor
+import android.bluetooth.BluetoothGattServer
+import android.bluetooth.BluetoothGattServerCallback
+import android.bluetooth.BluetoothGattService
+import android.bluetooth.BluetoothManager
+import android.bluetooth.le.AdvertiseCallback
+import android.bluetooth.le.AdvertiseData
+import android.bluetooth.le.AdvertiseSettings
+import android.content.Context
+import android.os.BatteryManager
+import android.os.ParcelUuid
+
+/**
+ * L'orologio come braccialetto TSM: un server GATT col servizio dei braccialetti e la pubblicità Bluetooth che
+ * l'app cerca. [onScreen] riceve quello che il telefono vuole mostrare; [onLink] dice se il telefono è collegato.
+ * I permessi Bluetooth li chiede l'attività prima di [start].
+ */
+@SuppressLint("MissingPermission")
+class WatchBand(
+    private val context: Context,
+    private val onScreen: (WatchProtocol.Screen) -> Unit,
+    private val onLink: (Boolean) -> Unit,
+) {
+    private val manager = context.getSystemService(BluetoothManager::class.java)
+    private var server: BluetoothGattServer? = null
+    private val subscribers = mutableSetOf<BluetoothDevice>()
+    private var seq = 0
+    private lateinit var event: BluetoothGattCharacteristic
+
+    private val advertiseCallback = object : AdvertiseCallback() {}
+
+    private val callback = object : BluetoothGattServerCallback() {
+        override fun onConnectionStateChange(device: BluetoothDevice, status: Int, newState: Int) {
+            if (newState != android.bluetooth.BluetoothProfile.STATE_CONNECTED) subscribers.remove(device)
+            onLink(subscribers.isNotEmpty() || newState == android.bluetooth.BluetoothProfile.STATE_CONNECTED)
+        }
+
+        override fun onCharacteristicReadRequest(device: BluetoothDevice, requestId: Int, offset: Int, c: BluetoothGattCharacteristic) {
+            val value = when (c.uuid) {
+                WatchProtocol.BATTERY_LEVEL -> byteArrayOf(battery().toByte())
+                else -> ByteArray(0)
+            }
+            server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, offset, value.drop(offset).toByteArray())
+        }
+
+        override fun onCharacteristicWriteRequest(
+            device: BluetoothDevice, requestId: Int, c: BluetoothGattCharacteristic, preparedWrite: Boolean, responseNeeded: Boolean, offset: Int, value: ByteArray,
+        ) {
+            if (c.uuid == WatchProtocol.DISPLAY) WatchProtocol.parse(String(value, Charsets.US_ASCII))?.let(onScreen)
+            if (responseNeeded) server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
+        }
+
+        override fun onDescriptorWriteRequest(
+            device: BluetoothDevice, requestId: Int, d: BluetoothGattDescriptor, preparedWrite: Boolean, responseNeeded: Boolean, offset: Int, value: ByteArray,
+        ) {
+            // Il telefono accende le notifiche dei tasti: da qui i tocchi arrivano.
+            if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.EVENT) {
+                if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) subscribers += device else subscribers -= device
+                onLink(subscribers.isNotEmpty())
+            }
+            if (responseNeeded) server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
+        }
+
+        override fun onDescriptorReadRequest(device: BluetoothDevice, requestId: Int, offset: Int, d: BluetoothGattDescriptor) {
+            val on = device in subscribers && d.characteristic.uuid == WatchProtocol.EVENT
+            server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0,
+                if (on) BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE)
+        }
+    }
+
+    private fun battery(): Int = context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)?.coerceIn(0, 100) ?: 100
+
+    /** false = Bluetooth spento o senza pubblicità (alcuni orologi non la fanno). */
+    fun start(): Boolean {
+        val adapter = manager?.adapter ?: return false
+        if (!adapter.isEnabled) return false
+        val advertiser = adapter.bluetoothLeAdvertiser ?: return false
+        val s = manager.openGattServer(context, callback) ?: return false
+        server = s
+        event = BluetoothGattCharacteristic(
+            WatchProtocol.EVENT, BluetoothGattCharacteristic.PROPERTY_NOTIFY or BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ,
+        ).apply { addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE)) }
+        val display = BluetoothGattCharacteristic(
+            WatchProtocol.DISPLAY, BluetoothGattCharacteristic.PROPERTY_WRITE or BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE, BluetoothGattCharacteristic.PERMISSION_WRITE,
+        )
+        s.addService(BluetoothGattService(WatchProtocol.SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply {
+            addCharacteristic(event)
+            addCharacteristic(display)
+        })
+        val level = BluetoothGattCharacteristic(WatchProtocol.BATTERY_LEVEL, BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ)
+        s.addService(BluetoothGattService(WatchProtocol.BATTERY_SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply { addCharacteristic(level) })
+        // Il nome resta quello dell'orologio (es. "Galaxy Watch"): è quello che l'app mostra tra i braccialetti trovati.
+        advertiser.startAdvertising(
+            AdvertiseSettings.Builder().setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY).setConnectable(true).setTimeout(0).build(),
+            AdvertiseData.Builder().addServiceUuid(ParcelUuid(WatchProtocol.SERVICE)).setIncludeDeviceName(false).build(),
+            AdvertiseData.Builder().setIncludeDeviceName(true).build(),
+            advertiseCallback,
+        )
+        return true
+    }
+
+    /** Un tocco: punto (o annulla) a chi ha l'orologio. false = nessun telefono in ascolto. */
+    fun send(type: Int, extra: Int? = null): Boolean {
+        val s = server ?: return false
+        if (subscribers.isEmpty()) return false
+        seq = (seq + 1) and 0xFF
+        val value = WatchProtocol.event(type, seq, extra)
+        for (d in subscribers.toList()) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) s.notifyCharacteristicChanged(d, event, false, value)
+            else @Suppress("DEPRECATION") { event.value = value; s.notifyCharacteristicChanged(d, event, false) }
+        }
+        return true
+    }
+
+    fun stop() {
+        runCatching { manager?.adapter?.bluetoothLeAdvertiser?.stopAdvertising(advertiseCallback) }
+        runCatching { server?.close() }
+        server = null
+        subscribers.clear()
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchProtocol.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchProtocol.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import java.util.UUID
+
+/**
+ * Lo stesso protocollo dei braccialetti TSM (vedi ble/BandProtocol.kt nell'app e TSM_Band.ino): l'orologio è un
+ * braccialetto. Eventi all'app su EVENT come [tipo, sequenza] (senza id di accensione: l'app non chiede conferme);
+ * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", che qui si mostra.
+ */
+object WatchProtocol {
+    val SERVICE: UUID = UUID.fromString("7a1e0001-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    val EVENT: UUID = UUID.fromString("7a1e0002-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    val DISPLAY: UUID = UUID.fromString("7a1e0003-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    val BATTERY_SERVICE: UUID = UUID.fromString("0000180f-0000-1000-8000-00805f9b34fb")
+    val BATTERY_LEVEL: UUID = UUID.fromString("00002a19-0000-1000-8000-00805f9b34fb")
+    val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+
+    const val EVT_POINT = 1
+    const val EVT_UNDO = 2
+    const val EVT_POWER_OFF = 3
+    const val OFF_KEY = 0
+
+    fun event(type: Int, seq: Int, extra: Int? = null): ByteArray =
+        if (extra == null) byteArrayOf(type.toByte(), seq.toByte()) else byteArrayOf(type.toByte(), seq.toByte(), extra.toByte())
+
+    /** Cosa mostrare: [big] il punteggio grande, [line] la riga sotto, [serving] = serve chi ha l'orologio. */
+    data class Screen(val big: String, val line: String, val serving: Boolean? = null, val seconds: Int = 0)
+
+    fun parse(text: String): Screen? {
+        val f = text.split('|')
+        return when (f.firstOrNull()) {
+            "P" -> if (f.size >= 5) Screen("${f[1]}  ${f[2]}", f[4], serving = when (f[3]) { "1" -> true; "2" -> false; else -> null }) else null
+            "G" -> if (f.size >= 6) Screen("${f[1]}-${f[2]}", "SET ${f[3]}-${f[4]} · ${f[5]}".trim(' ', '·')) else null
+            "M", "I" -> if (f.size >= 3) Screen(f[1], f[2], seconds = f.getOrNull(3)?.toIntOrNull() ?: 3) else null
+            "O" -> Screen(f.getOrElse(1) { "" }, f.getOrElse(2) { "" })
+            else -> null  // H, K, C, U, X, A: per i braccialetti veri, qui non servono
+        }
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/drawable/ic_watch.xml
+cat > "$DEST/wear/src/main/res/drawable/ic_watch.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#0B1220" android:pathData="M24,0a24,24 0,1 0,0.01 0z" />
+    <path android:fillColor="#C6F432" android:pathData="M24,9a15,15 0,1 0,0.01 0z" />
+    <path android:strokeColor="#0B1220" android:strokeWidth="2.5" android:pathData="M13,14c6,6 6,14 0,20M35,14c-6,6 -6,14 0,20" />
+</vector>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/values-de/strings.xml
+cat > "$DEST/wear/src/main/res/values-de/strings.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+
+    <string name="point">Punkt</string>
+    <string name="undo">Zurück</string>
+    <string name="waiting">Warte auf das Telefon…</string>
+    <string name="linked">Mit dem Telefon verbunden</string>
+    <string name="needs_bluetooth">Bluetooth-Berechtigung nötig</string>
+    <string name="no_bluetooth">Bluetooth aus oder nicht geeignet</string>
+</resources>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/values-en/strings.xml
+cat > "$DEST/wear/src/main/res/values-en/strings.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+
+    <string name="point">Point</string>
+    <string name="undo">Undo</string>
+    <string name="waiting">Waiting for the phone…</string>
+    <string name="linked">Linked to the phone</string>
+    <string name="needs_bluetooth">Bluetooth permission needed</string>
+    <string name="no_bluetooth">Bluetooth off or not supported</string>
+</resources>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/values-es/strings.xml
+cat > "$DEST/wear/src/main/res/values-es/strings.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+
+    <string name="point">Punto</string>
+    <string name="undo">Deshacer</string>
+    <string name="waiting">Esperando el teléfono…</string>
+    <string name="linked">Conectado al teléfono</string>
+    <string name="needs_bluetooth">Hace falta el permiso Bluetooth</string>
+    <string name="no_bluetooth">Bluetooth apagado o no compatible</string>
+</resources>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/values-fr/strings.xml
+cat > "$DEST/wear/src/main/res/values-fr/strings.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+
+    <string name="point">Point</string>
+    <string name="undo">Annuler</string>
+    <string name="waiting">En attente du téléphone…</string>
+    <string name="linked">Relié au téléphone</string>
+    <string name="needs_bluetooth">Autorisation Bluetooth nécessaire</string>
+    <string name="no_bluetooth">Bluetooth éteint ou non compatible</string>
+</resources>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/values-pt/strings.xml
+cat > "$DEST/wear/src/main/res/values-pt/strings.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+
+    <string name="point">Ponto</string>
+    <string name="undo">Desfazer</string>
+    <string name="waiting">Aguardando o telefone…</string>
+    <string name="linked">Conectado ao telefone</string>
+    <string name="needs_bluetooth">É preciso a permissão Bluetooth</string>
+    <string name="no_bluetooth">Bluetooth desligado ou incompatível</string>
+</resources>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/values/strings.xml
+cat > "$DEST/wear/src/main/res/values/strings.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="app_name" translatable="false">TSM</string>
+    <string name="point">Punto</string>
+    <string name="undo">Annulla</string>
+    <string name="waiting">In attesa del telefono…</string>
+    <string name="linked">Collegato al telefono</string>
+    <string name="needs_bluetooth">Serve il permesso Bluetooth</string>
+    <string name="no_bluetooth">Bluetooth spento o non adatto</string>
+</resources>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/test/java/com/tennis/scoremanager/wear/WatchProtocolTest.kt
+cat > "$DEST/wear/src/test/java/com/tennis/scoremanager/wear/WatchProtocolTest.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class WatchProtocolTest {
+    @Test fun screensFromThePhone() {
+        assertEquals(WatchProtocol.Screen("30  15", "ROSSI-BIANCHI", serving = true), WatchProtocol.parse("P|30|15|1|ROSSI-BIANCHI"))
+        assertEquals(WatchProtocol.Screen("4-3", "SET 1-0 · CAMBIO CAMPO"), WatchProtocol.parse("G|4|3|1|0|CAMBIO CAMPO"))
+        assertEquals("PALLA BREAK", WatchProtocol.parse("M|PALLA BREAK||3")!!.big)
+        assertNull(WatchProtocol.parse("H|1"))
+        assertNull(WatchProtocol.parse("P|30"))
+    }
+
+    @Test fun eventsLikeABand() {
+        assertArrayEquals(byteArrayOf(1, 7), WatchProtocol.event(WatchProtocol.EVT_POINT, 7))
+        assertArrayEquals(byteArrayOf(3, 8, 0), WatchProtocol.event(WatchProtocol.EVT_POWER_OFF, 8, WatchProtocol.OFF_KEY))
+    }
+}
 TSM_EOF
 
 chmod +x "$DEST/gradlew"
@@ -145055,6 +146178,6 @@ class SwingDetector {
 }  // namespace swing
 TSM_EOF
 
-echo ">> Fatto / done: 481 file del progetto / project files in $DEST"
+echo ">> Fatto / done: 504 file del progetto / project files in $DEST"
 echo ">> Sketch del braccialetto / wristband sketch: $FWDIR/TSM_Band.ino"
 echo ">> Ora apri la cartella del progetto con Android Studio / now open the project folder in Android Studio (File > Open)."

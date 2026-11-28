@@ -313,7 +313,7 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
                             rules = rules.copy(courts = if (courts.all { it in list }) emptyList() else courts.filter { it in list })
                         }
                     }
-                    OutlinedTextField(pay, { pay = it }, label = { Text(s.srvPayInfo) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(pay, { pay = it }, label = { Text(s.srvPayInfo) }, supportingText = { Text(s.srvPayLinkHint, fontSize = 12.sp) }, modifier = Modifier.fillMaxWidth())
                     GhostButton(s.srvUnpair, Icons.Filled.LinkOff, { unpair = true }, Modifier.fillMaxWidth(), enabled = !busy)
                 }
                 msg?.let { Text(it, color = if (it == s.srvSynced) TsmColors.Ok else TsmColors.Orange, fontSize = 13.sp) }

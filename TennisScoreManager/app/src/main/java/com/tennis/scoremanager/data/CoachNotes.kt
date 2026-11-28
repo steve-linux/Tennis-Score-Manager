@@ -13,7 +13,11 @@ enum class NoteTag { SERVE, FOREHAND, BACKHAND, VOLLEY, TACTICS, FITNESS, MENTAL
 
 /** Una nota dell'allenatore su un allievo: quando ([at]), cosa e, se detto, di cosa parla. */
 @Serializable
-data class CoachNote(val id: String, val at: Long, val text: String, val tag: NoteTag? = null)
+data class CoachNote(
+    val id: String, val at: Long, val text: String, val tag: NoteTag? = null,
+    /** Il maestro la fa vedere all'allievo: va nella scheda progressi che gli manda (le altre restano sue). */
+    val shared: Boolean = false,
+)
 
 /** Le note dell'allenatore come elenco: dal testo di prima, per giorno e mese, filtri e resoconto. */
 object CoachNotes {

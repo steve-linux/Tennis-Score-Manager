@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
@@ -181,7 +182,8 @@ fun CoachNotesSection(c: MatchController, st: PlayerProfile) {
             ) {
                 Text("🕐 ${noteTime(n.at)}", color = TsmColors.TextDim, fontSize = 13.sp, modifier = Modifier.width(72.dp))
                 Column(Modifier.weight(1f)) {
-                    n.tag?.let { Text(noteTagLabel(s, it), color = area, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+                    val label = listOfNotNull(n.tag?.let { noteTagLabel(s, it) }, if (n.shared) "👁" else null).joinToString("  ")
+                    if (label.isNotEmpty()) Text(label, color = area, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     Text(n.text, color = TsmColors.TextMain, fontSize = 14.sp)
                 }
             }
@@ -210,6 +212,7 @@ private fun NoteEditDialog(c: MatchController, n: CoachNote, onSave: (CoachNote)
     val s = LocalStrings.current
     var text by remember(n.id) { mutableStateOf(n.text) }
     var tag by remember(n.id) { mutableStateOf(n.tag) }
+    var shared by remember(n.id) { mutableStateOf(n.shared) }
     var askDelete by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -221,10 +224,11 @@ private fun NoteEditDialog(c: MatchController, n: CoachNote, onSave: (CoachNote)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (t in NoteTag.entries) TagChip(noteTagLabel(s, t), tag == t) { tag = if (tag == t) null else t }
                 }
+                SwitchRow(Icons.Filled.Visibility, s.cnShared, null, shared) { shared = it }
                 TextButton(onClick = { askDelete = true }) { Text(s.cnDelete, color = TsmColors.Danger) }
             }
         },
-        confirmButton = { TextButton(enabled = text.isNotBlank(), onClick = { onSave(n.copy(text = text.trim(), tag = tag)) }) { Text(s.ok) } },
+        confirmButton = { TextButton(enabled = text.isNotBlank(), onClick = { onSave(n.copy(text = text.trim(), tag = tag, shared = shared)) }) { Text(s.ok) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(s.back) } },
     )
     if (askDelete) AlertDialog(

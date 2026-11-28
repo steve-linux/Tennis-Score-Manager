@@ -92,6 +92,8 @@ dependencies {
     implementation(libs.media3.ui)
     implementation(libs.media3.transformer)  // montaggio degli highlights sul telefono
     implementation(libs.media3.effect)
+    // Health Connect: gli allenamenti con la fascia anche in Samsung Health, Google Fit... (libreria AndroidX, libera).
+    implementation(libs.health.connect)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)

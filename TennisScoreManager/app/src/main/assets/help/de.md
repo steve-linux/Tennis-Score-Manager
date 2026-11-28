@@ -1,6 +1,6 @@
 ## 3.1 Wie die App aufgebaut ist
 
-Beim **ersten Start** fragt die App nach der Sprache, der Rolle (wer sie nutzt), deinem Namen, wie du sie nutzen wirst und, fürs Büro, nach dem Verein; man kann überspringen und es unter **Mehr › App-Einführung** wiederholen. Man wählt **eine einzige Rolle**, unten stehen ihre Reiter; gewechselt wird unter **Mehr › Einstellungen**, ganz oben (die Daten bleiben). **Jede Funktion steht in nur einer Rolle** (7.9): Du spielst, der Trainer betreut die Schüler, der Verein führt das Büro. Mit der Rolle **Du**:
+Beim **ersten Start** fragt die App **Was möchtest du heute tun?** (*Ein Match zählen*, *Meine Schüler betreuen*, *Einen Verein führen*: die Rolle; die Sprache ist die des Telefons und lässt sich oben ändern), deinem Namen, wie du sie nutzen wirst und, fürs Büro, nach dem Verein; man kann überspringen und es unter **Mehr › App-Einführung** wiederholen. Man wählt **eine einzige Rolle**, unten stehen ihre Reiter; gewechselt wird unter **Mehr › Einstellungen**, ganz oben (die Daten bleiben). **Jede Funktion steht in nur einer Rolle** (7.9): Du spielst, der Trainer betreut die Schüler, der Verein führt das Büro. Mit der Rolle **Du**:
 
 - **Spielen**: **Neues Match** (oben **Match fortsetzen**, das die Liste der unterbrochenen Matches zur Auswahl öffnet, mit dem Papierkorb zum Löschen, und, solange es leer ist, **Wie beim letzten Mal**: gleiche Spieler, Platz und Regeln, direkt zum Münzwurf; *Modus oder Regeln ändern* öffnet sie wieder), darunter zwei Kästen nebeneinander, **Vereinsmatches** (spielbereite Turnier-, Mannschafts- und Forderungsmatches, mit Anzahl) und **Turnier unter Freunden** (Americano, Mexicano) und, unter **Dieses Telefon**, die Anzeigetafel, **Match mit Schiedsrichter filmen** (Kamera-Telefon), **Ohne Schiedsrichter filmen** und **TSM Arena** (Tennis am Fernseher mit den Armbändern). Oben der Stand der Geräte (Armbänder, Gurte, Kamera, TV): antippen, um sie zu verbinden.
 - **Verein** (erst nach der Einladung deines Vereins, 7.18): die Neuigkeiten vom Vereinsbrett und aus den Chats, **Platz buchen**, deine Buchungen, **Partner gesucht** und der Vereinschat.
@@ -25,6 +25,7 @@ Beim **ersten Start** fragt die App nach der Sprache, der Rolle (wer sie nutzt),
 - **Wie kommen Stunden und Buchungen in den Kalender des Telefons?** **Zum Kalender hinzufügen** im **Stundenplan** (Trainer › Heute) und in **Deine Buchungen** (Verein): erneut importiert wird aktualisiert, ohne Doppelte (7.6).
 - **Ich finde eine Funktion nicht.** Vielleicht ist sie ausgeschaltet: **Mehr › Einstellungen › Rolle und Funktionen** (7.9). Unter **Über die App** siehst du auch *Die Funktionen, die du am meisten nutzt*.
 - **Die Stimme spricht nicht oder schlecht.** **Mehr › Einstellungen › Stimme des Schiedsrichters › Stimme testen**; fehlt die Sprache, **Stimme installieren** (4).
+- **Kann ich den nächsten Termin sehen, ohne die App zu öffnen?** Ja: Füge das **TSM-Widget** zum Startbildschirm hinzu (lange auf den Startbildschirm drücken › Widgets): Es zeigt die nächste Stunde oder Buchung und hat **Neues Match**.
 
 ## 4. Die Stimme (funktioniert ohne Internet)
 
@@ -156,6 +157,7 @@ Die günstigste Lösung, damit die Spieler selbst zählen: zwei **Bluetooth-Self
 - **Der Bildschirm muss mit der App im Vordergrund an bleiben** (während des Matches hält die App ihn selbst an). Anders als bei den Armbändern kommen die Tasten einer Bluetooth-Tastatur nur bei der sichtbaren App an: Bei gesperrtem Bildschirm oder einer anderen geöffneten App zählen sie nicht. Bei langen Matches das Telefon laden lassen.
 - Trennt sich eine Fernbedienung während des Matches (aus, leer, zu weit weg), zeigt der orange Kasten *FERNBEDIENUNG 1 GETRENNT* und *VERBUNDEN*, wenn sie zurück ist. Viele Fernbedienungen schlafen nach einigen Minuten ohne Klick ein: Der erste Klick weckt sie und geht manchmal verloren. Sagt die Stimme den Punkt nicht an, noch einmal drücken.
 - Reichweite: etwa zehn Meter, wie Bluetooth-Kopfhörer; mit dem Telefon am Netz, in Platzmitte, sind beide Seiten abgedeckt. Batterie: meist eine Knopfzelle CR2032, die monatelang hält.
+- **Wear-OS-Uhr als Armband**: Die **TSM**-App für die Uhr (Modul `wear`, ohne Google Play Services) erscheint am Telefon als Armband: Man verbindet sie unter **Geräte** wie die anderen, ein Tipp auf **Punkt** gibt dem Träger den Punkt, **Zurück** nimmt den letzten zurück, und der Stand erscheint am Handgelenk. Einmal Vibrieren = angekommen, zweimal = das Telefon hört nicht zu.
 
 ### 6.4 Schlagerkennung
 
@@ -248,6 +250,7 @@ Zum Trainieren mit dem Brustgurt ohne Match: **Trainieren** › **Training mit d
 - **Zusammenfassung**: Dauer, durchschnittliche und maximale Herzfrequenz, Kalorien, **HRV (RMSSD)** aus den Schlagabständen, die der Gurt sendet (braucht etwa dreißig saubere Schläge; vergleiche sie mit deinen ähnlichen Trainings, nicht mit denen anderer), **Erholung in 1 Minute** (je stärker sie sinkt, desto besser), Verlauf, Herzfrequenzzonen und für jede Runde Dauer, Durchschnitt, Maximum und Erholung.
 - **CSV** (Sekunde für Sekunde, mit Runde und Erholungsminute) und ein einseitiges **PDF** mit Verlauf, Zonen-Torte und Runden zum Teilen.
 - Trainings bleiben auf demselben Bildschirm, getrennt von den Matches; man kann sie wieder öffnen oder löschen. Die Herzfrequenz kommt auch vom zweiten Telefon (6.6), und die Aufzeichnung läuft bei ausgeschaltetem Bildschirm weiter.
+- **In Health Connect speichern** (in den Details eines Trainings): Tennis-Einheit, Puls und Kalorien auch in Samsung Health, Google Fit und ähnlichen; beim ersten Mal fragt Health Connect nach der Erlaubnis. Erneut gespeichert wird aktualisiert, nicht verdoppelt.
 
 ### 7.2 Fortschritte
 
@@ -353,6 +356,7 @@ Ein Telefon auf dem Stativ filmt den Aufschläger; das Armband am Handgelenk erk
 - **Trainer am PC** (*Mehr › Trainer am PC*): wie das Büro am PC (7.20) öffnet der Computer zu Hause eine Seite, die das Telefon im selben Netz bereitstellt, nach der Kopplung per QR oder Code. Es gibt nur die Daten des Trainers: **Schüler** (die Karte mit Tagebuch, Notizen, Bewertung, Tests, Rangliste und Turnieren, Ergebnissen, Paketen mit PDF-Quittungen und dem Bericht), **Stundenplan** (der Kalender für Monat oder Woche mit Privatstunden, Kursstunden und Turnieren der Schüler, oder die Liste mit den noch als erledigt zu markierenden), **Meine Kurse** (die Liste, Anwesenheit per Klick auf eine Stunde, PDF und Excel) und **Monatsübersicht** (mit den Quittungen des Jahres in Excel). Jede Seite lässt sich drucken; die Daten bleiben auf dem Telefon. Unter *Meine Kurse* gibt es auch **Neuer Kurs** und bei deinen eigenen Kursen (blau) **Bearbeiten** und **Entfernen**. Unter *Schüler* gibt es **Neuer Schüler** und in der Karte **Bearbeiten** (Name, Kontakte, Eltern und Einwilligung); mit demselben Vor- und Nachnamen wie ein vorhandener Spieler wird dieser zum Schüler. Auch am PC fragt **Neuer Kurs** nach der Anzahl der Stunden und berechnet das Ende; im **Kalender** und in der Liste stehen gesetzliche Feiertage rot mit Namen. Die Schülerauswahl hat eine Suche mit Aufklappliste und Gruppen. Im **Kalender** am PC fügt **Termin** einen belegten Tag hinzu (Klick auf die orange Beschriftung zum Ändern oder Entfernen); die Liste zeigt deine Termine und die Stunden, die darauf fallen.
 - **Kalender, Erinnerungen und Fortschrittskarte**: **Zum Kalender hinzufügen** trägt in den Telefonkalender eine Stunde ein (aus der Stunde), die Stunden eines Kurses jede Woche (**Kalender** im Kurs), ein Turnier des Schülers und das Match einer erhaltenen Einladung. Die **Erinnerungen** (Einstellungen, standardmäßig an) melden am Vorabend die Stunden von morgen, noch zu schickende Kursanwesenheit und, wer eingeladen ist, das Match des Tages. **Fortschrittskarte schicken** (Karte des Schülers) schickt ihm Bewertung, Ziele, Tests, Rangliste, nächste Stunden und übrige Stunden: der Schüler öffnet sie mit TSM und findet sie unter *Fortschritte › Von meinem Trainer* (Tagebuch und Notizen bleiben bei dir).
 - **Zum Kalender hinzufügen** (im **Stundenplan**): die nächsten Stunden in einer Datei für den Kalender des Telefons (Google, Samsung, Outlook); erneut importiert werden sie aktualisiert, ohne Doppelte. Genauso die eigenen Buchungen unter **Verein › Deine Buchungen**.
+- **Für den Schüler sichtbare Notizen**: Beim Bearbeiten einer Notiz legt *Für den Schüler sichtbar* sie in die **Fortschrittskarte**, die du ihm schickst (in der Liste mit 👁 markiert); die anderen bleiben deine. Die Karte enthält auch seine trainierten Schläge mit den letzten Prozenten. Sie reist als Datei, ohne Server.
 
 ### 7.7 Spieler: die Datenbank
 
@@ -403,7 +407,7 @@ Jede Person, die spielt oder trainiert, ist ein **Spieler** der Datenbank, mit e
   - Das **?** oben in vielen Bildschirmen öffnet die Anleitung genau beim Abschnitt dieses Bildschirms.
 - **Die Rollen-Taste** oben rechts auf dem ersten Bildschirm (z. B. **Du ▾**) zeigt immer die aktive Rolle: antippen und **Du**, **Trainer** oder **Verein** wählen, um sofort zu wechseln, ohne über die Einstellungen zu gehen.
 - Wer mehrere Rollen eingeschaltet hatte, bleibt in der, die er gerade nutzte: die anderen findet man durch Rollenwechsel wieder, nichts wird gelöscht.
-- **Erster Start**: Sprache, Rolle, dein Name (Vorname, Nachname, Spitzname), wie du die App nutzt (mit *Du*), der Verein (mit *Verein*), deine Daten mit der **automatischen Sicherung** (standardmäßig an) und der **Erinnerung an die Sicherung** (wenn du die automatische ausschaltest, erinnert dich der erste Bildschirm alle 30 Tage daran); beides steht auch unter Sicherung und Daten.
+- **Erster Start**: **Was möchtest du heute tun?** (die Rolle, mit der Sprache des Telefons, oben änderbar), dein Name (Vorname, Nachname, Spitzname), wie du die App nutzt (mit *Du*), der Verein (mit *Verein*), deine Daten mit der **automatischen Sicherung** (standardmäßig an) und der **Erinnerung an die Sicherung** (wenn du die automatische ausschaltest, erinnert dich der erste Bildschirm alle 30 Tage daran); beides steht auch unter Sicherung und Daten.
 
 ### 7.10 Geführte Übungen
 
@@ -532,6 +536,7 @@ Mit der Rolle **Verein**, unter **Turniere › Mannschaften und Ligen**.
   - Das **Koppeln** des Büros geht nur aus dem Vereinsnetz (mit der Adresse `http://…:8080`), nie aus dem Internet.
   - Kommt ein Handy über 4G/5G nicht durch, hängt die Vereinsleitung wohl hinter **CGNAT** (häufig bei LTE-/5G-Anschlüssen): Die Internetadresse im Router unterscheidet sich von der, die eine *Wie ist meine IP*-Seite zeigt. Dann beim Anbieter eine **öffentliche IP** verlangen (oft kostenlos), oder einen Tunnel (Tailscale Funnel, Cloudflare Tunnel: Dienste Dritter) oder einen kleinen Mietserver nutzen.
   - `sudo ./setup-https.sh --remove` schaltet den Zugang aus dem Internet ab.
+- **Zahlungslink**: Wenn du unter *Wie man zahlt* einen Link schreibst (PayPal.me, Satispay, Bank), haben die Spieler **💳 Bezahlen** unter ihren kostenpflichtigen Buchungen (bei PayPal.me ist der Betrag schon eingetragen). Kein automatisches Inkasso: Der Link öffnet sich und man zahlt dort.
 
 ### 7.19 Forderungsrangliste
 

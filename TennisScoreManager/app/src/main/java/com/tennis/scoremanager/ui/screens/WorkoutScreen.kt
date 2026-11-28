@@ -52,6 +52,7 @@ import com.tennis.scoremanager.ui.SectionCard
 import com.tennis.scoremanager.ui.TsmColors
 import com.tennis.scoremanager.ui.WorkoutStrapCard
 import com.tennis.scoremanager.workout.WorkoutPhase
+import kotlinx.coroutines.launch
 
 /**
  * Allenamento con la fascia cardio, senza partita: Avvia / Pausa / Giro / Fine, poi un minuto di recupero e il
@@ -198,7 +199,32 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
                 c.workoutArea.workoutShareIntent(w, pdf = true)?.let { context.startActivity(it) }
             }, Modifier.weight(1f))
         }
+        HealthConnectButton(w)
         // Niente conferma: l'avviso in basso ha "Annulla" per 6 secondi.
         GhostButton(s.delete, Icons.Filled.Delete, { c.workoutArea.deleteWorkout(w.id) }, Modifier.fillMaxWidth())
     }
+}
+
+/**
+ * Salva l'allenamento in Health Connect (Samsung Health, Google Fit...): la prima volta chiede i permessi di scrittura.
+ * Salvato di nuovo si aggiorna, non si raddoppia.
+ */
+@Composable
+private fun HealthConnectButton(w: com.tennis.scoremanager.data.WorkoutRecord) {
+    val s = LocalStrings.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val hc = com.tennis.scoremanager.workout.HealthExport
+    fun toast(text: String) = android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show()
+    fun save() = scope.launch { toast(if (hc.export(context, w, s.workoutTitle)) s.hcSaved else s.hcFailed) }
+    val ask = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.health.connect.client.PermissionController.createRequestPermissionResultContract(),
+    ) { granted -> if (granted.containsAll(hc.PERMISSIONS)) save() }
+    GhostButton(s.hcSave, androidx.compose.material.icons.Icons.Filled.MonitorHeart, {
+        when (hc.status(context)) {
+            com.tennis.scoremanager.workout.HealthExport.Status.UNAVAILABLE -> toast(s.hcMissing)
+            com.tennis.scoremanager.workout.HealthExport.Status.NEEDS_INSTALL -> toast(s.hcInstall)
+            com.tennis.scoremanager.workout.HealthExport.Status.READY -> scope.launch { if (hc.hasPermissions(context)) save() else ask.launch(hc.PERMISSIONS) }
+        }
+    }, Modifier.fillMaxWidth())
 }
