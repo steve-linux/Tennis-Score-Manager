@@ -68,14 +68,18 @@ fun RatingSection(c: MatchController, key: String?) {
         val me = key?.let { table.player(it) }
         if (me != null) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("${me.rating}", color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 40.sp)
+                // Provvisorio (meno di 5 partite): il numero c'è ma in grigio e più piccolo, il calcolo non è finito.
+                Text(
+                    "${me.rating}", color = if (me.provisional) TsmColors.TextDim else TsmColors.Ball,
+                    fontWeight = FontWeight.Bold, fontSize = if (me.provisional) 28.sp else 40.sp,
+                )
                 Column {
                     Text(s.ratingMatches(me.matches, me.wins), color = TsmColors.TextMain, fontSize = 14.sp)
                     me.history.size.takeIf { it >= 2 }?.let {
                         val last = me.history[it - 1].second - me.history[it - 2].second
                         Text(s.ratingLast(ratingDelta(last)), color = if (last >= 0) TsmColors.Ok else TsmColors.Orange, fontSize = 13.sp)
                     }
-                    if (me.provisional) Text(s.ratingProvisional(Rating.PROVISIONAL - me.matches), color = TsmColors.TextDim, fontSize = 12.sp)
+                    if (me.provisional) Text(s.ratingCalc(Rating.PROVISIONAL - me.matches), color = TsmColors.Orange, fontSize = 13.sp)
                 }
             }
             // Da 1500, il punto di partenza di tutti, a ogni partita.

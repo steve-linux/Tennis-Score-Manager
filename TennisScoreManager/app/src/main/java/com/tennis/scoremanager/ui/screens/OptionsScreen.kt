@@ -831,12 +831,14 @@ private fun VoiceSection(c: MatchController, o: MatchOptions) {
             enabled = !generating,
         ) { pkg -> c.updateOptions { it.copy(ttsEngine = pkg, ttsVoice = null) } }
 
+        // Le voci si chiamano "Voce 1", "Voce 2"... (la stessa voce, sul telefono o da internet, ha lo stesso numero).
+        val voiceCodes = remember(voices) { voices.mapNotNull { voiceCode(it.name) }.distinct().sorted() }
         Picker(
             label = s.ttsVoice,
-            value = if (o.ttsVoice == null) "${s.voiceAuto}${currentVoice?.let { " · ${voiceLabel(it, s)}" } ?: ""}"
-            else voiceLabel(o.ttsVoice, s),
+            value = if (o.ttsVoice == null) "${s.voiceAuto}${currentVoice?.let { " · ${voiceLabel(it, voiceCodes, s)}" } ?: ""}"
+            else voiceLabel(o.ttsVoice, voiceCodes, s),
             options = listOf<Pair<String?, String>>(null to s.voiceAuto) +
-                voices.map { it.name to "${voiceLabel(it.name, s)} · ${if (it.online) s.online else s.offline}" },
+                voices.map { it.name to "${voiceLabel(it.name, voiceCodes, s)} · ${if (it.online) s.voiceNet else s.voiceLocal}" },
             enabled = !generating,
         ) { name -> c.updateOptions { it.copy(ttsVoice = name) } }
 
@@ -914,8 +916,15 @@ private fun VoiceSection(c: MatchController, o: MatchOptions) {
 }
 
 /** "it-it-x-itb-local" -> "Voce ITB"; gli altri nomi restano come sono. */
-private fun voiceLabel(name: String, s: Strings): String =
-    if ("-x-" in name) s.voiceName(name.substringAfter("-x-").substringBefore('-').uppercase()) else name
+/** Il codice della voce nel nome del motore ("it-it-x-itb-local" → "itb"); null se il nome non ne ha uno. */
+private fun voiceCode(name: String): String? =
+    if ("-x-" in name) name.substringAfter("-x-").substringBefore('-').lowercase() else null
+
+/** Il nome da mostrare: "Voce 2" (secondo codice in ordine) o "Voce standard" per le voci senza codice. */
+private fun voiceLabel(name: String, codes: List<String>, s: Strings): String {
+    val i = voiceCode(name)?.let { codes.indexOf(it) } ?: -1
+    return if (i >= 0) s.voiceName((i + 1).toString()) else s.voiceStandard
+}
 
 @Composable
 private fun SmallAction(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit) {

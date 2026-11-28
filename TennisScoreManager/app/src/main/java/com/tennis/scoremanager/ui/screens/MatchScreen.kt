@@ -55,6 +55,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Watch
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -66,6 +67,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -161,23 +163,46 @@ fun MatchScreen(c: MatchController) {
     // Indietro non fa perdere niente: chiede cosa fare (la partita resta tra le sospese).
     BackHandler { leave = true }
 
+    // "Al sole": luminosità al massimo e colori più netti finché si è in partita; uscendo torna tutto com'era.
+    DisposableEffect(o.sun) {
+        TsmColors.sun = o.sun
+        activity?.window?.let { w ->
+            w.attributes = w.attributes.apply {
+                screenBrightness = if (o.sun) 1f else android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            }
+        }
+        onDispose {
+            TsmColors.sun = false
+            activity?.window?.let { w ->
+                w.attributes = w.attributes.apply { screenBrightness = android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE }
+            }
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
         Column(
             Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            TimersRow(clock, cd, s)
-            // TV, moviola e telecamera su una riga loro: in mezzo ai due tempi non ci stavano (la telecamera finiva
-            // scritta in verticale e lo shot clock tagliato); se non ci stanno, vanno a capo.
-            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                TvChip(c)
-                ReplayChip(c)
-                CameraChip(c)
+            // I messaggi (palla break, cambio campo...) compaiono sopra i tempi per 5 secondi: niente riga vuota che
+            // ruba spazio ai tasti quando non c'è niente da dire, e niente salti dei tasti quando arrivano.
+            Box(Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    TimersRow(clock, cd, s)
+                    // TV, moviola e telecamera su una riga loro: in mezzo ai due tempi non ci stavano (la telecamera
+                    // finiva scritta in verticale e lo shot clock tagliato); se non ci stanno, vanno a capo.
+                    androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        TvChip(c)
+                        ReplayChip(c)
+                        CameraChip(c)
+                    }
+                }
+                MessageBox(msg, Modifier.matchParentSize())
             }
             if (o.mode == PlayMode.BANDS) BandStatusRow(bands, c.bandBattery.collectAsState().value) { bandSheet = it }
-            if (lm.record.strokes.isNotEmpty()) StrokesRow(lm.record.strokes)
-            if (o.heartRate && straps.isNotEmpty()) HeartRow(straps)
-            MessageBox(msg)
+            // Al sole solo quello che serve: punteggio, braccialetti e tasti.
+            if (!o.sun && lm.record.strokes.isNotEmpty()) StrokesRow(lm.record.strokes)
+            if (!o.sun && o.heartRate && straps.isNotEmpty()) HeartRow(straps)
             // Shot clock a zero: la violazione di tempo a portata di dito (di solito di chi serve).
             val shotOut by c.shotClockOut.collectAsState()
             if (shotOut && !state.isFinished && !suspended) {
@@ -231,6 +256,7 @@ fun MatchScreen(c: MatchController) {
                     contentDescription = if (o.audio) s.audioOn else s.audioOff,
                 ) { c.toggleAudio() }
                 ControlButton(Icons.Filled.Lock, null, Modifier.width(64.dp), contentDescription = s.lockScreen) { locked = true }
+                ControlButton(Icons.Filled.WbSunny, null, Modifier.width(64.dp), highlight = o.sun, contentDescription = s.sunMode) { c.toggleSun() }
                 // Uscire: al menu, partita nuova o app chiusa, in un posto solo (la partita resta tra le sospese).
                 ControlButton(Icons.AutoMirrored.Filled.ExitToApp, s.exit, Modifier.weight(1f)) { leave = true }
             }
@@ -617,22 +643,23 @@ private fun StrokesRow(strokes: Map<Side, StrokeStats>) {
 }
 
 /**
- * Riquadro arancione: spento, si accende 5 secondi con il messaggio.
- * Altezza minima, non fissa: con il carattere di sistema ingrandito la seconda riga non va persa.
+ * Riquadro arancione sopra i tempi: compare per 5 secondi con il messaggio, poi sparisce.
+ * Il testo va su due righe e si rimpicciolisce di poco se serve: con il carattere di sistema ingrandito non si perde.
  */
 @Composable
-private fun MessageBox(msg: String?) {
-    val bg by animateColorAsState(if (msg != null) TsmColors.Orange else TsmColors.Surface, label = "msg")
-    Box(
-        Modifier.fillMaxWidth().heightIn(min = 50.dp).clip(RoundedCornerShape(14.dp)).background(bg)
-            .border(1.dp, if (msg != null) TsmColors.Orange else TsmColors.Outline, RoundedCornerShape(14.dp))
-            .padding(horizontal = 8.dp, vertical = 3.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        AnimatedContent(msg, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "msgText") { m ->
-            if (m != null) {
+private fun MessageBox(msg: String?, modifier: Modifier) {
+    // L'ultimo messaggio resta durante la dissolvenza in uscita.
+    var last by remember { mutableStateOf("") }
+    if (msg != null) last = msg
+    androidx.compose.animation.AnimatedVisibility(msg != null, modifier, enter = fadeIn(), exit = fadeOut()) {
+        Box(
+            Modifier.fillMaxSize().heightIn(min = 50.dp).clip(RoundedCornerShape(14.dp)).background(TsmColors.Orange)
+                .padding(horizontal = 8.dp, vertical = 3.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            AnimatedContent(last, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "msgText") { m ->
                 Text(
-                    m, color = TsmColors.OnOrange, fontWeight = FontWeight.Black, fontSize = 18.sp, lineHeight = 21.sp,
+                    m, color = TsmColors.OnOrange, fontWeight = FontWeight.Black, fontSize = 20.sp, lineHeight = 23.sp,
                     maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -935,10 +962,10 @@ private fun ControlButton(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
         color = if (highlight) TsmColors.Orange else TsmColors.SurfaceHigh,
-        modifier = modifier.height(52.dp),
+        modifier = modifier.height(56.dp),
     ) {
         Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-            Icon(icon, contentDescription, tint = if (highlight) TsmColors.OnOrange else TsmColors.TextMain)
+            Icon(icon, contentDescription, tint = if (highlight) TsmColors.OnOrange else TsmColors.TextMain, modifier = Modifier.size(26.dp))
             if (text != null) {
                 Spacer(Modifier.width(8.dp))
                 Text(text, color = if (highlight) TsmColors.OnOrange else TsmColors.TextMain, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)

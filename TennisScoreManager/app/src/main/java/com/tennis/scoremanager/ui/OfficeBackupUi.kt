@@ -20,6 +20,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,6 +74,14 @@ fun OfficeBackupDialog(c: MatchController, onDone: () -> Unit) {
                 SwitchRow(Icons.Filled.Schedule, s.obAuto, s.obAutoHint, auto) { auto = it; c.office.setOfficeBackupAuto(it) }
                 val last = c.storage.officeBackupAt
                 Text(if (last > 0) s.obLast(whenText(last, c)) else s.obNever, color = TsmColors.TextDim, fontSize = 13.sp)
+                // Col server del circolo: quando è arrivata lì l'ultima copia, o che l'ultimo invio non è andato.
+                val server by c.clubServer.collectAsState()
+                if (server.paired) {
+                    val err = c.storage.officeBackupServerError
+                    val atServer = c.storage.officeBackupServerAt
+                    if (err.isNotEmpty()) Text(s.obServerFail, color = TsmColors.Orange, fontSize = 13.sp)
+                    else if (atServer > 0) Text(s.obServerLast(whenText(atServer, c)), color = TsmColors.TextDim, fontSize = 13.sp)
+                }
                 GhostButton(s.obShare, Icons.Filled.Share, {
                     busy = true
                     scope.launch {

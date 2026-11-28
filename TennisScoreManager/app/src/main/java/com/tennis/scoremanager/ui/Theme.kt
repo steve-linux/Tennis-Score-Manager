@@ -7,6 +7,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -15,10 +17,16 @@ import com.tennis.scoremanager.model.Side
 
 /** Colori fissi dell'app: giallo = Giocatore 1, rosso = Giocatore 2. */
 object TsmColors {
-    val Background = Color(0xFF0B1220)
-    val Surface = Color(0xFF151D2E)
-    val SurfaceHigh = Color(0xFF1E2940)
-    val Outline = Color(0xFF33415C)
+    /**
+     * "Al sole" (lo accende la schermata partita, vedi [com.tennis.scoremanager.data.MatchOptions.sun]): fondo nero
+     * pieno, superfici e testi più chiari. I colori dei giocatori e dei pulsanti non cambiano.
+     */
+    var sun by androidx.compose.runtime.mutableStateOf(false)
+
+    val Background get() = if (sun) Color(0xFF000000) else Color(0xFF0B1220)
+    val Surface get() = if (sun) Color(0xFF0D0D0D) else Color(0xFF151D2E)
+    val SurfaceHigh get() = if (sun) Color(0xFF262626) else Color(0xFF1E2940)
+    val Outline get() = if (sun) Color(0xFFBDBDBD) else Color(0xFF33415C)
     val Ball = Color(0xFFC6F432)
     val OnBall = Color(0xFF15210A)
     val Player1 = Color(0xFFFFD600)
@@ -28,8 +36,8 @@ object TsmColors {
     val Orange = Color(0xFFFF9800)
     val OnOrange = Color(0xFF231300)
     val Danger = Color(0xFFFF3B30)
-    val TextMain = Color(0xFFF1F5FB)
-    val TextDim = Color(0xFF9AA8BD)
+    val TextMain get() = if (sun) Color(0xFFFFFFFF) else Color(0xFFF1F5FB)
+    val TextDim get() = if (sun) Color(0xFFE6E6E6) else Color(0xFF9AA8BD)
     val Court = Color(0xFF1F7A4D)
     val CourtLine = Color(0xFFE8F5E9)
     val Ok = Color(0xFF4CAF50)

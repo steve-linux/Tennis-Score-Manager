@@ -2343,6 +2343,9 @@ class MatchController(
 
     fun toggleAudio() = updateOptions { it.copy(audio = !it.audio) }
 
+    /** "Al sole": la schermata partita più leggibile in pieno sole (vedi [MatchOptions.sun]). */
+    fun toggleSun() = updateOptions { it.copy(sun = !it.sun) }
+
     /** "Partita conclusa": solo dal telefono, mai dai braccialetti. */
     fun confirmEnd() {
         val lm = live.value ?: return

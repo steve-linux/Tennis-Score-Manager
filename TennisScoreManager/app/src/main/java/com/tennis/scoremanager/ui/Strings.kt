@@ -559,6 +559,9 @@ interface Strings {
     val voiceName: (String) -> String
     val online: String
     val offline: String
+    val voiceNet: String
+    val voiceLocal: String
+    val voiceStandard: String
     val voiceFilesMode: String
     val voiceFilesModeHint: String
     val customRecordings: (Int, Int) -> String
@@ -657,7 +660,7 @@ interface Strings {
     val tiebreakTime: String get() = "Tie-Break Time"
     val setsHeader: String
     val gamesHeader: String
-    val onServe: String get() = "On Serve"
+    val onServe: String
     val undoPoint: String
     val lockScreen: String
     val lockedTitle: String
@@ -666,6 +669,7 @@ interface Strings {
     val resume: String
     val audioOn: String
     val audioOff: String
+    val sunMode: String
     val newMatch: String
     val suspendedOverlay: String
     val endDialogTitle: String
@@ -823,6 +827,8 @@ interface Strings {
     val pbSeekAlertsHint: String
     val pbNewsTitle: (Int) -> String
     val pbOffline: String
+    val pbOfflineShort: String
+    val pbRetry: String
     val pbHaveInvite: String
     val pbHaveInviteHint: String
     val pbCachedMine: String
@@ -937,6 +943,7 @@ interface Strings {
     val court: String
     val place: String
     val placeUnavailable: String
+    val openMap: String
     val format: String
     val pointsWon: String
     val gamesWon: String
@@ -986,6 +993,7 @@ interface Strings {
     val ratingTitle: String
     val ratingHint: String
     val ratingProvisional: (Int) -> String
+    val ratingCalc: (Int) -> String
     val ratingMatches: (Int, Int) -> String
     val ratingLast: (String) -> String
     val ratingRanking: String
@@ -2093,6 +2101,9 @@ interface Strings {
     val obRestore: String
     val obRestoreTitle: String
     val obLast: (String) -> String
+    val obServerLast: (String) -> String
+    val obDue: String
+    val obServerFail: String
     /** Nuova partita più corta: si riparte come l'ultima volta, dritti al sorteggio. */
     val playLikeLastHint: String
     val likeLastTitle: String
@@ -3087,7 +3098,7 @@ object ItStrings : Strings {
     override val modeReferee = "Arbitro"
     override val modeBands = "Braccialetti"
     override val modeRefereeHint = "Il punteggio si assegna dal telefono, come il giudice di sedia."
-    override val modeBandsHint = "Ogni giocatore assegna il punto con KEY1 del proprio M5StickS3."
+    override val modeBandsHint = "Ogni giocatore assegna il punto col tasto grande del proprio braccialetto."
     override val modeRemotes = "Telecomandi"
     override val modeRemotesHint = "Ogni giocatore assegna il punto con un telecomandino Bluetooth da selfie (1–3 €): un clic = punto, doppio clic o pressione lunga = annulla. Se il telecomando ha due tasti, l'altro annulla con un clic."
     override val remotesHowTo = "1. Accoppia i telecomandi nelle impostazioni Bluetooth del telefono, come una tastiera. 2. Tocca «Associa» sotto il giocatore e premi sul suo telecomando il tasto per il punto: un eventuale secondo tasto annullerà."
@@ -3584,6 +3595,9 @@ object ItStrings : Strings {
     override val voiceName: (String) -> String = { "Voce $it" }
     override val online = "online"
     override val offline = "offline"
+    override val voiceNet = "serve internet"
+    override val voiceLocal = "sul telefono"
+    override val voiceStandard = "Voce standard"
     override val voiceFilesMode = "Usa file audio pre-generati"
     override val voiceFilesModeHint = "Di norma ogni chiamata è letta in un'unica frase (più naturale). Attivalo per usare i file generati, ad esempio per portarti offline una voce online."
     override val customRecordings: (Int, Int) -> String = { n, tot -> "Registrazioni personalizzate: $n/$tot" }
@@ -3662,7 +3676,7 @@ object ItStrings : Strings {
 
     override val startMatch = "INIZIO PARTITA"
     override val startHint = "Premi il pulsante per iniziare"
-    override val startHintBands = "Premi il pulsante oppure KEY1 su un braccialetto"
+    override val startHintBands = "Premi il pulsante oppure il tasto grande di un braccialetto"
     override val startHintRemotes = "Premi il pulsante oppure un telecomando"
     override val startButton = "Inizia partita"
     override val resumeSaved = "Riprendi partita sospesa"
@@ -3682,8 +3696,10 @@ object ItStrings : Strings {
     override val unlockHint = "Tieni premuto il lucchetto per sbloccare. Braccialetti e telecomandi continuano a funzionare."
     override val suspend = "Sospendi"
     override val resume = "Riprendi"
-    override val audioOn = "Audio On"
-    override val audioOff = "Audio Off"
+    override val audioOn = "Audio acceso"
+    override val audioOff = "Audio spento"
+    override val onServe = "Al servizio"
+    override val sunMode = "Al sole"
     override val newMatch = "Nuova partita"
     override val suspendedOverlay = "PARTITA SOSPESA"
     override val endDialogTitle = "Gioco, set, partita"
@@ -3838,6 +3854,8 @@ object ItStrings : Strings {
     override val pbSeekAlertsHint = "Una notifica quando qualcuno del circolo cerca un compagno. Spenta, gli annunci si vedono lo stesso qui e in Gioca."
     override val pbNewsTitle: (Int) -> String = { if (it == 1) "1 novità dal circolo" else "$it novità dal circolo" }
     override val pbOffline = "Il server del circolo non risponde: riprova tra poco. Si riaccende da solo appena torna."
+    override val pbOfflineShort = "Server del circolo non raggiungibile"
+    override val pbRetry = "Riprova"
     override val pbHaveInvite = "Ho un invito del circolo"
     override val pbHaveInviteHint = "Per prenotare i campi, se il tuo circolo ha il server TSM"
     override val pbCachedMine = "Le tue prenotazioni, dall'ultimo controllo"
@@ -3960,6 +3978,7 @@ object ItStrings : Strings {
     override val court = "Campo"
     override val place = "Luogo"
     override val placeUnavailable = "Posizione non disponibile"
+    override val openMap = "Apri nella mappa"
     override val format = "Formato"
     override val pointsWon = "Punti vinti"
     override val gamesWon = "Game vinti"
@@ -4004,6 +4023,7 @@ object ItStrings : Strings {
     override val ratingTitle = "Rating TSM"
     override val ratingHint = "Calcolato sul telefono dalle partite finite dello storico: sale quando vinci, di più contro chi ha un rating più alto e con un punteggio netto. Nel doppio conta la media della coppia. Le amichevoli non contano."
     override val ratingProvisional: (Int) -> String = { "provvisorio: ancora $it partite" }
+    override val ratingCalc: (Int) -> String = { if (it == 1) "rating in calcolo: ancora 1 partita" else "rating in calcolo: ancora $it partite" }
     override val ratingMatches: (Int, Int) -> String = { a, b -> "$a partite, $b vinte" }
     override val ratingLast: (String) -> String = { "Ultima partita: $it" }
     override val ratingRanking = "Classifica TSM"
@@ -4031,7 +4051,7 @@ object ItStrings : Strings {
     override val rematchPreview = "Il messaggio"
     override val serveStart = "Inizia"
     override val serveNoBand = "Nessun braccialetto collegato: segna dentro e fuori coi tasti sullo schermo."
-    override val serveBandOk: (String) -> String = { "Braccialetto $it: KEY1 dentro, KEY2 fuori, KEY1 tenuto premuto annulla" }
+    override val serveBandOk: (String) -> String = { "Braccialetto $it: tasto grande dentro, tasto piccolo fuori, tasto grande tenuto premuto annulla" }
     override val serveSideDeuce = "Destra"
     override val serveSideAd = "Sinistra"
     override val serveFirst = "Prima"
@@ -4112,14 +4132,14 @@ object ItStrings : Strings {
     override val trainRecOldFw = "Firmware senza riconoscimento dei colpi (serve la 2.4): l'istante del colpo si stima dal tasto"
     override val trainPause = "Pausa"
     override val trainResume = "Riprendi"
-    override val trainPaused = "In pausa: telecamera spenta, i tasti non segnano. KEY1 o Riprendi per continuare."
-    override val trainAutoPaused = "Pausa automatica dopo 5 minuti senza colpi: KEY1, Riprendi o un colpo per continuare."
+    override val trainPaused = "In pausa: telecamera spenta, i tasti non segnano. Tasto grande o Riprendi per continuare."
+    override val trainAutoPaused = "Pausa automatica dopo 5 minuti senza colpi: tasto grande, Riprendi o un colpo per continuare."
     override val trainMemory: (Int, String) -> String = { n, mb -> "Memoria attiva · si salvano solo i colpi segnati · $n clip, $mb" }
     override val trainSayPaused = "Allenamento in pausa"
     override val trainSayAutoPaused = "Nessun colpo da cinque minuti: allenamento in pausa"
     override val trainSayResumed = "Si riprende"
     override val trainBandPaused = "Pausa"
-    override val trainBandResume = "KEY1 riprende"
+    override val trainBandResume = "Il tasto grande riprende"
     override val trainBandGo = "Si riprende"
     override val trainWho = "Chi si allena"
     override val trainNoStudent = "Nessun allievo"
@@ -5092,6 +5112,9 @@ object ItStrings : Strings {
     override val obRestore = "Ripristina"
     override val obRestoreTitle = "Ripristinare questo backup?"
     override val obLast: (String) -> String = { "Ultimo backup: $it" }
+    override val obServerLast: (String) -> String = { x -> "Sul server: " }
+    override val obDue = "Backup della segreteria da fare"
+    override val obServerFail = "Backup sul server non riuscito"
     override val playLikeLastHint = "Stessi giocatori, campo e regole: si va dritti al sorteggio"
     override val likeLastTitle = "Come l'ultima volta"
     override val likeLastChange = "Cambia modalità o regole"
@@ -5159,7 +5182,7 @@ object ItStrings : Strings {
     override val strokeNone = "Ancora nessuna sessione di questo colpo."
     override val progressStrokes = "Allenamento dei colpi"
     override val progressStrokesHint = "Percentuale di colpi dentro, sessione dopo sessione."
-    override val strokeTrainingHint = "Telefono sul cavalletto, braccialetto al polso: scegli il colpo e poi KEY1 dentro, KEY2 fuori, KEY1 tenuto premuto annulla l'ultimo. Ogni colpo diventa una clip da rivedere e da analizzare."
+    override val strokeTrainingHint = "Telefono sul cavalletto, braccialetto al polso: scegli il colpo e poi tasto grande dentro, tasto piccolo fuori (tenendo premuto il grande annulli l'ultimo). Ogni colpo diventa una clip da rivedere."
     override val dirCross = "Incrociato"
     override val dirMiddle = "Al centro"
     override val dirLine = "Lungolinea"
@@ -5190,12 +5213,12 @@ object ItStrings : Strings {
     override val playResume: (String) -> String = { "Riprendi: $it" }
     override val playTournamentHint = "Americano o Mexicano, a coppie che girano"
     override val playAsBoardHint = "Lo schermo diventa il tabellone di una partita"
-    override val playAsCamera = "Telefono-telecamera"
-    override val playAsCameraHint = "Riprende la partita col punteggio dell'arbitro"
+    override val playAsCamera = "Filma la partita con l'arbitro"
+    override val playAsCameraHint = "Questo telefono riprende, il punteggio arriva dall'arbitro"
     override val trainCardio = "Allenamento con la fascia"
     override val trainCardioHint = "Battito, giri, HRV e recupero"
-    override val videoRecord = "Riprendi con questo telefono"
-    override val videoRecordHint = "Registra un video, anche senza arbitro"
+    override val videoRecord = "Filma senza arbitro"
+    override val videoRecordHint = "Registra un video di allenamento o di partita"
     override val videoLibrary = "I tuoi video"
     override val videoLibraryHint = "Capitoli punto per punto, highlights, filtri, importa"
     override val progressHistoryHint = "Le partite finite: riepiloghi, PDF, giocatori"
@@ -5820,7 +5843,7 @@ object ItStrings : Strings {
     override val strokeBest = "I migliori colpi"
     override val strokeBestHint = "I colpi con la stella: esempi da rivedere e da confrontare. Il loro video resta anche con «Solo i video»."
     override val trainReplayLast = "Rivedi l'ultimo"
-    override val trainReplayPaused = "Allenamento in pausa: Riprendi (o KEY1) quando hai finito di rivedere."
+    override val trainReplayPaused = "Allenamento in pausa: Riprendi (o il tasto grande) quando hai finito di rivedere."
     override val fxTitle = "Da guardare col maestro"
     override val fxHint = "Possibili problemi trovati dalle misure: sono stime da un video di lato, da confermare col maestro."
     override val fxVsBest = "Confronto coi tuoi migliori colpi"
@@ -5845,7 +5868,7 @@ object ItStrings : Strings {
     override val psStance = "Base (distanza dei piedi)"
     override val lessonShot = "Lezione"
     override val lessonRecord = "Registra la lezione"
-    override val lessonRecordHint = "Telefono fisso a fondo campo e braccialetto al polso di chi gioca: ogni colpo riconosciuto diventa una clip, messa da sola tra dritti, rovesci, servizi e volée. Non serve premere niente; KEY1 o KEY2 subito dopo un colpo lo segnano dentro o fuori."
+    override val lessonRecordHint = "Telefono fisso a fondo campo e braccialetto al polso di chi gioca: ogni colpo riconosciuto diventa una clip, messa da sola tra dritti, rovesci, servizi e volée. Non serve premere niente; subito dopo un colpo il tasto grande lo segna dentro, il piccolo fuori."
     override val lessonCount: (Int) -> String = { n -> if (n == 1) "Lezione · 1 colpo" else "Lezione · $n colpi" }
     override val lessonWaiting = "Lezione · ogni colpo riconosciuto diventa una clip"
     override val lessonAgenda: (String) -> String = { t -> "Lezione dell'agenda: $t" }
@@ -6027,7 +6050,7 @@ object ItStrings : Strings {
     override val dlAdded = "Aggiunto ai tuoi esercizi"
     override val dlInList = "Già nei miei esercizi"
 
-    override val trainStartKeys = "Si avvia anche con KEY1 del braccialetto o con un clic del telecomando."
+    override val trainStartKeys = "Si avvia anche col tasto grande del braccialetto o con un clic del telecomando."
     override val dlTimer = "Avvia con il timer"
     override val dtPrep = "Preparati"
     override val dtWork = "Lavoro"
@@ -6073,7 +6096,7 @@ object EnStrings : Strings {
     override val modeReferee = "Umpire"
     override val modeBands = "Wristbands"
     override val modeRefereeHint = "Points are scored on the phone, like a chair umpire."
-    override val modeBandsHint = "Each player scores with KEY1 on their own M5StickS3."
+    override val modeBandsHint = "Each player scores with the big button on their own wristband."
     override val modeRemotes = "Remotes"
     override val modeRemotesHint = "Each player scores with a Bluetooth selfie remote (€1–3): one click = point, double click or long press = undo. If the remote has two buttons, the other one undoes with a single click."
     override val remotesHowTo = "1. Pair the remotes in the phone's Bluetooth settings, like a keyboard. 2. Tap “Assign” under the player and press the button for the point on their remote: a second button, if any, will undo."
@@ -6570,6 +6593,9 @@ object EnStrings : Strings {
     override val voiceName: (String) -> String = { "Voice $it" }
     override val online = "online"
     override val offline = "offline"
+    override val voiceNet = "needs internet"
+    override val voiceLocal = "on the phone"
+    override val voiceStandard = "Standard voice"
     override val voiceFilesMode = "Use pre-generated audio files"
     override val voiceFilesModeHint = "By default each call is read as one sentence (more natural). Turn this on to play the generated files, e.g. to take an online voice offline."
     override val customRecordings: (Int, Int) -> String = { n, tot -> "Custom recordings: $n/$tot" }
@@ -6648,7 +6674,7 @@ object EnStrings : Strings {
 
     override val startMatch = "MATCH START"
     override val startHint = "Press the button to start"
-    override val startHintBands = "Press the button or KEY1 on a wristband"
+    override val startHintBands = "Press the button or the big button on a wristband"
     override val startHintRemotes = "Press the button or a remote"
     override val startButton = "Start match"
     override val resumeSaved = "Resume suspended match"
@@ -6668,8 +6694,10 @@ object EnStrings : Strings {
     override val unlockHint = "Press and hold the lock to unlock. Wristbands and remotes keep working."
     override val suspend = "Suspend"
     override val resume = "Resume"
-    override val audioOn = "Audio On"
-    override val audioOff = "Audio Off"
+    override val audioOn = "Audio on"
+    override val audioOff = "Audio off"
+    override val onServe = "On Serve"
+    override val sunMode = "Sunlight"
     override val newMatch = "New match"
     override val suspendedOverlay = "MATCH SUSPENDED"
     override val endDialogTitle = "Game, set and match"
@@ -6824,6 +6852,8 @@ object EnStrings : Strings {
     override val pbSeekAlertsHint = "A notification when someone at the club looks for a partner. Off, the posts still show here and in Play."
     override val pbNewsTitle: (Int) -> String = { if (it == 1) "1 update from the club" else "$it updates from the club" }
     override val pbOffline = "The club server does not answer: try again shortly. It switches back on by itself when it returns."
+    override val pbOfflineShort = "Club server not reachable"
+    override val pbRetry = "Try again"
     override val pbHaveInvite = "I have a club invitation"
     override val pbHaveInviteHint = "To book courts, if your club has the TSM server"
     override val pbCachedMine = "Your bookings, as of the last check"
@@ -6946,6 +6976,7 @@ object EnStrings : Strings {
     override val court = "Court"
     override val place = "Place"
     override val placeUnavailable = "Location not available"
+    override val openMap = "Open in maps"
     override val format = "Format"
     override val pointsWon = "Points won"
     override val gamesWon = "Games won"
@@ -6990,6 +7021,7 @@ object EnStrings : Strings {
     override val ratingTitle = "TSM rating"
     override val ratingHint = "Worked out on the phone from the finished matches in the history: it goes up when you win, more against higher-rated players and with a clear score. In doubles the pair's average counts. Friendlies don't count."
     override val ratingProvisional: (Int) -> String = { "provisional: $it more matches" }
+    override val ratingCalc: (Int) -> String = { if (it == 1) "rating being worked out: 1 more match" else "rating being worked out: $it more matches" }
     override val ratingMatches: (Int, Int) -> String = { a, b -> "$a matches, $b won" }
     override val ratingLast: (String) -> String = { "Last match: $it" }
     override val ratingRanking = "TSM ranking"
@@ -7017,7 +7049,7 @@ object EnStrings : Strings {
     override val rematchPreview = "The message"
     override val serveStart = "Start"
     override val serveNoBand = "No wristband connected: mark in and out with the buttons on the screen."
-    override val serveBandOk: (String) -> String = { "Wristband $it: KEY1 in, KEY2 out, KEY1 held down undoes" }
+    override val serveBandOk: (String) -> String = { "Wristband $it: big button in, small button out, big button held down undoes" }
     override val serveSideDeuce = "Deuce side"
     override val serveSideAd = "Ad side"
     override val serveFirst = "First"
@@ -7098,14 +7130,14 @@ object EnStrings : Strings {
     override val trainRecOldFw = "Firmware without stroke recognition (2.4 needed): the moment of the shot is guessed from the key"
     override val trainPause = "Pause"
     override val trainResume = "Resume"
-    override val trainPaused = "Paused: camera off, keys don't score. KEY1 or Resume to carry on."
-    override val trainAutoPaused = "Paused automatically after 5 minutes without shots: KEY1, Resume or a shot to carry on."
+    override val trainPaused = "Paused: camera off, buttons don't score. Big button or Resume to carry on."
+    override val trainAutoPaused = "Paused automatically after 5 minutes without shots: big button, Resume or a shot to carry on."
     override val trainMemory: (Int, String) -> String = { n, mb -> "Memory on · only marked shots are saved · $n clips, $mb" }
     override val trainSayPaused = "Practice paused"
     override val trainSayAutoPaused = "No shots for five minutes: practice paused"
     override val trainSayResumed = "Back to it"
     override val trainBandPaused = "Paused"
-    override val trainBandResume = "KEY1 resumes"
+    override val trainBandResume = "The big button resumes"
     override val trainBandGo = "Resumed"
     override val trainWho = "Who is practising"
     override val trainNoStudent = "No student"
@@ -8078,6 +8110,9 @@ object EnStrings : Strings {
     override val obRestore = "Restore"
     override val obRestoreTitle = "Restore this backup?"
     override val obLast: (String) -> String = { "Last backup: $it" }
+    override val obServerLast: (String) -> String = { x -> "On the server: " }
+    override val obDue = "Office backup due"
+    override val obServerFail = "Backup to the server failed"
     override val playLikeLastHint = "Same players, court and rules: straight to the coin toss"
     override val likeLastTitle = "Like last time"
     override val likeLastChange = "Change mode or rules"
@@ -8145,7 +8180,7 @@ object EnStrings : Strings {
     override val strokeNone = "No sessions of this stroke yet."
     override val progressStrokes = "Stroke practice"
     override val progressStrokesHint = "Percentage of shots in, session after session."
-    override val strokeTrainingHint = "Phone on the tripod, wristband on the wrist: choose the stroke, then KEY1 in, KEY2 out, KEY1 held down undoes the last one. Every shot becomes a clip to watch again and analyse."
+    override val strokeTrainingHint = "Phone on the tripod, wristband on the wrist: choose the stroke, then big button in, small button out (hold the big one to undo the last). Every shot becomes a clip to watch again."
     override val dirCross = "Cross-court"
     override val dirMiddle = "Middle"
     override val dirLine = "Down the line"
@@ -8176,12 +8211,12 @@ object EnStrings : Strings {
     override val playResume: (String) -> String = { "Resume: $it" }
     override val playTournamentHint = "Americano or Mexicano, with rotating pairs"
     override val playAsBoardHint = "The screen becomes a match scoreboard"
-    override val playAsCamera = "Camera phone"
-    override val playAsCameraHint = "Films the match with the umpire's score"
+    override val playAsCamera = "Film the match with an umpire"
+    override val playAsCameraHint = "This phone films, the score comes from the umpire"
     override val trainCardio = "Workout with the strap"
     override val trainCardioHint = "Heart rate, laps, HRV and recovery"
-    override val videoRecord = "Record with this phone"
-    override val videoRecordHint = "Record a video, even without an umpire"
+    override val videoRecord = "Film without an umpire"
+    override val videoRecordHint = "Record a practice or match video"
     override val videoLibrary = "Your videos"
     override val videoLibraryHint = "Point-by-point chapters, highlights, filters, import"
     override val progressHistoryHint = "Finished matches: summaries, PDF, players"
@@ -8807,7 +8842,7 @@ object EnStrings : Strings {
     override val strokeBest = "Best shots"
     override val strokeBestHint = "Starred shots: examples to watch again and compare. Their video stays even with “Videos only”."
     override val trainReplayLast = "Replay last"
-    override val trainReplayPaused = "Training paused: Resume (or KEY1) when you're done watching."
+    override val trainReplayPaused = "Training paused: Resume (or the big button) when you're done watching."
     override val fxTitle = "Check with the coach"
     override val fxHint = "Possible issues found from the measurements: estimates from a side video, to be confirmed with the coach."
     override val fxVsBest = "Compared with your best shots"
@@ -8832,7 +8867,7 @@ object EnStrings : Strings {
     override val psStance = "Stance (feet apart)"
     override val lessonShot = "Lesson"
     override val lessonRecord = "Record the lesson"
-    override val lessonRecordHint = "Phone fixed behind the baseline and band on the player's wrist: every recognized shot becomes a clip, filed on its own among forehands, backhands, serves and volleys. Nothing to press; KEY1 or KEY2 right after a shot marks it in or out."
+    override val lessonRecordHint = "Phone fixed behind the baseline and band on the player's wrist: every recognized shot becomes a clip, filed on its own among forehands, backhands, serves and volleys. Nothing to press; right after a shot the big button marks it in, the small one out."
     override val lessonCount: (Int) -> String = { n -> if (n == 1) "Lesson · 1 shot" else "Lesson · $n shots" }
     override val lessonWaiting = "Lesson · every recognized shot becomes a clip"
     override val lessonAgenda: (String) -> String = { t -> "Agenda lesson: $t" }
@@ -9014,7 +9049,7 @@ object EnStrings : Strings {
     override val dlAdded = "Added to your drills"
     override val dlInList = "Already in my drills"
 
-    override val trainStartKeys = "You can also start with the band's KEY1 or a click of the remote."
+    override val trainStartKeys = "You can also start with the band's big button or a click of the remote."
     override val dlTimer = "Start with the timer"
     override val dtPrep = "Get ready"
     override val dtWork = "Work"

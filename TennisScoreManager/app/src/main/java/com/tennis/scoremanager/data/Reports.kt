@@ -159,6 +159,12 @@ object Reports {
         return if (loc.address.isNullOrBlank()) coords else "${loc.address} ($coords)"
     }
 
+    /** Il luogo per lo schermo: solo l'indirizzo (le coordinate solo se l'indirizzo non c'è); nei file restano tutte e due. */
+    fun placeShort(rec: MatchRecord, s: Strings): String {
+        val loc = rec.location ?: return s.placeUnavailable
+        return loc.address?.ifBlank { null } ?: String.format(Locale.ROOT, "%.5f, %.5f", loc.lat, loc.lon)
+    }
+
     fun fileBaseName(rec: MatchRecord, names: Names): String {
         val d = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.ROOT).format(Date(rec.startedAt ?: rec.updatedAt))
         fun clean(x: String) = x.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').take(30)

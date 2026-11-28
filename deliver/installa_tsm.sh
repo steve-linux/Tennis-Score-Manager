@@ -7997,6 +7997,7 @@ const APP_I18N = {
     pbNewsTitle: (it) => it === 1 ? `1 novità dal circolo` : `${it} novità dal circolo`,
     pbNone: "Nessuna prenotazione",
     pbOffline: "Il server del circolo non risponde: riprova tra poco. Si riaccende da solo appena torna.",
+    pbOfflineShort: "Server del circolo non raggiungibile",
     pbPay: (it) => `Pagamento: ${it}`,
     pbPinActive: (it) => `Rientri con il numero che finisce per ${it} e il tuo PIN.`,
     pbPinChange: "Cambia PIN",
@@ -8016,6 +8017,7 @@ const APP_I18N = {
     pbRemindersHint: (it) => `Una notifica ${it} ore prima della partita e se la segreteria toglie una tua prenotazione`,
     pbReport: "Segnala",
     pbReported: "Segnalato alla segreteria",
+    pbRetry: "Riprova",
     pbRules: (a, b) => `Prenoti fino a ${a} giorni avanti, al massimo ${b} prenotazioni per volta.`,
     pbScan: "Inquadra il QR",
     pbScanPrompt: "Inquadra il QR d'invito del circolo",
@@ -8939,6 +8941,7 @@ const APP_I18N = {
     pbNewsTitle: (it) => it === 1 ? `1 update from the club` : `${it} updates from the club`,
     pbNone: "No bookings",
     pbOffline: "The club server does not answer: try again shortly. It switches back on by itself when it returns.",
+    pbOfflineShort: "Club server not reachable",
     pbPay: (it) => `Payment: ${it}`,
     pbPinActive: (it) => `You sign in with the number ending in ${it} and your PIN.`,
     pbPinChange: "Change PIN",
@@ -8958,6 +8961,7 @@ const APP_I18N = {
     pbRemindersHint: (it) => `A notification ${it} hours before the match and if the office removes one of your bookings`,
     pbReport: "Report",
     pbReported: "Reported to the office",
+    pbRetry: "Try again",
     pbRules: (a, b) => `You can book up to ${a} days ahead, at most ${b} bookings at a time.`,
     pbScan: "Scan the QR",
     pbScanPrompt: "Scan the club invitation QR",
@@ -9881,6 +9885,7 @@ const APP_I18N = {
     pbNewsTitle: (it) => it === 1 ? `1 nouveauté du club` : `${it} nouveautés du club`,
     pbNone: "Aucune réservation",
     pbOffline: "Le serveur du club ne répond pas : réessayez bientôt. Tout se réactive tout seul dès son retour.",
+    pbOfflineShort: "Serveur du club injoignable",
     pbPay: (it) => `Paiement : ${it}`,
     pbPinActive: (it) => `Vous entrez avec le numéro qui finit par ${it} et votre PIN.`,
     pbPinChange: "Changer le PIN",
@@ -9900,6 +9905,7 @@ const APP_I18N = {
     pbRemindersHint: (it) => `Une notification ${it} heures avant le match et si le secrétariat retire une de vos réservations`,
     pbReport: "Signaler",
     pbReported: "Signalé au secrétariat",
+    pbRetry: "Réessayer",
     pbRules: (a, b) => `Réservation jusqu'à ${a} jours à l'avance, ${b} réservations au maximum à la fois.`,
     pbScan: "Scanner le QR",
     pbScanPrompt: "Scannez le QR d'invitation du club",
@@ -10823,6 +10829,7 @@ const APP_I18N = {
     pbNewsTitle: (it) => it === 1 ? `1 Neuigkeit aus dem Verein` : `${it} Neuigkeiten aus dem Verein`,
     pbNone: "Keine Buchungen",
     pbOffline: "Der Vereinsserver antwortet nicht: Versuch es gleich noch einmal. Sobald er zurück ist, schaltet sich alles wieder ein.",
+    pbOfflineShort: "Vereinsserver nicht erreichbar",
     pbPay: (it) => `Bezahlung: ${it}`,
     pbPinActive: (it) => `Du meldest dich mit der Nummer auf ${it} und deiner PIN an.`,
     pbPinChange: "PIN ändern",
@@ -10842,6 +10849,7 @@ const APP_I18N = {
     pbRemindersHint: (it) => `Eine Benachrichtigung ${it} Stunden vor dem Spiel und wenn das Büro eine deiner Buchungen entfernt`,
     pbReport: "Melden",
     pbReported: "Dem Büro gemeldet",
+    pbRetry: "Erneut versuchen",
     pbRules: (a, b) => `Buchbar bis ${a} Tage im Voraus, höchstens ${b} Buchungen gleichzeitig.`,
     pbScan: "QR-Code scannen",
     pbScanPrompt: "Scanne den Einladungs-QR-Code des Vereins",
@@ -11765,6 +11773,7 @@ const APP_I18N = {
     pbNewsTitle: (it) => it === 1 ? `1 novedad del club` : `${it} novedades del club`,
     pbNone: "Ninguna reserva",
     pbOffline: "El servidor del club no responde: inténtalo en un rato. Se vuelve a activar solo en cuanto vuelva.",
+    pbOfflineShort: "Servidor del club no disponible",
     pbPay: (it) => `Pago: ${it}`,
     pbPinActive: (it) => `Entras con el número que acaba en ${it} y tu PIN.`,
     pbPinChange: "Cambiar PIN",
@@ -11784,6 +11793,7 @@ const APP_I18N = {
     pbRemindersHint: (it) => `Una notificación ${it} horas antes del partido y si la secretaría quita una de tus reservas`,
     pbReport: "Señalar",
     pbReported: "Señalado a la secretaría",
+    pbRetry: "Reintentar",
     pbRules: (a, b) => `Reservas hasta ${a} días antes, como mucho ${b} reservas a la vez.`,
     pbScan: "Escanear el QR",
     pbScanPrompt: "Escanea el QR de invitación del club",
@@ -12707,6 +12717,7 @@ const APP_I18N = {
     pbNewsTitle: (it) => it === 1 ? `1 novidade do clube` : `${it} novidades do clube`,
     pbNone: "Nenhuma reserva",
     pbOffline: "O servidor do clube não responde: tente daqui a pouco. Volta a ligar-se sozinho assim que voltar.",
+    pbOfflineShort: "Servidor do clube indisponível",
     pbPay: (it) => `Pagamento: ${it}`,
     pbPinActive: (it) => `Entra com o número que termina em ${it} e o seu PIN.`,
     pbPinChange: "Mudar o PIN",
@@ -12726,6 +12737,7 @@ const APP_I18N = {
     pbRemindersHint: (it) => `Uma notificação ${it} horas antes do jogo e se a secretaria retirar uma das tuas reservas`,
     pbReport: "Assinalar",
     pbReported: "Assinalado à secretaria",
+    pbRetry: "Tentar de novo",
     pbRules: (a, b) => `Reservas até ${a} dias antes, no máximo ${b} reservas de cada vez.`,
     pbScan: "Ler o QR",
     pbScanPrompt: "Lê o QR de convite do clube",
@@ -23996,7 +24008,7 @@ cat > "$DEST/app/src/main/assets/help/de.md" << 'TSM_EOF'
 
 Beim **ersten Start** fragt die App nach der Sprache, der Rolle (wer sie nutzt), deinem Namen, wie du sie nutzen wirst und, fürs Büro, nach dem Verein; man kann überspringen und es unter **Mehr › App-Einführung** wiederholen. Man wählt **eine einzige Rolle**, unten stehen ihre Reiter; gewechselt wird unter **Mehr › Einstellungen**, ganz oben (die Daten bleiben). **Jede Funktion steht in nur einer Rolle** (7.9): Du spielst, der Trainer betreut die Schüler, der Verein führt das Büro. Mit der Rolle **Du**:
 
-- **Spielen**: **Neues Match** (oben **Match fortsetzen**, das die Liste der unterbrochenen Matches zur Auswahl öffnet, mit dem Papierkorb zum Löschen, und, solange es leer ist, **Wie beim letzten Mal**: gleiche Spieler, Platz und Regeln, direkt zum Münzwurf; *Modus oder Regeln ändern* öffnet sie wieder), darunter zwei Kästen nebeneinander, **Vereinsmatches** (spielbereite Turnier-, Mannschafts- und Forderungsmatches, mit Anzahl) und **Turnier unter Freunden** (Americano, Mexicano) und, unter **Dieses Telefon**, die Anzeigetafel, das Kamera-Telefon und **Mit diesem Telefon aufnehmen**. Oben der Stand der Geräte (Armbänder, Gurte, Kamera, TV): antippen, um sie zu verbinden.
+- **Spielen**: **Neues Match** (oben **Match fortsetzen**, das die Liste der unterbrochenen Matches zur Auswahl öffnet, mit dem Papierkorb zum Löschen, und, solange es leer ist, **Wie beim letzten Mal**: gleiche Spieler, Platz und Regeln, direkt zum Münzwurf; *Modus oder Regeln ändern* öffnet sie wieder), darunter zwei Kästen nebeneinander, **Vereinsmatches** (spielbereite Turnier-, Mannschafts- und Forderungsmatches, mit Anzahl) und **Turnier unter Freunden** (Americano, Mexicano) und, unter **Dieses Telefon**, die Anzeigetafel, **Match mit Schiedsrichter filmen** (Kamera-Telefon) und **Ohne Schiedsrichter filmen**. Oben der Stand der Geräte (Armbänder, Gurte, Kamera, TV): antippen, um sie zu verbinden.
 - **Verein** (erst nach der Einladung deines Vereins, 7.18): die Neuigkeiten vom Vereinsbrett und aus den Chats, **Platz buchen**, deine Buchungen, **Partner gesucht** und der Vereinschat.
 - **Trainieren**: Training mit dem Brustgurt und **Schlagtraining** (Aufschlag, Vorhand, Rückhand, Volley) mit den gespeicherten Einheiten.
 - **Fortschritt**: **TSM-Wertung · Fortschritte** (mit deinem Namen erscheint sofort deine Wertung), **Verlauf**, **Deine Videos** (Kapitel, Highlights, Filter, Import), **Mein Jahr**, **Meine Schläger**.
@@ -24050,10 +24062,10 @@ Besonderheiten:
 
 | Taste | Aktion |
 |---|---|
-| **KEY1** (vorn) kurz | Punkt für den Träger des Armbands (startet auch das Match auf der Seite MATCHBEGINN); ein Piepton bestätigt (Firmware 2.3 + App 2.4: sobald das Telefon ihn empfangen hat, etwa eine halbe Sekunde später) |
-| **KEY1** lang (1 s) | zeigt den Akku (und hält das Armband eingeschaltet, wenn es sich gleich wegen Inaktivität ausschalten würde) |
-| **KEY2** kurz | nimmt den letzten Punkt zurück (auch im Popup am Matchende); zwei tiefere Pieptöne (mit Firmware 2.3 bei der Bestätigung durch das Telefon) |
-| **KEY2** lang (2 s) | schaltet das Armband aus (bei angeschlossenem Kabel steht dort *LAEDT WEITER*: Es lädt auch ausgeschaltet; ab Firmware 2.3 schalten es auch KEY1 oder KEY2 wieder ein) |
+| **Große Taste** (KEY1, vorn) kurz | Punkt für den Träger des Armbands (startet auch das Match auf der Seite MATCHBEGINN); ein Piepton bestätigt (Firmware 2.3 + App 2.4: sobald das Telefon ihn empfangen hat, etwa eine halbe Sekunde später) |
+| **Große Taste** (KEY1) lang (1 s) | zeigt den Akku (und hält das Armband eingeschaltet, wenn es sich gleich wegen Inaktivität ausschalten würde) |
+| **Kleine Taste** (KEY2) kurz | nimmt den letzten Punkt zurück (auch im Popup am Matchende); zwei tiefere Pieptöne (mit Firmware 2.3 bei der Bestätigung durch das Telefon) |
+| **Kleine Taste** (KEY2) lang (2 s) | schaltet das Armband aus (bei angeschlossenem Kabel steht dort *LAEDT WEITER*: Es lädt auch ausgeschaltet; ab Firmware 2.3 schalten es auch KEY1 oder KEY2 wieder ein) |
 | Seitentaste | ein Klick schaltet ein; Doppelklick schaltet aus (Hardwarefunktion) |
 
 - Beim Einschalten blinkt **KOPPELN...** (0,35 s an alle 2 s, um Strom zu sparen). Die App verbindet sich von selbst mit den Armbändern, die sie kennt, sobald sie geöffnet ist; neue findet sie unter **Mehr › Einstellungen › Geräte** (oder unter **Modus und Regeln** im Modus *Armbänder*).
@@ -24193,7 +24205,7 @@ Gurte und Armbänder nehmen **jeweils nur ein Telefon** an und reichen ein paar 
    - Format (*2 Gewinnsätze*, *3 Gewinnsätze*, *2 Sätze + Match-Tie-Break bis 10*, *Pro-Satz* bis 8 oder 10 Spiele, *nur Match-Tie-Break bis 10*), Spiele pro Satz (6, oder 4 bei Kurzsätzen mit Tie-Break bei 4 beide), Tie-Break in den Sätzen an/aus (aus: der Satz läuft, bis jemand 2 Spiele vorne liegt), No-Ad. Außer dem Format stehen diese Regeln (und der Ballwechsel) zusammengeklappt unter **Weitere Regeln**, einer Zeile, die *Ändern* öffnet. Sprache und Stimme stehen unter *Mehr › Einstellungen* (4.1).
    - **Wahl (Münzwurf)** (Schritt 3, eine eigene Seite): Die Münze dreht sich und zeigt, wer gewinnt; du stellst ein, wer aufschlägt, und die Platzseiten **vom Schiedsrichterstuhl aus gesehen** (Platzskizze mit **Seiten tauschen**). Im Doppel wählst du außerdem, wer in jedem Team zuerst aufschlägt.
 3. **MATCHBEGINN** blinkt: Drücke die Schaltfläche, KEY1 an einem Armband oder eine Fernbedienung. Die Stimme sagt *„erster Satz“ · „Aufschlag [Name]“ · „spielen“* mit 1 Sekunde zwischen den Sätzen; die **Match Time** startet bei „spielen“.
-4. **Match**: oben links die Matchdauer, rechts der Countdown (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; rot in den letzten 5 s). Der orange Kasten leuchtet 5 s lang auf bei *Seitenwechsel, Tie-Break, Satzball, Matchball, Breakball …*. Die beiden quadratischen Tasten (gelb = Spieler 1, rot = Spieler 2) liegen auf der Seite, auf der die Spieler tatsächlich stehen, und tauschen bei jedem Seitenwechsel die Plätze; unter dem Aufschläger erscheint **On Serve**. Darunter: *Punkt zurück*, *Unterbrechen/Fortsetzen*, Audio (Lautsprechersymbol, durchgestrichen = aus), **Beenden**: öffnet ein Menü mit *Zurück zum Menü* (das Match bleibt bei den unterbrochenen), *Neues Match* und *App schließen* (auch **Zurück** öffnet es). Im Armbandmodus stehen unter den Zeiten **S1**/**S2** mit Akku und Restlaufzeit: Ein Tippen darauf öffnet die Armband-Einstellungen. Ein Doppeltipp auf *Punkt zurück* nimmt nur einen Punkt zurück (ein zweiter Tipp innerhalb 1 s zählt nicht); direkt nach einem Seitenwechsel wird der zweite Tipp eines Doppeltipps ignoriert, damit er nicht auf einer Schaltfläche der neuen Seite landet. Das **Schloss** unten sperrt den Bildschirm (etwa mit dem Telefon in der Tasche oder auf der Bank): Berührungen bewirken nichts, Armbänder und Fernbedienungen schon; Entsperren durch langes Drücken auf das Schloss.
+4. **Match**: oben links die Matchdauer, rechts der Countdown (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; rot in den letzten 5 s). Der orange Kasten leuchtet 5 s lang auf bei *Seitenwechsel, Tie-Break, Satzball, Matchball, Breakball …*. Die beiden quadratischen Tasten (gelb = Spieler 1, rot = Spieler 2) liegen auf der Seite, auf der die Spieler tatsächlich stehen, und tauschen bei jedem Seitenwechsel die Plätze; unter dem Aufschläger erscheint **Aufschlag**. Darunter: *Punkt zurück*, *Unterbrechen/Fortsetzen*, Audio (Lautsprechersymbol, durchgestrichen = aus), **Beenden**: öffnet ein Menü mit *Zurück zum Menü* (das Match bleibt bei den unterbrochenen), *Neues Match* und *App schließen* (auch **Zurück** öffnet es). Im Armbandmodus stehen unter den Zeiten **S1**/**S2** mit Akku und Restlaufzeit: Ein Tippen darauf öffnet die Armband-Einstellungen. Ein Doppeltipp auf *Punkt zurück* nimmt nur einen Punkt zurück (ein zweiter Tipp innerhalb 1 s zählt nicht); direkt nach einem Seitenwechsel wird der zweite Tipp eines Doppeltipps ignoriert, damit er nicht auf einer Schaltfläche der neuen Seite landet. Das **Schloss** unten sperrt den Bildschirm (etwa mit dem Telefon in der Tasche oder auf der Bank): Berührungen bewirken nichts, Armbänder und Fernbedienungen schon; Entsperren durch langes Drücken auf das Schloss. Die **Sonne** neben dem Schloss schaltet **Sonnenlicht** ein: Helligkeit auf das Maximum, reines Schwarz als Hintergrund und weiße Schrift, und es bleiben nur Spielstand, Armbänder und Tasten (Puls und Schläge werden ausgeblendet); ein weiterer Tipp schaltet es aus, beim Verlassen des Matches geht es von selbst aus.
 5. Beim letzten Punkt erscheint das Popup **Match beendet / Letzten Punkt zurücknehmen**. „Match beendet“ wird **nur am Telefon** bestätigt. Eine halbe Sekunde nach dem Erscheinen ignorieren seine Schaltflächen Tipps: Ein Doppeltipp auf den letzten Punkt nimmt nichts zurück.
 6. **Zusammenfassung**: Sieger, Namen, Ergebnis Satz für Satz mit den Tie-Break-Punkten, Dauer, Beginn und Ende, Datum, Verein, Platz, Ort, Format, gewonnene Punkte und Spiele. Schaltflächen **Dateien speichern** (Dateiname + frei wählbarer Ordner + Formate .txt/.json/.png und **vollständiges PDF** mit Ergebnis, Statistik des Matches und jedes Satzes, Verlauf und Fotos). **Teilen** fragt, ob das Bild mit Text (für WhatsApp und soziale Netze) oder das vollständige PDF gesendet wird. In der Übersicht hält **Fotos vom Match** bis zu 10 Erinnerungsfotos (aus der Galerie oder direkt aufgenommen): Sie bleiben auf dem Telefon, kommen ins PDF und mit der Übertragung auf das andere Telefon, nie ins Bild für soziale Netze, **Teilen** (Bild 1080×1350 + Text für WhatsApp/Instagram/…), **Neues Match**, **Fertig** (zurück dorthin, wo das Match begonnen hat: der erste Bildschirm, das Turnier, die Mannschaft oder die Forderungsrangliste). Unter den Fotos nimmt **Notizen** freien Text auf (bis zu 2000 Zeichen): Er speichert sich von selbst, kommt ins PDF, in den geteilten Text und in die .txt- und .json-Dateien und mit der Übertragung auf das andere Telefon; ins Bild für soziale Netze kommt er nicht. Ein beendetes Match kommt von selbst in den **Verlauf** (Reiter **Fortschritt**): die Liste der Matches, mit ihrer Zusammenfassung wieder zu öffnen oder zu löschen, und der Reiter **Spieler** mit Siegen, Niederlagen und direktem Vergleich aller, deren Name unter *Neues Match* steht (Groß-/Kleinschreibung und Leerzeichen zählen nicht; im Doppel zählt jeder Spieler). **Importieren** fügt Matches hinzu, die auf einem anderen Telefon mit *Dateien speichern* als .json gespeichert wurden: beendete kommen in den Verlauf, unbeendete zu den unterbrochenen Matches zum Fortsetzen. **Übertragen** (oben rechts im Verlauf) bringt Verlauf und unterbrochene Matches per QR-Code auf ein anderes Telefon: beide Telefone müssen im selben WLAN sein oder eines im Hotspot des anderen; auf dem Telefon mit den Daten tippst du *Senden*, **wählst die Matches** (das letzte ist schon angehakt; es gibt *Alle*, *Keine*, *Letzte 7 Tage* und *Eines Spielers…*), tippst *Senden (N)* und lässt das Fenster mit dem Code offen, auf dem anderen *Empfangen* und scannst den Code (Kameraberechtigung nötig). So lässt sich auch ein laufendes Match auf einem anderen Telefon fortsetzen: unterbrechen, übertragen, fortsetzen. Die Matches kommen zu den vorhandenen hinzu. **Spielerfotos**: Tippe auf den Kreis neben dem Namen unter *Neues Match* (oder im Spielerdetail im Verlauf) und wähle ein Foto; es wird quadratisch zugeschnitten und über den Namen wiedergefunden. Es erscheint im Verlauf, in der Zusammenfassung und auf der TV-Anzeigetafel, bleibt nur auf diesem Telefon (es kommt bei der Übertragung mit) und landet nicht im geteilten Bild. Erneutes Tippen auf den Kreis ändert oder entfernt es. Schließt sich die App, während du auf der Zusammenfassung bist (Android schließt sie im Hintergrund, ein Update, ein Neustart des Telefons), findest du sie beim erneuten Öffnen wieder; nicht, wenn du sie selbst mit *Neues Match*, *Fertig* oder durch Entfernen der App aus den letzten Apps verlassen hast. Der Standardordner ist **Documents/Tennis Score Manager** (ab Android 10; unter Android 8 und 9 der App-Ordner): Er lässt sich mit jeder Dateien-App öffnen und bleibt auch nach dem Deinstallieren der App. Wird zweimal unter demselben Namen gespeichert, heißt die zweite Datei *Name (1)*; im Bild werden lange Texte (Namen, Adresse) an die Breite angepasst.
 
@@ -24530,7 +24542,7 @@ Mitglieder und Zahlungen lassen sich mit Tastatur und Maus leichter erfassen. **
 - **Anmelden**: Die Seite zeigt einen QR. Tippe am Telefon auf **QR des Computers scannen**, scanne ihn und tippe auf **Erlauben**; prüfe dabei die Adresse des Computers. Der Computer meldet sich selbst an. Ohne Kamera öffne am Computer *Mit dem Code anmelden* und gib den Code des Telefons ein.
 - **Was geht**: **Heute** (die erste Seite: wer spielt, was zu kassieren ist, Mitglieder zu klären, Spiele und Stunden des Tages), **Mitglieder** (suchen, hinzufügen, ändern, *Zu klären*, *Attest zu erneuern*, **Drucken** und **CSV exportieren** der angezeigten Liste), **Aus CSV importieren** aus Excel oder Sheets (erst eine Vorschau; vorhandene Mitglieder werden ergänzt, nichts wird gelöscht), **Beiträge und Zahlungen** (Beiträge, Forderungen, Zahlungen, **Beleg** als PDF, CSV-Export, Drucken), **Platzplan** (Ansicht **Tag**, **Woche** oder **Monat**; buchen, ändern, jede Woche wiederholen und auch die ganze Serie löschen; **Nicht buchbar** für Sperren und Wartung; Drucken), **Turniere** (anlegen und ändern, Meldungen über die Spielersuche mit Problemen bei Attest, Ausweis und Gebühr im Blick, Setzungen, Auslosung, Tableau und Gruppen mit Ergebnissen, Tag, Uhrzeit und Platz jedes Spiels mit Warnung im Platzplan bei belegtem Platz, und **Drucken** von Meldungen, Tableau und Spielplan). **Tennisschule** (Kurse mit Zeiten und Plätzen, Schüler, Anwesenheit, abgesagte Stunden, Monats- oder Saisongebühren zum Belasten), **Platzstatistik** (Auslastung, Einnahmen, Platz für Platz, vollste Tage und Stunden, wer am meisten bucht, nach Zeitraum, druckbar). Mit **Mahnung vorbereiten** in Beiträge und Zahlungen wählst du unter den angezeigten Forderungen, wem du schreibst: die Nachricht öffnet sich auf dem Handy und du schickst sie von dort. **Mannschaften und Ligen** (Kader, Heim- oder Auswärtsbegegnungen mit reservierten Plätzen, Verfügbarkeit, Aufstellung, Spiele und Ergebnis; Nachrichten öffnen sich auf dem Handy). **Online-Buchungen**, mit dem Vereinsserver (nächste Buchungen der Spieler, Warteliste, Anzeigen bei Partner gesucht zum Entfernen bei Bedarf, Regeln für die Spieler, **Jetzt senden**), **Einstellungen** (Vereinsname, Zeiten und Preise, Plätze mit Belag, Licht und eigenen Preisen, Zahlungsarten). WhatsApp-Nachrichten, Platzfotos und Live-Zählung bleiben in der App.
 - **Neues vom Telefon auch am PC**: im Turniermatch und im Mannschaftsspiel **Einladen** (die Matchkarte; die Mitteilung öffnet sich auf dem Telefon); im Kurs **An den Trainer schicken**, **Anwesenheitsliste (PDF)** und **Als Excel speichern**; im Menü **Datei hochladen** für per WhatsApp Web oder E-Mail erhaltene Dateien (Ergebnisse vom Platz, Anwesenheit vom Trainer, vorgeschlagene Schüler): die Seite sagt, was es ist und wie es zu den Daten steht, und **Speichern** macht es wie das Telefon.
-- **Sicherung des Büros** (am PC unter Statistik; am Handy unter Mehr › Sicherung des Büros): eine einzige `.tsmclub`-Datei mit Mitgliedern und Spielern, Beiträgen und Zahlungen, Platzplan, Turnieren, Tennisschule, Mannschaften, Plätzen und Einstellungen (keine Spiele, Schläge und Videos: die hat die komplette Sicherung). **Auf den PC laden** oder vom Handy **verschicken**, wohin du willst (Google Drive, E-Mail, USB-Stick). Mit der **automatischen Sicherung** macht das Handy eine Kopie am Tag, nur wenn sich etwas geändert hat, und behält die letzten 14; mit einem Vereinsserver auch er. **Wiederherstellen** zeigt erst, was in der Datei ist, und macht eine Kopie vom jetzigen Stand, um zurückzugehen. Die Datei enthält persönliche Daten der Mitglieder: bewahre sie bei dir auf.
+- **Sicherung des Büros** (am PC unter Statistik; am Handy unter Mehr › Sicherung des Büros): eine einzige `.tsmclub`-Datei mit Mitgliedern und Spielern, Beiträgen und Zahlungen, Platzplan, Turnieren, Tennisschule, Mannschaften, Plätzen und Einstellungen (keine Spiele, Schläge und Videos: die hat die komplette Sicherung). **Auf den PC laden** oder vom Handy **verschicken**, wohin du willst (Google Drive, E-Mail, USB-Stick). Mit der **automatischen Sicherung** macht das Handy eine Kopie am Tag, nur wenn sich etwas geändert hat, und behält die letzten 14; mit einem Vereinsserver auch er. **Wiederherstellen** zeigt erst, was in der Datei ist, und macht eine Kopie vom jetzigen Stand, um zurückzugehen. Die Datei enthält persönliche Daten der Mitglieder: bewahre sie bei dir auf. Ist das letzte Hochladen auf den Server fehlgeschlagen oder ist ohne automatische Sicherung die letzte Kopie älter als 7 Tage, sagt es der Kasten **Zu erledigen** oben auf dem ersten Bildschirm; das Sicherungsfenster zeigt auch, wann die letzte Kopie auf dem Server angekommen ist.
 - **Sicherheit**: Alles ist verschlüsselt (HTTPS, TLS 1.2 oder 1.3). Nötig sind QR oder Code, beide einmalig und befristet, und die Zustimmung am Telefon; fünf Fehler ändern den Code und sperren weitere Versuche. Immer nur ein Computer, an seine Adresse gebunden. Es antwortet nur im lokalen Netz, nie über mobile Daten. Die Sitzung endet mit **Abmelden**, beim Schließen des Tabs, nach 30 Minuten ohne Aktivität oder nach 12 Stunden. Ohne Verbindung schaltet es sich nach 30 Minuten aus; die Mitteilung zeigt, dass es an ist, und bietet **Ausschalten**. Der Zertifikatsschlüssel kommt nie in Backups. In öffentlichen oder geteilten Netzen nutze den Hotspot des Telefons.
 - **Tipps**: Lass das Telefon eingeschaltet und am Ladegerät, nahe am Router. Meldet die Seite, das Telefon antworte nicht, prüfe, ob es im selben Netz ist: Manche Gastnetze trennen Geräte voneinander; nutze dann den Hotspot des Telefons.
 
@@ -24637,7 +24649,7 @@ cat > "$DEST/app/src/main/assets/help/en.md" << 'TSM_EOF'
 
 At the **first start** the app asks the language, the role (who uses it), your name, how you'll use it and, for the club office, the club; you can skip it and do it again from **More › App introduction**. You pick **one role** and its tabs are at the bottom; change it from **More › Settings**, at the top (the data stays). **Each feature lives in one role only** (7.9): You plays, the Coach follows the students, the Club runs the office. With the **You** role:
 
-- **Play**: **New match** (at the top **Resume match**, which opens the list of suspended matches to pick from, with a bin to delete one, and, while it is empty, **Like last time**: same players, court and rules, straight to the coin toss; *Change mode or rules* opens them again), below it two side-by-side boxes, **Club matches** (tournament, team and challenge matches ready to play, with their number) and **Friends tournament** (Americano, Mexicano) and, under **This phone**, the scoreboard, the camera phone and **Record with this phone**. At the top the status of the devices (wristbands, straps, camera, TV): tap it to connect them.
+- **Play**: **New match** (at the top **Resume match**, which opens the list of suspended matches to pick from, with a bin to delete one, and, while it is empty, **Like last time**: same players, court and rules, straight to the coin toss; *Change mode or rules* opens them again), below it two side-by-side boxes, **Club matches** (tournament, team and challenge matches ready to play, with their number) and **Friends tournament** (Americano, Mexicano) and, under **This phone**, the scoreboard, **Film the match with an umpire** (camera phone) and **Film without an umpire**. At the top the status of the devices (wristbands, straps, camera, TV): tap it to connect them.
 - **Club** (only after your club's invitation, 7.18): the news from the notice board and the chats, **Book a court**, your bookings, **Looking for a partner** and the club chat.
 - **Train**: workout with the heart-rate strap and **stroke practice** (serve, forehand, backhand, volley) with the saved sessions.
 - **Progress**: **TSM rating · Progress** (with your name it shows your rating straight away), **History**, **Your videos** (chapters, highlights, filters, import), **My year**, **My rackets**.
@@ -24691,10 +24703,10 @@ Particulars:
 
 | Button | Action |
 |---|---|
-| **KEY1** (front) short | point to the wearer (it also starts the match from the MATCH START page); a beep confirms (firmware 2.3 + app 2.4: once the phone has received it, about half a second later) |
-| **KEY1** long (1 s) | shows the battery (and keeps the wristband on if it is about to switch off through inactivity) |
-| **KEY2** short | undoes the last point (also from the end-of-match popup); two lower beeps (with firmware 2.3, once the phone confirms) |
-| **KEY2** long (2 s) | switches the wristband off (with the cable plugged in it shows *STILL CHARGING*: it charges even when off; from firmware 2.3 KEY1 or KEY2 also turn it back on) |
+| **Big button** (KEY1, front) short | point to the wearer (it also starts the match from the MATCH START page); a beep confirms (firmware 2.3 + app 2.4: once the phone has received it, about half a second later) |
+| **Big button** (KEY1) long (1 s) | shows the battery (and keeps the wristband on if it is about to switch off through inactivity) |
+| **Small button** (KEY2) short | undoes the last point (also from the end-of-match popup); two lower beeps (with firmware 2.3, once the phone confirms) |
+| **Small button** (KEY2) long (2 s) | switches the wristband off (with the cable plugged in it shows *STILL CHARGING*: it charges even when off; from firmware 2.3 KEY1 or KEY2 also turn it back on) |
 | Side button | one click switches it on; a double click switches it off (hardware function) |
 
 - At power-on **PAIRING...** flashes (on for 0.35 s every 2 s to save power). As soon as it is open, the app connects by itself to the wristbands it knows; new ones are found in **More › Settings › Devices** (or in **Mode and rules** with the *Wristbands* mode).
@@ -24834,7 +24846,7 @@ Straps and bands accept **one phone at a time** and reach a few metres less than
    - Format (*3 sets*, *5 sets*, *2 sets + match tie-break to 10*, *pro set* to 8 or 10 games, *match tie-break to 10 only*), games per set (6, or 4 in short sets with a tie-break at 4-4), tie-break in sets on/off (off: the set goes on until someone leads by 2 games), No-Ad. Apart from the format, these rules (and the ball change) are folded into **Other rules**, one line that *Change* opens. Language and voice are in *More › Settings* (4.1).
    - **Coin toss** (step 3, a page of its own): the coin spins and shows who wins; you set who serves and the court ends **as seen by the chair umpire** (court diagram with **Swap ends**). In doubles you also choose who serves first in each team.
 3. **MATCH START** flashes: press the button, KEY1 on a wristband or a remote. The voice says *"First set" · "[name] to serve" · "play"* with 1 second between the phrases; the **Match Time** starts on "play".
-4. **Match**: top left is the match time, top right the countdown (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; red in the last 5 s). The orange box lights up for 5 s for *change ends, tie-break, set point, match point, break point…*. The two square buttons (yellow = Player 1, red = Player 2) are on the side where the players actually are and swap over at every change of ends; **On Serve** appears under the server. At the bottom: *Undo point*, *Suspend/Resume*, audio (speaker icon, crossed out = off), **Exit**: it opens a menu with *Back to the menu* (the match stays among the suspended ones), *New match* and *Close the app* (**Back** opens it too). In Wristbands mode, under the timers there are **P1**/**P2** with battery level and remaining battery life: tap them to open the wristband settings. A double tap on *Undo point* removes only one point (a second tap within 1 s doesn't count); right after a page change the second tap of a double tap is ignored, so it doesn't land on a button of the new page. The **lock** at the bottom locks the screen (for example with the phone in a pocket or on the bench): taps do nothing, wristbands and remotes still work; press and hold the lock to unlock.
+4. **Match**: top left is the match time, top right the countdown (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; red in the last 5 s). The orange box lights up for 5 s for *change ends, tie-break, set point, match point, break point…*. The two square buttons (yellow = Player 1, red = Player 2) are on the side where the players actually are and swap over at every change of ends; **On Serve** appears under the server. At the bottom: *Undo point*, *Suspend/Resume*, audio (speaker icon, crossed out = off), **Exit**: it opens a menu with *Back to the menu* (the match stays among the suspended ones), *New match* and *Close the app* (**Back** opens it too). In Wristbands mode, under the timers there are **P1**/**P2** with battery level and remaining battery life: tap them to open the wristband settings. A double tap on *Undo point* removes only one point (a second tap within 1 s doesn't count); right after a page change the second tap of a double tap is ignored, so it doesn't land on a button of the new page. The **lock** at the bottom locks the screen (for example with the phone in a pocket or on the bench): taps do nothing, wristbands and remotes still work; press and hold the lock to unlock. The **sun** next to the lock turns on **Sunlight**: brightness to the maximum, a pure black background and white text, with only the score, wristbands and buttons left (heart rate and shots are hidden); tap again to turn it off, and it switches off by itself when you leave the match.
 5. At the last point the **Match concluded / Undo last point** popup appears. "Match concluded" can be confirmed **only on the phone**. For half a second after it appears its buttons ignore taps: a double tap on the last point doesn't undo anything.
 6. **Summary**: winner, names, set-by-set score with tie-break points, duration, start and end time, date, club, court, place, format, points and games won. Buttons: **Save files** (file name + folder of your choice + .txt/.json/.png formats and a **full PDF** with result, statistics for the match and each set, log and photos). **Share** asks whether to send the image with text (for WhatsApp and social media) or the full PDF. In the Summary, **Match photos** keeps up to 10 souvenir photos (from the gallery or taken on the spot): they stay on the phone, go into the PDF and move to the other phone with the transfer, never into the social image, **Share** (1080×1350 image + text for WhatsApp/Instagram/…), **New match**, **Done** (back to where the match started: the first screen, the tournament, the team or the challenge ladder). Below the photos, **Notes** takes free text (up to 2000 characters): it saves by itself, goes into the PDF, the shared text and the .txt and .json files, and moves to the other phone with the transfer; it doesn't go into the social image. A finished match goes into the **History** by itself (**Progress** tab): the list of matches, to reopen with their summary or delete, and a **Players** tab with wins, losses and head to head of everyone whose name is written in *New match* (case and spaces don't matter; in doubles each player counts). **Import** adds matches saved as .json with *Save files* on another phone: finished ones go into the history, unfinished ones into the suspended matches to resume. **Transfer** (top right in the History) moves history and suspended matches to another phone with a QR code: both phones must be on the same Wi-Fi network or one on the other's hotspot; on the phone that has them tap *Send*, **pick the matches to send** (the latest starts ticked; there are *All*, *None*, *Last 7 days* and *Of a player…*), tap *Send (N)* and keep the window with the code open, on the other tap *Receive* and scan the code (camera permission needed). This way you can also carry on a match in progress on another phone: suspend it, transfer and resume it. The matches are added to the ones the phone already has. **Player photos**: tap the circle next to the name in *New match* (or in the player detail in the History) and pick a photo; it is cropped square and found again from the name. It shows in the History, the summary and the TV scoreboard, stays only on this phone (it moves with the transfer) and is not put in the shared image. Tap the circle again to change or remove it. If the app closes while you are on the summary (Android closing it in the background, an update, a phone restart), you find it again when you reopen it; not if you left it yourself with *New match*, *Done* or by removing the app from the recent apps. The default folder is **Documents/Tennis Score Manager** (from Android 10; on Android 8 and 9 the app folder): any file manager opens it and it stays even if you uninstall the app. Saving twice with the same name makes the second one *name (1)*; in the image long texts (names, address) are fitted to the width.
 
@@ -25171,7 +25183,7 @@ Entering members and payments is easier with a keyboard and mouse. **A computer 
 - **Sign in**: the page shows a QR. On the phone tap **Scan the computer's QR**, scan it and tap **Allow**, checking the computer's address: the computer signs in by itself. Without a camera, open *Sign in with the code* on the computer and type the phone's code.
 - **What you can do**: **Today** (the first page: who plays, what to collect, members to fix, the day's matches and lessons), **Members** (search, add, edit, *To fix*, *Certificate to renew*, **Print** and **Export CSV** of the list you see), **Import from CSV** from Excel or Sheets (a preview first; existing members are completed and nothing is erased), **Fees and payments** (fees, charges, payments, PDF **Receipt**, CSV export, print), **Planner** (**Day**, **Week** or **Month** view; book, change, repeat every week and delete the whole series too; **Not bookable** for closures and maintenance; print), **Tournaments** (create and edit, take entries by searching the players with certificate, card and fee problems in view, seeds, draw, bracket and groups with results, day, time and court of every match with the Planner warning if the court is taken, and **Print** for entries, draw and schedule). **Tennis school** (courses with times and courts, students, attendance, cancelled lessons, monthly or season fees to charge), **Court statistics** (occupancy, takings, court by court, busiest days and hours, who books most, by period, printable). With **Prepare reminder** in Fees and payments you pick whom to write to among the charges you see: the message opens on the phone and you send it from there. **Teams and leagues** (roster, home or away fixtures with held courts, availability, call-ups, rubbers and result; notices open on the phone). **Online bookings**, with the club server (players' upcoming bookings, waiting list, Looking for a partner posts to remove if needed, rules for players, **Send now**), **Settings** (club name, hours and prices, courts with surface, lights and their own prices, payment methods). WhatsApp notices, court photos and live scoring stay in the app.
 - **Phone features on the PC too**: in a tournament match and in a rubber **Call up** (the match card; the notice opens on the phone); in a course **Send to the coach**, **Attendance register (PDF)** and **Save as Excel**; in the menu **Upload a file** for files received on WhatsApp Web or by email (results from the court, coach's attendance, proposed students): the page says what it is and how it compares with the data, and **Record** does what the phone does.
-- **Office backup** (on the PC, below Statistics; on the phone under More › Office backup): one `.tsmclub` file with members and players, fees and payments, planner, tournaments, tennis school, teams, courts and settings (not matches, strokes and videos: the full backup has those). **Download to the PC** or, from the phone, **send it** wherever you like (Google Drive, email, a USB stick). With the **automatic backup** the phone makes a copy a day only if something changed and keeps the last 14; with a club server it keeps them too. **Restore** first shows what's in the file and makes a copy of now, so you can go back. The file holds members' personal data: keep it somewhere of yours.
+- **Office backup** (on the PC, below Statistics; on the phone under More › Office backup): one `.tsmclub` file with members and players, fees and payments, planner, tournaments, tennis school, teams, courts and settings (not matches, strokes and videos: the full backup has those). **Download to the PC** or, from the phone, **send it** wherever you like (Google Drive, email, a USB stick). With the **automatic backup** the phone makes a copy a day only if something changed and keeps the last 14; with a club server it keeps them too. **Restore** first shows what's in the file and makes a copy of now, so you can go back. The file holds members' personal data: keep it somewhere of yours. If the last upload to the server failed, or without automatic backup the last copy is more than 7 days old, the **To do** box at the top of the first screen says so; the backup window also shows when the last copy reached the server.
 - **Security**: everything is encrypted (HTTPS, TLS 1.2 or 1.3). You need the QR or the code, both single-use and short-lived, and the consent on the phone; five mistakes change the code and block further tries. One computer at a time, tied to its address. It answers only the local network, never mobile data. The session ends with **Sign out**, by closing the tab, after 30 idle minutes or after 12 hours. With nobody connected it turns itself off after 30 minutes; the notification shows it is on and has a **Turn off** button. The certificate key is never in backups. On public or shared networks, use the phone's hotspot.
 - **Tips**: keep the phone on and charging, close to the router. If the page says the phone is not answering, check it is on the same network: some guest networks isolate devices from each other, and then use the phone's hotspot.
 
@@ -25277,7 +25289,7 @@ cat > "$DEST/app/src/main/assets/help/es.md" << 'TSM_EOF'
 
 En el **primer arranque** la app pregunta el idioma, el rol (quién la usa), tu nombre, cómo la vas a usar y, para la secretaría, el club; se puede saltar y repetir desde **Más › Presentación de la app**. Se elige **un solo rol** y abajo están sus pestañas; se cambia desde **Más › Ajustes**, arriba del todo (los datos se quedan). **Cada función está en un solo rol** (7.9): Tú juega, el Entrenador sigue a los alumnos, el Club lleva la secretaría. Con el rol **Tú**:
 
-- **Jugar**: **Nuevo partido** (arriba **Reanudar partido**, que abre la lista de partidos suspendidos para elegir, con la papelera para borrar uno, y, mientras está vacío, **Como la última vez**: mismos jugadores, pista y reglas, directo al sorteo; *Cambiar modo o reglas* las vuelve a abrir), debajo dos recuadros juntos, **Partidos del club** (torneos, equipos y desafíos listos para jugar, con su número) y **Torneo entre amigos** (Americano, Mexicano) y, bajo **Este teléfono**, el marcador, el teléfono-cámara y **Grabar con este teléfono**. Arriba el estado de los dispositivos (pulseras, bandas, cámara, TV): un toque para conectarlos.
+- **Jugar**: **Nuevo partido** (arriba **Reanudar partido**, que abre la lista de partidos suspendidos para elegir, con la papelera para borrar uno, y, mientras está vacío, **Como la última vez**: mismos jugadores, pista y reglas, directo al sorteo; *Cambiar modo o reglas* las vuelve a abrir), debajo dos recuadros juntos, **Partidos del club** (torneos, equipos y desafíos listos para jugar, con su número) y **Torneo entre amigos** (Americano, Mexicano) y, bajo **Este teléfono**, el marcador, **Grabar el partido con árbitro** (teléfono-cámara) y **Grabar sin árbitro**. Arriba el estado de los dispositivos (pulseras, bandas, cámara, TV): un toque para conectarlos.
 - **Club** (solo después de la invitación de tu club, 7.18): las novedades del tablón y de los chats, **Reservar pista**, tus reservas, **Busco compañero** y el chat del club.
 - **Entrenar**: entrenamiento con la banda de pulso y **entrenamiento de golpes** (saque, derecha, revés, volea) con las sesiones guardadas.
 - **Progresos**: **Rating TSM · Progresos** (con tu nombre muestra enseguida tu rating), **Historial**, **Tus vídeos** (capítulos, mejores jugadas, filtros, importar), **Mi año**, **Mis raquetas**.
@@ -25331,10 +25343,10 @@ Particularidades:
 
 | Botón | Acción |
 |---|---|
-| **KEY1** (frontal) corto | punto para quien lleva la pulsera (también inicia el partido desde la página INICIO DEL PARTIDO); un pitido lo confirma (firmware 2.3 + app 2.4: cuando el teléfono lo ha recibido, más o menos medio segundo después) |
-| **KEY1** largo (1 s) | muestra la batería (y mantiene encendida la pulsera si está a punto de apagarse por inactividad) |
-| **KEY2** corto | anula el último punto (también desde la ventana de fin de partido); dos pitidos más graves (con el firmware 2.3, al confirmarlo el teléfono) |
-| **KEY2** largo (2 s) | apaga la pulsera (con el cable conectado muestra *SIGUE CARGANDO*: se carga también apagada; desde el firmware 2.3 también KEY1 o KEY2 la vuelven a encender) |
+| **Botón grande** (KEY1, frontal) corto | punto para quien lleva la pulsera (también inicia el partido desde la página INICIO DEL PARTIDO); un pitido lo confirma (firmware 2.3 + app 2.4: cuando el teléfono lo ha recibido, más o menos medio segundo después) |
+| **Botón grande** (KEY1) largo (1 s) | muestra la batería (y mantiene encendida la pulsera si está a punto de apagarse por inactividad) |
+| **Botón pequeño** (KEY2) corto | anula el último punto (también desde la ventana de fin de partido); dos pitidos más graves (con el firmware 2.3, al confirmarlo el teléfono) |
+| **Botón pequeño** (KEY2) largo (2 s) | apaga la pulsera (con el cable conectado muestra *SIGUE CARGANDO*: se carga también apagada; desde el firmware 2.3 también KEY1 o KEY2 la vuelven a encender) |
 | Botón lateral | un clic enciende; doble clic apaga (función del hardware) |
 
 - Al encenderla parpadea **VINCULANDO...** (encendida 0,35 s cada 2 s, para ahorrar). La app se conecta sola a las pulseras que ya conoce en cuanto se abre; las nuevas las encuentra en **Más › Ajustes › Dispositivos** (o en **Modo y reglas** con el modo *Pulseras*).
@@ -25474,7 +25486,7 @@ Bandas y pulseras aceptan **un teléfono a la vez** y llegan a unos metros menos
    - Formato (*3 sets*, *5 sets*, *2 sets + súper tie-break a 10*, *pro set* a 8 o 10 juegos, *solo súper tie-break a 10*), juegos por set (6, o 4 en sets cortos con tie-break en 4-4), tie-break en los sets sí/no (no: el set sigue hasta que alguien saque 2 juegos de ventaja), *Sin ventaja (punto decisivo)*. Salvo el formato, estas reglas (y el cambio de bolas) están plegadas en **Otras reglas**, una línea que *Cambiar* abre. El idioma y la voz están en *Más › Ajustes* (4.1).
    - **Sorteo** (paso 3, una página propia): la moneda gira e indica quién gana; indicas quién saca y los lados de la pista **vistos desde la silla del juez** (esquema de la pista con **Cambiar lados**). En dobles eliges también quién saca primero en cada pareja.
 3. **INICIO DEL PARTIDO** parpadea: pulsa el botón, KEY1 de una pulsera o un mando. La voz dice *«Primer set» · «al servicio [nombre]» · «jueguen»* con 1 segundo entre frases; el **Match Time** empieza con «jueguen».
-4. **Partido**: arriba a la izquierda, el tiempo de partido; a la derecha, la cuenta atrás (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; en rojo en los últimos 5 s). El recuadro naranja se enciende 5 s para *cambio de lado, tie-break, bola de set, bola de partido, bola de break…*. Los dos botones cuadrados (amarillo = Jugador 1, rojo = Jugador 2) están del lado en que se encuentran realmente los jugadores y se intercambian en cada cambio de lado; debajo de quien saca aparece **On Serve**. Abajo: *Anular punto*, *Suspender/Reanudar*, audio (icono del altavoz, tachado = apagado), **Salir**: abre un menú con *Volver al menú* (el partido queda entre los suspendidos), *Nuevo partido* y *Cerrar la app* (**Atrás** también lo abre). En modo pulseras, debajo de los tiempos están **J1**/**J2** con batería y autonomía: al tocarlos se abren los ajustes de la pulsera. Un doble toque en *Anular punto* quita un solo punto (un segundo toque en menos de 1 s no cuenta); justo después de un cambio de página se ignora el segundo toque de un doble toque, para que no caiga en un botón de la página nueva. El **candado** de abajo bloquea la pantalla (por ejemplo con el teléfono en el bolsillo o en el banco): los toques no hacen nada, las pulseras y los mandos sí; se desbloquea manteniendo pulsado el candado.
+4. **Partido**: arriba a la izquierda, el tiempo de partido; a la derecha, la cuenta atrás (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; en rojo en los últimos 5 s). El recuadro naranja se enciende 5 s para *cambio de lado, tie-break, bola de set, bola de partido, bola de break…*. Los dos botones cuadrados (amarillo = Jugador 1, rojo = Jugador 2) están del lado en que se encuentran realmente los jugadores y se intercambian en cada cambio de lado; debajo de quien saca aparece **Al saque**. Abajo: *Anular punto*, *Suspender/Reanudar*, audio (icono del altavoz, tachado = apagado), **Salir**: abre un menú con *Volver al menú* (el partido queda entre los suspendidos), *Nuevo partido* y *Cerrar la app* (**Atrás** también lo abre). En modo pulseras, debajo de los tiempos están **J1**/**J2** con batería y autonomía: al tocarlos se abren los ajustes de la pulsera. Un doble toque en *Anular punto* quita un solo punto (un segundo toque en menos de 1 s no cuenta); justo después de un cambio de página se ignora el segundo toque de un doble toque, para que no caiga en un botón de la página nueva. El **candado** de abajo bloquea la pantalla (por ejemplo con el teléfono en el bolsillo o en el banco): los toques no hacen nada, las pulseras y los mandos sí; se desbloquea manteniendo pulsado el candado. El **sol** junto al candado activa **A pleno sol**: brillo al máximo, fondo negro puro y textos blancos, y solo quedan el marcador, las pulseras y los botones (pulso y golpes se ocultan); otro toque lo apaga, y se apaga solo al salir del partido.
 5. En el último punto aparece la ventana **Partido terminado / Anular el último punto**. «Partido terminado» se confirma **solo desde el teléfono**. Durante medio segundo después de aparecer, sus botones ignoran los toques: un doble toque en el último punto no anula nada.
 6. **Resumen**: ganador, nombres, resultado set por set con los puntos del tie-break, duración, hora de inicio y de fin, fecha, club, pista, lugar, formato, puntos y juegos ganados. Botones **Guardar archivos** (nombre de archivo + carpeta a elegir + formatos .txt/.json/.png y **PDF completo** con resultado, estadísticas del partido y de cada set, historial y fotos). **Compartir** pregunta si enviar la imagen con texto (para WhatsApp y las redes) o el PDF completo. En el Resumen, **Fotos del partido** guarda hasta 10 fotos de recuerdo (de la galería o hechas en el momento): se quedan en el teléfono, van al PDF y pasan al otro teléfono con la transferencia, nunca a la imagen para las redes, **Compartir** (imagen de 1080×1350 + texto para WhatsApp/Instagram/…), **Nuevo partido**, **Hecho** (vuelve a donde empezó el partido: la primera pantalla, el torneo, el equipo o la clasificación por desafíos). Debajo de las fotos, **Notas** admite un texto libre (hasta 2000 caracteres): se guarda solo, va al PDF, al texto compartido y a los archivos .txt y .json, y pasa al otro teléfono con la transferencia; no va a la imagen para las redes. El partido terminado entra solo en el **Historial** (pestaña **Progresos**): la lista de partidos, para volver a abrirlos con su resumen o eliminarlos, y la pestaña **Jugadores** con victorias, derrotas y cara a cara de quien tiene el nombre escrito en *Nuevo partido* (mayúsculas y espacios no cuentan; en dobles cuenta cada jugador). **Importar** añade los partidos guardados como .json con *Guardar archivos* en otro teléfono: los terminados van al historial y los no terminados a los partidos suspendidos para reanudar. **Transferir** (arriba a la derecha en el Historial) pasa el historial y los partidos suspendidos a otro teléfono con un código QR: los dos teléfonos deben estar en la misma red Wi-Fi o uno en el punto de acceso del otro; en el que los tiene toca *Enviar*, **elige los partidos que mandar** (el último ya está marcado; hay *Todos*, *Ninguno*, *Últimos 7 días* y *De un jugador…*), toca *Enviar (N)* y deja abierta la ventana con el código, en el otro *Recibir* y escanea el código (hace falta el permiso de la cámara). Así también puedes seguir un partido en curso en otro teléfono: suspéndelo, transfiérelo y reanúdalo. Los partidos se suman a los que el teléfono ya tiene. **Fotos de los jugadores**: toca el círculo junto al nombre en *Nuevo partido* (o en el detalle del jugador en el Historial) y elige una foto; se recorta cuadrada y se encuentra por el nombre. Aparece en el Historial, en el resumen y en el marcador de la TV, se queda solo en este teléfono (pasa al otro con la transferencia) y no va en la imagen compartida. Tocando otra vez el círculo la cambias o la quitas. Si la app se cierra mientras estás en el resumen (Android que la cierra en segundo plano, una actualización, un reinicio del teléfono), lo vuelves a encontrar al abrirla; no si lo has dejado tú con *Nuevo partido*, *Hecho* o quitando la app de las recientes. La carpeta predeterminada es **Documents/Tennis Score Manager** (desde Android 10; en Android 8 y 9 la carpeta de la app): se abre con cualquier gestor de archivos y se queda aunque desinstales la app. Al guardar dos veces con el mismo nombre, el segundo pasa a ser *nombre (1)*; en la imagen los textos largos (nombres, dirección) se ajustan al ancho.
 
@@ -25811,7 +25823,7 @@ Introducir socios y pagos es más cómodo con teclado y ratón. **Un ordenador (
 - **Entrar**: la página muestra un QR. En el teléfono toca **Escanea el QR del ordenador**, escanéalo y toca **Permitir**, comprobando la dirección del ordenador: el ordenador entra solo. Sin cámara, abre *Entra con el código* en el ordenador y escribe el código del teléfono.
 - **Qué se puede hacer**: **Hoy** (la primera página: quién juega, qué cobrar, socios por arreglar, partidos y clases del día), **Socios** (buscar, añadir, cambiar, *Por arreglar*, *Certificado por renovar*, **Imprimir** y **Exportar CSV** de la lista que ves), **Importar de CSV** desde Excel o Sheets (primero una vista previa; los socios existentes se completan, sin borrar nada), **Cuotas y pagos** (cuotas, cargos, pagos, **Recibo** en PDF, exportación CSV, impresión), **Planning** (vista **Día**, **Semana** o **Mes**; reservar, cambiar, repetir cada semana y borrar también toda la serie; **No reservables** para cierres y mantenimiento; impresión), **Torneos** (crear y cambiar, inscribir buscando entre los jugadores con los problemas de certificado, licencia y cuota a la vista, cabezas de serie, sorteo, cuadro y grupos con resultados, día, hora y pista de cada partido con aviso del planning si la pista está ocupada, e **Imprimir** inscritos, cuadro y programa). **Escuela de tenis** (cursos con horarios y pistas, alumnos, lista de las clases, clases anuladas, cuotas del mes o de la temporada por cargar), **Estadísticas de las pistas** (ocupación, ingresos, pista por pista, días y horas más llenos, quién reserva más, por periodo, para imprimir). Con **Preparar recordatorio** en Cuotas y pagos eliges a quién escribir entre los cargos que ves: el mensaje se abre en el teléfono y lo envías desde allí. **Equipos y ligas** (plantilla, encuentros en casa o fuera con pistas reservadas, disponibilidad, convocados, partidos y resultado; los avisos se abren en el teléfono). **Reservas online**, con el servidor del club (próximas reservas de los jugadores, lista de espera, anuncios de Busco compañero que quitar si hace falta, reglas para los jugadores, **Enviar ahora**), **Ajustes** (nombre del club, horarios y precios, pistas con superficie, luces y precios propios, formas de pago). Avisos de WhatsApp, fotos de las pistas y marcador en directo siguen en la app.
 - **Novedades del teléfono también en el PC**: en el partido del torneo y en el del encuentro **Convocar** (la ficha de partido; el aviso se abre en el teléfono); en el curso **Enviar al entrenador**, **Registro de asistencia (PDF)** y **Guardar en Excel**; en el menú **Subir un archivo** para los archivos recibidos por WhatsApp Web o por correo (resultados de la pista, asistencia del entrenador, alumnos propuestos): la página dice qué es y cómo está respecto a los datos, y **Registrar** hace como el teléfono.
-- **Copia de la secretaría** (en el PC, debajo de Estadísticas; en el teléfono en Más › Copia de la secretaría): un solo archivo `.tsmclub` con socios y jugadores, cuotas y pagos, planning, torneos, escuela de tenis, equipos, pistas y ajustes (no partidos, golpes ni vídeos: la copia completa los tiene). **Descargar al PC** o, desde el teléfono, **enviarla** donde quieras (Google Drive, correo, un pendrive). Con la **copia automática** el teléfono hace una copia al día solo si algo ha cambiado y guarda las últimas 14; con un servidor del club, también él. **Restaurar** muestra primero lo que hay en el archivo y hace una copia de ahora, para volver atrás. El archivo contiene datos personales de los socios: guárdalo en un sitio tuyo.
+- **Copia de la secretaría** (en el PC, debajo de Estadísticas; en el teléfono en Más › Copia de la secretaría): un solo archivo `.tsmclub` con socios y jugadores, cuotas y pagos, planning, torneos, escuela de tenis, equipos, pistas y ajustes (no partidos, golpes ni vídeos: la copia completa los tiene). **Descargar al PC** o, desde el teléfono, **enviarla** donde quieras (Google Drive, correo, un pendrive). Con la **copia automática** el teléfono hace una copia al día solo si algo ha cambiado y guarda las últimas 14; con un servidor del club, también él. **Restaurar** muestra primero lo que hay en el archivo y hace una copia de ahora, para volver atrás. El archivo contiene datos personales de los socios: guárdalo en un sitio tuyo. Si el último envío al servidor falló, o si sin copia automática la última copia tiene más de 7 días, lo dice el recuadro **Pendiente** arriba en la primera pantalla; la ventana de la copia muestra también cuándo llegó la última copia al servidor.
 - **Seguridad**: todo viaja cifrado (HTTPS, TLS 1.2 o 1.3). Hacen falta el QR o el código, de un solo uso y con caducidad, y el permiso en el teléfono; cinco errores cambian el código y bloquean los intentos. Un solo ordenador cada vez, ligado a su dirección. Solo responde a la red local, nunca a los datos móviles. La sesión termina con **Salir**, al cerrar la pestaña, tras 30 minutos parada o tras 12 horas. Sin nadie conectado se apaga sola tras 30 minutos; la notificación recuerda que está encendida y tiene el botón **Apagar**. La clave del certificado nunca entra en las copias de seguridad. En redes públicas o compartidas, usa el punto de acceso del teléfono.
 - **Consejos**: mantén el teléfono encendido y cargando, cerca del router. Si la página dice que el teléfono no responde, comprueba que esté en la misma red: algunas redes de invitados aíslan los dispositivos; usa entonces el punto de acceso del teléfono.
 
@@ -25917,7 +25929,7 @@ cat > "$DEST/app/src/main/assets/help/fr.md" << 'TSM_EOF'
 
 Au **premier démarrage**, l'appli demande la langue, le rôle (qui l'utilise), votre nom, comment vous l'utiliserez et, pour le secrétariat, le club ; on peut passer et recommencer depuis **Plus › Présentation de l'appli**. On choisit **un seul rôle** et ses onglets sont en bas ; il se change depuis **Plus › Réglages**, tout en haut (les données restent). **Chaque fonction se trouve dans un seul rôle** (7.9) : Vous joue, l'Entraîneur suit les élèves, le Club tient le secrétariat. Avec le rôle **Vous** :
 
-- **Jouer** : **Nouveau match** (en haut **Reprendre un match**, qui ouvre la liste des matchs suspendus à choisir, avec la corbeille pour en supprimer un, et, tant qu'il est vide, **Comme la dernière fois** : mêmes joueurs, court et règles, directement au tirage au sort ; *Changer de mode ou de règles* les rouvre), dessous deux cadres côte à côte, **Matchs du club** (tournois, équipes et défis prêts à jouer, avec leur nombre) et **Tournoi entre amis** (Americano, Mexicano) et, sous **Ce téléphone**, le tableau, le téléphone-caméra et **Filmer avec ce téléphone**. En haut, l'état des appareils (bracelets, ceintures, caméra, TV) : un toucher pour les connecter.
+- **Jouer** : **Nouveau match** (en haut **Reprendre un match**, qui ouvre la liste des matchs suspendus à choisir, avec la corbeille pour en supprimer un, et, tant qu'il est vide, **Comme la dernière fois** : mêmes joueurs, court et règles, directement au tirage au sort ; *Changer de mode ou de règles* les rouvre), dessous deux cadres côte à côte, **Matchs du club** (tournois, équipes et défis prêts à jouer, avec leur nombre) et **Tournoi entre amis** (Americano, Mexicano) et, sous **Ce téléphone**, le tableau, **Filmer le match avec l'arbitre** (téléphone-caméra) et **Filmer sans arbitre**. En haut, l'état des appareils (bracelets, ceintures, caméra, TV) : un toucher pour les connecter.
 - **Club** (seulement après l'invitation de votre club, 7.18) : les nouvelles du tableau du club et des discussions, **Réserver un terrain**, vos réservations, **Je cherche un partenaire** et la discussion du club.
 - **S'entraîner** : entraînement avec la ceinture cardio et **entraînement des coups** (service, coup droit, revers, volée) avec les séances enregistrées.
 - **Progrès** : **Classement TSM · Progrès** (avec votre nom, votre classement s'affiche tout de suite), **Historique**, **Vos vidéos** (chapitres, temps forts, filtres, import), **Mon année**, **Mes raquettes**.
@@ -25971,10 +25983,10 @@ Particularités :
 
 | Bouton | Action |
 |---|---|
-| **KEY1** (en façade), appui court | point pour le joueur qui porte le bracelet (lance aussi le match depuis la page DÉBUT DU MATCH) ; un bip confirme (firmware 2.3 + application 2.4 : quand le téléphone l'a reçu, environ une demi-seconde après) |
-| **KEY1**, appui long (1 s) | affiche la batterie (et garde le bracelet allumé s'il est sur le point de s'éteindre pour inactivité) |
-| **KEY2**, appui court | annule le dernier point (aussi depuis la fenêtre de fin de match) ; deux bips plus graves (avec le firmware 2.3, à la confirmation du téléphone) |
-| **KEY2**, appui long (2 s) | éteint le bracelet (câble branché, il affiche *LA CHARGE CONTINUE* : il se recharge même éteint ; depuis le firmware 2.3, KEY1 ou KEY2 le rallument aussi) |
+| **Gros bouton** (KEY1, en façade), appui court | point pour le joueur qui porte le bracelet (lance aussi le match depuis la page DÉBUT DU MATCH) ; un bip confirme (firmware 2.3 + application 2.4 : quand le téléphone l'a reçu, environ une demi-seconde après) |
+| **Gros bouton** (KEY1), appui long (1 s) | affiche la batterie (et garde le bracelet allumé s'il est sur le point de s'éteindre pour inactivité) |
+| **Petit bouton** (KEY2), appui court | annule le dernier point (aussi depuis la fenêtre de fin de match) ; deux bips plus graves (avec le firmware 2.3, à la confirmation du téléphone) |
+| **Petit bouton** (KEY2), appui long (2 s) | éteint le bracelet (câble branché, il affiche *LA CHARGE CONTINUE* : il se recharge même éteint ; depuis le firmware 2.3, KEY1 ou KEY2 le rallument aussi) |
 | Bouton latéral | un clic allume ; un double clic éteint (fonction matérielle) |
 
 - À l'allumage, **APPAIRAGE...** clignote (allumé 0,35 s toutes les 2 s, pour économiser la batterie). L'application se connecte d'elle-même aux bracelets qu'elle connaît dès qu'elle est ouverte ; les nouveaux, elle les trouve dans **Plus › Réglages › Appareils** (ou dans **Mode et règles** avec le mode *Bracelets*).
@@ -26114,7 +26126,7 @@ Ceintures et bracelets acceptent **un téléphone à la fois** et portent quelqu
    - Format (*3 manches*, *5 manches*, *2 manches + super jeu décisif à 10*, *pro set* en 8 ou 10 jeux, *super jeu décisif à 10 seulement*), jeux par manche (6, ou 4 en manches courtes avec jeu décisif à 4-4), jeu décisif dans les manches oui/non (non : la manche continue jusqu'à 2 jeux d'écart), No-Ad. Sauf le format, ces règles (et le changement de balles) sont repliées dans **Autres règles**, une ligne que *Changer* ouvre. Langue et voix sont dans *Plus › Réglages* (4.1).
    - **Tirage au sort** (étape 3, une page à part) : la pièce tourne et désigne le gagnant ; vous indiquez qui sert et les côtés du court **vus depuis la chaise d'arbitre** (schéma du court avec **Inverser les côtés**). En double, choisissez aussi qui sert en premier dans chaque équipe.
 3. **DÉBUT DU MATCH** clignote : appuyez sur le bouton, sur KEY1 d'un bracelet ou sur une télécommande. La voix annonce *« Première manche » · « au service [nom] » · « jouez »* avec 1 seconde entre les phrases ; le **Match Time** démarre sur « jouez ».
-4. **Match** : en haut à gauche la durée du match, à droite le compte à rebours (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time** ; en rouge pendant les 5 dernières secondes). Le cadre orange s'allume 5 s pour *changement de côté, jeu décisif, balle de set, balle de match, balle de break…*. Les deux boutons carrés (jaune = Joueur 1, rouge = Joueur 2) sont du côté où se trouvent réellement les joueurs et s'inversent à chaque changement de côté ; sous le serveur apparaît **On Serve**. En dessous : *Annuler le point*, *Suspendre/Reprendre*, audio (icône du haut-parleur, barrée = coupé), **Quitter** : il ouvre un menu avec *Retour au menu* (le match reste parmi les matchs suspendus), *Nouveau match* et *Fermer l'app* (**Retour** l'ouvre aussi). En mode bracelets, sous les temps se trouvent **J1**/**J2** avec la batterie et l'autonomie : les toucher ouvre les réglages du bracelet. Un double appui sur *Annuler le point* n'enlève qu'un point (un second appui dans la seconde ne compte pas) ; juste après un changement de page, le second appui d'un double appui est ignoré, pour qu'il ne tombe pas sur un bouton de la nouvelle page. Le **cadenas** en bas verrouille l'écran (par exemple téléphone en poche ou sur le banc) : les touchers ne font rien, bracelets et télécommandes oui ; on déverrouille en maintenant le cadenas appuyé.
+4. **Match** : en haut à gauche la durée du match, à droite le compte à rebours (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time** ; en rouge pendant les 5 dernières secondes). Le cadre orange s'allume 5 s pour *changement de côté, jeu décisif, balle de set, balle de match, balle de break…*. Les deux boutons carrés (jaune = Joueur 1, rouge = Joueur 2) sont du côté où se trouvent réellement les joueurs et s'inversent à chaque changement de côté ; sous le serveur apparaît **Au service**. En dessous : *Annuler le point*, *Suspendre/Reprendre*, audio (icône du haut-parleur, barrée = coupé), **Quitter** : il ouvre un menu avec *Retour au menu* (le match reste parmi les matchs suspendus), *Nouveau match* et *Fermer l'app* (**Retour** l'ouvre aussi). En mode bracelets, sous les temps se trouvent **J1**/**J2** avec la batterie et l'autonomie : les toucher ouvre les réglages du bracelet. Un double appui sur *Annuler le point* n'enlève qu'un point (un second appui dans la seconde ne compte pas) ; juste après un changement de page, le second appui d'un double appui est ignoré, pour qu'il ne tombe pas sur un bouton de la nouvelle page. Le **cadenas** en bas verrouille l'écran (par exemple téléphone en poche ou sur le banc) : les touchers ne font rien, bracelets et télécommandes oui ; on déverrouille en maintenant le cadenas appuyé. Le **soleil** à côté du cadenas active **Plein soleil** : luminosité au maximum, fond noir pur et textes blancs, et il ne reste que le score, les bracelets et les boutons (pouls et coups sont masqués) ; un autre toucher le désactive, et il s'éteint tout seul en quittant le match.
 5. Au dernier point apparaît la fenêtre **Match terminé / Annuler le dernier point**. « Match terminé » se confirme **uniquement sur le téléphone**. Pendant une demi-seconde après son apparition, ses boutons ignorent les appuis : un double appui sur le dernier point n'annule rien.
 6. **Récapitulatif** : vainqueur, noms, score manche par manche avec les points du jeu décisif, durée, heures de début et de fin, date, club, court, lieu, format, points et jeux gagnés. Boutons **Enregistrer les fichiers** (nom du fichier + dossier au choix + formats .txt/.json/.png et **PDF complet** avec résultat, statistiques du match et de chaque manche, déroulé et photos). **Partager** demande s'il faut envoyer l'image avec le texte (pour WhatsApp et les réseaux) ou le PDF complet. Dans le Résumé, **Photos du match** garde jusqu'à 10 photos souvenir (de la galerie ou prises sur le moment) : elles restent sur le téléphone, vont dans le PDF et passent sur l'autre téléphone avec le transfert, jamais dans l'image pour les réseaux, **Partager** (image 1080×1350 + texte pour WhatsApp/Instagram/…), **Nouveau match**, **Terminé** (retour à l'endroit d'où le match est parti : le premier écran, le tournoi, l'équipe ou le classement à défis). Sous les photos, **Notes du match** accueille un texte libre (jusqu'à 2000 caractères) : il s'enregistre tout seul, va dans le PDF, le texte partagé et les fichiers .txt et .json, et passe sur l'autre téléphone avec le transfert ; il ne va pas dans l'image pour les réseaux. Le match terminé entre tout seul dans l'**Historique** (onglet **Progrès**) : la liste des matchs, à rouvrir avec leur récapitulatif ou à supprimer, et l'onglet **Joueurs** avec victoires, défaites et face-à-face de ceux dont le nom est écrit dans *Nouveau match* (majuscules et espaces ne comptent pas ; en double chaque joueur compte). **Importer** ajoute les matchs enregistrés en .json avec *Enregistrer les fichiers* sur un autre téléphone : les terminés vont dans l'historique, les autres dans les matchs suspendus à reprendre. **Transférer** (en haut à droite dans l'Historique) déplace l'historique et les matchs suspendus vers un autre téléphone avec un code QR : les deux téléphones doivent être sur le même réseau Wi-Fi ou l'un sur le point d'accès de l'autre ; sur celui qui les a, touchez *Envoyer*, **choisissez les matchs à envoyer** (le dernier est déjà coché ; il y a *Tous*, *Aucun*, *7 derniers jours* et *D'un joueur…*), touchez *Envoyer (N)* et laissez ouverte la fenêtre avec le code, sur l'autre *Recevoir* et scannez le code (autorisation de l'appareil photo nécessaire). On peut ainsi continuer un match en cours sur un autre téléphone : suspendez-le, transférez et reprenez-le. Les matchs s'ajoutent à ceux que le téléphone a déjà. **Photos des joueurs** : touchez le cercle à côté du nom dans *Nouveau match* (ou dans le détail du joueur dans l'Historique) et choisissez une photo ; elle est recadrée au carré et se retrouve grâce au nom. Elle apparaît dans l'Historique, le récapitulatif et le tableau TV, reste uniquement sur ce téléphone (elle suit le transfert) et ne va pas dans l'image partagée. Touchez à nouveau le cercle pour la changer ou la retirer. Si l'application se ferme pendant que vous êtes sur le récapitulatif (Android qui la ferme en arrière-plan, une mise à jour, un redémarrage du téléphone), vous le retrouvez en la rouvrant ; pas si vous l'avez quitté vous-même avec *Nouveau match*, *Terminé* ou en retirant l'application des applications récentes. Le dossier par défaut est **Documents/Tennis Score Manager** (depuis Android 10 ; sous Android 8 et 9 le dossier de l'appli) : n'importe quel gestionnaire de fichiers l'ouvre et il reste même si l'on désinstalle l'appli. En enregistrant deux fois sous le même nom, le second devient *nom (1)* ; dans l'image, les textes longs (noms, adresse) s'adaptent à la largeur.
 
@@ -26451,7 +26463,7 @@ Saisir adhérents et paiements est plus simple au clavier et à la souris. **Un 
 - **Entrer** : la page affiche un QR. Sur le téléphone, touchez **Scanner le QR de l'ordinateur**, scannez-le et touchez **Autoriser**, en vérifiant l'adresse de l'ordinateur : l'ordinateur entre tout seul. Sans caméra, ouvrez *Entrez avec le code* sur l'ordinateur et saisissez le code du téléphone.
 - **Ce qu'on peut faire** : **Aujourd'hui** (la première page : qui joue, quoi encaisser, adhérents à régulariser, matchs et cours du jour), **Adhérents** (chercher, ajouter, modifier, *À régulariser*, *Certificat à renouveler*, **Imprimer** et **Exporter en CSV** de la liste affichée), **Importer un CSV** depuis Excel ou Sheets (aperçu d'abord ; les adhérents existants sont complétés, rien n'est effacé), **Cotisations et paiements** (cotisations, débits, paiements, **Reçu** en PDF, export CSV, impression), **Planning** (vue **Jour**, **Semaine** ou **Mois** ; réserver, modifier, répéter chaque semaine et supprimer aussi toute la série ; **Non réservables** pour fermetures et entretien ; impression), **Tournois** (créer et modifier, inscrire en cherchant parmi les joueurs avec les problèmes de certificat, licence et frais en vue, têtes de série, tirage, tableau et poules avec les résultats, jour, heure et court de chaque match avec le planning qui prévient si le court est pris, et **Imprimer** inscrits, tableau et programme). **École de tennis** (groupes avec horaires et courts, élèves, appel des cours, cours annulés, frais du mois ou de la saison à débiter), **Statistiques des terrains** (occupation, recettes, court par court, jours et heures les plus pleins, qui réserve le plus, par période, à imprimer). Avec **Préparer une relance** dans Cotisations et paiements, vous choisissez à qui écrire parmi les débits affichés : le message s'ouvre sur le téléphone et vous l'envoyez de là. **Équipes et championnats** (effectif, rencontres à domicile ou à l'extérieur avec courts réservés, disponibilités, convocations, matchs et résultat ; les avis s'ouvrent sur le téléphone). **Réservations en ligne**, avec le serveur du club (prochaines réservations des joueurs, liste d'attente, annonces de « Je cherche un partenaire » à retirer si besoin, règles pour les joueurs, **Envoyer maintenant**), **Réglages** (nom du club, horaires et tarifs, courts avec surface, éclairage et tarifs propres, modes de paiement). Avis WhatsApp, photos des courts et marquage en direct restent dans l'app.
 - **Les nouveautés du téléphone aussi sur le PC** : dans un match du tournoi et dans un match de rencontre **Convoquer** (la fiche de match ; l'avis s'ouvre sur le téléphone) ; dans un cours **Envoyer à l'entraîneur**, **Registre des présences (PDF)** et **Enregistrer en Excel** ; dans le menu **Charger un fichier** pour les fichiers reçus sur WhatsApp Web ou par e-mail (résultats du court, présences de l'entraîneur, élèves proposés) : la page dit ce que c'est et où il en est par rapport aux données, et **Enregistrer** fait comme le téléphone.
-- **Sauvegarde du secrétariat** (sur le PC, sous Statistiques ; sur le téléphone dans Plus › Sauvegarde du secrétariat) : un seul fichier `.tsmclub` avec adhérents et joueurs, cotisations et paiements, planning, tournois, école de tennis, équipes, courts et réglages (pas les matchs, coups et vidéos : la sauvegarde complète les a). **Télécharger sur le PC** ou, depuis le téléphone, l'**envoyer** où vous voulez (Google Drive, e-mail, une clé USB). Avec la **sauvegarde automatique** le téléphone fait une copie par jour seulement si quelque chose a changé et garde les 14 dernières ; avec un serveur du club, lui aussi. **Restaurer** montre d'abord ce que contient le fichier et fait une copie de maintenant, pour revenir en arrière. Le fichier contient des données personnelles des adhérents : gardez-le chez vous.
+- **Sauvegarde du secrétariat** (sur le PC, sous Statistiques ; sur le téléphone dans Plus › Sauvegarde du secrétariat) : un seul fichier `.tsmclub` avec adhérents et joueurs, cotisations et paiements, planning, tournois, école de tennis, équipes, courts et réglages (pas les matchs, coups et vidéos : la sauvegarde complète les a). **Télécharger sur le PC** ou, depuis le téléphone, l'**envoyer** où vous voulez (Google Drive, e-mail, une clé USB). Avec la **sauvegarde automatique** le téléphone fait une copie par jour seulement si quelque chose a changé et garde les 14 dernières ; avec un serveur du club, lui aussi. **Restaurer** montre d'abord ce que contient le fichier et fait une copie de maintenant, pour revenir en arrière. Le fichier contient des données personnelles des adhérents : gardez-le chez vous. Si le dernier envoi au serveur a échoué, ou si sans sauvegarde automatique la dernière copie a plus de 7 jours, l'encadré **À faire** en haut du premier écran le signale ; la fenêtre de sauvegarde montre aussi quand la dernière copie est arrivée sur le serveur.
 - **Sécurité** : tout est chiffré (HTTPS, TLS 1.2 ou 1.3). Il faut le QR ou le code, à usage unique et temporaires, et l'accord sur le téléphone ; cinq erreurs changent le code et bloquent les essais. Un seul ordinateur à la fois, lié à son adresse. Il ne répond qu'au réseau local, jamais aux données mobiles. La session se termine avec **Se déconnecter**, en fermant l'onglet, après 30 minutes d'inactivité ou après 12 heures. Sans connexion, il s'éteint seul après 30 minutes ; la notification indique qu'il est activé et propose **Désactiver**. La clé du certificat n'entre jamais dans les sauvegardes. Sur les réseaux publics ou partagés, utilisez le point d'accès du téléphone.
 - **Conseils** : gardez le téléphone allumé et en charge, près du routeur. Si la page indique que le téléphone ne répond pas, vérifiez qu'il est sur le même réseau : certains réseaux invités isolent les appareils ; utilisez alors le point d'accès du téléphone.
 
@@ -26557,7 +26569,7 @@ cat > "$DEST/app/src/main/assets/help/it.md" << 'TSM_EOF'
 
 Alla **prima accensione** l'app chiede la lingua, il ruolo (chi la usa), il tuo nome, come la userai e, per la segreteria, il circolo; si può saltare e rifare da **Altro › Presentazione dell'app**. Si sceglie **un ruolo solo** e in basso ci sono le sue schede; si cambia da **Altro › Impostazioni**, in cima (i dati restano). **Ogni funzione sta in un ruolo solo** (7.9): Tu gioca, l'Allenatore segue gli allievi, il Circolo fa la segreteria. Col ruolo **Tu**:
 
-- **Gioca**: **Nuova partita** (in cima **Riprendi partita**, che apre l'elenco delle partite sospese da scegliere, col cestino per eliminarne una, e, finché è vuota, **Come l'ultima volta**: stessi giocatori, campo e regole, e si va dritti al sorteggio; *Cambia modalità o regole* le riapre), sotto due riquadri affiancati, **Partite del circolo** (tornei, squadre e sfide pronte da giocare, col numero) e **Torneo tra amici** (Americano, Mexicano) e, sotto **Questo telefono**, il tabellone, il telefono-telecamera e **Riprendi con questo telefono**. In alto lo stato dei dispositivi (braccialetti, fasce, telecamera, TV): toccandolo si va a collegarli.
+- **Gioca**: **Nuova partita** (in cima **Riprendi partita**, che apre l'elenco delle partite sospese da scegliere, col cestino per eliminarne una, e, finché è vuota, **Come l'ultima volta**: stessi giocatori, campo e regole, e si va dritti al sorteggio; *Cambia modalità o regole* le riapre), sotto due riquadri affiancati, **Partite del circolo** (tornei, squadre e sfide pronte da giocare, col numero) e **Torneo tra amici** (Americano, Mexicano) e, sotto **Questo telefono**, il tabellone, **Filma la partita con l'arbitro** (telefono-telecamera) e **Filma senza arbitro**. In alto lo stato dei dispositivi (braccialetti, fasce, telecamera, TV): toccandolo si va a collegarli.
 - **Circolo** (solo dopo l'invito del tuo circolo, 7.18): le novità della bacheca e delle chat, **Prenota un campo**, le tue prenotazioni, **Cerco compagno** e la chat del circolo.
 - **Allenati**: allenamento con la fascia cardio e **allenamento dei colpi** (servizio, dritto, rovescio, volée) con le sessioni salvate.
 - **Progressi**: **Rating TSM · Progressi** (col tuo nome mostra subito il tuo rating), **Storico**, **I tuoi video** (capitoli, highlights, filtri, importa), **Il mio anno**, **Le mie racchette**.
@@ -26611,10 +26623,10 @@ Particolarità:
 
 | Tasto | Azione |
 |---|---|
-| **KEY1** (frontale) corto | punto a chi indossa il braccialetto (avvia anche la partita dalla pagina INIZIO PARTITA); un bip conferma (firmware 2.3 + app 2.4: quando il telefono l'ha ricevuto, circa mezzo secondo dopo) |
-| **KEY1** lungo (1 s) | mostra la batteria (e tiene acceso il braccialetto se sta per spegnersi per inattività) |
-| **KEY2** corto | annulla l'ultimo punto (anche dal popup di fine partita); due bip più bassi (con il firmware 2.3 alla conferma del telefono) |
-| **KEY2** lungo (2 s) | spegne il braccialetto (col cavo collegato scrive *LA CARICA CONTINUA*: si ricarica anche spento; dal firmware 2.3 si riaccende anche con KEY1 o KEY2) |
+| **Tasto grande** (KEY1, frontale) corto | punto a chi indossa il braccialetto (avvia anche la partita dalla pagina INIZIO PARTITA); un bip conferma (firmware 2.3 + app 2.4: quando il telefono l'ha ricevuto, circa mezzo secondo dopo) |
+| **Tasto grande** (KEY1) lungo (1 s) | mostra la batteria (e tiene acceso il braccialetto se sta per spegnersi per inattività) |
+| **Tasto piccolo** (KEY2) corto | annulla l'ultimo punto (anche dal popup di fine partita); due bip più bassi (con il firmware 2.3 alla conferma del telefono) |
+| **Tasto piccolo** (KEY2) lungo (2 s) | spegne il braccialetto (col cavo collegato scrive *LA CARICA CONTINUA*: si ricarica anche spento; dal firmware 2.3 si riaccende anche con KEY1 o KEY2) |
 | Tasto laterale | un clic accende; doppio clic spegne (funzione hardware) |
 
 - All'accensione lampeggia **PAIRING...** (acceso 0,35 s ogni 2 s per risparmiare). L'app si collega da sola ai braccialetti che conosce appena è aperta; quelli nuovi li trova in **Altro › Impostazioni › Dispositivi** (o in **Modalità e regole** con la modalità *Braccialetti*).
@@ -26754,7 +26766,7 @@ Fasce e braccialetti accettano **un telefono alla volta** e arrivano a pochi met
    - Formato (*3 set*, *5 set*, *2 set + super tie-break a 10*, *pro set* a 8 o 10 game, *solo super tie-break a 10*), game per set (6 oppure 4 nei set brevi, con tie-break sul 4-4), tie-break nei set sì/no (no: il set va avanti finché uno ha 2 game di scarto), No-Ad. Tranne il formato, queste regole (e il cambio palle) stanno chiuse in **Altre regole**, una riga che *Cambia* apre. Lingua e voce sono in *Altro › Impostazioni* (4.1).
    - **Sorteggio** (passo 3, una pagina sua): la moneta gira e indica chi vince; imposti chi serve e i lati del campo **visti dal giudice di sedia** (schema del campo con **Inverti lati**). Nel doppio scegli anche chi serve per primo in ogni squadra.
 3. **INIZIO PARTITA** lampeggia: premi il pulsante, KEY1 di un braccialetto o un telecomando. La voce dice *"Primo set" · "[nome] al servizio" · "gioco"* con 1 secondo tra le frasi; il **Match Time** parte su "gioco".
-4. **Partita**: in alto a sinistra il tempo partita, a destra il countdown (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; rosso negli ultimi 5 s). Il riquadro arancione si accende 5 s per *cambio campo, tie-break, set point, match point, palla break…*. I due tasti quadrati (giallo = Giocatore 1, rosso = Giocatore 2) stanno dal lato in cui si trovano davvero i giocatori e si scambiano a ogni cambio campo; sotto chi serve compare **On Serve**. Sotto: *Annulla punto*, *Sospendi/Riprendi*, audio (icona dell'altoparlante, barrata = spento), **Esci**: apre un menu con *Torna al menu* (la partita resta tra le sospese), *Nuova partita* e *Chiudi l'app* (anche **Indietro** lo apre). In modalità braccialetti, sotto i tempi ci sono **G1**/**G2** con batteria e autonomia: toccandoli si aprono le impostazioni del braccialetto. Un doppio tocco su *Annulla punto* toglie un solo punto (il secondo tocco entro 1 s non conta); subito dopo un cambio di pagina il secondo tocco di un doppio tocco viene ignorato, così non finisce sul pulsante della pagina nuova. Il **lucchetto** in basso blocca lo schermo (per esempio col telefono in tasca o in panchina): i tocchi non fanno niente, braccialetti e telecomandi sì; si sblocca tenendo premuto il lucchetto.
+4. **Partita**: in alto a sinistra il tempo partita, a destra il countdown (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; rosso negli ultimi 5 s). Il riquadro arancione si accende 5 s per *cambio campo, tie-break, set point, match point, palla break…*. I due tasti quadrati (giallo = Giocatore 1, rosso = Giocatore 2) stanno dal lato in cui si trovano davvero i giocatori e si scambiano a ogni cambio campo; sotto chi serve compare **Al servizio**. Sotto: *Annulla punto*, *Sospendi/Riprendi*, audio (icona dell'altoparlante, barrata = spento), **Esci**: apre un menu con *Torna al menu* (la partita resta tra le sospese), *Nuova partita* e *Chiudi l'app* (anche **Indietro** lo apre). In modalità braccialetti, sotto i tempi ci sono **G1**/**G2** con batteria e autonomia: toccandoli si aprono le impostazioni del braccialetto. Un doppio tocco su *Annulla punto* toglie un solo punto (il secondo tocco entro 1 s non conta); subito dopo un cambio di pagina il secondo tocco di un doppio tocco viene ignorato, così non finisce sul pulsante della pagina nuova. Il **lucchetto** in basso blocca lo schermo (per esempio col telefono in tasca o in panchina): i tocchi non fanno niente, braccialetti e telecomandi sì; si sblocca tenendo premuto il lucchetto. Il **sole** accanto al lucchetto accende **Al sole**: luminosità al massimo, fondo nero pieno e testi bianchi, e restano solo punteggio, braccialetti e tasti (battito e colpi si nascondono); un altro tocco lo spegne, ed esce da solo lasciando la partita.
 5. All'ultimo punto compare il popup **Partita conclusa / Annulla ultimo punto**. "Partita conclusa" si conferma **solo dal telefono**. Per mezzo secondo dopo la comparsa i suoi pulsanti ignorano i tocchi: un doppio tocco sull'ultimo punto non annulla niente.
 6. **Riepilogo**: vincitore, nomi, punteggio set per set con i punti del tie-break, durata, ora di inizio e fine, data, circolo, campo, luogo, formato, punti e game vinti. Pulsanti **Salva file** (nome file + cartella a scelta + formati .txt/.json/.png e **PDF completo** con risultato, statistiche della partita e di ogni set, cronologia e foto). **Condividi** chiede se mandare l'immagine col testo (per WhatsApp e i social) o il PDF completo. Nel Riassunto, **Foto della partita** tiene fino a 10 foto ricordo (dalla galleria o scattate): restano sul telefono, vanno nel PDF e passano all'altro telefono col trasferimento, mai nell'immagine per i social, **Condividi** (immagine 1080×1350 + testo per WhatsApp/Instagram/…), **Nuova partita**, **Fatto** (torna da dove era partita la partita: la prima schermata, il torneo, la squadra o la classifica a sfida). Sotto le foto, **Note** accoglie un testo libero (fino a 2000 caratteri): si salva da solo, va nel PDF, nel testo condiviso e nei file .txt e .json, e passa all'altro telefono col trasferimento; non va nell'immagine per i social. La partita finita entra da sola nello **Storico** (scheda **Progressi**): elenco delle partite, da riaprire col loro riepilogo o eliminare, e scheda **Giocatori** con vittorie, sconfitte e scontri diretti di chi ha il nome scritto in *Nuova partita* (maiuscole e spazi non contano; nel doppio conta ogni giocatore). **Importa** aggiunge le partite salvate come .json con *Salva file* su un altro telefono: le finite vanno nello storico, quelle non finite tra le partite sospese da riprendere. **Trasferisci** (in alto a destra nello Storico) sposta storico e partite sospese su un altro telefono con un QR: i due telefoni devono stare sulla stessa rete Wi-Fi o uno sull'hotspot dell'altro; su quello che li ha tocchi *Invia*, **scegli le partite da mandare** (si parte con l'ultima spuntata; ci sono *Tutte*, *Nessuna*, *Ultimi 7 giorni* e *Di un giocatore…*), tocchi *Invia (N)* e lasci aperta la finestra col codice, sull'altro *Ricevi* e inquadri il codice (serve il permesso della fotocamera). Così si continua su un altro telefono anche una partita in corso: sospendila, trasferisci e riprendila. Le partite si aggiungono a quelle che il telefono ha già. **Foto dei giocatori**: tocca il cerchio accanto al nome in *Nuova partita* (o nel dettaglio del giocatore nello Storico) e scegli una foto; si ritaglia quadrata e si ritrova dal nome. Compare nello Storico, nel riepilogo e sul tabellone TV, resta solo su questo telefono (passa all'altro col trasferimento) e non finisce nell'immagine condivisa. Toccando di nuovo il cerchio la si cambia o la si toglie. Se l'app si chiude mentre sei sul riepilogo (Android che la chiude in secondo piano, un aggiornamento, un riavvio del telefono), riaprendola lo ritrovi; non se l'hai lasciato tu con *Nuova partita*, *Fatto* o togliendo l'app dalle recenti. La cartella predefinita è **Documenti/Tennis Score Manager** (da Android 10; su Android 8 e 9 la cartella dell'app): si apre da qualsiasi app di gestione file e resta anche disinstallando l'app. Salvando due volte con lo stesso nome il secondo diventa *nome (1)*; nell'immagine i testi lunghi (nomi, indirizzo) si adattano alla larghezza.
 
@@ -27091,7 +27103,7 @@ Inserire soci e pagamenti è più comodo con tastiera e mouse. **Un computer (Wi
 - **Entrare**: la pagina mostra un QR. Sul telefono tocca **Inquadra il QR del computer**, inquadralo e tocca **Consenti**, controllando l'indirizzo del computer: il PC entra da solo. Senza fotocamera, apri *Entra col codice* sul computer e scrivi il codice del telefono.
 - **Cosa si fa**: **Oggi** (la prima pagina: chi gioca, cosa incassare, soci da sistemare, partite e lezioni del giorno), **Soci** (cerca, aggiungi, modifica, *Da sistemare*, *Certificato da rinnovare*, **Stampa** ed **Esporta CSV** dell'elenco che vedi), **Importa da CSV** dei soci da Excel o Fogli (prima un'anteprima; i soci già presenti si completano senza cancellare niente), **Quote e pagamenti** (quote, addebiti, pagamenti, **Ricevuta** in PDF, esportazione CSV, stampa), **Planning** (vista **Giorno**, **Settimana** o **Mese**; prenoti, cambi, ripeti ogni settimana e cancelli anche tutta la serie; **Non prenotabili** per chiusure e manutenzione; stampa), **Tornei** (crea e modifica, iscrivi cercando tra i giocatori coi problemi di certificato, tessera e quota in vista, teste di serie, sorteggio, tabellone e gironi coi risultati, giorno, ora e campo di ogni partita col Planning che avvisa se il campo è occupato, e **Stampa** di iscritti, tabellone e programma). **Scuola tennis** (corsi con orari e campi, allievi, appello delle lezioni, lezioni annullate, quote del mese o della stagione da addebitare), **Statistiche dei campi** (occupazione, incassi, campo per campo, giorni e ore più pieni, chi prenota di più, per periodo, da stampare). Con **Prepara sollecito** in Quote e pagamenti scegli a chi scrivere tra gli addebiti che vedi: il messaggio si apre sul telefono e lo mandi da lì. **Squadre e campionati** (rosa, incontri in casa o in trasferta coi campi tenuti, disponibilità, convocati, partite e risultato; gli avvisi si aprono sul telefono). **Prenotazioni online**, col server del circolo (prossime prenotazioni dei giocatori, lista d'attesa, annunci di Cerco compagno da togliere se serve, regole per i giocatori, **Invia ora**), **Impostazioni** (nome del circolo, orari e prezzi, campi con superficie, luci e prezzi propri, modi di pagamento). Avvisi WhatsApp, foto dei campi e segnapunti dal vivo restano nell'app.
 - **Novità dal telefono anche sul PC**: nella partita del torneo e in quella dell'incontro **Convoca** (la scheda partita; l'avviso si apre sul telefono); nel corso **Manda all'allenatore**, **Registro presenze (PDF)** e **Salva in Excel**; nel menu **Carica un file** per i file ricevuti su WhatsApp Web o per email (risultati dal campo, presenze dell'allenatore, allievi proposti): la pagina dice cos'è e com'è rispetto ai dati e con **Registra** fa come il telefono.
-- **Backup della segreteria** (sul PC, sotto Statistiche; sul telefono in Altro › Backup della segreteria): un solo file `.tsmclub` con soci e giocatori, quote e pagamenti, planning, tornei, scuola tennis, squadre, campi e impostazioni (non partite, colpi e video: per quelli c'è il backup completo). **Scarica sul PC** o, dal telefono, **mandalo** dove vuoi (Google Drive, email, una chiavetta). Col **backup automatico** il telefono fa una copia al giorno solo se è cambiato qualcosa e tiene le ultime 14; col server del circolo le tiene anche lui. **Ripristina** mostra prima cosa c'è nel file e fa una copia di adesso, per tornare indietro. Il file contiene dati personali dei soci: tienilo in un posto tuo.
+- **Backup della segreteria** (sul PC, sotto Statistiche; sul telefono in Altro › Backup della segreteria): un solo file `.tsmclub` con soci e giocatori, quote e pagamenti, planning, tornei, scuola tennis, squadre, campi e impostazioni (non partite, colpi e video: per quelli c'è il backup completo). **Scarica sul PC** o, dal telefono, **mandalo** dove vuoi (Google Drive, email, una chiavetta). Col **backup automatico** il telefono fa una copia al giorno solo se è cambiato qualcosa e tiene le ultime 14; col server del circolo le tiene anche lui. **Ripristina** mostra prima cosa c'è nel file e fa una copia di adesso, per tornare indietro. Il file contiene dati personali dei soci: tienilo in un posto tuo. Se l'ultimo invio al server non è riuscito, o se senza backup automatico l'ultima copia ha più di 7 giorni, lo dice il riquadro **Da fare** in cima alla prima schermata; nella finestra del backup si vede anche quando è arrivata l'ultima copia sul server.
 - **Sicurezza**: tutto viaggia cifrato (HTTPS, TLS 1.2 o 1.3). Servono il QR o il codice, usa e getta e a scadenza, e il consenso sul telefono; cinque errori cambiano il codice e bloccano i tentativi. Un solo computer alla volta, legato al suo indirizzo. Risponde solo alla rete locale, mai ai dati mobili. La sessione finisce con **Esci**, chiudendo la scheda, dopo 30 minuti ferma o dopo 12 ore. Senza nessuno collegato si spegne da solo dopo 30 minuti; la notifica ricorda che è acceso e ha il tasto **Spegni**. La chiave del certificato non entra nei backup. Su reti pubbliche o condivise meglio usare l'hotspot del telefono.
 - **Consigli**: tieni il telefono acceso e in carica vicino al router. Se la pagina dice che il telefono non risponde, controlla che sia sulla stessa rete: alcune reti ospiti isolano i dispositivi fra loro, e allora va usato l'hotspot del telefono.
 
@@ -27197,7 +27209,7 @@ cat > "$DEST/app/src/main/assets/help/pt.md" << 'TSM_EOF'
 
 Na **primeira vez** o app pergunta o idioma, o papel (quem o usa), o seu nome, como vai usá-lo e, para a secretaria, o clube; dá para pular e refazer em **Mais › Apresentação do app**. Escolhe-se **um só papel** e embaixo ficam as suas abas; muda-se em **Mais › Configurações**, no topo (os dados ficam). **Cada função fica num só papel** (7.9): Você joga, o Treinador acompanha os alunos, o Clube cuida da secretaria. Com o papel **Você**:
 
-- **Jogar**: **Nova partida** (no alto **Retomar partida**, que abre a lista das partidas suspensas para escolher, com a lixeira para apagar uma, e, enquanto está vazia, **Como da última vez**: mesmos jogadores, quadra e regras, direto para o sorteio; *Mudar modo ou regras* reabre-as), abaixo dois quadros lado a lado, **Partidas do clube** (torneios, equipes e desafios prontos para jogar, com o número) e **Torneio entre amigos** (Americano, Mexicano) e, em **Este telefone**, o placar, o telefone-câmera e **Gravar com este telefone**. No alto o estado dos dispositivos (pulseiras, cintas, câmera, TV): um toque para conectá-los.
+- **Jogar**: **Nova partida** (no alto **Retomar partida**, que abre a lista das partidas suspensas para escolher, com a lixeira para apagar uma, e, enquanto está vazia, **Como da última vez**: mesmos jogadores, quadra e regras, direto para o sorteio; *Mudar modo ou regras* reabre-as), abaixo dois quadros lado a lado, **Partidas do clube** (torneios, equipes e desafios prontos para jogar, com o número) e **Torneio entre amigos** (Americano, Mexicano) e, em **Este telefone**, o placar, **Filmar a partida com árbitro** (telefone-câmera) e **Filmar sem árbitro**. No alto o estado dos dispositivos (pulseiras, cintas, câmera, TV): um toque para conectá-los.
 - **Clube** (só depois do convite do seu clube, 7.18): as novidades do mural e das conversas, **Reservar quadra**, as suas reservas, **Procuro parceiro** e o chat do clube.
 - **Treinar**: treino com a cinta cardíaca e **treino de golpes** (saque, forehand, backhand, voleio) com as sessões salvas.
 - **Progresso**: **Rating TSM · Progressos** (com o seu nome mostra na hora o seu rating), **Histórico**, **Seus vídeos** (capítulos, melhores momentos, filtros, importar), **O meu ano**, **As minhas raquetes**.
@@ -27251,10 +27263,10 @@ Particularidades:
 
 | Botão | Ação |
 |---|---|
-| **KEY1** (frontal) curto | ponto para quem está usando a pulseira (também inicia a partida na página INÍCIO DA PARTIDA); um bipe confirma (firmware 2.3 + app 2.4: quando o telefone o recebeu, cerca de meio segundo depois) |
-| **KEY1** longo (1 s) | mostra a bateria (e mantém a pulseira ligada se ela estiver prestes a se desligar por inatividade) |
-| **KEY2** curto | anula o último ponto (também no popup de fim de partida); dois bipes mais graves (com o firmware 2.3, quando o telefone confirma) |
-| **KEY2** longo (2 s) | desliga a pulseira (com o cabo conectado mostra *CONTINUA CARREGANDO*: ela carrega mesmo desligada; a partir do firmware 2.3, KEY1 ou KEY2 também a ligam de novo) |
+| **Botão grande** (KEY1, frontal) curto | ponto para quem está usando a pulseira (também inicia a partida na página INÍCIO DA PARTIDA); um bipe confirma (firmware 2.3 + app 2.4: quando o telefone o recebeu, cerca de meio segundo depois) |
+| **Botão grande** (KEY1) longo (1 s) | mostra a bateria (e mantém a pulseira ligada se ela estiver prestes a se desligar por inatividade) |
+| **Botão pequeno** (KEY2) curto | anula o último ponto (também no popup de fim de partida); dois bipes mais graves (com o firmware 2.3, quando o telefone confirma) |
+| **Botão pequeno** (KEY2) longo (2 s) | desliga a pulseira (com o cabo conectado mostra *CONTINUA CARREGANDO*: ela carrega mesmo desligada; a partir do firmware 2.3, KEY1 ou KEY2 também a ligam de novo) |
 | Botão lateral | um clique liga; clique duplo desliga (função do hardware) |
 
 - Ao ligar, pisca **PAREANDO...** (acesa 0,35 s a cada 2 s, para economizar). O app se conecta sozinho às pulseiras que já conhece assim que é aberto; as novas ele encontra em **Mais › Configurações › Dispositivos** (ou em **Modo e regras** com o modo *Pulseiras*).
@@ -27394,7 +27406,7 @@ Cintas e pulseiras aceitam **um telefone de cada vez** e alcançam alguns metros
    - Formato (*3 sets*, *5 sets*, *2 sets + tie-break decisivo a 10*, *pro set* de 8 ou 10 jogos, *só tie-break decisivo a 10*), jogos por set (6, ou 4 em sets curtos com tie-break no 4-4), tie-break nos sets sim/não (não: o set continua até alguém ter 2 jogos de vantagem), *Sem vantagem* (No-Ad). Exceto o formato, estas regras (e a troca de bolas) ficam recolhidas em **Outras regras**, uma linha que *Trocar* abre. Idioma e voz ficam em *Mais › Configurações* (4.1).
    - **Sorteio** (passo 3, uma página própria): a moeda gira e indica quem vence; você define quem serve e os lados da quadra **vistos da cadeira do árbitro** (esquema da quadra com **Inverter lados**). Nas duplas, escolha também quem serve primeiro em cada equipe.
 3. **INÍCIO DA PARTIDA** pisca: toque no botão, pressione KEY1 de uma pulseira ou aperte um controle. A voz diz *"Primeiro set" · "[nome] ao serviço" · "joguem"* com 1 segundo entre as frases; o **Match Time** começa em "joguem".
-4. **Partida**: no alto à esquerda o tempo de partida, à direita a contagem regressiva (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; em vermelho nos últimos 5 s). O quadro laranja acende por 5 s para *troca de lado, tie-break, set point, match point, break point…*. Os dois botões quadrados (amarelo = Jogador 1, vermelho = Jogador 2) ficam do lado em que os jogadores estão de verdade e trocam de lugar a cada troca de lado; embaixo de quem serve aparece **On Serve**. Embaixo: *Anular ponto*, *Suspender/Retomar*, áudio (ícone do alto-falante, riscado = desligado), **Sair**: abre um menu com *Voltar ao menu* (a partida fica entre as suspensas), *Nova partida* e *Fechar o app* (**Voltar** também o abre). No modo pulseiras, embaixo dos tempos ficam **J1**/**J2** com bateria e autonomia: tocando neles, abrem-se os ajustes da pulseira. Um toque duplo em *Anular ponto* tira um ponto só (um segundo toque em menos de 1 s não conta); logo depois de uma troca de página o segundo toque de um toque duplo é ignorado, para não cair num botão da página nova. O **cadeado** embaixo bloqueia a tela (por exemplo com o telefone no bolso ou no banco): os toques não fazem nada, pulseiras e controles sim; para desbloquear, segure o cadeado.
+4. **Partida**: no alto à esquerda o tempo de partida, à direita a contagem regressiva (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; em vermelho nos últimos 5 s). O quadro laranja acende por 5 s para *troca de lado, tie-break, set point, match point, break point…*. Os dois botões quadrados (amarelo = Jogador 1, vermelho = Jogador 2) ficam do lado em que os jogadores estão de verdade e trocam de lugar a cada troca de lado; embaixo de quem serve aparece **No saque**. Embaixo: *Anular ponto*, *Suspender/Retomar*, áudio (ícone do alto-falante, riscado = desligado), **Sair**: abre um menu com *Voltar ao menu* (a partida fica entre as suspensas), *Nova partida* e *Fechar o app* (**Voltar** também o abre). No modo pulseiras, embaixo dos tempos ficam **J1**/**J2** com bateria e autonomia: tocando neles, abrem-se os ajustes da pulseira. Um toque duplo em *Anular ponto* tira um ponto só (um segundo toque em menos de 1 s não conta); logo depois de uma troca de página o segundo toque de um toque duplo é ignorado, para não cair num botão da página nova. O **cadeado** embaixo bloqueia a tela (por exemplo com o telefone no bolso ou no banco): os toques não fazem nada, pulseiras e controles sim; para desbloquear, segure o cadeado. O **sol** ao lado do cadeado liga **Sol forte**: brilho no máximo, fundo preto puro e textos brancos, e ficam só o placar, as pulseiras e os botões (batimentos e golpes ficam ocultos); outro toque desliga, e ele desliga sozinho ao sair da partida.
 5. No último ponto aparece o popup **Partida encerrada / Anular o último ponto**. "Partida encerrada" só se confirma **no telefone**. Por meio segundo depois de aparecer, os botões dele ignoram toques: um toque duplo no último ponto não anula nada.
 6. **Resumo**: vencedor, nomes, placar set a set com os pontos do tie-break, duração, hora de início e de fim, data, clube, quadra, local, formato, pontos e jogos ganhos. Botões **Salvar arquivos** (nome do arquivo + pasta à escolha + formatos .txt/.json/.png e **PDF completo** com resultado, estatísticas da partida e de cada set, histórico e fotos). **Compartilhar** pergunta se envia a imagem com texto (para WhatsApp e redes sociais) ou o PDF completo. No Resumo, **Fotos da partida** guarda até 10 fotos de recordação (da galeria ou tiradas na hora): ficam no telefone, vão para o PDF e passam para o outro telefone com a transferência, nunca para a imagem das redes, **Compartilhar** (imagem 1080×1350 + texto para WhatsApp/Instagram/…), **Nova partida**, **Concluído** (volta para onde a partida começou: a primeira tela, o torneio, a equipe ou a classificação por desafios). Abaixo das fotos, **Notas** aceita um texto livre (até 2000 caracteres): salva sozinho, vai para o PDF, o texto compartilhado e os arquivos .txt e .json, e passa para o outro telefone com a transferência; não vai para a imagem das redes. A partida terminada entra sozinha no **Histórico** (aba **Progresso**): a lista das partidas, para reabrir com o resumo ou excluir, e a aba **Jogadores** com vitórias, derrotas e confronto direto de quem tem o nome escrito em *Nova partida* (maiúsculas e espaços não contam; nas duplas conta cada jogador). **Importar** adiciona as partidas salvas como .json com *Salvar arquivos* em outro telefone: as terminadas vão para o histórico e as não terminadas para as partidas suspensas para retomar. **Transferir** (no alto à direita no Histórico) passa o histórico e as partidas suspensas para outro telefone com um código QR: os dois telefones precisam estar na mesma rede Wi-Fi ou um no hotspot do outro; no que tem as partidas toque em *Enviar*, **escolha as partidas para mandar** (a última já vem marcada; há *Todas*, *Nenhuma*, *Últimos 7 dias* e *De um jogador…*), toque em *Enviar (N)* e deixe aberta a janela com o código, no outro em *Receber* e escaneie o código (precisa da permissão da câmera). Assim dá para continuar em outro telefone até uma partida em andamento: suspenda, transfira e retome. As partidas se somam às que o telefone já tem. **Fotos dos jogadores**: toque no círculo ao lado do nome em *Nova partida* (ou no detalhe do jogador no Histórico) e escolha uma foto; ela é cortada quadrada e encontrada pelo nome. Aparece no Histórico, no resumo e no placar da TV, fica só neste telefone (vai junto na transferência) e não entra na imagem compartilhada. Tocando de novo no círculo você troca ou remove a foto. Se o app fechar enquanto você está no resumo (o Android fechando o app em segundo plano, uma atualização, uma reinicialização do telefone), ele volta quando o app é reaberto; não se você mesmo saiu com *Nova partida*, *Concluído* ou tirando o app dos recentes. A pasta padrão é **Documents/Tennis Score Manager** (a partir do Android 10; no Android 8 e 9 a pasta do app): qualquer gerenciador de arquivos a abre e ela fica mesmo desinstalando o app. Salvando duas vezes com o mesmo nome, o segundo vira *nome (1)*; na imagem os textos longos (nomes, endereço) se ajustam à largura.
 
@@ -27731,7 +27743,7 @@ Inserir sócios e pagamentos é mais cómodo com teclado e mouse. **Um computado
 - **Entrar**: a página mostra um QR. No telefone toque em **Escaneie o QR do computador**, escaneie e toque em **Permitir**, verificando o endereço do computador: o computador entra sozinho. Sem câmera, abra *Entre com o código* no computador e digite o código do telefone.
 - **O que se pode fazer**: **Hoje** (a primeira página: quem joga, o que cobrar, sócios por tratar, jogos e aulas do dia), **Sócios** (procurar, adicionar, alterar, *Por tratar*, *Atestado a renovar*, **Imprimir** e **Exportar CSV** da lista que vê), **Importar de CSV** do Excel ou Sheets (primeiro uma pré-visualização; os sócios existentes são completados, sem apagar nada), **Mensalidades e pagamentos** (mensalidades, débitos, pagamentos, **Recibo** em PDF, exportação CSV, impressão), **Agenda** (vista **Dia**, **Semana** ou **Mês**; reservar, alterar, repetir todas as semanas e apagar também toda a série; **Não reserváveis** para fechos e manutenção; impressão), **Torneios** (criar e alterar, inscrever procurando entre os jogadores com os problemas de atestado, cartão e taxa à vista, cabeças de chave, sorteio, chave e grupos com resultados, dia, hora e quadra de cada jogo com aviso da agenda se a quadra estiver ocupada, e **Imprimir** inscritos, chave e programa). **Escola de tênis** (cursos com horários e quadras, alunos, chamada das aulas, aulas canceladas, mensalidades do mês ou da temporada a debitar), **Estatísticas das quadras** (ocupação, receitas, quadra a quadra, dias e horas mais cheios, quem reserva mais, por período, para imprimir). Com **Preparar lembrete** em Mensalidades e pagamentos escolhe a quem escrever entre os débitos que vê: a mensagem abre-se no telefone e envia-a de lá. **Equipes e campeonatos** (plantel, encontros em casa ou fora com quadras reservadas, disponibilidade, convocados, jogos e resultado; os avisos abrem-se no telefone). **Reservas online**, com o servidor do clube (próximas reservas dos jogadores, lista de espera, anúncios de Procuro parceiro a tirar se preciso, regras para os jogadores, **Enviar agora**), **Definições** (nome do clube, horários e preços, quadras com piso, luzes e preços próprios, formas de pagamento). Avisos de WhatsApp, fotos das quadras e marcador ao vivo continuam no app.
 - **Novidades do telefone também no PC**: na partida do torneio e na do confronto **Convocar** (a ficha de partida; o aviso abre-se no telefone); no curso **Enviar ao treinador**, **Registo de presenças (PDF)** e **Guardar em Excel**; no menu **Carregar um arquivo** para os arquivos recebidos no WhatsApp Web ou por email (resultados da quadra, presenças do treinador, alunos propostos): a página diz o que é e como está em relação aos dados, e **Registrar** faz como o telefone.
-- **Cópia da secretaria** (no PC, abaixo de Estatísticas; no telefone em Mais › Cópia da secretaria): um só arquivo `.tsmclub` com sócios e jogadores, mensalidades e pagamentos, agenda, torneios, escola de tênis, equipes, quadras e definições (não jogos, golpes e vídeos: a cópia completa tem esses). **Baixar para o PC** ou, do telefone, **enviá-la** para onde quiser (Google Drive, e-mail, um pen drive). Com a **cópia automática** o telefone faz uma cópia por dia só se algo mudou e guarda as últimas 14; com um servidor do clube, ele também. **Restaurar** mostra primeiro o que há no arquivo e faz uma cópia de agora, para voltar atrás. O arquivo contém dados pessoais dos sócios: guarde-o num lugar seu.
+- **Cópia da secretaria** (no PC, abaixo de Estatísticas; no telefone em Mais › Cópia da secretaria): um só arquivo `.tsmclub` com sócios e jogadores, mensalidades e pagamentos, agenda, torneios, escola de tênis, equipes, quadras e definições (não jogos, golpes e vídeos: a cópia completa tem esses). **Baixar para o PC** ou, do telefone, **enviá-la** para onde quiser (Google Drive, e-mail, um pen drive). Com a **cópia automática** o telefone faz uma cópia por dia só se algo mudou e guarda as últimas 14; com um servidor do clube, ele também. **Restaurar** mostra primeiro o que há no arquivo e faz uma cópia de agora, para voltar atrás. O arquivo contém dados pessoais dos sócios: guarde-o num lugar seu. Se o último envio ao servidor falhou, ou se sem backup automático a última cópia tem mais de 7 dias, o quadro **A fazer** no topo da primeira tela avisa; a janela do backup mostra também quando a última cópia chegou ao servidor.
 - **Segurança**: tudo viaja cifrado (HTTPS, TLS 1.2 ou 1.3). São necessários o QR ou o código, de uso único e temporários, e a autorização no telefone; cinco erros mudam o código e bloqueiam as tentativas. Um só computador de cada vez, vinculado ao seu endereço. Responde só à rede local, nunca aos dados móveis. A sessão termina com **Sair**, ao fechar o aba, após 30 minutos parada ou após 12 horas. Sem ninguém conectado desativa-se sozinha após 30 minutos; a notificação lembra que está ligada e tem o botão **Desativar**. A chave do certificado nunca entra nas backups. Em redes públicas ou compartilhadas, use o hotspot do telefone.
 - **Conselhos**: mantenha o telefone ligado e carregando, perto do router. Se a página disser que o telefone não responde, verifique se está na mesma rede: algumas redes de convidados isolam os dispositivos; use então o hotspot do telefone.
 
@@ -31206,6 +31218,9 @@ class MatchController(
     }
 
     fun toggleAudio() = updateOptions { it.copy(audio = !it.audio) }
+
+    /** "Al sole": la schermata partita più leggibile in pieno sole (vedi [MatchOptions.sun]). */
+    fun toggleSun() = updateOptions { it.copy(sun = !it.sun) }
 
     /** "Partita conclusa": solo dal telefono, mai dai braccialetti. */
     fun confirmEnd() {
@@ -35832,6 +35847,7 @@ class OfficeBackups(
         if (conf.paired) storage.officeBackupServerError = withContext(io) {
             try { com.tennis.scoremanager.data.ClubServers.withServer(conf) { it.putBackup(name, bytes) }; "" } catch (e: com.tennis.scoremanager.data.ClubServerError) { e.code }
         }
+        if (conf.paired && storage.officeBackupServerError.isEmpty()) storage.officeBackupServerAt = snap.createdAt
         return name
     }
 
@@ -42040,6 +42056,8 @@ data class MatchOptions(
     val mode: PlayMode = PlayMode.REFEREE,
     val lang: Lang = Lang.IT,
     val audio: Boolean = true,
+    /** "Al sole" in partita: luminosità al massimo, nero pieno e testi bianchi, solo le righe che servono. */
+    val sun: Boolean = false,
     val format: MatchFormat = MatchFormat.BEST_OF_THREE,
     /** Game per set: 6 o 4 (set brevi); 8 o 10 nel pro set. */
     val gamesPerSet: Int = 6,
@@ -44252,6 +44270,12 @@ object Reports {
         return if (loc.address.isNullOrBlank()) coords else "${loc.address} ($coords)"
     }
 
+    /** Il luogo per lo schermo: solo l'indirizzo (le coordinate solo se l'indirizzo non c'è); nei file restano tutte e due. */
+    fun placeShort(rec: MatchRecord, s: Strings): String {
+        val loc = rec.location ?: return s.placeUnavailable
+        return loc.address?.ifBlank { null } ?: String.format(Locale.ROOT, "%.5f, %.5f", loc.lat, loc.lon)
+    }
+
     fun fileBaseName(rec: MatchRecord, names: Names): String {
         val d = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.ROOT).format(Date(rec.startedAt ?: rec.updatedAt))
         fun clean(x: String) = x.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').take(30)
@@ -46069,6 +46093,10 @@ class Storage(context: Context) {
     var officeBackupAt: Long
         get() = prefs.getLong("office_backup_at", 0L)
         set(v) = prefs.edit { putLong("office_backup_at", v) }
+    /** L'ultima copia della segreteria arrivata sul server del circolo (0 = mai, o prima della 2.7.1). */
+    var officeBackupServerAt: Long
+        get() = prefs.getLong("office_backup_server_at", 0L)
+        set(v) = prefs.edit { putLong("office_backup_server_at", v) }
     /** L'ultimo invio della copia al server non riuscito (il codice), vuoto se è andato. */
     var officeBackupServerError: String
         get() = prefs.getString("office_backup_server_error", null) ?: ""
@@ -62553,6 +62581,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -62606,6 +62635,14 @@ fun OfficeBackupDialog(c: MatchController, onDone: () -> Unit) {
                 SwitchRow(Icons.Filled.Schedule, s.obAuto, s.obAutoHint, auto) { auto = it; c.office.setOfficeBackupAuto(it) }
                 val last = c.storage.officeBackupAt
                 Text(if (last > 0) s.obLast(whenText(last, c)) else s.obNever, color = TsmColors.TextDim, fontSize = 13.sp)
+                // Col server del circolo: quando è arrivata lì l'ultima copia, o che l'ultimo invio non è andato.
+                val server by c.clubServer.collectAsState()
+                if (server.paired) {
+                    val err = c.storage.officeBackupServerError
+                    val atServer = c.storage.officeBackupServerAt
+                    if (err.isNotEmpty()) Text(s.obServerFail, color = TsmColors.Orange, fontSize = 13.sp)
+                    else if (atServer > 0) Text(s.obServerLast(whenText(atServer, c)), color = TsmColors.TextDim, fontSize = 13.sp)
+                }
                 GhostButton(s.obShare, Icons.Filled.Share, {
                     busy = true
                     scope.launch {
@@ -63596,14 +63633,18 @@ fun RatingSection(c: MatchController, key: String?) {
         val me = key?.let { table.player(it) }
         if (me != null) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("${me.rating}", color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 40.sp)
+                // Provvisorio (meno di 5 partite): il numero c'è ma in grigio e più piccolo, il calcolo non è finito.
+                Text(
+                    "${me.rating}", color = if (me.provisional) TsmColors.TextDim else TsmColors.Ball,
+                    fontWeight = FontWeight.Bold, fontSize = if (me.provisional) 28.sp else 40.sp,
+                )
                 Column {
                     Text(s.ratingMatches(me.matches, me.wins), color = TsmColors.TextMain, fontSize = 14.sp)
                     me.history.size.takeIf { it >= 2 }?.let {
                         val last = me.history[it - 1].second - me.history[it - 2].second
                         Text(s.ratingLast(ratingDelta(last)), color = if (last >= 0) TsmColors.Ok else TsmColors.Orange, fontSize = 13.sp)
                     }
-                    if (me.provisional) Text(s.ratingProvisional(Rating.PROVISIONAL - me.matches), color = TsmColors.TextDim, fontSize = 12.sp)
+                    if (me.provisional) Text(s.ratingCalc(Rating.PROVISIONAL - me.matches), color = TsmColors.Orange, fontSize = 13.sp)
                 }
             }
             // Da 1500, il punto di partenza di tutti, a ogni partita.
@@ -66040,6 +66081,9 @@ interface Strings {
     val voiceName: (String) -> String
     val online: String
     val offline: String
+    val voiceNet: String
+    val voiceLocal: String
+    val voiceStandard: String
     val voiceFilesMode: String
     val voiceFilesModeHint: String
     val customRecordings: (Int, Int) -> String
@@ -66138,7 +66182,7 @@ interface Strings {
     val tiebreakTime: String get() = "Tie-Break Time"
     val setsHeader: String
     val gamesHeader: String
-    val onServe: String get() = "On Serve"
+    val onServe: String
     val undoPoint: String
     val lockScreen: String
     val lockedTitle: String
@@ -66147,6 +66191,7 @@ interface Strings {
     val resume: String
     val audioOn: String
     val audioOff: String
+    val sunMode: String
     val newMatch: String
     val suspendedOverlay: String
     val endDialogTitle: String
@@ -66304,6 +66349,8 @@ interface Strings {
     val pbSeekAlertsHint: String
     val pbNewsTitle: (Int) -> String
     val pbOffline: String
+    val pbOfflineShort: String
+    val pbRetry: String
     val pbHaveInvite: String
     val pbHaveInviteHint: String
     val pbCachedMine: String
@@ -66418,6 +66465,7 @@ interface Strings {
     val court: String
     val place: String
     val placeUnavailable: String
+    val openMap: String
     val format: String
     val pointsWon: String
     val gamesWon: String
@@ -66467,6 +66515,7 @@ interface Strings {
     val ratingTitle: String
     val ratingHint: String
     val ratingProvisional: (Int) -> String
+    val ratingCalc: (Int) -> String
     val ratingMatches: (Int, Int) -> String
     val ratingLast: (String) -> String
     val ratingRanking: String
@@ -67574,6 +67623,9 @@ interface Strings {
     val obRestore: String
     val obRestoreTitle: String
     val obLast: (String) -> String
+    val obServerLast: (String) -> String
+    val obDue: String
+    val obServerFail: String
     /** Nuova partita più corta: si riparte come l'ultima volta, dritti al sorteggio. */
     val playLikeLastHint: String
     val likeLastTitle: String
@@ -68568,7 +68620,7 @@ object ItStrings : Strings {
     override val modeReferee = "Arbitro"
     override val modeBands = "Braccialetti"
     override val modeRefereeHint = "Il punteggio si assegna dal telefono, come il giudice di sedia."
-    override val modeBandsHint = "Ogni giocatore assegna il punto con KEY1 del proprio M5StickS3."
+    override val modeBandsHint = "Ogni giocatore assegna il punto col tasto grande del proprio braccialetto."
     override val modeRemotes = "Telecomandi"
     override val modeRemotesHint = "Ogni giocatore assegna il punto con un telecomandino Bluetooth da selfie (1–3 €): un clic = punto, doppio clic o pressione lunga = annulla. Se il telecomando ha due tasti, l'altro annulla con un clic."
     override val remotesHowTo = "1. Accoppia i telecomandi nelle impostazioni Bluetooth del telefono, come una tastiera. 2. Tocca «Associa» sotto il giocatore e premi sul suo telecomando il tasto per il punto: un eventuale secondo tasto annullerà."
@@ -69065,6 +69117,9 @@ object ItStrings : Strings {
     override val voiceName: (String) -> String = { "Voce $it" }
     override val online = "online"
     override val offline = "offline"
+    override val voiceNet = "serve internet"
+    override val voiceLocal = "sul telefono"
+    override val voiceStandard = "Voce standard"
     override val voiceFilesMode = "Usa file audio pre-generati"
     override val voiceFilesModeHint = "Di norma ogni chiamata è letta in un'unica frase (più naturale). Attivalo per usare i file generati, ad esempio per portarti offline una voce online."
     override val customRecordings: (Int, Int) -> String = { n, tot -> "Registrazioni personalizzate: $n/$tot" }
@@ -69143,7 +69198,7 @@ object ItStrings : Strings {
 
     override val startMatch = "INIZIO PARTITA"
     override val startHint = "Premi il pulsante per iniziare"
-    override val startHintBands = "Premi il pulsante oppure KEY1 su un braccialetto"
+    override val startHintBands = "Premi il pulsante oppure il tasto grande di un braccialetto"
     override val startHintRemotes = "Premi il pulsante oppure un telecomando"
     override val startButton = "Inizia partita"
     override val resumeSaved = "Riprendi partita sospesa"
@@ -69163,8 +69218,10 @@ object ItStrings : Strings {
     override val unlockHint = "Tieni premuto il lucchetto per sbloccare. Braccialetti e telecomandi continuano a funzionare."
     override val suspend = "Sospendi"
     override val resume = "Riprendi"
-    override val audioOn = "Audio On"
-    override val audioOff = "Audio Off"
+    override val audioOn = "Audio acceso"
+    override val audioOff = "Audio spento"
+    override val onServe = "Al servizio"
+    override val sunMode = "Al sole"
     override val newMatch = "Nuova partita"
     override val suspendedOverlay = "PARTITA SOSPESA"
     override val endDialogTitle = "Gioco, set, partita"
@@ -69319,6 +69376,8 @@ object ItStrings : Strings {
     override val pbSeekAlertsHint = "Una notifica quando qualcuno del circolo cerca un compagno. Spenta, gli annunci si vedono lo stesso qui e in Gioca."
     override val pbNewsTitle: (Int) -> String = { if (it == 1) "1 novità dal circolo" else "$it novità dal circolo" }
     override val pbOffline = "Il server del circolo non risponde: riprova tra poco. Si riaccende da solo appena torna."
+    override val pbOfflineShort = "Server del circolo non raggiungibile"
+    override val pbRetry = "Riprova"
     override val pbHaveInvite = "Ho un invito del circolo"
     override val pbHaveInviteHint = "Per prenotare i campi, se il tuo circolo ha il server TSM"
     override val pbCachedMine = "Le tue prenotazioni, dall'ultimo controllo"
@@ -69441,6 +69500,7 @@ object ItStrings : Strings {
     override val court = "Campo"
     override val place = "Luogo"
     override val placeUnavailable = "Posizione non disponibile"
+    override val openMap = "Apri nella mappa"
     override val format = "Formato"
     override val pointsWon = "Punti vinti"
     override val gamesWon = "Game vinti"
@@ -69485,6 +69545,7 @@ object ItStrings : Strings {
     override val ratingTitle = "Rating TSM"
     override val ratingHint = "Calcolato sul telefono dalle partite finite dello storico: sale quando vinci, di più contro chi ha un rating più alto e con un punteggio netto. Nel doppio conta la media della coppia. Le amichevoli non contano."
     override val ratingProvisional: (Int) -> String = { "provvisorio: ancora $it partite" }
+    override val ratingCalc: (Int) -> String = { if (it == 1) "rating in calcolo: ancora 1 partita" else "rating in calcolo: ancora $it partite" }
     override val ratingMatches: (Int, Int) -> String = { a, b -> "$a partite, $b vinte" }
     override val ratingLast: (String) -> String = { "Ultima partita: $it" }
     override val ratingRanking = "Classifica TSM"
@@ -69512,7 +69573,7 @@ object ItStrings : Strings {
     override val rematchPreview = "Il messaggio"
     override val serveStart = "Inizia"
     override val serveNoBand = "Nessun braccialetto collegato: segna dentro e fuori coi tasti sullo schermo."
-    override val serveBandOk: (String) -> String = { "Braccialetto $it: KEY1 dentro, KEY2 fuori, KEY1 tenuto premuto annulla" }
+    override val serveBandOk: (String) -> String = { "Braccialetto $it: tasto grande dentro, tasto piccolo fuori, tasto grande tenuto premuto annulla" }
     override val serveSideDeuce = "Destra"
     override val serveSideAd = "Sinistra"
     override val serveFirst = "Prima"
@@ -69593,14 +69654,14 @@ object ItStrings : Strings {
     override val trainRecOldFw = "Firmware senza riconoscimento dei colpi (serve la 2.4): l'istante del colpo si stima dal tasto"
     override val trainPause = "Pausa"
     override val trainResume = "Riprendi"
-    override val trainPaused = "In pausa: telecamera spenta, i tasti non segnano. KEY1 o Riprendi per continuare."
-    override val trainAutoPaused = "Pausa automatica dopo 5 minuti senza colpi: KEY1, Riprendi o un colpo per continuare."
+    override val trainPaused = "In pausa: telecamera spenta, i tasti non segnano. Tasto grande o Riprendi per continuare."
+    override val trainAutoPaused = "Pausa automatica dopo 5 minuti senza colpi: tasto grande, Riprendi o un colpo per continuare."
     override val trainMemory: (Int, String) -> String = { n, mb -> "Memoria attiva · si salvano solo i colpi segnati · $n clip, $mb" }
     override val trainSayPaused = "Allenamento in pausa"
     override val trainSayAutoPaused = "Nessun colpo da cinque minuti: allenamento in pausa"
     override val trainSayResumed = "Si riprende"
     override val trainBandPaused = "Pausa"
-    override val trainBandResume = "KEY1 riprende"
+    override val trainBandResume = "Il tasto grande riprende"
     override val trainBandGo = "Si riprende"
     override val trainWho = "Chi si allena"
     override val trainNoStudent = "Nessun allievo"
@@ -70573,6 +70634,9 @@ object ItStrings : Strings {
     override val obRestore = "Ripristina"
     override val obRestoreTitle = "Ripristinare questo backup?"
     override val obLast: (String) -> String = { "Ultimo backup: $it" }
+    override val obServerLast: (String) -> String = { x -> "Sul server: " }
+    override val obDue = "Backup della segreteria da fare"
+    override val obServerFail = "Backup sul server non riuscito"
     override val playLikeLastHint = "Stessi giocatori, campo e regole: si va dritti al sorteggio"
     override val likeLastTitle = "Come l'ultima volta"
     override val likeLastChange = "Cambia modalità o regole"
@@ -70640,7 +70704,7 @@ object ItStrings : Strings {
     override val strokeNone = "Ancora nessuna sessione di questo colpo."
     override val progressStrokes = "Allenamento dei colpi"
     override val progressStrokesHint = "Percentuale di colpi dentro, sessione dopo sessione."
-    override val strokeTrainingHint = "Telefono sul cavalletto, braccialetto al polso: scegli il colpo e poi KEY1 dentro, KEY2 fuori, KEY1 tenuto premuto annulla l'ultimo. Ogni colpo diventa una clip da rivedere e da analizzare."
+    override val strokeTrainingHint = "Telefono sul cavalletto, braccialetto al polso: scegli il colpo e poi tasto grande dentro, tasto piccolo fuori (tenendo premuto il grande annulli l'ultimo). Ogni colpo diventa una clip da rivedere."
     override val dirCross = "Incrociato"
     override val dirMiddle = "Al centro"
     override val dirLine = "Lungolinea"
@@ -70671,12 +70735,12 @@ object ItStrings : Strings {
     override val playResume: (String) -> String = { "Riprendi: $it" }
     override val playTournamentHint = "Americano o Mexicano, a coppie che girano"
     override val playAsBoardHint = "Lo schermo diventa il tabellone di una partita"
-    override val playAsCamera = "Telefono-telecamera"
-    override val playAsCameraHint = "Riprende la partita col punteggio dell'arbitro"
+    override val playAsCamera = "Filma la partita con l'arbitro"
+    override val playAsCameraHint = "Questo telefono riprende, il punteggio arriva dall'arbitro"
     override val trainCardio = "Allenamento con la fascia"
     override val trainCardioHint = "Battito, giri, HRV e recupero"
-    override val videoRecord = "Riprendi con questo telefono"
-    override val videoRecordHint = "Registra un video, anche senza arbitro"
+    override val videoRecord = "Filma senza arbitro"
+    override val videoRecordHint = "Registra un video di allenamento o di partita"
     override val videoLibrary = "I tuoi video"
     override val videoLibraryHint = "Capitoli punto per punto, highlights, filtri, importa"
     override val progressHistoryHint = "Le partite finite: riepiloghi, PDF, giocatori"
@@ -71301,7 +71365,7 @@ object ItStrings : Strings {
     override val strokeBest = "I migliori colpi"
     override val strokeBestHint = "I colpi con la stella: esempi da rivedere e da confrontare. Il loro video resta anche con «Solo i video»."
     override val trainReplayLast = "Rivedi l'ultimo"
-    override val trainReplayPaused = "Allenamento in pausa: Riprendi (o KEY1) quando hai finito di rivedere."
+    override val trainReplayPaused = "Allenamento in pausa: Riprendi (o il tasto grande) quando hai finito di rivedere."
     override val fxTitle = "Da guardare col maestro"
     override val fxHint = "Possibili problemi trovati dalle misure: sono stime da un video di lato, da confermare col maestro."
     override val fxVsBest = "Confronto coi tuoi migliori colpi"
@@ -71326,7 +71390,7 @@ object ItStrings : Strings {
     override val psStance = "Base (distanza dei piedi)"
     override val lessonShot = "Lezione"
     override val lessonRecord = "Registra la lezione"
-    override val lessonRecordHint = "Telefono fisso a fondo campo e braccialetto al polso di chi gioca: ogni colpo riconosciuto diventa una clip, messa da sola tra dritti, rovesci, servizi e volée. Non serve premere niente; KEY1 o KEY2 subito dopo un colpo lo segnano dentro o fuori."
+    override val lessonRecordHint = "Telefono fisso a fondo campo e braccialetto al polso di chi gioca: ogni colpo riconosciuto diventa una clip, messa da sola tra dritti, rovesci, servizi e volée. Non serve premere niente; subito dopo un colpo il tasto grande lo segna dentro, il piccolo fuori."
     override val lessonCount: (Int) -> String = { n -> if (n == 1) "Lezione · 1 colpo" else "Lezione · $n colpi" }
     override val lessonWaiting = "Lezione · ogni colpo riconosciuto diventa una clip"
     override val lessonAgenda: (String) -> String = { t -> "Lezione dell'agenda: $t" }
@@ -71508,7 +71572,7 @@ object ItStrings : Strings {
     override val dlAdded = "Aggiunto ai tuoi esercizi"
     override val dlInList = "Già nei miei esercizi"
 
-    override val trainStartKeys = "Si avvia anche con KEY1 del braccialetto o con un clic del telecomando."
+    override val trainStartKeys = "Si avvia anche col tasto grande del braccialetto o con un clic del telecomando."
     override val dlTimer = "Avvia con il timer"
     override val dtPrep = "Preparati"
     override val dtWork = "Lavoro"
@@ -71554,7 +71618,7 @@ object EnStrings : Strings {
     override val modeReferee = "Umpire"
     override val modeBands = "Wristbands"
     override val modeRefereeHint = "Points are scored on the phone, like a chair umpire."
-    override val modeBandsHint = "Each player scores with KEY1 on their own M5StickS3."
+    override val modeBandsHint = "Each player scores with the big button on their own wristband."
     override val modeRemotes = "Remotes"
     override val modeRemotesHint = "Each player scores with a Bluetooth selfie remote (€1–3): one click = point, double click or long press = undo. If the remote has two buttons, the other one undoes with a single click."
     override val remotesHowTo = "1. Pair the remotes in the phone's Bluetooth settings, like a keyboard. 2. Tap “Assign” under the player and press the button for the point on their remote: a second button, if any, will undo."
@@ -72051,6 +72115,9 @@ object EnStrings : Strings {
     override val voiceName: (String) -> String = { "Voice $it" }
     override val online = "online"
     override val offline = "offline"
+    override val voiceNet = "needs internet"
+    override val voiceLocal = "on the phone"
+    override val voiceStandard = "Standard voice"
     override val voiceFilesMode = "Use pre-generated audio files"
     override val voiceFilesModeHint = "By default each call is read as one sentence (more natural). Turn this on to play the generated files, e.g. to take an online voice offline."
     override val customRecordings: (Int, Int) -> String = { n, tot -> "Custom recordings: $n/$tot" }
@@ -72129,7 +72196,7 @@ object EnStrings : Strings {
 
     override val startMatch = "MATCH START"
     override val startHint = "Press the button to start"
-    override val startHintBands = "Press the button or KEY1 on a wristband"
+    override val startHintBands = "Press the button or the big button on a wristband"
     override val startHintRemotes = "Press the button or a remote"
     override val startButton = "Start match"
     override val resumeSaved = "Resume suspended match"
@@ -72149,8 +72216,10 @@ object EnStrings : Strings {
     override val unlockHint = "Press and hold the lock to unlock. Wristbands and remotes keep working."
     override val suspend = "Suspend"
     override val resume = "Resume"
-    override val audioOn = "Audio On"
-    override val audioOff = "Audio Off"
+    override val audioOn = "Audio on"
+    override val audioOff = "Audio off"
+    override val onServe = "On Serve"
+    override val sunMode = "Sunlight"
     override val newMatch = "New match"
     override val suspendedOverlay = "MATCH SUSPENDED"
     override val endDialogTitle = "Game, set and match"
@@ -72305,6 +72374,8 @@ object EnStrings : Strings {
     override val pbSeekAlertsHint = "A notification when someone at the club looks for a partner. Off, the posts still show here and in Play."
     override val pbNewsTitle: (Int) -> String = { if (it == 1) "1 update from the club" else "$it updates from the club" }
     override val pbOffline = "The club server does not answer: try again shortly. It switches back on by itself when it returns."
+    override val pbOfflineShort = "Club server not reachable"
+    override val pbRetry = "Try again"
     override val pbHaveInvite = "I have a club invitation"
     override val pbHaveInviteHint = "To book courts, if your club has the TSM server"
     override val pbCachedMine = "Your bookings, as of the last check"
@@ -72427,6 +72498,7 @@ object EnStrings : Strings {
     override val court = "Court"
     override val place = "Place"
     override val placeUnavailable = "Location not available"
+    override val openMap = "Open in maps"
     override val format = "Format"
     override val pointsWon = "Points won"
     override val gamesWon = "Games won"
@@ -72471,6 +72543,7 @@ object EnStrings : Strings {
     override val ratingTitle = "TSM rating"
     override val ratingHint = "Worked out on the phone from the finished matches in the history: it goes up when you win, more against higher-rated players and with a clear score. In doubles the pair's average counts. Friendlies don't count."
     override val ratingProvisional: (Int) -> String = { "provisional: $it more matches" }
+    override val ratingCalc: (Int) -> String = { if (it == 1) "rating being worked out: 1 more match" else "rating being worked out: $it more matches" }
     override val ratingMatches: (Int, Int) -> String = { a, b -> "$a matches, $b won" }
     override val ratingLast: (String) -> String = { "Last match: $it" }
     override val ratingRanking = "TSM ranking"
@@ -72498,7 +72571,7 @@ object EnStrings : Strings {
     override val rematchPreview = "The message"
     override val serveStart = "Start"
     override val serveNoBand = "No wristband connected: mark in and out with the buttons on the screen."
-    override val serveBandOk: (String) -> String = { "Wristband $it: KEY1 in, KEY2 out, KEY1 held down undoes" }
+    override val serveBandOk: (String) -> String = { "Wristband $it: big button in, small button out, big button held down undoes" }
     override val serveSideDeuce = "Deuce side"
     override val serveSideAd = "Ad side"
     override val serveFirst = "First"
@@ -72579,14 +72652,14 @@ object EnStrings : Strings {
     override val trainRecOldFw = "Firmware without stroke recognition (2.4 needed): the moment of the shot is guessed from the key"
     override val trainPause = "Pause"
     override val trainResume = "Resume"
-    override val trainPaused = "Paused: camera off, keys don't score. KEY1 or Resume to carry on."
-    override val trainAutoPaused = "Paused automatically after 5 minutes without shots: KEY1, Resume or a shot to carry on."
+    override val trainPaused = "Paused: camera off, buttons don't score. Big button or Resume to carry on."
+    override val trainAutoPaused = "Paused automatically after 5 minutes without shots: big button, Resume or a shot to carry on."
     override val trainMemory: (Int, String) -> String = { n, mb -> "Memory on · only marked shots are saved · $n clips, $mb" }
     override val trainSayPaused = "Practice paused"
     override val trainSayAutoPaused = "No shots for five minutes: practice paused"
     override val trainSayResumed = "Back to it"
     override val trainBandPaused = "Paused"
-    override val trainBandResume = "KEY1 resumes"
+    override val trainBandResume = "The big button resumes"
     override val trainBandGo = "Resumed"
     override val trainWho = "Who is practising"
     override val trainNoStudent = "No student"
@@ -73559,6 +73632,9 @@ object EnStrings : Strings {
     override val obRestore = "Restore"
     override val obRestoreTitle = "Restore this backup?"
     override val obLast: (String) -> String = { "Last backup: $it" }
+    override val obServerLast: (String) -> String = { x -> "On the server: " }
+    override val obDue = "Office backup due"
+    override val obServerFail = "Backup to the server failed"
     override val playLikeLastHint = "Same players, court and rules: straight to the coin toss"
     override val likeLastTitle = "Like last time"
     override val likeLastChange = "Change mode or rules"
@@ -73626,7 +73702,7 @@ object EnStrings : Strings {
     override val strokeNone = "No sessions of this stroke yet."
     override val progressStrokes = "Stroke practice"
     override val progressStrokesHint = "Percentage of shots in, session after session."
-    override val strokeTrainingHint = "Phone on the tripod, wristband on the wrist: choose the stroke, then KEY1 in, KEY2 out, KEY1 held down undoes the last one. Every shot becomes a clip to watch again and analyse."
+    override val strokeTrainingHint = "Phone on the tripod, wristband on the wrist: choose the stroke, then big button in, small button out (hold the big one to undo the last). Every shot becomes a clip to watch again."
     override val dirCross = "Cross-court"
     override val dirMiddle = "Middle"
     override val dirLine = "Down the line"
@@ -73657,12 +73733,12 @@ object EnStrings : Strings {
     override val playResume: (String) -> String = { "Resume: $it" }
     override val playTournamentHint = "Americano or Mexicano, with rotating pairs"
     override val playAsBoardHint = "The screen becomes a match scoreboard"
-    override val playAsCamera = "Camera phone"
-    override val playAsCameraHint = "Films the match with the umpire's score"
+    override val playAsCamera = "Film the match with an umpire"
+    override val playAsCameraHint = "This phone films, the score comes from the umpire"
     override val trainCardio = "Workout with the strap"
     override val trainCardioHint = "Heart rate, laps, HRV and recovery"
-    override val videoRecord = "Record with this phone"
-    override val videoRecordHint = "Record a video, even without an umpire"
+    override val videoRecord = "Film without an umpire"
+    override val videoRecordHint = "Record a practice or match video"
     override val videoLibrary = "Your videos"
     override val videoLibraryHint = "Point-by-point chapters, highlights, filters, import"
     override val progressHistoryHint = "Finished matches: summaries, PDF, players"
@@ -74288,7 +74364,7 @@ object EnStrings : Strings {
     override val strokeBest = "Best shots"
     override val strokeBestHint = "Starred shots: examples to watch again and compare. Their video stays even with “Videos only”."
     override val trainReplayLast = "Replay last"
-    override val trainReplayPaused = "Training paused: Resume (or KEY1) when you're done watching."
+    override val trainReplayPaused = "Training paused: Resume (or the big button) when you're done watching."
     override val fxTitle = "Check with the coach"
     override val fxHint = "Possible issues found from the measurements: estimates from a side video, to be confirmed with the coach."
     override val fxVsBest = "Compared with your best shots"
@@ -74313,7 +74389,7 @@ object EnStrings : Strings {
     override val psStance = "Stance (feet apart)"
     override val lessonShot = "Lesson"
     override val lessonRecord = "Record the lesson"
-    override val lessonRecordHint = "Phone fixed behind the baseline and band on the player's wrist: every recognized shot becomes a clip, filed on its own among forehands, backhands, serves and volleys. Nothing to press; KEY1 or KEY2 right after a shot marks it in or out."
+    override val lessonRecordHint = "Phone fixed behind the baseline and band on the player's wrist: every recognized shot becomes a clip, filed on its own among forehands, backhands, serves and volleys. Nothing to press; right after a shot the big button marks it in, the small one out."
     override val lessonCount: (Int) -> String = { n -> if (n == 1) "Lesson · 1 shot" else "Lesson · $n shots" }
     override val lessonWaiting = "Lesson · every recognized shot becomes a clip"
     override val lessonAgenda: (String) -> String = { t -> "Agenda lesson: $t" }
@@ -74495,7 +74571,7 @@ object EnStrings : Strings {
     override val dlAdded = "Added to your drills"
     override val dlInList = "Already in my drills"
 
-    override val trainStartKeys = "You can also start with the band's KEY1 or a click of the remote."
+    override val trainStartKeys = "You can also start with the band's big button or a click of the remote."
     override val dlTimer = "Start with the timer"
     override val dtPrep = "Get ready"
     override val dtWork = "Work"
@@ -74563,7 +74639,7 @@ object DeStrings : Strings {
     override val modeReferee = "Schiedsrichter"
     override val modeBands = "Armbänder"
     override val modeRefereeHint = "Die Punkte werden am Telefon vergeben, wie vom Stuhlschiedsrichter."
-    override val modeBandsHint = "Jeder Spieler vergibt den Punkt mit KEY1 an seinem eigenen M5StickS3."
+    override val modeBandsHint = "Jeder Spieler vergibt den Punkt mit der großen Taste an seinem eigenen Armband."
     override val modeRemotes = "Fernbedienungen"
     override val modeRemotesHint = "Jeder Spieler vergibt den Punkt mit einer Bluetooth-Selfie-Fernbedienung (1–3 €): ein Klick = Punkt, Doppelklick oder langes Drücken = rückgängig. Hat die Fernbedienung zwei Tasten, nimmt die andere den Punkt mit einem Klick zurück."
     override val remotesHowTo = "1. Die Fernbedienungen in den Bluetooth-Einstellungen des Telefons koppeln, wie eine Tastatur. 2. Unter dem Spieler auf „Zuordnen“ tippen und auf seiner Fernbedienung die Taste für den Punkt drücken: Eine zweite Taste, falls vorhanden, macht rückgängig."
@@ -75060,6 +75136,9 @@ object DeStrings : Strings {
     override val voiceName: (String) -> String = { "Stimme $it" }
     override val online = "online"
     override val offline = "offline"
+    override val voiceNet = "braucht Internet"
+    override val voiceLocal = "auf dem Telefon"
+    override val voiceStandard = "Standardstimme"
     override val voiceFilesMode = "Vorab erzeugte Audiodateien verwenden"
     override val voiceFilesModeHint = "Normalerweise wird jede Ansage in einem Satz gesprochen (natürlicher). Schalte es ein, um die erzeugten Dateien abzuspielen, z. B. um eine Online-Stimme offline mitzunehmen."
     override val customRecordings: (Int, Int) -> String = { n, tot -> "Eigene Aufnahmen: $n/$tot" }
@@ -75138,7 +75217,7 @@ object DeStrings : Strings {
 
     override val startMatch = "MATCHBEGINN"
     override val startHint = "Drücke die Taste, um zu beginnen"
-    override val startHintBands = "Drücke die Taste oder KEY1 an einem Armband"
+    override val startHintBands = "Drücke die Taste oder die große Taste an einem Armband"
     override val startHintRemotes = "Drücke die Taste oder eine Fernbedienung"
     override val startButton = "Match starten"
     override val resumeSaved = "Unterbrochenes Match fortsetzen"
@@ -75158,8 +75237,10 @@ object DeStrings : Strings {
     override val unlockHint = "Schloss gedrückt halten zum Entsperren. Armbänder und Fernbedienungen funktionieren weiter."
     override val suspend = "Unterbrechen"
     override val resume = "Fortsetzen"
-    override val audioOn = "Audio On"
-    override val audioOff = "Audio Off"
+    override val audioOn = "Ton an"
+    override val audioOff = "Ton aus"
+    override val onServe = "Aufschlag"
+    override val sunMode = "Sonnenlicht"
     override val newMatch = "Neues Match"
     override val suspendedOverlay = "MATCH UNTERBROCHEN"
     override val endDialogTitle = "Spiel, Satz und Sieg"
@@ -75314,6 +75395,8 @@ object DeStrings : Strings {
     override val pbSeekAlertsHint = "Eine Benachrichtigung, wenn jemand im Verein einen Partner sucht. Aus: Die Anzeigen siehst du trotzdem hier und unter Spielen."
     override val pbNewsTitle: (Int) -> String = { if (it == 1) "1 Neuigkeit aus dem Verein" else "$it Neuigkeiten aus dem Verein" }
     override val pbOffline = "Der Vereinsserver antwortet nicht: Versuch es gleich noch einmal. Sobald er zurück ist, schaltet sich alles wieder ein."
+    override val pbOfflineShort = "Vereinsserver nicht erreichbar"
+    override val pbRetry = "Erneut versuchen"
     override val pbHaveInvite = "Ich habe eine Einladung vom Verein"
     override val pbHaveInviteHint = "Zum Buchen der Plätze, wenn dein Verein den TSM-Server hat"
     override val pbCachedMine = "Deine Buchungen, Stand der letzten Prüfung"
@@ -75436,6 +75519,7 @@ object DeStrings : Strings {
     override val court = "Platz"
     override val place = "Ort"
     override val placeUnavailable = "Standort nicht verfügbar"
+    override val openMap = "In der Karte öffnen"
     override val format = "Format"
     override val pointsWon = "Gewonnene Punkte"
     override val gamesWon = "Gewonnene Spiele"
@@ -75480,6 +75564,7 @@ object DeStrings : Strings {
     override val ratingTitle = "TSM-Wertung"
     override val ratingHint = "Auf dem Telefon aus den beendeten Matches der Historie berechnet: Sie steigt, wenn du gewinnst, stärker gegen besser bewertete Spieler und bei klarem Ergebnis. Im Doppel zählt der Durchschnitt des Paares. Freundschaftsspiele zählen nicht."
     override val ratingProvisional: (Int) -> String = { "vorläufig: noch $it Matches" }
+    override val ratingCalc: (Int) -> String = { if (it == 1) "Wertung wird berechnet: noch 1 Match" else "Wertung wird berechnet: noch $it Matches" }
     override val ratingMatches: (Int, Int) -> String = { a, b -> "$a Matches, $b gewonnen" }
     override val ratingLast: (String) -> String = { "Letztes Match: $it" }
     override val ratingRanking = "TSM-Rangliste"
@@ -75507,7 +75592,7 @@ object DeStrings : Strings {
     override val rematchPreview = "Die Nachricht"
     override val serveStart = "Starten"
     override val serveNoBand = "Kein Armband verbunden: drin und aus mit den Tasten auf dem Bildschirm markieren."
-    override val serveBandOk: (String) -> String = { "Armband $it: KEY1 drin, KEY2 aus, KEY1 gedrückt halten macht rückgängig" }
+    override val serveBandOk: (String) -> String = { "Armband $it: große Taste drin, kleine Taste aus, große Taste gedrückt halten macht rückgängig" }
     override val serveSideDeuce = "Einstand-Seite"
     override val serveSideAd = "Vorteil-Seite"
     override val serveFirst = "Erster"
@@ -75588,14 +75673,14 @@ object DeStrings : Strings {
     override val trainRecOldFw = "Firmware ohne Schlagerkennung (2.4 nötig): der Zeitpunkt des Schlags wird aus der Taste geschätzt"
     override val trainPause = "Anhalten"
     override val trainResume = "Weiter"
-    override val trainPaused = "Pause: Kamera aus, Tasten zählen nicht. KEY1 oder Weiter zum Fortsetzen."
-    override val trainAutoPaused = "Automatische Pause nach 5 Minuten ohne Schlag: KEY1, Weiter oder ein Schlag zum Fortsetzen."
+    override val trainPaused = "Pause: Kamera aus, Tasten zählen nicht. Große Taste oder Weiter zum Fortsetzen."
+    override val trainAutoPaused = "Automatische Pause nach 5 Minuten ohne Schlag: große Taste, Weiter oder ein Schlag zum Fortsetzen."
     override val trainMemory: (Int, String) -> String = { n, mb -> "Speicher an · nur markierte Schläge werden gespeichert · $n Clips, $mb" }
     override val trainSayPaused = "Training pausiert"
     override val trainSayAutoPaused = "Seit fünf Minuten kein Schlag: Training pausiert"
     override val trainSayResumed = "Weiter geht's"
     override val trainBandPaused = "Angehalten"
-    override val trainBandResume = "KEY1 weiter"
+    override val trainBandResume = "Große Taste: weiter"
     override val trainBandGo = "Weiter"
     override val trainWho = "Wer trainiert"
     override val trainNoStudent = "Kein Schüler"
@@ -76568,6 +76653,9 @@ object DeStrings : Strings {
     override val obRestore = "Wiederherstellen"
     override val obRestoreTitle = "Diese Sicherung wiederherstellen?"
     override val obLast: (String) -> String = { "Letzte Sicherung: $it" }
+    override val obServerLast: (String) -> String = { x -> "Auf dem Server: " }
+    override val obDue = "Sicherung des Büros fällig"
+    override val obServerFail = "Sicherung auf dem Server fehlgeschlagen"
     override val playLikeLastHint = "Gleiche Spieler, Platz und Regeln: direkt zum Münzwurf"
     override val likeLastTitle = "Wie beim letzten Mal"
     override val likeLastChange = "Modus oder Regeln ändern"
@@ -76635,7 +76723,7 @@ object DeStrings : Strings {
     override val strokeNone = "Noch keine Einheit für diesen Schlag."
     override val progressStrokes = "Schlagtraining"
     override val progressStrokesHint = "Anteil der Schläge im Feld, Einheit für Einheit."
-    override val strokeTrainingHint = "Telefon auf dem Stativ, Armband am Handgelenk: den Schlag wählen, dann KEY1 drin, KEY2 aus, KEY1 gedrückt halten macht den letzten rückgängig. Jeder Schlag wird ein Clip zum Anschauen und Analysieren."
+    override val strokeTrainingHint = "Telefon auf dem Stativ, Armband am Handgelenk: den Schlag wählen, dann große Taste drin, kleine Taste aus (große gedrückt halten macht den letzten rückgängig). Jeder Schlag wird ein Clip zum Anschauen."
     override val dirCross = "Cross"
     override val dirMiddle = "Mitte"
     override val dirLine = "Longline"
@@ -76666,12 +76754,12 @@ object DeStrings : Strings {
     override val playResume: (String) -> String = { "Fortsetzen: $it" }
     override val playTournamentHint = "Americano oder Mexicano, mit wechselnden Paaren"
     override val playAsBoardHint = "Der Bildschirm wird zur Anzeigetafel eines Matches"
-    override val playAsCamera = "Kamera-Telefon"
-    override val playAsCameraHint = "Filmt das Match mit dem Stand des Schiedsrichters"
+    override val playAsCamera = "Match mit Schiedsrichter filmen"
+    override val playAsCameraHint = "Dieses Telefon filmt, der Stand kommt vom Schiedsrichter"
     override val trainCardio = "Training mit dem Gurt"
     override val trainCardioHint = "Herzfrequenz, Runden, HRV und Erholung"
-    override val videoRecord = "Mit diesem Telefon aufnehmen"
-    override val videoRecordHint = "Ein Video aufnehmen, auch ohne Schiedsrichter"
+    override val videoRecord = "Ohne Schiedsrichter filmen"
+    override val videoRecordHint = "Ein Trainings- oder Matchvideo aufnehmen"
     override val videoLibrary = "Deine Videos"
     override val videoLibraryHint = "Kapitel Punkt für Punkt, Highlights, Filter, Import"
     override val progressHistoryHint = "Beendete Matches: Übersichten, PDF, Spieler"
@@ -77300,7 +77388,7 @@ object DeStrings : Strings {
     override val strokeBest = "Beste Schläge"
     override val strokeBestHint = "Schläge mit Stern: Beispiele zum Wiederansehen und Vergleichen. Ihr Video bleibt auch bei „Nur Videos“."
     override val trainReplayLast = "Letzten ansehen"
-    override val trainReplayPaused = "Training pausiert: Weiter (oder KEY1), wenn du fertig bist."
+    override val trainReplayPaused = "Training pausiert: Weiter (oder die große Taste), wenn du fertig bist."
     override val fxTitle = "Mit dem Trainer anschauen"
     override val fxHint = "Mögliche Probleme aus den Messungen: Schätzungen aus einem seitlichen Video, mit dem Trainer zu bestätigen."
     override val fxVsBest = "Verglichen mit deinen besten Schlägen"
@@ -77325,7 +77413,7 @@ object DeStrings : Strings {
     override val psStance = "Stand (Fußabstand)"
     override val lessonShot = "Trainerstunde"
     override val lessonRecord = "Stunde aufnehmen"
-    override val lessonRecordHint = "Handy fest hinter der Grundlinie, Armband am Handgelenk des Spielers: Jeder erkannte Schlag wird ein Clip und landet von selbst bei Vorhand, Rückhand, Aufschlag oder Volley. Nichts zu drücken; KEY1 oder KEY2 direkt nach einem Schlag markiert ihn als im Feld oder aus."
+    override val lessonRecordHint = "Handy fest hinter der Grundlinie, Armband am Handgelenk des Spielers: Jeder erkannte Schlag wird ein Clip und landet von selbst bei Vorhand, Rückhand, Aufschlag oder Volley. Nichts zu drücken; direkt nach einem Schlag markiert ihn die große Taste als im Feld, die kleine als aus."
     override val lessonCount: (Int) -> String = { n -> if (n == 1) "Stunde · 1 Schlag" else "Stunde · $n Schläge" }
     override val lessonWaiting = "Stunde · jeder erkannte Schlag wird ein Clip"
     override val lessonAgenda: (String) -> String = { t -> "Stunde aus dem Kalender: $t" }
@@ -77507,7 +77595,7 @@ object DeStrings : Strings {
     override val dlAdded = "Zu deinen Übungen hinzugefügt"
     override val dlInList = "Schon in meinen Übungen"
 
-    override val trainStartKeys = "Starten geht auch mit KEY1 am Armband oder einem Klick der Fernbedienung."
+    override val trainStartKeys = "Starten geht auch mit der großen Taste am Armband oder einem Klick der Fernbedienung."
     override val dlTimer = "Mit Timer starten"
     override val dtPrep = "Mach dich bereit"
     override val dtWork = "Belastung"
@@ -77564,7 +77652,7 @@ object EsStrings : Strings {
     override val modeReferee = "Juez"
     override val modeBands = "Pulseras"
     override val modeRefereeHint = "Los puntos se asignan desde el teléfono, como hace el juez de silla."
-    override val modeBandsHint = "Cada jugador se anota el punto con KEY1 de su propio M5StickS3."
+    override val modeBandsHint = "Cada jugador se anota el punto con el botón grande de su propia pulsera."
     override val modeRemotes = "Mandos"
     override val modeRemotesHint = "Cada jugador se anota el punto con un mando Bluetooth para selfies (1–3 €): un clic = punto, doble clic o pulsación larga = deshacer. Si el mando tiene dos teclas, la otra deshace con un clic."
     override val remotesHowTo = "1. Empareja los mandos en los ajustes de Bluetooth del teléfono, como un teclado. 2. Toca «Asignar» debajo del jugador y pulsa en su mando la tecla del punto: si hay una segunda tecla, servirá para deshacer."
@@ -78061,6 +78149,9 @@ object EsStrings : Strings {
     override val voiceName: (String) -> String = { "Voz $it" }
     override val online = "en línea"
     override val offline = "sin conexión"
+    override val voiceNet = "necesita internet"
+    override val voiceLocal = "en el teléfono"
+    override val voiceStandard = "Voz estándar"
     override val voiceFilesMode = "Usar archivos de audio pregenerados"
     override val voiceFilesModeHint = "Normalmente cada canto se lee en una sola frase (más natural). Actívalo para usar los archivos generados, por ejemplo para llevarte sin conexión una voz en línea."
     override val customRecordings: (Int, Int) -> String = { n, tot -> "Grabaciones personalizadas: $n/$tot" }
@@ -78140,7 +78231,7 @@ object EsStrings : Strings {
 
     override val startMatch = "INICIO DEL PARTIDO"
     override val startHint = "Pulsa el botón para empezar"
-    override val startHintBands = "Pulsa el botón o KEY1 en una pulsera"
+    override val startHintBands = "Pulsa el botón o el botón grande de una pulsera"
     override val startHintRemotes = "Pulsa el botón o un mando"
     override val startButton = "Empezar partido"
     override val resumeSaved = "Reanudar partido suspendido"
@@ -78160,8 +78251,10 @@ object EsStrings : Strings {
     override val unlockHint = "Mantén pulsado el candado para desbloquear. Las pulseras y los mandos siguen funcionando."
     override val suspend = "Suspender"
     override val resume = "Reanudar"
-    override val audioOn = "Audio On"
-    override val audioOff = "Audio Off"
+    override val audioOn = "Sonido activado"
+    override val audioOff = "Sonido desactivado"
+    override val onServe = "Al saque"
+    override val sunMode = "A pleno sol"
     override val newMatch = "Nuevo partido"
     override val suspendedOverlay = "PARTIDO SUSPENDIDO"
     override val endDialogTitle = "Juego, set y partido"
@@ -78316,6 +78409,8 @@ object EsStrings : Strings {
     override val pbSeekAlertsHint = "Una notificación cuando alguien del club busca compañero. Apagada, los anuncios se ven igual aquí y en Jugar."
     override val pbNewsTitle: (Int) -> String = { if (it == 1) "1 novedad del club" else "$it novedades del club" }
     override val pbOffline = "El servidor del club no responde: inténtalo en un rato. Se vuelve a activar solo en cuanto vuelva."
+    override val pbOfflineShort = "Servidor del club no disponible"
+    override val pbRetry = "Reintentar"
     override val pbHaveInvite = "Tengo una invitación del club"
     override val pbHaveInviteHint = "Para reservar las pistas, si tu club tiene el servidor TSM"
     override val pbCachedMine = "Tus reservas, de la última comprobación"
@@ -78438,6 +78533,7 @@ object EsStrings : Strings {
     override val court = "Pista"
     override val place = "Lugar"
     override val placeUnavailable = "Ubicación no disponible"
+    override val openMap = "Abrir en el mapa"
     override val format = "Formato"
     override val pointsWon = "Puntos ganados"
     override val gamesWon = "Juegos ganados"
@@ -78482,6 +78578,7 @@ object EsStrings : Strings {
     override val ratingTitle = "Rating TSM"
     override val ratingHint = "Calculado en el teléfono a partir de los partidos terminados del historial: sube cuando ganas, más contra quien tiene un rating más alto y con un resultado claro. En dobles cuenta la media de la pareja. Los amistosos no cuentan."
     override val ratingProvisional: (Int) -> String = { "provisional: faltan $it partidos" }
+    override val ratingCalc: (Int) -> String = { if (it == 1) "rating en cálculo: falta 1 partido" else "rating en cálculo: faltan $it partidos" }
     override val ratingMatches: (Int, Int) -> String = { a, b -> "$a partidos, $b ganados" }
     override val ratingLast: (String) -> String = { "Último partido: $it" }
     override val ratingRanking = "Clasificación TSM"
@@ -78509,7 +78606,7 @@ object EsStrings : Strings {
     override val rematchPreview = "El mensaje"
     override val serveStart = "Empezar"
     override val serveNoBand = "No hay ninguna pulsera conectada: marca dentro y fuera con los botones de la pantalla."
-    override val serveBandOk: (String) -> String = { "Pulsera $it: KEY1 dentro, KEY2 fuera, KEY1 mantenido anula" }
+    override val serveBandOk: (String) -> String = { "Pulsera $it: botón grande dentro, botón pequeño fuera, botón grande mantenido anula" }
     override val serveSideDeuce = "Lado derecho"
     override val serveSideAd = "Lado izquierdo"
     override val serveFirst = "Primero"
@@ -78590,14 +78687,14 @@ object EsStrings : Strings {
     override val trainRecOldFw = "Firmware sin reconocimiento de golpes (hace falta la 2.4): el instante del golpe se estima por la tecla"
     override val trainPause = "Pausa"
     override val trainResume = "Seguir"
-    override val trainPaused = "En pausa: cámara apagada, las teclas no cuentan. KEY1 o Seguir para continuar."
-    override val trainAutoPaused = "Pausa automática tras 5 minutos sin golpes: KEY1, Seguir o un golpe para continuar."
+    override val trainPaused = "En pausa: cámara apagada, los botones no cuentan. Botón grande o Seguir para continuar."
+    override val trainAutoPaused = "Pausa automática tras 5 minutos sin golpes: botón grande, Seguir o un golpe para continuar."
     override val trainMemory: (Int, String) -> String = { n, mb -> "Memoria activa · solo se guardan los golpes marcados · $n clips, $mb" }
     override val trainSayPaused = "Entrenamiento en pausa"
     override val trainSayAutoPaused = "Ningún golpe en cinco minutos: entrenamiento en pausa"
     override val trainSayResumed = "Seguimos"
     override val trainBandPaused = "Pausa"
-    override val trainBandResume = "KEY1 sigue"
+    override val trainBandResume = "El botón grande sigue"
     override val trainBandGo = "Seguimos"
     override val trainWho = "Quién entrena"
     override val trainNoStudent = "Ningún alumno"
@@ -79570,6 +79667,9 @@ object EsStrings : Strings {
     override val obRestore = "Restaurar"
     override val obRestoreTitle = "¿Restaurar esta copia?"
     override val obLast: (String) -> String = { "Última copia: $it" }
+    override val obServerLast: (String) -> String = { x -> "En el servidor: " }
+    override val obDue = "Copia de la secretaría pendiente"
+    override val obServerFail = "Copia en el servidor fallida"
     override val playLikeLastHint = "Mismos jugadores, pista y reglas: directo al sorteo"
     override val likeLastTitle = "Como la última vez"
     override val likeLastChange = "Cambiar modo o reglas"
@@ -79637,7 +79737,7 @@ object EsStrings : Strings {
     override val strokeNone = "Todavía no hay sesiones de este golpe."
     override val progressStrokes = "Entrenamiento de golpes"
     override val progressStrokesHint = "Porcentaje de golpes dentro, sesión tras sesión."
-    override val strokeTrainingHint = "Teléfono en el trípode, pulsera en la muñeca: elige el golpe y luego KEY1 dentro, KEY2 fuera, KEY1 mantenido anula el último. Cada golpe se convierte en un clip para volver a ver y analizar."
+    override val strokeTrainingHint = "Teléfono en el trípode, pulsera en la muñeca: elige el golpe y luego botón grande dentro, botón pequeño fuera (mantener el grande anula el último). Cada golpe se convierte en un clip para volver a ver."
     override val dirCross = "Cruzado"
     override val dirMiddle = "Al centro"
     override val dirLine = "Paralelo"
@@ -79668,12 +79768,12 @@ object EsStrings : Strings {
     override val playResume: (String) -> String = { "Reanudar: $it" }
     override val playTournamentHint = "Americano o Mexicano, con parejas que rotan"
     override val playAsBoardHint = "La pantalla se convierte en el marcador de un partido"
-    override val playAsCamera = "Teléfono-cámara"
-    override val playAsCameraHint = "Graba el partido con el marcador del árbitro"
+    override val playAsCamera = "Grabar el partido con árbitro"
+    override val playAsCameraHint = "Este teléfono graba, el marcador llega del árbitro"
     override val trainCardio = "Entrenamiento con la banda"
     override val trainCardioHint = "Pulso, vueltas, VFC y recuperación"
-    override val videoRecord = "Grabar con este teléfono"
-    override val videoRecordHint = "Graba un vídeo, también sin árbitro"
+    override val videoRecord = "Grabar sin árbitro"
+    override val videoRecordHint = "Graba un vídeo de entrenamiento o de partido"
     override val videoLibrary = "Tus vídeos"
     override val videoLibraryHint = "Capítulos punto a punto, mejores jugadas, filtros, importar"
     override val progressHistoryHint = "Partidos terminados: resúmenes, PDF, jugadores"
@@ -80302,7 +80402,7 @@ object EsStrings : Strings {
     override val strokeBest = "Mejores golpes"
     override val strokeBestHint = "Los golpes con estrella: ejemplos para volver a ver y comparar. Su vídeo se queda también con «Solo los vídeos»."
     override val trainReplayLast = "Ver el último"
-    override val trainReplayPaused = "Entrenamiento en pausa: Seguir (o KEY1) cuando termines de verlo."
+    override val trainReplayPaused = "Entrenamiento en pausa: Seguir (o el botón grande) cuando termines de verlo."
     override val fxTitle = "Para ver con el entrenador"
     override val fxHint = "Posibles problemas encontrados por las medidas: estimaciones de un vídeo de lado, a confirmar con el entrenador."
     override val fxVsBest = "Comparado con tus mejores golpes"
@@ -80327,7 +80427,7 @@ object EsStrings : Strings {
     override val psStance = "Apoyos (separación de los pies)"
     override val lessonShot = "Clase"
     override val lessonRecord = "Grabar la clase"
-    override val lessonRecordHint = "Teléfono fijo al fondo de la pista y pulsera en la muñeca de quien juega: cada golpe reconocido se convierte en un clip, colocado solo entre derechas, reveses, saques y voleas. No hay que pulsar nada; KEY1 o KEY2 justo después de un golpe lo marca dentro o fuera."
+    override val lessonRecordHint = "Teléfono fijo al fondo de la pista y pulsera en la muñeca de quien juega: cada golpe reconocido se convierte en un clip, colocado solo entre derechas, reveses, saques y voleas. No hay que pulsar nada; justo después de un golpe el botón grande lo marca dentro y el pequeño fuera."
     override val lessonCount: (Int) -> String = { n -> if (n == 1) "Clase · 1 golpe" else "Clase · $n golpes" }
     override val lessonWaiting = "Clase · cada golpe reconocido se convierte en un clip"
     override val lessonAgenda: (String) -> String = { t -> "Clase de la agenda: $t" }
@@ -80509,7 +80609,7 @@ object EsStrings : Strings {
     override val dlAdded = "Añadido a tus ejercicios"
     override val dlInList = "Ya en mis ejercicios"
 
-    override val trainStartKeys = "También se inicia con KEY1 de la pulsera o un clic del mando."
+    override val trainStartKeys = "También se inicia con el botón grande de la pulsera o un clic del mando."
     override val dlTimer = "Iniciar con el temporizador"
     override val dtPrep = "Prepárate"
     override val dtWork = "Trabajo"
@@ -80569,7 +80669,7 @@ object FrStrings : Strings {
     override val modeReferee = "Arbitre"
     override val modeBands = "Bracelets"
     override val modeRefereeHint = "Les points se donnent sur le téléphone, comme le fait l'arbitre de chaise."
-    override val modeBandsHint = "Chaque joueur marque le point avec KEY1 de son propre M5StickS3."
+    override val modeBandsHint = "Chaque joueur marque le point avec le gros bouton de son bracelet."
     override val modeRemotes = "Télécommandes"
     override val modeRemotesHint = "Chaque joueur marque le point avec une télécommande Bluetooth pour selfie (1–3 €) : un clic = point, double clic ou appui long = annuler. Si la télécommande a deux touches, l'autre annule d'un simple clic."
     override val remotesHowTo = "1. Appairez les télécommandes dans les réglages Bluetooth du téléphone, comme un clavier. 2. Touchez « Associer » sous le joueur et appuyez sur la touche du point de sa télécommande : une éventuelle deuxième touche servira à annuler."
@@ -81066,6 +81166,9 @@ object FrStrings : Strings {
     override val voiceName: (String) -> String = { "Voix $it" }
     override val online = "en ligne"
     override val offline = "hors ligne"
+    override val voiceNet = "internet requis"
+    override val voiceLocal = "sur le téléphone"
+    override val voiceStandard = "Voix standard"
     override val voiceFilesMode = "Utiliser des fichiers audio pré-générés"
     override val voiceFilesModeHint = "Par défaut, chaque annonce est lue d'une seule phrase (plus naturel). Activez cette option pour lire les fichiers générés, par exemple pour emporter hors ligne une voix en ligne."
     override val customRecordings: (Int, Int) -> String = { n, tot -> "Enregistrements personnalisés : $n/$tot" }
@@ -81144,7 +81247,7 @@ object FrStrings : Strings {
 
     override val startMatch = "DÉBUT DU MATCH"
     override val startHint = "Appuyez sur le bouton pour commencer"
-    override val startHintBands = "Appuyez sur le bouton ou sur KEY1 d'un bracelet"
+    override val startHintBands = "Appuyez sur le bouton ou sur le gros bouton d'un bracelet"
     override val startHintRemotes = "Appuyez sur le bouton ou sur une télécommande"
     override val startButton = "Commencer le match"
     override val resumeSaved = "Reprendre un match suspendu"
@@ -81164,8 +81267,10 @@ object FrStrings : Strings {
     override val unlockHint = "Maintenez le cadenas appuyé pour déverrouiller. Bracelets et télécommandes continuent de fonctionner."
     override val suspend = "Suspendre"
     override val resume = "Reprendre"
-    override val audioOn = "Audio On"
-    override val audioOff = "Audio Off"
+    override val audioOn = "Son activé"
+    override val audioOff = "Son coupé"
+    override val onServe = "Au service"
+    override val sunMode = "Plein soleil"
     override val newMatch = "Nouveau match"
     override val suspendedOverlay = "MATCH SUSPENDU"
     override val endDialogTitle = "Jeu, set et match"
@@ -81320,6 +81425,8 @@ object FrStrings : Strings {
     override val pbSeekAlertsHint = "Une notification quand quelqu'un du club cherche un partenaire. Désactivée, les annonces se voient quand même ici et dans Jouer."
     override val pbNewsTitle: (Int) -> String = { if (it == 1) "1 nouveauté du club" else "$it nouveautés du club" }
     override val pbOffline = "Le serveur du club ne répond pas : réessayez bientôt. Tout se réactive tout seul dès son retour."
+    override val pbOfflineShort = "Serveur du club injoignable"
+    override val pbRetry = "Réessayer"
     override val pbHaveInvite = "J'ai une invitation du club"
     override val pbHaveInviteHint = "Pour réserver les terrains, si votre club a le serveur TSM"
     override val pbCachedMine = "Vos réservations, au dernier contrôle"
@@ -81442,6 +81549,7 @@ object FrStrings : Strings {
     override val court = "Court"
     override val place = "Lieu"
     override val placeUnavailable = "Position non disponible"
+    override val openMap = "Ouvrir dans la carte"
     override val format = "Format"
     override val pointsWon = "Points gagnés"
     override val gamesWon = "Jeux gagnés"
@@ -81486,6 +81594,7 @@ object FrStrings : Strings {
     override val ratingTitle = "Classement TSM"
     override val ratingHint = "Calculé sur le téléphone à partir des matchs terminés de l'historique : il monte quand vous gagnez, davantage contre un joueur mieux classé et avec un score net. En double, c'est la moyenne de la paire qui compte. Les matchs amicaux ne comptent pas."
     override val ratingProvisional: (Int) -> String = { "provisoire : encore $it matchs" }
+    override val ratingCalc: (Int) -> String = { if (it == 1) "classement en calcul : encore 1 match" else "classement en calcul : encore $it matchs" }
     override val ratingMatches: (Int, Int) -> String = { a, b -> "$a matchs, $b gagnés" }
     override val ratingLast: (String) -> String = { "Dernier match : $it" }
     override val ratingRanking = "Classement TSM des joueurs"
@@ -81513,7 +81622,7 @@ object FrStrings : Strings {
     override val rematchPreview = "Le message"
     override val serveStart = "Commencer"
     override val serveNoBand = "Aucun bracelet connecté : marquez bon et faute avec les boutons à l'écran."
-    override val serveBandOk: (String) -> String = { "Bracelet $it : KEY1 bon, KEY2 faute, KEY1 maintenu annule" }
+    override val serveBandOk: (String) -> String = { "Bracelet $it : gros bouton bon, petit bouton faute, gros bouton maintenu annule" }
     override val serveSideDeuce = "Côté droit"
     override val serveSideAd = "Côté gauche"
     override val serveFirst = "Premier"
@@ -81594,14 +81703,14 @@ object FrStrings : Strings {
     override val trainRecOldFw = "Firmware sans reconnaissance des coups (il faut la 2.4) : l'instant du coup est estimé d'après la touche"
     override val trainPause = "Mettre en pause"
     override val trainResume = "Reprendre"
-    override val trainPaused = "En pause : caméra éteinte, les touches ne comptent pas. KEY1 ou Reprendre pour continuer."
-    override val trainAutoPaused = "Pause automatique après 5 minutes sans coup : KEY1, Reprendre ou un coup pour continuer."
+    override val trainPaused = "En pause : caméra éteinte, les boutons ne comptent pas. Gros bouton ou Reprendre pour continuer."
+    override val trainAutoPaused = "Pause automatique après 5 minutes sans coup : gros bouton, Reprendre ou un coup pour continuer."
     override val trainMemory: (Int, String) -> String = { n, mb -> "Mémoire active · seuls les coups marqués sont enregistrés · $n clips, $mb" }
     override val trainSayPaused = "Entraînement en pause"
     override val trainSayAutoPaused = "Aucun coup depuis cinq minutes : entraînement en pause"
     override val trainSayResumed = "On reprend"
     override val trainBandPaused = "En pause"
-    override val trainBandResume = "KEY1 reprend"
+    override val trainBandResume = "Le gros bouton reprend"
     override val trainBandGo = "On reprend"
     override val trainWho = "Qui s'entraîne"
     override val trainNoStudent = "Aucun élève"
@@ -82574,6 +82683,9 @@ object FrStrings : Strings {
     override val obRestore = "Restaurer"
     override val obRestoreTitle = "Restaurer cette sauvegarde ?"
     override val obLast: (String) -> String = { "Dernière sauvegarde : $it" }
+    override val obServerLast: (String) -> String = { x -> "Sur le serveur : " }
+    override val obDue = "Sauvegarde du secrétariat à faire"
+    override val obServerFail = "Sauvegarde sur le serveur échouée"
     override val playLikeLastHint = "Mêmes joueurs, court et règles : directement au tirage au sort"
     override val likeLastTitle = "Comme la dernière fois"
     override val likeLastChange = "Changer de mode ou de règles"
@@ -82641,7 +82753,7 @@ object FrStrings : Strings {
     override val strokeNone = "Pas encore de séance pour ce coup."
     override val progressStrokes = "Entraînement des coups"
     override val progressStrokesHint = "Pourcentage de coups dedans, séance après séance."
-    override val strokeTrainingHint = "Téléphone sur le trépied, bracelet au poignet : choisissez le coup, puis KEY1 bon, KEY2 faute, KEY1 maintenu annule le dernier. Chaque coup devient un clip à revoir et à analyser."
+    override val strokeTrainingHint = "Téléphone sur le trépied, bracelet au poignet : choisissez le coup, puis gros bouton bon, petit bouton faute (maintenir le gros annule le dernier). Chaque coup devient un clip à revoir."
     override val dirCross = "Croisé"
     override val dirMiddle = "Au centre"
     override val dirLine = "Le long de la ligne"
@@ -82672,12 +82784,12 @@ object FrStrings : Strings {
     override val playResume: (String) -> String = { "Reprendre : $it" }
     override val playTournamentHint = "Americano ou Mexicano, avec des paires qui tournent"
     override val playAsBoardHint = "L'écran devient le tableau d'un match"
-    override val playAsCamera = "Téléphone-caméra"
-    override val playAsCameraHint = "Filme le match avec le score de l'arbitre"
+    override val playAsCamera = "Filmer le match avec l'arbitre"
+    override val playAsCameraHint = "Ce téléphone filme, le score vient de l'arbitre"
     override val trainCardio = "Entraînement avec la ceinture"
     override val trainCardioHint = "Fréquence cardiaque, tours, VFC et récupération"
-    override val videoRecord = "Filmer avec ce téléphone"
-    override val videoRecordHint = "Enregistrer une vidéo, même sans arbitre"
+    override val videoRecord = "Filmer sans arbitre"
+    override val videoRecordHint = "Enregistrer une vidéo d'entraînement ou de match"
     override val videoLibrary = "Vos vidéos"
     override val videoLibraryHint = "Chapitres point par point, temps forts, filtres, import"
     override val progressHistoryHint = "Matchs terminés : récapitulatifs, PDF, joueurs"
@@ -83306,7 +83418,7 @@ object FrStrings : Strings {
     override val strokeBest = "Meilleurs coups"
     override val strokeBestHint = "Les coups étoilés : des exemples à revoir et à comparer. Leur vidéo reste même avec « Vidéos seules »."
     override val trainReplayLast = "Revoir le dernier"
-    override val trainReplayPaused = "Entraînement en pause : Reprendre (ou KEY1) quand tu as fini de revoir."
+    override val trainReplayPaused = "Entraînement en pause : Reprendre (ou le gros bouton) quand tu as fini de revoir."
     override val fxTitle = "À voir avec l'entraîneur"
     override val fxHint = "Problèmes possibles trouvés par les mesures : estimations d'une vidéo de côté, à confirmer avec l'entraîneur."
     override val fxVsBest = "Comparé à tes meilleurs coups"
@@ -83331,7 +83443,7 @@ object FrStrings : Strings {
     override val psStance = "Appuis (écart des pieds)"
     override val lessonShot = "Leçon"
     override val lessonRecord = "Enregistrer la leçon"
-    override val lessonRecordHint = "Téléphone fixe au fond du court et bracelet au poignet du joueur : chaque coup reconnu devient un clip, rangé tout seul parmi coups droits, revers, services et volées. Rien à appuyer ; KEY1 ou KEY2 juste après un coup le marque bon ou faute."
+    override val lessonRecordHint = "Téléphone fixe au fond du court et bracelet au poignet du joueur : chaque coup reconnu devient un clip, rangé tout seul parmi coups droits, revers, services et volées. Rien à appuyer ; juste après un coup, le gros bouton le marque bon, le petit faute."
     override val lessonCount: (Int) -> String = { n -> if (n == 1) "Leçon · 1 coup" else "Leçon · $n coups" }
     override val lessonWaiting = "Leçon · chaque coup reconnu devient un clip"
     override val lessonAgenda: (String) -> String = { t -> "Leçon de l'agenda : $t" }
@@ -83513,7 +83625,7 @@ object FrStrings : Strings {
     override val dlAdded = "Ajouté à vos exercices"
     override val dlInList = "Déjà dans mes exercices"
 
-    override val trainStartKeys = "On peut aussi lancer avec KEY1 du bracelet ou un clic de la télécommande."
+    override val trainStartKeys = "On peut aussi lancer avec le gros bouton du bracelet ou un clic de la télécommande."
     override val dlTimer = "Lancer avec le minuteur"
     override val dtPrep = "Prépare-toi"
     override val dtWork = "Effort"
@@ -83573,7 +83685,7 @@ object PtStrings : Strings {
     override val modeReferee = "Árbitro"
     override val modeBands = "Pulseiras"
     override val modeRefereeHint = "Os pontos são marcados no telefone, como faz o árbitro de cadeira."
-    override val modeBandsHint = "Cada jogador marca o ponto com o KEY1 do seu próprio M5StickS3."
+    override val modeBandsHint = "Cada jogador marca o ponto com o botão grande da sua própria pulseira."
     override val modeRemotes = "Controles"
     override val modeRemotesHint = "Cada jogador marca o ponto com um controle Bluetooth de selfie, bem barato: um clique = ponto, clique duplo ou toque longo = desfazer. Se o controle tiver duas teclas, a outra desfaz com um clique."
     override val remotesHowTo = "1. Pareie os controles nas configurações de Bluetooth do telefone, como um teclado. 2. Toque em “Associar” embaixo do jogador e aperte no controle dele a tecla do ponto: uma segunda tecla, se houver, vai desfazer."
@@ -84070,6 +84182,9 @@ object PtStrings : Strings {
     override val voiceName: (String) -> String = { "Voz $it" }
     override val online = "online"
     override val offline = "offline"
+    override val voiceNet = "precisa de internet"
+    override val voiceLocal = "no telefone"
+    override val voiceStandard = "Voz padrão"
     override val voiceFilesMode = "Usar arquivos de áudio pré-gerados"
     override val voiceFilesModeHint = "Normalmente cada anúncio é lido numa única frase (mais natural). Ative para usar os arquivos gerados, por exemplo para levar offline uma voz online."
     override val customRecordings: (Int, Int) -> String = { n, tot -> "Gravações personalizadas: $n/$tot" }
@@ -84149,7 +84264,7 @@ object PtStrings : Strings {
 
     override val startMatch = "INÍCIO DA PARTIDA"
     override val startHint = "Toque no botão para começar"
-    override val startHintBands = "Toque no botão ou aperte KEY1 numa pulseira"
+    override val startHintBands = "Toque no botão ou aperte o botão grande de uma pulseira"
     override val startHintRemotes = "Toque no botão ou aperte um controle"
     override val startButton = "Começar partida"
     override val resumeSaved = "Retomar partida suspensa"
@@ -84169,8 +84284,10 @@ object PtStrings : Strings {
     override val unlockHint = "Segure o cadeado para desbloquear. As pulseiras e os controles continuam funcionando."
     override val suspend = "Suspender"
     override val resume = "Retomar"
-    override val audioOn = "Audio On"
-    override val audioOff = "Audio Off"
+    override val audioOn = "Som ligado"
+    override val audioOff = "Som desligado"
+    override val onServe = "No saque"
+    override val sunMode = "Sol forte"
     override val newMatch = "Nova partida"
     override val suspendedOverlay = "PARTIDA SUSPENSA"
     override val endDialogTitle = "Jogo, set e partida"
@@ -84325,6 +84442,8 @@ object PtStrings : Strings {
     override val pbSeekAlertsHint = "Uma notificação quando alguém do clube procura parceiro. Desligada, os anúncios veem-se na mesma aqui e em Jogar."
     override val pbNewsTitle: (Int) -> String = { if (it == 1) "1 novidade do clube" else "$it novidades do clube" }
     override val pbOffline = "O servidor do clube não responde: tente daqui a pouco. Volta a ligar-se sozinho assim que voltar."
+    override val pbOfflineShort = "Servidor do clube indisponível"
+    override val pbRetry = "Tentar de novo"
     override val pbHaveInvite = "Tenho um convite do clube"
     override val pbHaveInviteHint = "Para reservar as quadras, se o seu clube tem o servidor TSM"
     override val pbCachedMine = "As suas reservas, da última verificação"
@@ -84447,6 +84566,7 @@ object PtStrings : Strings {
     override val court = "Quadra"
     override val place = "Local"
     override val placeUnavailable = "Localização indisponível"
+    override val openMap = "Abrir no mapa"
     override val format = "Formato"
     override val pointsWon = "Pontos ganhos"
     override val gamesWon = "Jogos ganhos"
@@ -84491,6 +84611,7 @@ object PtStrings : Strings {
     override val ratingTitle = "Rating TSM"
     override val ratingHint = "Calculado no telefone a partir das partidas terminadas do histórico: sobe quando você vence, mais contra quem tem rating mais alto e com placar folgado. Nas duplas conta a média da dupla. Amistosos não contam."
     override val ratingProvisional: (Int) -> String = { "provisório: faltam $it partidas" }
+    override val ratingCalc: (Int) -> String = { if (it == 1) "rating em cálculo: falta 1 partida" else "rating em cálculo: faltam $it partidas" }
     override val ratingMatches: (Int, Int) -> String = { a, b -> "$a partidas, $b vencidas" }
     override val ratingLast: (String) -> String = { "Última partida: $it" }
     override val ratingRanking = "Classificação TSM"
@@ -84518,7 +84639,7 @@ object PtStrings : Strings {
     override val rematchPreview = "A mensagem"
     override val serveStart = "Começar"
     override val serveNoBand = "Nenhuma pulseira conectada: marque dentro e fora com os botões da tela."
-    override val serveBandOk: (String) -> String = { "Pulseira $it: KEY1 dentro, KEY2 fora, KEY1 pressionado desfaz" }
+    override val serveBandOk: (String) -> String = { "Pulseira $it: botão grande dentro, botão pequeno fora, botão grande pressionado desfaz" }
     override val serveSideDeuce = "Lado direito"
     override val serveSideAd = "Lado esquerdo"
     override val serveFirst = "Primeiro"
@@ -84599,14 +84720,14 @@ object PtStrings : Strings {
     override val trainRecOldFw = "Firmware sem reconhecimento de golpes (precisa da 2.4): o instante do golpe é estimado pela tecla"
     override val trainPause = "Pausa"
     override val trainResume = "Retomar"
-    override val trainPaused = "Em pausa: câmera desligada, as teclas não contam. KEY1 ou Retomar para continuar."
-    override val trainAutoPaused = "Pausa automática após 5 minutos sem golpes: KEY1, Retomar ou um golpe para continuar."
+    override val trainPaused = "Em pausa: câmera desligada, os botões não contam. Botão grande ou Retomar para continuar."
+    override val trainAutoPaused = "Pausa automática após 5 minutos sem golpes: botão grande, Retomar ou um golpe para continuar."
     override val trainMemory: (Int, String) -> String = { n, mb -> "Memória ativa · só os golpes marcados são salvos · $n clipes, $mb" }
     override val trainSayPaused = "Treino em pausa"
     override val trainSayAutoPaused = "Nenhum golpe em cinco minutos: treino em pausa"
     override val trainSayResumed = "Retomando"
     override val trainBandPaused = "Pausa"
-    override val trainBandResume = "KEY1 retoma"
+    override val trainBandResume = "O botão grande retoma"
     override val trainBandGo = "Retomando"
     override val trainWho = "Quem treina"
     override val trainNoStudent = "Nenhum aluno"
@@ -85579,6 +85700,9 @@ object PtStrings : Strings {
     override val obRestore = "Restaurar"
     override val obRestoreTitle = "Restaurar esta cópia?"
     override val obLast: (String) -> String = { "Última cópia: $it" }
+    override val obServerLast: (String) -> String = { x -> "No servidor: " }
+    override val obDue = "Backup da secretaria pendente"
+    override val obServerFail = "Backup no servidor falhou"
     override val playLikeLastHint = "Mesmos jogadores, quadra e regras: direto para o sorteio"
     override val likeLastTitle = "Como da última vez"
     override val likeLastChange = "Mudar modo ou regras"
@@ -85646,7 +85770,7 @@ object PtStrings : Strings {
     override val strokeNone = "Ainda não há sessões deste golpe."
     override val progressStrokes = "Treino de golpes"
     override val progressStrokesHint = "Porcentagem de golpes dentro, sessão após sessão."
-    override val strokeTrainingHint = "Telefone no tripé, pulseira no pulso: escolha o golpe e depois KEY1 dentro, KEY2 fora, KEY1 pressionado desfaz o último. Cada golpe vira um clipe para rever e analisar."
+    override val strokeTrainingHint = "Telefone no tripé, pulseira no pulso: escolha o golpe e depois botão grande dentro, botão pequeno fora (segurar o grande desfaz o último). Cada golpe vira um clipe para rever."
     override val dirCross = "Cruzado"
     override val dirMiddle = "No centro"
     override val dirLine = "Paralela"
@@ -85677,12 +85801,12 @@ object PtStrings : Strings {
     override val playResume: (String) -> String = { "Retomar: $it" }
     override val playTournamentHint = "Americano ou Mexicano, com duplas que trocam"
     override val playAsBoardHint = "A tela vira o placar de uma partida"
-    override val playAsCamera = "Telefone-câmera"
-    override val playAsCameraHint = "Filma a partida com o placar do árbitro"
+    override val playAsCamera = "Filmar a partida com árbitro"
+    override val playAsCameraHint = "Este telefone filma, o placar vem do árbitro"
     override val trainCardio = "Treino com a cinta"
     override val trainCardioHint = "Batimentos, voltas, VFC e recuperação"
-    override val videoRecord = "Gravar com este telefone"
-    override val videoRecordHint = "Grave um vídeo, mesmo sem árbitro"
+    override val videoRecord = "Filmar sem árbitro"
+    override val videoRecordHint = "Grave um vídeo de treino ou de partida"
     override val videoLibrary = "Seus vídeos"
     override val videoLibraryHint = "Capítulos ponto a ponto, melhores momentos, filtros, importar"
     override val progressHistoryHint = "Partidas terminadas: resumos, PDF, jogadores"
@@ -86311,7 +86435,7 @@ object PtStrings : Strings {
     override val strokeBest = "Melhores golpes"
     override val strokeBestHint = "Os golpes com estrela: exemplos para rever e comparar. O vídeo deles fica mesmo com «Só os vídeos»."
     override val trainReplayLast = "Rever o último"
-    override val trainReplayPaused = "Treino em pausa: Retomar (ou KEY1) quando acabares de rever."
+    override val trainReplayPaused = "Treino em pausa: Retomar (ou o botão grande) quando acabares de rever."
     override val fxTitle = "Para ver com o treinador"
     override val fxHint = "Possíveis problemas encontrados pelas medidas: estimativas de um vídeo de lado, a confirmar com o treinador."
     override val fxVsBest = "Comparado com os teus melhores golpes"
@@ -86336,7 +86460,7 @@ object PtStrings : Strings {
     override val psStance = "Apoios (afastamento dos pés)"
     override val lessonShot = "Aula"
     override val lessonRecord = "Gravar a aula"
-    override val lessonRecordHint = "Telefone fixo no fundo da quadra e pulseira no pulso de quem joga: cada golpe reconhecido vira um clipe, colocado sozinho entre forehands, backhands, saques e voleios. Não é preciso apertar nada; KEY1 ou KEY2 logo após um golpe marca-o dentro ou fora."
+    override val lessonRecordHint = "Telefone fixo no fundo da quadra e pulseira no pulso de quem joga: cada golpe reconhecido vira um clipe, colocado sozinho entre forehands, backhands, saques e voleios. Não é preciso apertar nada; logo após um golpe o botão grande marca-o dentro e o pequeno fora."
     override val lessonCount: (Int) -> String = { n -> if (n == 1) "Aula · 1 golpe" else "Aula · $n golpes" }
     override val lessonWaiting = "Aula · cada golpe reconhecido vira um clipe"
     override val lessonAgenda: (String) -> String = { t -> "Aula da agenda: $t" }
@@ -86518,7 +86642,7 @@ object PtStrings : Strings {
     override val dlAdded = "Adicionado aos seus exercícios"
     override val dlInList = "Já nos meus exercícios"
 
-    override val trainStartKeys = "Também dá para começar com KEY1 da pulseira ou um clique do controle."
+    override val trainStartKeys = "Também dá para começar com o botão grande da pulseira ou um clique do controle."
     override val dlTimer = "Iniciar com o cronômetro"
     override val dtPrep = "Prepare-se"
     override val dtWork = "Trabalho"
@@ -86549,6 +86673,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -86557,10 +86683,16 @@ import com.tennis.scoremanager.model.Side
 
 /** Colori fissi dell'app: giallo = Giocatore 1, rosso = Giocatore 2. */
 object TsmColors {
-    val Background = Color(0xFF0B1220)
-    val Surface = Color(0xFF151D2E)
-    val SurfaceHigh = Color(0xFF1E2940)
-    val Outline = Color(0xFF33415C)
+    /**
+     * "Al sole" (lo accende la schermata partita, vedi [com.tennis.scoremanager.data.MatchOptions.sun]): fondo nero
+     * pieno, superfici e testi più chiari. I colori dei giocatori e dei pulsanti non cambiano.
+     */
+    var sun by androidx.compose.runtime.mutableStateOf(false)
+
+    val Background get() = if (sun) Color(0xFF000000) else Color(0xFF0B1220)
+    val Surface get() = if (sun) Color(0xFF0D0D0D) else Color(0xFF151D2E)
+    val SurfaceHigh get() = if (sun) Color(0xFF262626) else Color(0xFF1E2940)
+    val Outline get() = if (sun) Color(0xFFBDBDBD) else Color(0xFF33415C)
     val Ball = Color(0xFFC6F432)
     val OnBall = Color(0xFF15210A)
     val Player1 = Color(0xFFFFD600)
@@ -86570,8 +86702,8 @@ object TsmColors {
     val Orange = Color(0xFFFF9800)
     val OnOrange = Color(0xFF231300)
     val Danger = Color(0xFFFF3B30)
-    val TextMain = Color(0xFFF1F5FB)
-    val TextDim = Color(0xFF9AA8BD)
+    val TextMain get() = if (sun) Color(0xFFFFFFFF) else Color(0xFFF1F5FB)
+    val TextDim get() = if (sun) Color(0xFFE6E6E6) else Color(0xFF9AA8BD)
     val Court = Color(0xFF1F7A4D)
     val CourtLine = Color(0xFFE8F5E9)
     val Ok = Color(0xFF4CAF50)
@@ -91331,6 +91463,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.MarkEmailUnread
 import androidx.compose.material.icons.filled.Payments
@@ -91359,7 +91492,6 @@ import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.SportsTennis
@@ -91414,6 +91546,7 @@ import com.tennis.scoremanager.ui.ScreenScaffold
 import com.tennis.scoremanager.ui.ServeTrainingCard
 import com.tennis.scoremanager.ui.TsmColors
 import com.tennis.scoremanager.video.CameraActivity
+import kotlinx.coroutines.launch
 
 /**
  * Prima schermata: le schede in basso del ruolo attivo, ognuna per una cosa da fare (giocare, il circolo, allenarsi, i
@@ -91476,6 +91609,8 @@ fun HomeScreen(c: MatchController) {
         val inbox by c.mailbox.inbox.collectAsState()
         val goals by c.progress.goals.collectAsState()
         val cards by c.cards.receivedCards.collectAsState()
+        var officeBackup by remember { mutableStateOf(false) }
+        val clubServer by c.clubServer.collectAsState()
         val todo = buildList {
             // I file arrivati dal server del circolo (convocazioni, schede corso, risultati da controllare): uno alla volta.
             if (inbox.isNotEmpty()) add(com.tennis.scoremanager.ui.TodoItem(Icons.Filled.MarkEmailUnread, s.ibTitle(inbox.size), s.ibHint) { c.mailbox.openInbox() })
@@ -91492,6 +91627,18 @@ fun HomeScreen(c: MatchController) {
                 c.storage.autoBackupNoticeSeen = true
                 c.go(Screen.DATA)
             })
+            // Segreteria: i dati del circolo stanno su questo telefono. Si avvisa se l'ultimo invio al server non è
+            // andato, o se senza backup automatico l'ultima copia ha più di 7 giorni.
+            if (role == com.tennis.scoremanager.Role.CLUB) {
+                val st = c.storage
+                val lastText = st.officeBackupAt.takeIf { it > 0 }?.let { s.obLast(com.tennis.scoremanager.data.Reports.date(it, c.options.value.lang)) } ?: s.obNever
+                when {
+                    clubServer.paired && st.officeBackupServerError.isNotEmpty() ->
+                        add(com.tennis.scoremanager.ui.TodoItem(Icons.Filled.CloudOff, s.obServerFail, lastText) { officeBackup = true })
+                    !st.officeBackupAuto && System.currentTimeMillis() - st.officeBackupAt > 7L * 24 * 3600 * 1000 ->
+                        add(com.tennis.scoremanager.ui.TodoItem(Icons.Filled.Backup, s.obDue, lastText) { officeBackup = true })
+                }
+            }
             if (role != com.tennis.scoremanager.Role.CLUB) {
                 // Un obiettivo appena raggiunto: l'avviso resta finché non lo si guarda.
                 for (g in goals.filter { it.reachedAt != null && !it.seen }) add(com.tennis.scoremanager.ui.TodoItem(Icons.Filled.EmojiEvents, s.goalReachedBanner(com.tennis.scoremanager.ui.goalLine(s, g)), s.goalsTitle) {
@@ -91507,6 +91654,7 @@ fun HomeScreen(c: MatchController) {
             }
         }
         com.tennis.scoremanager.ui.TodoCard(todo)
+        if (officeBackup) com.tennis.scoremanager.ui.OfficeBackupDialog(c) { officeBackup = false }
         // I primi passi del ruolo, nella prima scheda, finché non sono fatti (o li si nasconde).
         if (tab == tabs.first()) FirstSteps(c, role)
         when (tab) {
@@ -91827,8 +91975,8 @@ private fun PlayTab(c: MatchController, historyHere: Boolean) {
     // Questo telefono come tabellone, come telecamera dell'arbitro o per riprendere da solo.
     SectionLabel(s.playThisPhone)
     Entry(Icons.Filled.Tv, s.displayMode, s.playAsBoardHint) { context.startActivity(Intent(context, DisplayActivity::class.java)) }
-    if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.PlayCircle, s.playAsCamera, s.playAsCameraHint) { c.go(Screen.DEVICES) }
-    if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.Videocam, s.videoRecord, s.videoRecordHint) { context.startActivity(Intent(context, CameraActivity::class.java)) }
+    if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.Videocam, s.playAsCamera, s.playAsCameraHint) { c.go(Screen.DEVICES) }
+    if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.FiberManualRecord, s.videoRecord, s.videoRecordHint) { context.startActivity(Intent(context, CameraActivity::class.java)) }
 }
 
 /**
@@ -91942,12 +92090,28 @@ private fun BookingTab(c: MatchController) {
     val reach by c.book.bookingReach.collectAsState()
     val down = accounts.filter { reach[it.url] == false }
     val names = { l: List<com.tennis.scoremanager.data.BookingAccount> -> l.joinToString(", ") { it.club.ifBlank { it.url } } }
-    val hint = when {
-        down.size == accounts.size -> s.pbOffline
-        down.isNotEmpty() -> s.pbSomeOffline(names(down))
-        else -> s.pbEntryJoined(names(accounts))
+    // Server che non risponde: una riga sottile sopra, col tasto per riprovare; "Prenota un campo" resta com'è (dentro
+    // si vedono comunque le proprie prenotazioni dall'ultimo controllo).
+    if (down.isNotEmpty()) {
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        var checking by remember { mutableStateOf(false) }
+        Row(
+            Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                .background(TsmColors.Orange.copy(alpha = 0.14f)).padding(start = 12.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Filled.CloudOff, null, tint = TsmColors.Orange, modifier = Modifier.size(20.dp))
+            Text(
+                if (down.size == accounts.size) s.pbOfflineShort else s.pbSomeOffline(names(down)),
+                color = TsmColors.TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
+            )
+            androidx.compose.material3.TextButton(enabled = !checking, onClick = {
+                checking = true
+                scope.launch { try { c.book.checkBookingServers() } finally { checking = false } }
+            }) { Text(s.pbRetry, color = TsmColors.Orange, fontWeight = FontWeight.Bold) }
+        }
     }
-    Entry(if (down.isEmpty()) Icons.Filled.CalendarMonth else Icons.Filled.CloudOff, s.pbTitle, hint, main = true) { c.go(Screen.BOOK_COURT) }
+    Entry(Icons.Filled.CalendarMonth, s.pbTitle, s.pbEntryJoined(names(accounts)), main = true) { c.go(Screen.BOOK_COURT) }
     Entry(Icons.Filled.EventNote, s.pbMine, s.pbMineEntryHint) { c.book.bookTabRequest.value = 1; c.go(Screen.BOOK_COURT) }
     Entry(Icons.Filled.PersonSearch, s.pbSeekTitle, s.pbSeekEntryHint) { c.book.bookTabRequest.value = 2; c.go(Screen.BOOK_COURT) }
     // La chat del circolo, sempre a portata: l'ultimo messaggio e quanti da leggere.
@@ -91984,7 +92148,11 @@ private fun ProgressTab(c: MatchController) {
     val pf by c.features.playerFeatures.collectAsState()
     if (PlayerFeature.PROGRESS in pf) Entry(
         Icons.AutoMirrored.Filled.TrendingUp, "${s.ratingTitle} · ${s.progressTitle}",
-        mine?.let { "$me: ${it.rating} · ${s.ratingMatches(it.matches, it.wins)}" } ?: s.progressTrendHint, main = true,
+        // Con meno di 5 partite il numero dice ancora poco: "in calcolo" al posto del numero.
+        mine?.let {
+            if (it.provisional) "$me · ${s.ratingCalc(com.tennis.scoremanager.data.Rating.PROVISIONAL - it.matches)}"
+            else "$me: ${it.rating} · ${s.ratingMatches(it.matches, it.wins)}"
+        } ?: s.progressTrendHint, main = true,
     ) { c.progress.openProgress() }
     // La scheda progressi mandata dal proprio allenatore (valutazione, obiettivi, test, lezioni).
     com.tennis.scoremanager.ui.MyCoachSection(c)
@@ -92613,6 +92781,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Watch
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -92624,6 +92793,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -92719,23 +92889,46 @@ fun MatchScreen(c: MatchController) {
     // Indietro non fa perdere niente: chiede cosa fare (la partita resta tra le sospese).
     BackHandler { leave = true }
 
+    // "Al sole": luminosità al massimo e colori più netti finché si è in partita; uscendo torna tutto com'era.
+    DisposableEffect(o.sun) {
+        TsmColors.sun = o.sun
+        activity?.window?.let { w ->
+            w.attributes = w.attributes.apply {
+                screenBrightness = if (o.sun) 1f else android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            }
+        }
+        onDispose {
+            TsmColors.sun = false
+            activity?.window?.let { w ->
+                w.attributes = w.attributes.apply { screenBrightness = android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE }
+            }
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
         Column(
             Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            TimersRow(clock, cd, s)
-            // TV, moviola e telecamera su una riga loro: in mezzo ai due tempi non ci stavano (la telecamera finiva
-            // scritta in verticale e lo shot clock tagliato); se non ci stanno, vanno a capo.
-            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                TvChip(c)
-                ReplayChip(c)
-                CameraChip(c)
+            // I messaggi (palla break, cambio campo...) compaiono sopra i tempi per 5 secondi: niente riga vuota che
+            // ruba spazio ai tasti quando non c'è niente da dire, e niente salti dei tasti quando arrivano.
+            Box(Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    TimersRow(clock, cd, s)
+                    // TV, moviola e telecamera su una riga loro: in mezzo ai due tempi non ci stavano (la telecamera
+                    // finiva scritta in verticale e lo shot clock tagliato); se non ci stanno, vanno a capo.
+                    androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        TvChip(c)
+                        ReplayChip(c)
+                        CameraChip(c)
+                    }
+                }
+                MessageBox(msg, Modifier.matchParentSize())
             }
             if (o.mode == PlayMode.BANDS) BandStatusRow(bands, c.bandBattery.collectAsState().value) { bandSheet = it }
-            if (lm.record.strokes.isNotEmpty()) StrokesRow(lm.record.strokes)
-            if (o.heartRate && straps.isNotEmpty()) HeartRow(straps)
-            MessageBox(msg)
+            // Al sole solo quello che serve: punteggio, braccialetti e tasti.
+            if (!o.sun && lm.record.strokes.isNotEmpty()) StrokesRow(lm.record.strokes)
+            if (!o.sun && o.heartRate && straps.isNotEmpty()) HeartRow(straps)
             // Shot clock a zero: la violazione di tempo a portata di dito (di solito di chi serve).
             val shotOut by c.shotClockOut.collectAsState()
             if (shotOut && !state.isFinished && !suspended) {
@@ -92789,6 +92982,7 @@ fun MatchScreen(c: MatchController) {
                     contentDescription = if (o.audio) s.audioOn else s.audioOff,
                 ) { c.toggleAudio() }
                 ControlButton(Icons.Filled.Lock, null, Modifier.width(64.dp), contentDescription = s.lockScreen) { locked = true }
+                ControlButton(Icons.Filled.WbSunny, null, Modifier.width(64.dp), highlight = o.sun, contentDescription = s.sunMode) { c.toggleSun() }
                 // Uscire: al menu, partita nuova o app chiusa, in un posto solo (la partita resta tra le sospese).
                 ControlButton(Icons.AutoMirrored.Filled.ExitToApp, s.exit, Modifier.weight(1f)) { leave = true }
             }
@@ -93175,22 +93369,23 @@ private fun StrokesRow(strokes: Map<Side, StrokeStats>) {
 }
 
 /**
- * Riquadro arancione: spento, si accende 5 secondi con il messaggio.
- * Altezza minima, non fissa: con il carattere di sistema ingrandito la seconda riga non va persa.
+ * Riquadro arancione sopra i tempi: compare per 5 secondi con il messaggio, poi sparisce.
+ * Il testo va su due righe e si rimpicciolisce di poco se serve: con il carattere di sistema ingrandito non si perde.
  */
 @Composable
-private fun MessageBox(msg: String?) {
-    val bg by animateColorAsState(if (msg != null) TsmColors.Orange else TsmColors.Surface, label = "msg")
-    Box(
-        Modifier.fillMaxWidth().heightIn(min = 50.dp).clip(RoundedCornerShape(14.dp)).background(bg)
-            .border(1.dp, if (msg != null) TsmColors.Orange else TsmColors.Outline, RoundedCornerShape(14.dp))
-            .padding(horizontal = 8.dp, vertical = 3.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        AnimatedContent(msg, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "msgText") { m ->
-            if (m != null) {
+private fun MessageBox(msg: String?, modifier: Modifier) {
+    // L'ultimo messaggio resta durante la dissolvenza in uscita.
+    var last by remember { mutableStateOf("") }
+    if (msg != null) last = msg
+    androidx.compose.animation.AnimatedVisibility(msg != null, modifier, enter = fadeIn(), exit = fadeOut()) {
+        Box(
+            Modifier.fillMaxSize().heightIn(min = 50.dp).clip(RoundedCornerShape(14.dp)).background(TsmColors.Orange)
+                .padding(horizontal = 8.dp, vertical = 3.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            AnimatedContent(last, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "msgText") { m ->
                 Text(
-                    m, color = TsmColors.OnOrange, fontWeight = FontWeight.Black, fontSize = 18.sp, lineHeight = 21.sp,
+                    m, color = TsmColors.OnOrange, fontWeight = FontWeight.Black, fontSize = 20.sp, lineHeight = 23.sp,
                     maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -93493,10 +93688,10 @@ private fun ControlButton(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
         color = if (highlight) TsmColors.Orange else TsmColors.SurfaceHigh,
-        modifier = modifier.height(52.dp),
+        modifier = modifier.height(56.dp),
     ) {
         Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-            Icon(icon, contentDescription, tint = if (highlight) TsmColors.OnOrange else TsmColors.TextMain)
+            Icon(icon, contentDescription, tint = if (highlight) TsmColors.OnOrange else TsmColors.TextMain, modifier = Modifier.size(26.dp))
             if (text != null) {
                 Spacer(Modifier.width(8.dp))
                 Text(text, color = if (highlight) TsmColors.OnOrange else TsmColors.TextMain, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -95341,12 +95536,14 @@ private fun VoiceSection(c: MatchController, o: MatchOptions) {
             enabled = !generating,
         ) { pkg -> c.updateOptions { it.copy(ttsEngine = pkg, ttsVoice = null) } }
 
+        // Le voci si chiamano "Voce 1", "Voce 2"... (la stessa voce, sul telefono o da internet, ha lo stesso numero).
+        val voiceCodes = remember(voices) { voices.mapNotNull { voiceCode(it.name) }.distinct().sorted() }
         Picker(
             label = s.ttsVoice,
-            value = if (o.ttsVoice == null) "${s.voiceAuto}${currentVoice?.let { " · ${voiceLabel(it, s)}" } ?: ""}"
-            else voiceLabel(o.ttsVoice, s),
+            value = if (o.ttsVoice == null) "${s.voiceAuto}${currentVoice?.let { " · ${voiceLabel(it, voiceCodes, s)}" } ?: ""}"
+            else voiceLabel(o.ttsVoice, voiceCodes, s),
             options = listOf<Pair<String?, String>>(null to s.voiceAuto) +
-                voices.map { it.name to "${voiceLabel(it.name, s)} · ${if (it.online) s.online else s.offline}" },
+                voices.map { it.name to "${voiceLabel(it.name, voiceCodes, s)} · ${if (it.online) s.voiceNet else s.voiceLocal}" },
             enabled = !generating,
         ) { name -> c.updateOptions { it.copy(ttsVoice = name) } }
 
@@ -95424,8 +95621,15 @@ private fun VoiceSection(c: MatchController, o: MatchOptions) {
 }
 
 /** "it-it-x-itb-local" -> "Voce ITB"; gli altri nomi restano come sono. */
-private fun voiceLabel(name: String, s: Strings): String =
-    if ("-x-" in name) s.voiceName(name.substringAfter("-x-").substringBefore('-').uppercase()) else name
+/** Il codice della voce nel nome del motore ("it-it-x-itb-local" → "itb"); null se il nome non ne ha uno. */
+private fun voiceCode(name: String): String? =
+    if ("-x-" in name) name.substringAfter("-x-").substringBefore('-').lowercase() else null
+
+/** Il nome da mostrare: "Voce 2" (secondo codice in ordine) o "Voce standard" per le voci senza codice. */
+private fun voiceLabel(name: String, codes: List<String>, s: Strings): String {
+    val i = voiceCode(name)?.let { codes.indexOf(it) } ?: -1
+    return if (i >= 0) s.voiceName((i + 1).toString()) else s.voiceStandard
+}
 
 @Composable
 private fun SmallAction(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit) {
@@ -99157,6 +99361,7 @@ import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Save
@@ -99218,6 +99423,7 @@ import com.tennis.scoremanager.ui.SegOption
 import com.tennis.scoremanager.ui.Segmented
 import com.tennis.scoremanager.ui.TsmColors
 import kotlinx.coroutines.delay
+import androidx.core.net.toUri
 
 /** Ultima schermata: tutti i dati della partita, salvataggio, condivisione, nuova partita, uscita. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -99430,7 +99636,14 @@ private fun SummaryInfo(rec: MatchRecord, state: MatchState, names: Names) {
         Reports.eventLine(rec.setup)?.let { InfoRow(Icons.Filled.EmojiEvents, s.eventSection, it) }
         if (rec.setup.club.isNotBlank()) InfoRow(Icons.Filled.Business, s.club, rec.setup.club)
         if (rec.setup.court.isNotBlank()) InfoRow(Icons.Filled.Tag, s.court, rec.setup.court)
-        InfoRow(Icons.Filled.Place, s.place, Reports.place(rec, s))
+        // Solo l'indirizzo; toccandolo si apre la mappa del telefono.
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        InfoRow(Icons.Filled.Place, s.place, Reports.placeShort(rec, s), onClick = rec.location?.let { loc ->
+            {
+                val q = String.format(java.util.Locale.ROOT, "%.6f,%.6f", loc.lat, loc.lon)
+                runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, "geo:$q?q=$q".toUri())) }
+            }
+        })
         InfoRow(Icons.AutoMirrored.Filled.Rule, s.format, Reports.formatLabel(rec, s))
         InfoRow(Icons.Filled.BarChart, s.pointsWon, "${Reports.pointsWon(rec, Side.P1)} - ${Reports.pointsWon(rec, Side.P2)}")
         InfoRow(Icons.Filled.BarChart, s.gamesWon, "${Reports.gamesWon(state, Side.P1)} - ${Reports.gamesWon(state, Side.P2)}")
@@ -99453,12 +99666,17 @@ private fun SummaryInfo(rec: MatchRecord, state: MatchState, names: Names) {
 }
 
 @Composable
-private fun InfoRow(icon: ImageVector, label: String, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun InfoRow(icon: ImageVector, label: String, value: String, onClick: (() -> Unit)? = null) {
+    val s = LocalStrings.current
+    Row(
+        (if (onClick != null) Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick) else Modifier),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Icon(icon, null, tint = TsmColors.Ball, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Text(label, color = TsmColors.TextDim, modifier = Modifier.width(110.dp))
         Text(value, color = TsmColors.TextMain, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        if (onClick != null) Icon(Icons.Filled.Map, s.openMap, tint = TsmColors.TextDim, modifier = Modifier.size(20.dp))
     }
 }
 

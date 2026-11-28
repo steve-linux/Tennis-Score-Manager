@@ -687,6 +687,10 @@ class Storage(context: Context) {
     var officeBackupAt: Long
         get() = prefs.getLong("office_backup_at", 0L)
         set(v) = prefs.edit { putLong("office_backup_at", v) }
+    /** L'ultima copia della segreteria arrivata sul server del circolo (0 = mai, o prima della 2.7.1). */
+    var officeBackupServerAt: Long
+        get() = prefs.getLong("office_backup_server_at", 0L)
+        set(v) = prefs.edit { putLong("office_backup_server_at", v) }
     /** L'ultimo invio della copia al server non riuscito (il codice), vuoto se è andato. */
     var officeBackupServerError: String
         get() = prefs.getString("office_backup_server_error", null) ?: ""

@@ -27,6 +27,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.MarkEmailUnread
 import androidx.compose.material.icons.filled.Payments
@@ -55,7 +56,6 @@ import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.SportsTennis
@@ -110,6 +110,7 @@ import com.tennis.scoremanager.ui.ScreenScaffold
 import com.tennis.scoremanager.ui.ServeTrainingCard
 import com.tennis.scoremanager.ui.TsmColors
 import com.tennis.scoremanager.video.CameraActivity
+import kotlinx.coroutines.launch
 
 /**
  * Prima schermata: le schede in basso del ruolo attivo, ognuna per una cosa da fare (giocare, il circolo, allenarsi, i
@@ -172,6 +173,8 @@ fun HomeScreen(c: MatchController) {
         val inbox by c.mailbox.inbox.collectAsState()
         val goals by c.progress.goals.collectAsState()
         val cards by c.cards.receivedCards.collectAsState()
+        var officeBackup by remember { mutableStateOf(false) }
+        val clubServer by c.clubServer.collectAsState()
         val todo = buildList {
             // I file arrivati dal server del circolo (convocazioni, schede corso, risultati da controllare): uno alla volta.
             if (inbox.isNotEmpty()) add(com.tennis.scoremanager.ui.TodoItem(Icons.Filled.MarkEmailUnread, s.ibTitle(inbox.size), s.ibHint) { c.mailbox.openInbox() })
@@ -188,6 +191,18 @@ fun HomeScreen(c: MatchController) {
                 c.storage.autoBackupNoticeSeen = true
                 c.go(Screen.DATA)
             })
+            // Segreteria: i dati del circolo stanno su questo telefono. Si avvisa se l'ultimo invio al server non è
+            // andato, o se senza backup automatico l'ultima copia ha più di 7 giorni.
+            if (role == com.tennis.scoremanager.Role.CLUB) {
+                val st = c.storage
+                val lastText = st.officeBackupAt.takeIf { it > 0 }?.let { s.obLast(com.tennis.scoremanager.data.Reports.date(it, c.options.value.lang)) } ?: s.obNever
+                when {
+                    clubServer.paired && st.officeBackupServerError.isNotEmpty() ->
+                        add(com.tennis.scoremanager.ui.TodoItem(Icons.Filled.CloudOff, s.obServerFail, lastText) { officeBackup = true })
+                    !st.officeBackupAuto && System.currentTimeMillis() - st.officeBackupAt > 7L * 24 * 3600 * 1000 ->
+                        add(com.tennis.scoremanager.ui.TodoItem(Icons.Filled.Backup, s.obDue, lastText) { officeBackup = true })
+                }
+            }
             if (role != com.tennis.scoremanager.Role.CLUB) {
                 // Un obiettivo appena raggiunto: l'avviso resta finché non lo si guarda.
                 for (g in goals.filter { it.reachedAt != null && !it.seen }) add(com.tennis.scoremanager.ui.TodoItem(Icons.Filled.EmojiEvents, s.goalReachedBanner(com.tennis.scoremanager.ui.goalLine(s, g)), s.goalsTitle) {
@@ -203,6 +218,7 @@ fun HomeScreen(c: MatchController) {
             }
         }
         com.tennis.scoremanager.ui.TodoCard(todo)
+        if (officeBackup) com.tennis.scoremanager.ui.OfficeBackupDialog(c) { officeBackup = false }
         // I primi passi del ruolo, nella prima scheda, finché non sono fatti (o li si nasconde).
         if (tab == tabs.first()) FirstSteps(c, role)
         when (tab) {
@@ -523,8 +539,8 @@ private fun PlayTab(c: MatchController, historyHere: Boolean) {
     // Questo telefono come tabellone, come telecamera dell'arbitro o per riprendere da solo.
     SectionLabel(s.playThisPhone)
     Entry(Icons.Filled.Tv, s.displayMode, s.playAsBoardHint) { context.startActivity(Intent(context, DisplayActivity::class.java)) }
-    if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.PlayCircle, s.playAsCamera, s.playAsCameraHint) { c.go(Screen.DEVICES) }
-    if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.Videocam, s.videoRecord, s.videoRecordHint) { context.startActivity(Intent(context, CameraActivity::class.java)) }
+    if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.Videocam, s.playAsCamera, s.playAsCameraHint) { c.go(Screen.DEVICES) }
+    if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.FiberManualRecord, s.videoRecord, s.videoRecordHint) { context.startActivity(Intent(context, CameraActivity::class.java)) }
 }
 
 /**
@@ -638,12 +654,28 @@ private fun BookingTab(c: MatchController) {
     val reach by c.book.bookingReach.collectAsState()
     val down = accounts.filter { reach[it.url] == false }
     val names = { l: List<com.tennis.scoremanager.data.BookingAccount> -> l.joinToString(", ") { it.club.ifBlank { it.url } } }
-    val hint = when {
-        down.size == accounts.size -> s.pbOffline
-        down.isNotEmpty() -> s.pbSomeOffline(names(down))
-        else -> s.pbEntryJoined(names(accounts))
+    // Server che non risponde: una riga sottile sopra, col tasto per riprovare; "Prenota un campo" resta com'è (dentro
+    // si vedono comunque le proprie prenotazioni dall'ultimo controllo).
+    if (down.isNotEmpty()) {
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        var checking by remember { mutableStateOf(false) }
+        Row(
+            Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                .background(TsmColors.Orange.copy(alpha = 0.14f)).padding(start = 12.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Filled.CloudOff, null, tint = TsmColors.Orange, modifier = Modifier.size(20.dp))
+            Text(
+                if (down.size == accounts.size) s.pbOfflineShort else s.pbSomeOffline(names(down)),
+                color = TsmColors.TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
+            )
+            androidx.compose.material3.TextButton(enabled = !checking, onClick = {
+                checking = true
+                scope.launch { try { c.book.checkBookingServers() } finally { checking = false } }
+            }) { Text(s.pbRetry, color = TsmColors.Orange, fontWeight = FontWeight.Bold) }
+        }
     }
-    Entry(if (down.isEmpty()) Icons.Filled.CalendarMonth else Icons.Filled.CloudOff, s.pbTitle, hint, main = true) { c.go(Screen.BOOK_COURT) }
+    Entry(Icons.Filled.CalendarMonth, s.pbTitle, s.pbEntryJoined(names(accounts)), main = true) { c.go(Screen.BOOK_COURT) }
     Entry(Icons.Filled.EventNote, s.pbMine, s.pbMineEntryHint) { c.book.bookTabRequest.value = 1; c.go(Screen.BOOK_COURT) }
     Entry(Icons.Filled.PersonSearch, s.pbSeekTitle, s.pbSeekEntryHint) { c.book.bookTabRequest.value = 2; c.go(Screen.BOOK_COURT) }
     // La chat del circolo, sempre a portata: l'ultimo messaggio e quanti da leggere.
@@ -680,7 +712,11 @@ private fun ProgressTab(c: MatchController) {
     val pf by c.features.playerFeatures.collectAsState()
     if (PlayerFeature.PROGRESS in pf) Entry(
         Icons.AutoMirrored.Filled.TrendingUp, "${s.ratingTitle} · ${s.progressTitle}",
-        mine?.let { "$me: ${it.rating} · ${s.ratingMatches(it.matches, it.wins)}" } ?: s.progressTrendHint, main = true,
+        // Con meno di 5 partite il numero dice ancora poco: "in calcolo" al posto del numero.
+        mine?.let {
+            if (it.provisional) "$me · ${s.ratingCalc(com.tennis.scoremanager.data.Rating.PROVISIONAL - it.matches)}"
+            else "$me: ${it.rating} · ${s.ratingMatches(it.matches, it.wins)}"
+        } ?: s.progressTrendHint, main = true,
     ) { c.progress.openProgress() }
     // La scheda progressi mandata dal proprio allenatore (valutazione, obiettivi, test, lezioni).
     com.tennis.scoremanager.ui.MyCoachSection(c)

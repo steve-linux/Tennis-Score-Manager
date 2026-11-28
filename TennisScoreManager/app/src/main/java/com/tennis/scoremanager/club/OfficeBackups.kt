@@ -56,6 +56,7 @@ class OfficeBackups(
         if (conf.paired) storage.officeBackupServerError = withContext(io) {
             try { com.tennis.scoremanager.data.ClubServers.withServer(conf) { it.putBackup(name, bytes) }; "" } catch (e: com.tennis.scoremanager.data.ClubServerError) { e.code }
         }
+        if (conf.paired && storage.officeBackupServerError.isEmpty()) storage.officeBackupServerAt = snap.createdAt
         return name
     }
 

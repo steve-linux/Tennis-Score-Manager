@@ -51,6 +51,7 @@ import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Save
@@ -112,6 +113,7 @@ import com.tennis.scoremanager.ui.SegOption
 import com.tennis.scoremanager.ui.Segmented
 import com.tennis.scoremanager.ui.TsmColors
 import kotlinx.coroutines.delay
+import androidx.core.net.toUri
 
 /** Ultima schermata: tutti i dati della partita, salvataggio, condivisione, nuova partita, uscita. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -324,7 +326,14 @@ private fun SummaryInfo(rec: MatchRecord, state: MatchState, names: Names) {
         Reports.eventLine(rec.setup)?.let { InfoRow(Icons.Filled.EmojiEvents, s.eventSection, it) }
         if (rec.setup.club.isNotBlank()) InfoRow(Icons.Filled.Business, s.club, rec.setup.club)
         if (rec.setup.court.isNotBlank()) InfoRow(Icons.Filled.Tag, s.court, rec.setup.court)
-        InfoRow(Icons.Filled.Place, s.place, Reports.place(rec, s))
+        // Solo l'indirizzo; toccandolo si apre la mappa del telefono.
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        InfoRow(Icons.Filled.Place, s.place, Reports.placeShort(rec, s), onClick = rec.location?.let { loc ->
+            {
+                val q = String.format(java.util.Locale.ROOT, "%.6f,%.6f", loc.lat, loc.lon)
+                runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, "geo:$q?q=$q".toUri())) }
+            }
+        })
         InfoRow(Icons.AutoMirrored.Filled.Rule, s.format, Reports.formatLabel(rec, s))
         InfoRow(Icons.Filled.BarChart, s.pointsWon, "${Reports.pointsWon(rec, Side.P1)} - ${Reports.pointsWon(rec, Side.P2)}")
         InfoRow(Icons.Filled.BarChart, s.gamesWon, "${Reports.gamesWon(state, Side.P1)} - ${Reports.gamesWon(state, Side.P2)}")
@@ -347,12 +356,17 @@ private fun SummaryInfo(rec: MatchRecord, state: MatchState, names: Names) {
 }
 
 @Composable
-private fun InfoRow(icon: ImageVector, label: String, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun InfoRow(icon: ImageVector, label: String, value: String, onClick: (() -> Unit)? = null) {
+    val s = LocalStrings.current
+    Row(
+        (if (onClick != null) Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick) else Modifier),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Icon(icon, null, tint = TsmColors.Ball, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Text(label, color = TsmColors.TextDim, modifier = Modifier.width(110.dp))
         Text(value, color = TsmColors.TextMain, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        if (onClick != null) Icon(Icons.Filled.Map, s.openMap, tint = TsmColors.TextDim, modifier = Modifier.size(20.dp))
     }
 }
 

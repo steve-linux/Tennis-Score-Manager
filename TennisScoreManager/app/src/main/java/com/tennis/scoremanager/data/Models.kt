@@ -65,6 +65,8 @@ data class MatchOptions(
     val mode: PlayMode = PlayMode.REFEREE,
     val lang: Lang = Lang.IT,
     val audio: Boolean = true,
+    /** "Al sole" in partita: luminosità al massimo, nero pieno e testi bianchi, solo le righe che servono. */
+    val sun: Boolean = false,
     val format: MatchFormat = MatchFormat.BEST_OF_THREE,
     /** Game per set: 6 o 4 (set brevi); 8 o 10 nel pro set. */
     val gamesPerSet: Int = 6,
