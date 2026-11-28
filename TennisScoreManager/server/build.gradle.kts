@@ -26,6 +26,14 @@ application {
     applicationName = "tsm-server"
 }
 
+// La pagina della partita in diretta è il tabellone dell'app: una copia sola, presa da lì quando si compila.
+tasks.processResources {
+    from(rootProject.file("app/src/main/assets/scoreboard.html")) {
+        into("web")
+        rename { "live.html" }
+    }
+}
+
 dependencies {
     implementation(project(":courtcore"))
     testImplementation(libs.junit)

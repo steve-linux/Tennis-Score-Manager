@@ -98,6 +98,7 @@ fun SettingsScreen(c: MatchController) {
             fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
             GhostButton(s.aboutSite, Icons.Filled.Public, { open(Reports.siteUrl(o.lang)) }, Modifier.fillMaxWidth())
             GhostButton(s.aboutSource, Icons.Filled.Code, { open(SOURCE_URL) }, Modifier.fillMaxWidth())
+            com.tennis.scoremanager.ui.FeatureUsesSection(c)
         }
     }
     if (roles) RolesFeaturesDialog(c) { roles = false }

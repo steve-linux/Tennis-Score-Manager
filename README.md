@@ -115,6 +115,12 @@ Versioni: Gradle 8.14.3 · Android Gradle Plugin 8.13.2 · Kotlin 2.2.21 · comp
 | Fasce cardio Bluetooth (battito, calorie, zone, grafici) | `app/.../ble/HeartRateProtocol.kt` (+ test), `ble/HeartRateManager.kt`, `data/HeartStats.kt` (Keytel, zone, + test), `ui/HeartSection.kt`, `MatchController.kt` (`flushHeart`), `ui/screens/MatchStatsPanels.kt` (`HeartChart`, `HeartZones`) |
 | Tornei Americano e Mexicano | `app/.../data/Tournament.kt` (turni, coppie, classifica + test), `ui/screens/TournamentScreen.kt`, `MatchController.kt` (`createTournament`, `nextTournamentRound`) |
 | Scheda F-Droid (descrizioni, novità di ogni versione) | `fastlane/metadata/android/<lingua>/`, `changelogs/<versionCode>.txt` |
+| Partita in diretta via link (stato del tabellone al server del circolo, pagina /live/CODICE/) | `app/.../club/LiveShare.kt`, `ui/TvSection.kt` (`LiveOnlineCard`), `server/.../Api.kt` (`liveSend`, `liveRead`), `server/.../Main.kt` (pagina `web/live.html`, copiata da `assets/scoreboard.html` in `server/build.gradle.kts`), `assets/scoreboard.html` (`LIVE`) |
+| Stile «Televisione» del tabellone | `assets/scoreboard.html` (`renderTv`, anteprima `?demo=1&style=tv`), `tv/TvModels.kt` (`TvSettings.style`) |
+| Calendario del telefono (.ics di lezioni e prenotazioni) | `data/IcsCalendar.kt` (+ test), `ui/CalendarExport.kt`, `ui/screens/LessonsScreen.kt`, `ui/screens/BookCourtScreen.kt` |
+| Numero in evidenza in cima alle schede, "Al sole", Annulla dopo un'eliminazione | `ui/HeroCard.kt`, `ui/screens/MatchScreen.kt` (`MatchOptions.sun`, `TsmColors.sun`), `MatchController.kt` (`offerUndo`) e `UndoBar` in `ui/Components.kt` |
+| Icone per concetto, funzioni usate (solo sul telefono) | `ui/TsmIcons.kt`, `ui/FeatureUsesUi.kt`, `data/Storage.kt` (`featureUses`) |
+| Testi tagliati e schermate per lo store | `app/src/test/.../ui/TextFitTest.kt` (tedesco, carattere 1,3×), `ui/StoreScreenshotsTest.kt` (solo con `TSM_SCREENS=1`) + `deliver/make_store_images.py` |
 
 ## Licenza
 

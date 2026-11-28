@@ -290,7 +290,7 @@ private fun DateField(label: String, value: Long?, lang: com.tennis.scoremanager
             DatePickerDialog(context, { _, y, mo, d -> onPick(Calendar.getInstance().apply { set(y, mo, d, 12, 0, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis) },
                 cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
         }, Modifier.weight(1f))
-        if (value != null) IconButton(onClick = { onPick(null) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+        if (value != null) IconButton(onClick = { onPick(null) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
     }
 }
 

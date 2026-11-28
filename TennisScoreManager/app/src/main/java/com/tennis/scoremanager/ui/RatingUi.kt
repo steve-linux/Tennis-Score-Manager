@@ -92,11 +92,11 @@ fun RatingSection(c: MatchController, key: String?) {
 
 /** Andamento del rating partita dopo partita, con la linea di partenza tratteggiata in chiaro. */
 @Composable
-private fun RatingTrend(values: List<Int>) {
+internal fun RatingTrend(values: List<Int>, color: androidx.compose.ui.graphics.Color = TsmColors.Ball, height: androidx.compose.ui.unit.Dp = 64.dp) {
     val all = values + Rating.START
     val lo = all.min() - 10
     val hi = all.max() + 10
-    Canvas(Modifier.fillMaxWidth().height(64.dp)) {
+    Canvas(Modifier.fillMaxWidth().height(height)) {
         fun y(v: Int) = size.height * (1f - (v - lo).toFloat() / (hi - lo))
         drawLine(TsmColors.Outline, Offset(0f, y(Rating.START)), Offset(size.width, y(Rating.START)), strokeWidth = 1.5f)
         val path = Path()
@@ -104,7 +104,7 @@ private fun RatingTrend(values: List<Int>) {
             val x = if (values.size == 1) 0f else size.width * i / (values.size - 1)
             if (i == 0) path.moveTo(x, y(v)) else path.lineTo(x, y(v))
         }
-        drawPath(path, TsmColors.Ball, style = Stroke(width = 2.5f * density))
+        drawPath(path, color, style = Stroke(width = 2.5f * density))
     }
 }
 

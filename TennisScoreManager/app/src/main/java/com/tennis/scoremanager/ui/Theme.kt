@@ -35,7 +35,8 @@ object TsmColors {
     val OnPlayer2 = Color(0xFFFFFFFF)
     val Orange = Color(0xFFFF9800)
     val OnOrange = Color(0xFF231300)
-    val Danger = Color(0xFFFF3B30)
+    /** Rosso tendente al rosa: si distingue dal rosso del giocatore 2. */
+    val Danger = Color(0xFFFF4D6D)
     val TextMain get() = if (sun) Color(0xFFFFFFFF) else Color(0xFFF1F5FB)
     val TextDim get() = if (sun) Color(0xFFE6E6E6) else Color(0xFF9AA8BD)
     val Court = Color(0xFF1F7A4D)

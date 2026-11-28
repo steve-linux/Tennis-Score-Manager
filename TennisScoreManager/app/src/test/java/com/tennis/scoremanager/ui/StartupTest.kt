@@ -102,7 +102,7 @@ class StartupTest {
         rule.onAllNodes(hasText(s.roleCoach))[0].performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
         assertEquals(Role.COACH, c.activeRole.value)
-        assertEquals(HomeTab.STUDENTS, c.homeTab.value)
+        assertEquals(HomeTab.COACH_TODAY, c.homeTab.value)
         rule.onNode(hasContentDescription("${s.roleSwitch}: ${s.roleCoach}")).assertExists()
     }
 

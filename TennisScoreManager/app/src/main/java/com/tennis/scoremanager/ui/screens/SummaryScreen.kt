@@ -58,7 +58,6 @@ import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Timer
@@ -132,7 +131,6 @@ fun SummaryScreen(c: MatchController) {
     /** 0 = riassunto, 1 = statistiche, 2 = cronologia punto per punto. */
     var tab by remember(rec.id) { mutableIntStateOf(0) }
     val fromHistory by c.summaryFromHistory.collectAsState()
-    var confirmDelete by remember { mutableStateOf(false) }
     /** "Condividi": immagine e testo per i social, oppure il PDF completo. */
     var shareChoice by remember { mutableStateOf(false) }
     // Indietro come "Fatto": si torna da dove era partita la partita (un torneo, la prima schermata) o allo storico.
@@ -256,7 +254,7 @@ fun SummaryScreen(c: MatchController) {
                 // La partita finita è già nello storico: uscire non fa perdere niente.
                 if (fromHistory) {
                     GhostButton(s.back, Icons.AutoMirrored.Filled.ArrowBack, { c.closeSummary() }, Modifier.weight(1f))
-                    GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.weight(1f))
+                    GhostButton(s.delete, Icons.Filled.Delete, { c.deleteFromHistory(rec.id) }, Modifier.weight(1f))
                 } else {
                     GhostButton(s.newMatch, Icons.Filled.Replay, { c.newMatch() }, Modifier.weight(1f))
                     GhostButton(s.done, Icons.Filled.Check, { c.closeSummary() }, Modifier.weight(1f))
@@ -295,19 +293,7 @@ fun SummaryScreen(c: MatchController) {
             },
         )
     }
-    if (confirmDelete) {
-        ConfirmDialog(
-            icon = Icons.Filled.Delete,
-            title = s.historyDeleteTitle,
-            text = s.historyDeleteText,
-            confirm = s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.deleteFromHistory(rec.id)
-            },
-            onDismiss = { confirmDelete = false },
-        )
-    }
+
 }
 
 /** Scheda "Riassunto": durata, orari, luogo, formato, punti e game, batteria e colpi dei braccialetti. */
@@ -341,7 +327,7 @@ private fun SummaryInfo(rec: MatchRecord, state: MatchState, names: Names) {
             InfoRow(Icons.Filled.BatteryStd, s.bandsBattery, Reports.batteryLine(rec, s))
         }
         for (side in Side.entries) {
-            Reports.strokesLine(rec, side, s)?.let { InfoRow(Icons.Filled.SportsTennis, "${s.strokes} ${names.short(side)}", it) }
+            Reports.strokesLine(rec, side, s)?.let { InfoRow(com.tennis.scoremanager.ui.TsmIcons.Strokes, "${s.strokes} ${names.short(side)}", it) }
         }
         for (side in Side.entries) {
             Reports.wristSpeedLine(rec, side, s)?.let { InfoRow(Icons.Filled.Speed, "${s.wristSpeed} ${names.short(side)}", it) }

@@ -323,7 +323,7 @@ internal fun StatCard(title: String, content: @Composable () -> Unit) {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(TsmColors.Surface).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(title.uppercase(), color = TsmColors.TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp,
+        Text(title.uppercase(), color = TsmColors.TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp,
             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         content()
     }
@@ -445,7 +445,7 @@ private fun GameRow(g: MatchStats.GameLog, s: Strings) {
                     withStyle(SpanStyle(color = TsmColors.player(g.winner), fontWeight = FontWeight.Bold)) { append(end) }
                 }
             },
-            color = TsmColors.TextDim, fontSize = 11.sp, lineHeight = 16.sp, textAlign = TextAlign.Center,
+            color = TsmColors.TextDim, fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center,
         )
     }
 }

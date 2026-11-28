@@ -140,7 +140,7 @@ enum class Screen { HOME, SETUP, OPTIONS, TOSS, START, MATCH, SUMMARY, HISTORY, 
  * Le schede della prima schermata, organizzate per cosa si vuole fare; quali si vedono dipende dal ruolo attivo
  * ([Role.tabs]).
  */
-enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS, COURTS, PEOPLE, TODAY }
+enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS, COURTS, PEOPLE, TODAY, COACH_TODAY, COACH_TRAIN }
 
 /**
  * Chi usa l'app, un ruolo solo per volta (si cambia dalle Impostazioni, i dati restano): ogni funzione sta in un ruolo
@@ -151,8 +151,11 @@ enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS
 enum class Role(val tabs: List<HomeTab>) {
     /** Tu: giochi (segnapunti, tabellone, video), il tuo circolo, ti alleni, i tuoi progressi. */
     PLAYER(listOf(HomeTab.PLAY, HomeTab.BOOKING, HomeTab.TRAIN, HomeTab.PROGRESS, HomeTab.MORE)),
-    /** Allenatore: gli allievi (allenamenti, agenda, partite), il circolo dove prenota i campi. */
-    COACH(listOf(HomeTab.STUDENTS, HomeTab.BOOKING, HomeTab.MORE)),
+    /**
+     * Allenatore: oggi (prossima lezione, presenze da mandare, partite da riprendere), gli allievi, gli allenamenti
+     * (colpi, raccolta di esercizi), il circolo dove prenota i campi.
+     */
+    COACH(listOf(HomeTab.COACH_TODAY, HomeTab.STUDENTS, HomeTab.COACH_TRAIN, HomeTab.BOOKING, HomeTab.MORE)),
     /** Circolo: oggi (cosa serve adesso), il planning, i soci, i tornei; il circolo e i suoi strumenti in Altro. */
     CLUB(listOf(HomeTab.TODAY, HomeTab.COURTS, HomeTab.PEOPLE, HomeTab.TOURNAMENTS, HomeTab.MORE)),
 }
@@ -504,6 +507,14 @@ class MatchController(
             ).collect { publishTv() }
         }
         scope.launch {
+            // Diretta spenta: la pagina del link smette di mostrare la partita.
+            var wasOn = false
+            tv.map { it.liveOnline }.distinctUntilChanged().collect { on ->
+                if (!on && wasOn) liveShare.stop()
+                wasOn = on
+            }
+        }
+        scope.launch {
             // ...e comunque ogni 5 secondi: rimette in passo gli orologi e dice al tabellone che il telefono c'è.
             while (true) {
                 delay(5_000)
@@ -537,8 +548,15 @@ class MatchController(
         }
     }
 
+    /** La partita in diretta sul server del circolo (vedi [com.tennis.scoremanager.club.LiveShare]). */
+    val liveShare by lazy {
+        // All'avvio publishTv gira prima che l'area delle prenotazioni esista: fino ad allora nessun circolo.
+        com.tennis.scoremanager.club.LiveShare(scope, io) { runCatching { book.bookingAccount.value }.getOrNull() ?: com.tennis.scoremanager.data.BookingAccount() }
+    }
+
     override fun publishTv() {
-        if (!tvServer.running.value) return
+        val toLive = tv.value.liveOnline
+        if (!tvServer.running.value && !toLive) return
         val sc = screen.value
         val lm = live.value
         val match = lm ?: summary.value?.takeIf { sc == Screen.SUMMARY }
@@ -566,7 +584,11 @@ class MatchController(
                 arena = arenaActive,
             ),
         )
-        tvServer.publish(tvJson.encodeToString(TvSnapshot.serializer(), snap))
+        if (tvServer.running.value) tvServer.publish(tvJson.encodeToString(TvSnapshot.serializer(), snap))
+        // Per la diretta niente foto, moviola, disegni e Arena: sono indirizzi del telefono, da internet non si aprono.
+        if (toLive) liveShare.offer(tvJson.encodeToString(TvSnapshot.serializer(), snap.copy(
+            players = snap.players.map { it.copy(photos = emptyList()) }, replay = null, drill = null, arena = false, balls = null,
+        )))
     }
 
     /** Il tabellone può mostrare la moviola: il suo server è acceso (tabellone TV o secondo telefono). */
@@ -726,6 +748,8 @@ class MatchController(
         // Il servizio in primo piano parte ora che l'app è visibile: avviarlo dopo, da un KEY1 a schermo
         // bloccato, Android lo vieterebbe e la partita resterebbe senza protezione in background.
         if (to == Screen.START && needsService()) MatchService.start(app)
+        // Il conteggio delle funzioni usate (Impostazioni › Informazioni): i passi dopo "Nuova partita" non contano.
+        if (to !in setOf(Screen.HOME, Screen.OPTIONS, Screen.TOSS, Screen.START, Screen.MATCH, Screen.SUMMARY)) storage.countUse(to.name)
         nav.push(to)
     }
 
@@ -2472,14 +2496,49 @@ class MatchController(
             withContext(io) { storage.deleteMatch(rec.id) }
             refreshSaved()
         }
+        // Niente conferma prima: un avviso con "Annulla" la rimette tra le sospese.
+        offerUndo(strings.undoMatchDeleted, undo = {
+            scope.launch { withContext(io) { storage.saveMatch(rec) }; refreshSaved() }
+        })
     }
 
     /** Elimina più partite sospese insieme (dall'elenco delle sospese). */
     fun deleteSaved(ids: Set<String>) {
+        val recs = saved.value.filter { it.id in ids }
         scope.launch {
             withContext(io) { ids.forEach { storage.deleteMatch(it) } }
             refreshSaved()
         }
+        offerUndo(strings.undoMatchesDeleted(ids.size.toString()), undo = {
+            scope.launch { withContext(io) { recs.forEach { storage.saveMatch(it) } }; refreshSaved() }
+        })
+    }
+
+    /** L'avviso in basso con "Annulla" (null = nessuno): resta 6 secondi, poi l'eliminazione è definitiva. */
+    data class UndoOffer(val id: Long, val text: String, val undo: () -> Unit, val commit: () -> Unit)
+    val undoOffer = MutableStateFlow<UndoOffer?>(null)
+
+    /**
+     * Fatto subito, ma con 6 secondi per tornare indietro: [undo] rimette com'era; [commit] (per esempio cancellare le
+     * foto della partita) parte solo quando l'avviso sparisce senza "Annulla", o quando ne arriva un altro.
+     */
+    override fun offerUndo(text: String, undo: () -> Unit, commit: () -> Unit) {
+        undoOffer.value?.commit?.invoke()
+        val o = UndoOffer(System.nanoTime(), text, undo, commit)
+        undoOffer.value = o
+        scope.launch {
+            kotlinx.coroutines.delay(6_000)
+            if (undoOffer.value?.id == o.id) {
+                undoOffer.value = null
+                o.commit()
+            }
+        }
+    }
+
+    fun undoLast() {
+        val o = undoOffer.value ?: return
+        undoOffer.value = null
+        o.undo()
     }
 
     override fun refreshSaved() {
@@ -2641,15 +2700,23 @@ class MatchController(
     }
 
     fun deleteFromHistory(id: String) {
+        val rec = history.value.firstOrNull { it.record.id == id }?.record ?: summary.value?.record?.takeIf { it.id == id }
+        var wasLast = false
         scope.launch {
             withContext(io) {
                 storage.deleteFinished(id)
-                storage.deleteMatchPhotos(id)
                 // Altrimenti l'ultima partita finita rientrerebbe nello storico al prossimo caricamento.
-                if (storage.loadLastFinished()?.id == id) storage.clearLastFinished()
+                if (storage.loadLastFinished()?.id == id) { storage.clearLastFinished(); wasLast = true }
             }
             if (summary.value?.record?.id == id && screen.value == Screen.SUMMARY) closeSummary() else refreshHistory()
         }
+        // Le foto si cancellano solo se non si annulla; "Annulla" rimette la partita nello storico.
+        offerUndo(strings.undoMatchDeleted, undo = {
+            if (rec != null) scope.launch {
+                withContext(io) { storage.saveFinished(rec); if (wasLast) storage.saveLastFinished(rec) }
+                refreshHistory()
+            }
+        }, commit = { scope.launch(io) { storage.deleteMatchPhotos(id) } })
     }
 
     /**

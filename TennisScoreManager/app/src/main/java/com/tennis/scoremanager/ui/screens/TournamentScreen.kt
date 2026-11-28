@@ -36,7 +36,6 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.Icon
@@ -207,7 +206,7 @@ private fun NewTournament(c: MatchController, onCancel: () -> Unit) {
             }
             if (error && !valid) Text(s.tournamentNeedPlayers, color = TsmColors.Danger, fontSize = 13.sp)
         }
-        SectionCard(s.tournamentCourts, Icons.Filled.SportsTennis) {
+        SectionCard(s.tournamentCourts, com.tennis.scoremanager.ui.TsmIcons.Court) {
             Segmented((1..Tournaments.MAX_COURTS).map { SegOption("$it") }, selected = courts - 1, onSelect = { courts = it + 1 })
             val per = minOf(courts, names.size / 4)
             val rest = names.size - per * 4

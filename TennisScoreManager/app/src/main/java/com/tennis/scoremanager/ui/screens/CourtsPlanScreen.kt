@@ -31,7 +31,6 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Thermostat
@@ -174,17 +173,17 @@ fun ColumnScope.PlanBody(c: MatchController, inTab: Boolean = false) {
     // Senza campi non c'è planning: prima si scrivono.
     if (courts.isEmpty()) {
         Text(s.clubNoCourts, color = TsmColors.TextDim)
-        BigButton(s.crtTitle, Icons.Filled.SportsTennis, { manage = true }, Modifier.fillMaxWidth())
+        BigButton(s.crtTitle, com.tennis.scoremanager.ui.TsmIcons.Court, { manage = true }, Modifier.fillMaxWidth())
         if (manage) CourtsManageDialog(c) { manage = false }
         return
     }
     run {
         // Il giorno: indietro, oggi, il calendario, avanti.
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { day = CourtPlans.addDays(day, -1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, tint = TsmColors.TextMain) }
+            IconButton(onClick = { day = CourtPlans.addDays(day, -1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, com.tennis.scoremanager.ui.LocalStrings.current.a11yPrev, tint = TsmColors.TextMain) }
             // Il giorno prende lo spazio che resta: le due frecce restano a vista.
             DateButton(s.planDay, day, lang, Modifier.weight(1f)) { day = CourtPlans.dayStart(it) }
-            IconButton(onClick = { day = CourtPlans.addDays(day, 1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = TsmColors.TextMain) }
+            IconButton(onClick = { day = CourtPlans.addDays(day, 1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, com.tennis.scoremanager.ui.LocalStrings.current.a11yNext, tint = TsmColors.TextMain) }
         }
         // Festa nazionale: in rosso, così si vede subito.
         com.tennis.scoremanager.data.Holidays.on(day + 12 * 3_600_000L, com.tennis.scoremanager.data.Holidays.country(lang.code))?.let { name ->
@@ -200,7 +199,7 @@ fun ColumnScope.PlanBody(c: MatchController, inTab: Boolean = false) {
         Box {
             GhostButton(s.planManage, Icons.Filled.Settings, { manageMenu = true }, Modifier.fillMaxWidth())
             androidx.compose.material3.DropdownMenu(expanded = manageMenu, onDismissRequest = { manageMenu = false }) {
-                androidx.compose.material3.DropdownMenuItem(text = { Text(s.crtTitle) }, leadingIcon = { Icon(Icons.Filled.SportsTennis, null) }, onClick = { manageMenu = false; manage = true })
+                androidx.compose.material3.DropdownMenuItem(text = { Text(s.crtTitle) }, leadingIcon = { Icon(com.tennis.scoremanager.ui.TsmIcons.Court, null) }, onClick = { manageMenu = false; manage = true })
                 androidx.compose.material3.DropdownMenuItem(text = { Text(s.blkShort) }, leadingIcon = { Icon(Icons.Filled.Block, null) }, onClick = { manageMenu = false; blocks = true })
                 androidx.compose.material3.DropdownMenuItem(text = { Text(s.planSettings) }, leadingIcon = { Icon(Icons.Filled.Schedule, null) }, onClick = { manageMenu = false; settings = true })
                 if (com.tennis.scoremanager.ClubFeature.STATS in features) androidx.compose.material3.DropdownMenuItem(text = { Text(s.stTitle) }, leadingIcon = { Icon(Icons.Filled.BarChart, null) }, onClick = { manageMenu = false; c.openCourtStats() })
@@ -216,7 +215,7 @@ fun ColumnScope.PlanBody(c: MatchController, inTab: Boolean = false) {
                 Box(Modifier.width(TIME_W.dp))
                 for (ct in courts) Column(Modifier.width(CELL_W.dp).padding(horizontal = 4.dp, vertical = 6.dp)) {
                     Text(ct, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(courtTraits(s, plan.settings.info(ct)), color = TsmColors.TextDim, fontSize = 11.sp, maxLines = 2, lineHeight = 13.sp)
+                    Text(courtTraits(s, plan.settings.info(ct)), color = TsmColors.TextDim, fontSize = 12.sp, maxLines = 2, lineHeight = 15.sp)
                 }
             }
             for (slot in slots) {
@@ -307,9 +306,9 @@ private fun BookingDialog(c: MatchController, b0: CourtBooking, isNew: Boolean, 
                 }, Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(s.bkDuration, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { b = b.copy(minutes = (b.minutes - 30).coerceAtLeast(30)) }) { Icon(Icons.Filled.Remove, null) }
+                    IconButton(onClick = { b = b.copy(minutes = (b.minutes - 30).coerceAtLeast(30)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                     Text(s.bkMinutes(b.minutes), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-                    IconButton(onClick = { b = b.copy(minutes = (b.minutes + 30).coerceAtMost(600)) }) { Icon(Icons.Filled.Add, null) }
+                    IconButton(onClick = { b = b.copy(minutes = (b.minutes + 30).coerceAtMost(600)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                 }
                 val kinds = BookingKind.entries
                 Segmented(kinds.map { SegOption(bookingKindName(s, it)) }, kinds.indexOf(b.kind), { b = b.copy(kind = kinds[it]) }, columns = 2)
@@ -322,7 +321,7 @@ private fun BookingDialog(c: MatchController, b0: CourtBooking, isNew: Boolean, 
                     for (id in b.players) c.playerById(id)?.let { p ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(p.name, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                            IconButton(onClick = { b = b.copy(players = b.players - id) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                            IconButton(onClick = { b = b.copy(players = b.players - id) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                         }
                     }
                     if (b.players.size < 4) GhostButton(s.bkAddPlayer, Icons.Filled.PersonAdd, { picking = true }, Modifier.fillMaxWidth())
@@ -363,8 +362,8 @@ private fun BookingDialog(c: MatchController, b0: CourtBooking, isNew: Boolean, 
                 if (isNew) Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Repeat, null, tint = TsmColors.TextDim)
                     Text(if (weeks == 1) s.bkRepeatNo else s.bkRepeatWeeks(weeks), color = TsmColors.TextMain, modifier = Modifier.weight(1f).padding(start = 8.dp))
-                    IconButton(onClick = { weeks = (weeks - 1).coerceAtLeast(1) }) { Icon(Icons.Filled.Remove, null) }
-                    IconButton(onClick = { weeks = (weeks + 1).coerceAtMost(40) }) { Icon(Icons.Filled.Add, null) }
+                    IconButton(onClick = { weeks = (weeks - 1).coerceAtLeast(1) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
+                    IconButton(onClick = { weeks = (weeks + 1).coerceAtMost(40) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                 }
                 if (!isNew) {
                     if (b0.players.isNotEmpty()) GhostButton(s.bkNotify, Icons.Filled.Campaign, { onDone(null); c.planning.noticeBooking(b0) }, Modifier.fillMaxWidth())
@@ -443,9 +442,9 @@ internal fun PlanSettingsDialog(c: MatchController, st0: CourtSettings, onDone: 
     var priceL by remember { mutableStateOf(plain(st0.centsPerHourLights, lang)) }
     @Composable fun stepper(label: String, v: Int, min: Int, max: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-        IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text("%02d:00".format(v), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-        IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, null) }
+        IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
     AlertDialog(
         onDismissRequest = onDone,

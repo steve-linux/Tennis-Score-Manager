@@ -55,9 +55,9 @@ fun areaOf(screen: Screen, tab: HomeTab): Color = when (screen) {
 fun areaOf(tab: HomeTab): Color = when (tab) {
     HomeTab.PLAY -> TsmColors.AreaPlay
     HomeTab.BOOKING, HomeTab.COURTS, HomeTab.TODAY -> TsmColors.AreaClub
-    HomeTab.TRAIN -> TsmColors.AreaTrain
+    HomeTab.TRAIN, HomeTab.COACH_TRAIN -> TsmColors.AreaTrain
     HomeTab.PROGRESS -> TsmColors.AreaProgress
-    HomeTab.STUDENTS, HomeTab.PEOPLE -> TsmColors.AreaPeople
+    HomeTab.STUDENTS, HomeTab.PEOPLE, HomeTab.COACH_TODAY -> TsmColors.AreaPeople
     HomeTab.TOURNAMENTS -> TsmColors.AreaTournaments
     HomeTab.MORE -> TsmColors.AreaSettings
 }

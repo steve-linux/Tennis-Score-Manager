@@ -22,6 +22,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 interface PlayerHost {
     val strings: Strings
+    /** Un avviso in basso con "Annulla" per 6 secondi (vedi MatchController.offerUndo). */
+    fun offerUndo(text: String, undo: () -> Unit, commit: () -> Unit = {})
     val nav: Navigator
     val options: MutableStateFlow<MatchOptions>
     fun playerById(id: String?): PlayerProfile?

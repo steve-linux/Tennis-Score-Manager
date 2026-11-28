@@ -526,7 +526,7 @@ object DeStrings : Strings {
     override val ttsEngine = "Sprachausgabe-Engine"
     override val engineDefault = "Standard des Telefons"
     override val ttsVoice = "Stimme"
-    override val voiceAuto = "Automatisch (beste offline)"
+    override val voiceAuto = "Automatisch"
     override val voiceName: (String) -> String = { "Stimme $it" }
     override val online = "online"
     override val offline = "offline"
@@ -629,7 +629,7 @@ object DeStrings : Strings {
     override val lockScreen = "Bildschirm sperren"
     override val lockedTitle = "Bildschirm gesperrt"
     override val unlockHint = "Schloss gedrückt halten zum Entsperren. Armbänder und Fernbedienungen funktionieren weiter."
-    override val suspend = "Unterbrechen"
+    override val suspend = "Pause"
     override val resume = "Fortsetzen"
     override val audioOn = "Ton an"
     override val audioOff = "Ton aus"
@@ -792,7 +792,7 @@ object DeStrings : Strings {
     override val pbOfflineShort = "Vereinsserver nicht erreichbar"
     override val pbRetry = "Erneut versuchen"
     override val pbHaveInvite = "Ich habe eine Einladung vom Verein"
-    override val pbHaveInviteHint = "Zum Buchen der Plätze, wenn dein Verein den TSM-Server hat"
+    override val pbHaveInviteHint = "Wenn dein Verein den TSM-Server hat"
     override val pbCachedMine = "Deine Buchungen, Stand der letzten Prüfung"
     override val pbSomeOffline: (String) -> String = { "Antwortet nicht: $it" }
     override val pbChat = "Chat"
@@ -1057,7 +1057,7 @@ object DeStrings : Strings {
     override val poseRedo = "Erneut analysieren"
     override val strokeTrainingTitle = "Schlagtraining"
     override val moreHelp = "Hilfe"
-    override val moreHelpHint = "Vollständige Anleitung: jede Funktion Schritt für Schritt"
+    override val moreHelpHint = "Wie jede Funktion geht"
     override val helpSearch = "In der Anleitung suchen"
     override val helpNoResults = "Keine Treffer: Versuche ein anderes Wort."
     override val helpNext = "Nächster Abschnitt"
@@ -1080,7 +1080,7 @@ object DeStrings : Strings {
     override val trainNoStudent = "Kein Schüler"
     override val trainChange = "Ändern"
     override val studentsTitle = "Schüler"
-    override val studentsHint = "Für den Trainer: Training, Bewegung, Matches und Notizen jedes Schülers"
+    override val studentsHint = "Training, Matches und Notizen"
     override val studentNew = "Neuer Schüler"
     override val studentEdit = "Bearbeiten"
     override val studentName = "Name (wie in den Matches)"
@@ -1116,7 +1116,7 @@ object DeStrings : Strings {
     override val studentPickExisting = "Tippe den Spieler an, wenn er es ist: seine Matches sind schon in der Datenbank."
     override val studentFromExisting = "Schüler aus der Spielerdatenbank: mit seinen Matches."
     override val playersTitle = "Spieler"
-    override val playersHint = "Alle Spieler aus den Matches und die Schüler: zweimal geschriebene zusammenführen, Namensvettern trennen"
+    override val playersHint = "Doppelte zusammenführen, Namensvettern trennen"
     override val playersSearch = "Suchen"
     override val playersNone = "Noch keine Spieler: sie kommen mit den Matches von selbst dazu."
     override val playerTwin = "gleicher Name"
@@ -1145,7 +1145,7 @@ object DeStrings : Strings {
     override val meIsYou = "Das bist du"
     override val meThisIsMe = "Das bin ich"
     override val dataTitle = "Sicherung und Daten"
-    override val dataHint = "Sicherung in einer Datei, die dir gehört, Wiederherstellung auf diesem oder einem anderen Telefon, alles löschen"
+    override val dataHint = "Sicherung, Wiederherstellung, Löschen"
     override val dataBackup = "Sicherung"
     override val dataBackupHint = "Eine ZIP-Datei mit Matches, Spielern, Schülern, Schlageinheiten mit Analyse, Schlägern, Trainings, Turnieren, Fotos, Einstellungen und Sprachaufnahmen. Speichere sie, wo du willst (auch auf einem PC oder USB-Stick): keine Cloud."
     override val dataVideosHint = "Schlag-Clips, Zeitlupe und Highlights: die Datei wird groß."
@@ -1193,7 +1193,7 @@ object DeStrings : Strings {
     override val drillsHint = "Geführte Übungen: ein Schlag und seine Schritte nacheinander (z. B. 20 Vorhand cross, dann 20 longline)"
 
     // TSM Arena
-    override val arenaHint = "Tennis am Fernseher mit dem Armband als Schläger"
+    override val arenaHint = "Tennis am Fernseher mit dem Armband"
     override val arenaNow = "Spiel am Fernseher"
     override val arenaPause = "Anhalten"
     override val arenaResume = "Weiter"
@@ -1269,7 +1269,7 @@ object DeStrings : Strings {
     override val compareOverlay = "Überlagern"
     override val compareThisSession = "diese Einheit"
     override val membersTitle = "Mitglieder"
-    override val membersHint = "Vereinsmitglieder: FITP-Ausweis, ärztliches Attest, Einwilligungen und Kontakte"
+    override val membersHint = "Ausweise, Atteste und Kontakte"
     override val membersNone = "Noch keine Mitglieder: mit Neues Mitglied hinzufügen."
     override val membersNew = "Neues Mitglied"
     override val membersAll = "Alle"
@@ -1317,7 +1317,7 @@ object DeStrings : Strings {
     override val issueMedicalSoon: (String) -> String = { "Attest läuft am $it ab" }
     override val memberMedicalShort: (String) -> String = { "Attest bis $it" }
     override val paymentsTitle = "Beiträge und Zahlungen"
-    override val paymentsHint = "Mitgliedsbeiträge, Ausweise und Kurse: wer schuldet, wer gezahlt hat, Quittungen und Export"
+    override val paymentsHint = "Wer schuldet, wer zahlte, Quittungen"
     override val paymentsExport = "Zahlungen exportieren (CSV)"
     override val paymentsExportHint = "Alle Zahlungen des Jahres mit Quittungsnummer, Zahlungsart und Referenz: öffnet sich in einer Tabellenkalkulation, für den Steuerberater."
     override val paymentsCsvName = "Zahlungen"
@@ -1380,7 +1380,7 @@ object DeStrings : Strings {
     override val payReceiptNo: (String) -> String = { "Quittung Nr. $it" }
     override val issueFeeDue: (String) -> String = { "offen: $it" }
     override val ctTitle = "Vereinsturniere"
-    override val ctHint = "Intern und FITP: Anmeldungen, Gebühren, Tableau, Gruppen und Ergebnisse"
+    override val ctHint = "Anmeldungen, Tableau und Ergebnisse"
     override val ctNew = "Neues Turnier"
     override val ctNone = "Keine Turniere: mit Neues Turnier anlegen."
     override val ctOpen = "Anmeldung offen"
@@ -1608,7 +1608,7 @@ object DeStrings : Strings {
     override val crtPhotoAdd = "Fotos hinzufügen"
     override val crtPhotoRemove = "Foto entfernen"
     override val blkShort = "Nicht buchbar"
-    override val clubNameHint = "Der Name des Vereins, in Nachrichten und auf Quittungen"
+    override val clubNameHint = "In Nachrichten und auf Quittungen"
     override val clubCourtsElsewhere = "Plätze werden unter Plätze › Plätze angelegt, umbenannt und gelöscht."
     override val ntPayOnline: (String) -> String = { "Bezahlt wird aus der Ferne: $it pro Person." }
     override val bkPaidWith: (String) -> String = { "Bezahlt: $it" }
@@ -1620,7 +1620,7 @@ object DeStrings : Strings {
     override val ctTvOff = "TV-Anzeigetafel aus: unter Geräte einschalten"
     override val tvNoMatches = "Keine Matches angesetzt"
     override val scTitle = "Tennisschule"
-    override val scHint = "Kurse, Schüler, Zeiten, Anwesenheit und Beiträge; Kursplätze sind nicht buchbar"
+    override val scHint = "Kurse, Schüler, Anwesenheit, Beiträge"
     override val scNew = "Neuer Kurs"
     override val scNone = "Keine Kurse: mit Neuer Kurs anlegen."
     override val scSoon = "Demnächst"
@@ -1665,7 +1665,7 @@ object DeStrings : Strings {
     override val scDeleteAsk: (String) -> String = { "Kurs $it löschen? Die Plätze sind wieder buchbar; berechnete Beiträge bleiben im Register." }
     override val scCancelledNotice: (String) -> String = { "Die Stunde des Kurses $it ist abgesagt:" }
     override val tmTitle = "Mannschaften und Ligen"
-    override val tmHint = "Kader, Begegnungen, Verfügbarkeit, Aufstellungen und Ergebnisse der Mannschaftsmeisterschaften"
+    override val tmHint = "Kader, Begegnungen, Aufstellungen"
     override val tmNew = "Neue Mannschaft"
     override val tmNone = "Keine Mannschaften: mit Neue Mannschaft anlegen."
     override val tmNewFixture = "Neue Begegnung"
@@ -1754,7 +1754,7 @@ object DeStrings : Strings {
     override val playerAge: (Int) -> String = { "$it Jahre" }
     override val memberValidUntil: (String) -> String = { "bis $it" }
     override val deskTitle = "Büro am PC"
-    override val deskHint = "Mitglieder, Zahlungen und Platzplan am Computer, im selben Netz"
+    override val deskHint = "Mitglieder, Zahlungen und Plan am PC"
     override val deskIntro = "Der Computer öffnet eine Seite, die dieses Telefon bereitstellt: Die Daten bleiben hier und werden verschlüsselt übertragen. Telefon und Computer müssen im selben Netz sein. Nach einer halben Stunde ohne Verbindung schaltet es sich selbst aus."
     override val deskStart = "Einschalten"
     override val deskShare = "Adresse teilen"
@@ -1950,7 +1950,7 @@ object DeStrings : Strings {
     override val pbSeekAlertFound = "Spiel gefunden: Platz gebucht!"
     override val pbSeekAlertNoCourt = "Spieler gefunden, aber kein Platz frei"
     override val ldTitle = "Forderungsrangliste"
-    override val ldHint = "Fordere jemanden weiter oben: Wer gewinnt, übernimmt den Platz"
+    override val ldHint = "Wer gewinnt, übernimmt den Platz"
     override val ldNew = "Neue Rangliste"
     override val ldName = "Name (z. B. Herreneinzel)"
     override val ldNone = "Keine Rangliste: Leg eine an und füge die Spieler hinzu."
@@ -2034,7 +2034,7 @@ object DeStrings : Strings {
     override val deskFirstWhy = "Das ist normal und keine Gefahr: Die Seite kommt von diesem Handy, mit einem selbst erstellten Zertifikat statt einem von einer Firma, die der Browser kennt. Die Verbindung bleibt verschlüsselt."
     override val deskFirstSteps = "• Chrome oder Edge: Erweitert › Weiter zu … (unsicher)\n• Firefox: Erweitert… › Risiko akzeptieren und fortfahren\n• Safari: Details einblenden › diese Website besuchen"
     override val obTitle = "Sicherung des Büros"
-    override val obHint = "Mitglieder, Zahlungen, Platzplan, Turniere, Kurse und Mannschaften in einer Datei"
+    override val obHint = "Alle Vereinsdaten in einer Datei"
     override val obAuto = "Automatische Sicherung jeden Tag"
     override val obAutoHint = "Nur wenn sich etwas geändert hat. Das Handy behält die letzten 14 Kopien, der Vereinsserver auch, wenn es einen gibt."
     override val obNever = "Noch keine Sicherung"
@@ -2073,7 +2073,7 @@ object DeStrings : Strings {
     override val goalWorkoutsWeek = "Trainings in 7 Tagen"
     override val goalDelete = "Entfernen"
     override val yrTitle = "Mein Jahr"
-    override val yrHint = "Matches, Siege, Rivale und aktivste Monate in einem Bild zum Teilen"
+    override val yrHint = "Dein Jahr in einem Bild"
     override val yrMatches = "Matches"
     override val yrWon = "gewonnen"
     override val yrHours = "Stunden auf dem Platz"
@@ -2144,25 +2144,25 @@ object DeStrings : Strings {
     override val tabTrain = "Trainieren"
     override val tabProgress = "Fortschritt"
     override val tabMore = "Mehr"
-    override val playNewMatchHint = "Wer spielt, Regeln und wie gezählt wird"
+    override val playNewMatchHint = "Wer spielt, Regeln und Zählweise"
     override val playResume: (String) -> String = { "Fortsetzen: $it" }
-    override val playTournamentHint = "Americano oder Mexicano, mit wechselnden Paaren"
-    override val playAsBoardHint = "Der Bildschirm wird zur Anzeigetafel eines Matches"
+    override val playTournamentHint = "Americano oder Mexicano"
+    override val playAsBoardHint = "Der Bildschirm wird zur Anzeigetafel"
     override val playAsCamera = "Match mit Schiedsrichter filmen"
-    override val playAsCameraHint = "Dieses Telefon filmt, der Stand kommt vom Schiedsrichter"
+    override val playAsCameraHint = "Der Stand kommt vom Schiedsrichter"
     override val trainCardio = "Training mit dem Gurt"
     override val trainCardioHint = "Herzfrequenz, Runden, HRV und Erholung"
     override val videoRecord = "Ohne Schiedsrichter filmen"
     override val videoRecordHint = "Ein Trainings- oder Matchvideo aufnehmen"
     override val videoLibrary = "Deine Videos"
-    override val videoLibraryHint = "Kapitel Punkt für Punkt, Highlights, Filter, Import"
-    override val progressHistoryHint = "Beendete Matches: Übersichten, PDF, Spieler"
+    override val videoLibraryHint = "Kapitel, Highlights und Zeitlupe"
+    override val progressHistoryHint = "Beendete Matches, Übersichten, PDF"
     override val progressTrendHint = "TSM-Wertung, Rangliste und Verlauf"
     override val progressRacketsHint = "Statistiken und Gefühl pro Schläger"
     override val moreDevices = "Geräte"
-    override val moreDevicesHint = "Armbänder, Gurte, Fernbedienungen, zweites Telefon, TV-Anzeige"
+    override val moreDevicesHint = "Armbänder, Gurte, Fernbedienungen, TV"
     override val moreVoice = "Stimme des Schiedsrichters"
-    override val moreVoiceHint = "Ansagen, Sprachausgabe und Stimme, eigene Aufnahmen"
+    override val moreVoiceHint = "Ansagen, Stimme und Aufnahmen"
     override val statusBands: (Int) -> String = { "Armbänder $it/2" }
     override val statusStraps: (Int) -> String = { "Gurte $it" }
     override val statusCamera = "Kamera verbunden"
@@ -2289,6 +2289,13 @@ object DeStrings : Strings {
     override val tvScreens: (Int) -> String = { if (it == 0) "Keine Anzeigetafel verbunden" else if (it == 1) "1 Anzeigetafel verbunden" else "$it Anzeigetafeln verbunden" }
     override val tvQrHint = "Auf dem anderen Telefon: Tennis Score Manager öffnen und «Als Anzeigetafel verwenden» tippen (verbindet sich von selbst), oder den Code mit der Kamera scannen und im Browser öffnen."
     override val tvLook = "Aussehen der Anzeigetafel"
+    override val liveText: (String) -> String = { x -> "Verfolge das Match live: $x" }
+    override val liveWaiting = "Der Link erscheint, sobald der Server antwortet."
+    override val liveShareLink = "Link teilen"
+    override val liveHint = "Wer den Link hat, verfolgt den Stand am Handy oder PC; von zu Hause, wenn der Vereinsserver aus dem Internet erreichbar ist."
+    override val liveTitle = "Match live im Internet"
+    override val tvStyleTv = "Fernsehen"
+    override val tvStyleSegments = "Segmente"
     override val tvTitle = "Text unten"
     override val tvTitleHint: (String) -> String = { if (it.isEmpty()) "Leer: kein Text" else "Leer: «$it» (Verein und Platz aus „Neues Match“)" }
     override val tvColorOf: (String) -> String = { "Farbe von $it" }
@@ -2399,13 +2406,13 @@ object DeStrings : Strings {
     override val tabPlanning = "Belegung"
     override val playThisPhone = "Dieses Telefon"
     override val rolesFeatures = "Rolle und Funktionen"
-    override val rolesFeaturesHint = "Rolle wechseln und wählen, was in den Menüs bleibt: der Rest erscheint nicht, die Daten bleiben"
+    override val rolesFeaturesHint = "Rolle wechseln, Funktionen wählen"
     override val moreGroupClub = "Der Verein"
-    override val pbMineEntryHint = "Buchungen, Wartelisten, Erinnerungen und PIN"
-    override val pbSeekEntryHint = "Finde Mitspieler: wenn alle da sind, wird der Platz von selbst gebucht"
+    override val pbMineEntryHint = "Buchungen, Wartelisten, Erinnerungen"
+    override val pbSeekEntryHint = "Finde Mitspieler"
 
     override val settingsTitle = "Einstellungen"
-    override val settingsHint = "Sprache, Stimme, Geräte, Rolle und Funktionen, Sicherung und App-Version"
+    override val settingsHint = "Sprache, Stimme, Geräte, Sicherung"
     override val aboutTitle = "Über die App"
     override val aboutVersion: (String, Int) -> String = { v, n -> "Version $v (Build $n)" }
     override val aboutSite = "Website und Anleitung"
@@ -2425,7 +2432,37 @@ object DeStrings : Strings {
     override val coGoalTarget = "Schläge im Feld (%)"
     override val coGoalWindow = "Im Schnitt der letzten Einheiten"
     override val coAgenda = "Stundenplan"
-    override val coAgendaHint = "Stunden im Kalender, Erinnerungen und verbleibende Stunden"
+    override val a11yClear = "Text löschen"
+    override val a11yMenu = "Weitere Aktionen"
+    override val a11yNext = "Weiter"
+    override val a11yPrev = "Zurück"
+    override val a11yRemove = "Entfernen"
+    override val a11yMore = "Mehr"
+    override val a11yLess = "Weniger"
+    override val undoAction = "Rückgängig"
+    override val undoWorkoutDeleted = "Training gelöscht"
+    override val undoStringDeleted = "Besaitung gelöscht"
+    override val undoRacketDeleted = "Schläger gelöscht"
+    override val undoMatchesDeleted: (String) -> String = { x -> "Matches gelöscht: $x" }
+    override val undoMatchDeleted = "Match gelöscht"
+    override val usesReset = "Zurücksetzen"
+    override val usesTimes: (Int) -> String = { n -> if (n == 1) "einmal" else "$n-mal" }
+    override val usesNone = "Noch nichts: gezählt wird ab dieser Version."
+    override val usesHint = "Nur auf diesem Telefon gezählt und an niemanden gesendet: so siehst du, was du in Rolle und Funktionen behalten oder ausschalten willst."
+    override val usesTitle = "Die Funktionen, die du am meisten nutzt"
+    override val heroInOf: (String) -> String = { x -> "$x drin" }
+    override val heroWinner: (String, String) -> String = { a, b -> "$a schlägt $b" }
+    override val heroLastTraining: (String) -> String = { x -> "Letztes Training · $x" }
+    override val heroLastMatch: (String) -> String = { x -> "Letztes Match · $x" }
+    override val coTrainTab = "Training"
+    override val icsNone = "Nichts hinzuzufügen: keine anstehenden Termine"
+    override val icsBooking: (String) -> String = { x -> "Tennis · $x" }
+    override val icsLesson: (String) -> String = { x -> "Stunde: $x" }
+    override val icsBookingsName = "TSM-Buchungen"
+    override val icsLessonsName = "TSM-Stunden"
+    override val icsAddHint = "Die nächsten Stunden in einer Datei für den Kalender des Telefons (Google, Samsung, Outlook): erneut importiert werden sie aktualisiert, ohne Doppelte."
+    override val icsAdd = "Zum Kalender hinzufügen"
+    override val coAgendaHint = "Stunden, Erinnerungen, Reststunden"
     override val coNextLesson: (String) -> String = { "Nächste: $it" }
     override val coLessons = "Stunden"
     override val coLessonNew = "Neue Stunde"
@@ -2598,7 +2635,7 @@ object DeStrings : Strings {
     override val ccMatchPrefix = "Spiel"
     override val ccMatchShare = "Spieldatei (für den Trainer)"
     override val cmMonth = "Monatsübersicht"
-    override val cmMonthHint = "Stunden, Kurse und Einnahmen: ans Büro zu schicken"
+    override val cmMonthHint = "Stunden und Einnahmen des Monats"
     override val cmMonthTitle: (String) -> String = { "Übersicht $it" }
     override val cmPrivate: (Int, String, Int) -> String = { a, b, c -> "Privatstunden: $a ($b), $c Schüler" }
     override val cmCourses: (Int, String) -> String = { a, b -> "Kursstunden: $a ($b)" }
@@ -2630,7 +2667,7 @@ object DeStrings : Strings {
     override val xlNumber = "Nummer"
     override val xlReceipts = "Quittungen"
     override val ccDeskTitle = "Trainer am PC"
-    override val ccDeskHint = "Schüler, Karten, Quittungen und Anwesenheitsliste vom Computer zu Hause, im selben Netz"
+    override val ccDeskHint = "Schüler und Quittungen am Computer"
     override val ccDeskNote = "Die Daten bleiben auf dem Telefon: die Seite liest sie von dort."
     override val ccDeskPrint = "Seite drucken"
     override val ccDeskReport30 = "Bericht 30 Tage (PDF)"
@@ -2665,7 +2702,7 @@ object DeStrings : Strings {
     override val ibSentServer = "Über den Vereinsserver ans Büro geschickt."
     override val ibTitle: (Int) -> String = { if (it == 1) "Vom Verein: 1 Datei zu öffnen" else "Vom Verein: $it Dateien zu öffnen" }
     override val ccNew = "Neuer Kurs"
-    override val ccNewHint = "Ein eigener Kurs, nicht vom Büro: Gruppen, Vorwettkampf, Camps"
+    override val ccNewHint = "Gruppen, Vorwettkampf, Camps"
     override val ccName = "Kursname"
     override val ccSlots = "Zeiten"
     override val ccAddSlot = "Zeit hinzufügen"
@@ -2957,7 +2994,7 @@ object DeStrings : Strings {
     override val trModeLessonHint = "Du drückst nichts: Jeder Schlag wird ein Clip, von selbst nach Art sortiert."
 
     override val dlTitle = "Übungssammlung"
-    override val dlHint = "Illustrierte Übungen nach Schlag, Niveau und Spielern"
+    override val dlHint = "Übungen mit Bild nach Schlag und Niveau"
     override val dlFromLibrary = "Fertige Übungen zum Hinzufügen"
     override val dlReturn = "Rückschlag"
     override val dlOverhead = "Schmetterball"

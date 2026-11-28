@@ -229,6 +229,8 @@ fun HomeScreen(c: MatchController) {
             HomeTab.PROGRESS -> ProgressTab(c)
             HomeTab.MORE -> MoreTab(c, role) { tour = true }
             HomeTab.STUDENTS -> CoachTab(c)
+            HomeTab.COACH_TODAY -> CoachTodayTab(c)
+            HomeTab.COACH_TRAIN -> CoachTrainTab(c)
             HomeTab.TOURNAMENTS -> TournamentsTab(c)
             HomeTab.COURTS -> PlanBody(c, inTab = true)
             HomeTab.PEOPLE -> PeopleTab(c)
@@ -312,7 +314,8 @@ private fun MoreFeaturesEntry(c: MatchController, role: com.tennis.scoremanager.
     else PlayerFeature.entries.filter { it !in pf }.map { com.tennis.scoremanager.ui.playerFeatureInfo(s, it).first }
     if (off.isEmpty()) return
     androidx.compose.runtime.CompositionLocalProvider(com.tennis.scoremanager.ui.LocalArea provides TsmColors.AreaSettings) {
-        Entry(Icons.Filled.Tune, s.mfTitle(off.size), off.joinToString(", ")) { open = true }
+        // Le prime due e quante altre: l'elenco intero si vede toccando.
+        Entry(Icons.Filled.Tune, s.mfTitle(off.size), off.take(2).joinToString(", ") + if (off.size > 2) " +${off.size - 2}" else "") { open = true }
     }
     if (open) {
         if (role == com.tennis.scoremanager.Role.CLUB) com.tennis.scoremanager.ui.ClubFeaturesDialog(c) { open = false; c.storage.clubFeaturesSeen = true }
@@ -328,6 +331,8 @@ private fun tabInfo(s: com.tennis.scoremanager.ui.Strings, t: HomeTab): Pair<Str
     HomeTab.PROGRESS -> s.tabProgress to Icons.AutoMirrored.Filled.TrendingUp
     HomeTab.MORE -> s.tabMore to Icons.Filled.MoreHoriz
     HomeTab.STUDENTS -> s.studentsTitle to Icons.Filled.Groups
+    HomeTab.COACH_TODAY -> s.tdTitle to Icons.Filled.Today
+    HomeTab.COACH_TRAIN -> s.coTrainTab to com.tennis.scoremanager.ui.TsmIcons.Strokes
     HomeTab.TOURNAMENTS -> s.tabTournaments to Icons.Filled.EmojiEvents
     HomeTab.COURTS -> s.tabPlanning to Icons.Filled.CalendarMonth
     HomeTab.PEOPLE -> s.membersTitle to Icons.Filled.CardMembership
@@ -340,7 +345,8 @@ private fun tabHelp(t: HomeTab): String = when (t) {
     HomeTab.BOOKING -> "7.18"
     HomeTab.TRAIN -> "7.1"
     HomeTab.PROGRESS -> "7.2"
-    HomeTab.STUDENTS -> "7.6"
+    HomeTab.STUDENTS, HomeTab.COACH_TODAY -> "7.6"
+    HomeTab.COACH_TRAIN -> "7.5"
     HomeTab.TOURNAMENTS -> "7.13"
     HomeTab.COURTS -> "7.15"
     HomeTab.PEOPLE -> "7.11"
@@ -364,24 +370,38 @@ fun roleIcon(r: com.tennis.scoremanager.Role): ImageVector = when (r) {
 private fun CoachTab(c: MatchController) {
     val s = LocalStrings.current
     val students by c.students.collectAsState()
-    // Le partite lasciate a metà (da "Partita con…"), da riprendere con un tocco.
-    ResumeEntries(c, club = false)
     Entry(Icons.Filled.Groups, s.studentsTitle, s.studentsHint, main = true) { c.openStudents() }
-    for (st in students.take(6)) Entry(Icons.Filled.Person, st.name, c.playersArea.playerHint(st)) { c.openStudent(st.id) }
-    // L'agenda delle lezioni: la prossima nella riga, e dentro il promemoria di quelle di domani.
+    for (st in students.take(10)) Entry(Icons.Filled.Person, st.name, c.playersArea.playerHint(st)) { c.openStudent(st.id) }
+}
+
+/**
+ * Allenatore › Oggi: la prossima lezione (l'agenda), le partite lasciate a metà, i corsi della segreteria con le
+ * presenze da mandare e il riepilogo del mese.
+ */
+@Composable
+private fun CoachTodayTab(c: MatchController) {
+    val s = LocalStrings.current
     val book by c.coaching.coachBook.collectAsState()
     val next = com.tennis.scoremanager.data.Coaching.upcoming(book.lessons, System.currentTimeMillis()).firstOrNull()
-    Entry(Icons.Filled.CalendarMonth, s.coAgenda, next?.let { s.coNextLesson(c.coaching.lessonWhen(it)) } ?: s.coAgendaHint) { c.coaching.openLessons() }
+    Entry(Icons.Filled.CalendarMonth, s.coAgenda, next?.let { s.coNextLesson(c.coaching.lessonWhen(it)) } ?: s.coAgendaHint, main = true) { c.coaching.openLessons() }
+    // Le partite lasciate a metà (da "Partita con…"), da riprendere con un tocco.
+    ResumeEntries(c, club = false)
     // I corsi della scuola ricevuti dalla segreteria (scheda corso), con le presenze da mandare.
     com.tennis.scoremanager.ui.CoachCoursesSection(c)
     var month by remember { mutableStateOf(false) }
     Entry(Icons.Filled.EventNote, s.cmMonth, s.cmMonthHint) { month = true }
     if (month) com.tennis.scoremanager.ui.MonthSummaryDialog(c) { month = false }
+}
+
+/** Allenatore › Allenamenti: i colpi degli allievi, la raccolta di esercizi e TSM Arena. */
+@Composable
+private fun CoachTrainTab(c: MatchController) {
+    val s = LocalStrings.current
     // Gli esercizi si scelgono e si gestiscono dentro l'allenamento (Esercizio › Gestisci), una strada sola.
     ServeTrainingCard(c, coach = true)
     // La raccolta di esercizi illustrati, per preparare le lezioni.
     Entry(Icons.AutoMirrored.Filled.MenuBook, s.dlTitle, s.dlHint) { c.go(Screen.DRILL_LIBRARY) }
-    // TSM Arena: tennis sulla TV coi braccialetti, da casa tra una lezione e l'altra.
+    // TSM Arena: tennis sulla TV coi braccialetti.
     Entry(Icons.Filled.SportsEsports, s.arenaTitle, s.arenaHint) { c.openArena() }
 }
 
@@ -454,7 +474,8 @@ internal fun Entry(icon: ImageVector, title: String, hint: String?, main: Boolea
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(title, color = if (main) on else TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = if (main) 19.sp else 16.sp)
-                    hint?.let { Text(it, color = if (main) on else TsmColors.TextDim, fontSize = 13.sp) }
+                    // Una riga di spiegazione (al massimo due col carattere grande): il resto sta nel "?".
+                    hint?.let { Text(it, color = if (main) on else TsmColors.TextDim, fontSize = 13.sp, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
                 }
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = if (main) on else TsmColors.TextDim)
             }
@@ -534,6 +555,21 @@ private fun PlayTab(c: MatchController, historyHere: Boolean) {
         text = { Text(s.cmEmptyText) },
         confirmButton = { androidx.compose.material3.TextButton(onClick = { clubEmpty = false }) { Text(s.ok) } },
     )
+    // L'ultima partita finita, col risultato in grande: un tocco apre lo storico.
+    val last = remember(history) { history.filter { it.state.winner != null }.maxByOrNull { it.record.endedAt ?: it.record.updatedAt } }
+    if (last != null) {
+        val names = remember(last.record.id, s) { com.tennis.scoremanager.data.Names(last.record.setup, s) }
+        val w = last.state.winner!!
+        val lang = c.options.collectAsState().value.lang
+        val day = com.tennis.scoremanager.ui.shortDay(last.record.endedAt ?: last.record.updatedAt, lang.locale)
+        com.tennis.scoremanager.ui.HeroCard(
+            // I set dalla parte di chi ha vinto; un ritiro prima della fine lo dice sotto.
+            label = s.heroLastMatch(day),
+            value = if (last.state.sets.isEmpty()) com.tennis.scoremanager.data.Reports.resultLine(last.state, w, s) else com.tennis.scoremanager.data.Reports.scoreLine(last.state, w),
+            detail = s.heroWinner(names.short(w), names.short(w.other)) + (last.state.retired?.let { " · " + (if (last.state.disqualified) s.ctDisqualified else s.ctRetired) } ?: ""),
+            onClick = { c.openHistory() },
+        )
+    }
     // Senza la scheda Progressi (spenta in Cosa usi) lo storico, con le partite sospese, resta qui.
     if (historyHere) Entry(Icons.Filled.History, s.historyTitle, s.progressHistoryHint) { c.openHistory() }
     // Questo telefono come tabellone, come telecamera dell'arbitro o per riprendere da solo.
@@ -541,6 +577,8 @@ private fun PlayTab(c: MatchController, historyHere: Boolean) {
     Entry(Icons.Filled.Tv, s.displayMode, s.playAsBoardHint) { context.startActivity(Intent(context, DisplayActivity::class.java)) }
     if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.Videocam, s.playAsCamera, s.playAsCameraHint) { c.go(Screen.DEVICES) }
     if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.FiberManualRecord, s.videoRecord, s.videoRecordHint) { context.startActivity(Intent(context, CameraActivity::class.java)) }
+    // TSM Arena: tennis sulla TV coi braccialetti come racchette (sta col tabellone: è un gioco sulla TV).
+    if (PlayerFeature.BANDS in pf || PlayerFeature.TRAINING in pf) Entry(Icons.Filled.SportsEsports, s.arenaTitle, s.arenaHint) { c.openArena() }
 }
 
 /**
@@ -603,7 +641,6 @@ private fun ResumeEntries(c: MatchController, club: Boolean?) {
     val lang = c.options.collectAsState().value.lang
     val list = saved.filter { club == null || c.isClubRecord(it.id) == club }.sortedByDescending { it.updatedAt }
     var open by remember { mutableStateOf(false) }
-    var toDelete by remember { mutableStateOf<com.tennis.scoremanager.data.MatchRecord?>(null) }
     if (list.isNotEmpty()) {
         // Una voce sola: quante sono e l'ultima; un tocco apre l'elenco per scegliere quale riprendere.
         Entry(Icons.Filled.History, s.resumeMatch, s.historySuspended(list.size) + " · " + matchNames(list.first(), s)) { open = true }
@@ -617,29 +654,13 @@ private fun ResumeEntries(c: MatchController, club: Boolean?) {
             else androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(list.size, key = { list[it].id }) { k ->
                     val rec = list[k]
-                    SavedRow(rec, lang, onOpen = { open = false; c.resumeSaved(rec) }, onDelete = { toDelete = rec })
+                    SavedRow(rec, lang, onOpen = { open = false; c.resumeSaved(rec) }, onDelete = { c.deleteSaved(rec); if (list.size <= 1) open = false })
                 }
             }
         },
         confirmButton = { androidx.compose.material3.TextButton(onClick = { open = false }) { Text(s.back) } },
     )
-    toDelete?.let { rec ->
-        val n = matchNames(rec, s, " ${s.vs} ")
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { toDelete = null },
-            title = { Text(s.deleteSavedTitle) },
-            text = { Text(s.deleteSavedText(n)) },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = {
-                    c.deleteSaved(rec)
-                    toDelete = null
-                    // Era l'ultima: l'elenco vuoto non serve più.
-                    if (list.size <= 1) open = false
-                }) { Text(s.delete, color = TsmColors.Danger) }
-            },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { toDelete = null }) { Text(s.back) } },
-        )
-    }
+
 }
 
 /**
@@ -691,13 +712,25 @@ private fun BookingTab(c: MatchController) {
 private fun TrainTab(c: MatchController) {
     val s = LocalStrings.current
     val pf by c.features.playerFeatures.collectAsState()
+    // L'ultimo allenamento dei colpi, con la percentuale di colpi dentro in grande: un tocco apre le sue sessioni.
+    val sessions by c.serveSessions.collectAsState()
+    LaunchedEffect(Unit) { c.refreshServeSessions() }
+    val lastSession = sessions.filter { it.student == null && com.tennis.scoremanager.data.ServeTraining.count(it.serves).pct != null }.maxByOrNull { it.startedAt }
+    if (PlayerFeature.TRAINING in pf && lastSession != null) {
+        val n = com.tennis.scoremanager.data.ServeTraining.count(lastSession.serves)
+        val lang = c.options.collectAsState().value.lang
+        val day = com.tennis.scoremanager.ui.shortDay(lastSession.startedAt, lang.locale)
+        com.tennis.scoremanager.ui.HeroCard(
+            label = s.heroLastTraining("${com.tennis.scoremanager.ui.strokeLabel(s, lastSession.stroke)} · $day"),
+            value = s.heroInOf("${n.pct}%"), detail = s.serveCountLine(n.inPlay, n.total),
+            onClick = { c.setTrainStudent(null); c.openStrokeSessions(lastSession.stroke) },
+        )
+    }
     if (PlayerFeature.HEART in pf) Entry(Icons.Filled.MonitorHeart, s.trainCardio, s.trainCardioHint, main = true) { c.workoutArea.openWorkouts() }
     // Servizio, dritto, rovescio e volée: avvio, sessioni salvate, clip e analisi del movimento.
     if (PlayerFeature.TRAINING in pf) ServeTrainingCard(c, coach = false)
     // La raccolta di esercizi illustrati (da aggiungere ai propri).
     Entry(Icons.AutoMirrored.Filled.MenuBook, s.dlTitle, s.dlHint) { c.go(Screen.DRILL_LIBRARY) }
-    // TSM Arena: tennis sulla TV coi braccialetti come racchette.
-    if (PlayerFeature.BANDS in pf || PlayerFeature.TRAINING in pf) Entry(Icons.Filled.SportsEsports, s.arenaTitle, s.arenaHint) { c.openArena() }
 }
 
 @Composable
@@ -710,14 +743,23 @@ private fun ProgressTab(c: MatchController) {
         if (me.isBlank()) null else c.progress.ratingSports().firstOrNull()?.let { c.progress.ratingTable(it).player(c.myKey()) }
     }
     val pf by c.features.playerFeatures.collectAsState()
-    if (PlayerFeature.PROGRESS in pf) Entry(
-        Icons.AutoMirrored.Filled.TrendingUp, "${s.ratingTitle} · ${s.progressTitle}",
-        // Con meno di 5 partite il numero dice ancora poco: "in calcolo" al posto del numero.
-        mine?.let {
-            if (it.provisional) "$me · ${s.ratingCalc(com.tennis.scoremanager.data.Rating.PROVISIONAL - it.matches)}"
-            else "$me: ${it.rating} · ${s.ratingMatches(it.matches, it.wins)}"
-        } ?: s.progressTrendHint, main = true,
-    ) { c.progress.openProgress() }
+    // Il numero protagonista: il proprio rating, grande, con l'andamento; con meno di 5 partite in grigio, "in calcolo".
+    if (PlayerFeature.PROGRESS in pf && mine != null) com.tennis.scoremanager.ui.HeroCard(
+        label = "${s.ratingTitle} · $me", value = mine.rating.toString(),
+        detail = if (mine.provisional) s.ratingCalc(com.tennis.scoremanager.data.Rating.PROVISIONAL - mine.matches)
+        else listOfNotNull(
+            s.ratingMatches(mine.matches, mine.wins),
+            mine.history.size.takeIf { it >= 2 }?.let { s.ratingLast(com.tennis.scoremanager.ui.ratingDelta(mine.history[it - 1].second - mine.history[it - 2].second)) },
+        ).joinToString(" · "),
+        dim = mine.provisional, onClick = { c.progress.openProgress() },
+    ) {
+        if (!mine.provisional && mine.history.size >= 2) {
+            com.tennis.scoremanager.ui.RatingTrend(mine.history.takeLast(12).map { it.second }, com.tennis.scoremanager.ui.LocalArea.current, 40.dp)
+        }
+    }
+    else if (PlayerFeature.PROGRESS in pf) Entry(Icons.AutoMirrored.Filled.TrendingUp, "${s.ratingTitle} · ${s.progressTitle}", s.progressTrendHint, main = true) {
+        c.progress.openProgress()
+    }
     // La scheda progressi mandata dal proprio allenatore (valutazione, obiettivi, test, lezioni).
     com.tennis.scoremanager.ui.MyCoachSection(c)
     Entry(Icons.Filled.History, s.historyTitle, s.progressHistoryHint) { c.openHistory() }
@@ -726,28 +768,24 @@ private fun ProgressTab(c: MatchController) {
     var year by remember { mutableStateOf(false) }
     Entry(Icons.Filled.CalendarMonth, s.yrTitle, s.yrHint) { year = true }
     if (year) com.tennis.scoremanager.ui.YearReviewDialog(c) { year = false }
-    if (PlayerFeature.RACKETS in pf) Entry(Icons.Filled.SportsTennis, s.racketMine, s.progressRacketsHint) { c.racketArea.openRackets() }
+    if (PlayerFeature.RACKETS in pf) Entry(com.tennis.scoremanager.ui.TsmIcons.Racket, s.racketMine, s.progressRacketsHint) { c.racketArea.openRackets() }
     // Allenamento dei tuoi colpi: per ogni colpo la percentuale di colpi dentro, sessione dopo sessione (quelli degli
     // allievi stanno nelle loro schede).
     val sessions by c.serveSessions.collectAsState()
     LaunchedEffect(Unit) { c.refreshServeSessions() }
     val ofTrainee = sessions.filter { it.student == null }
     val done = com.tennis.scoremanager.data.TrainedStroke.entries.filter { t -> ofTrainee.any { it.stroke == t } }
+    // Qui solo il riassunto (l'ultima percentuale di ogni colpo): i grafici e le sessioni stanno in Allenati.
     if (done.isNotEmpty() && PlayerFeature.TRAINING in pf) {
-        com.tennis.scoremanager.ui.SectionCard(s.progressStrokes, Icons.Filled.SportsTennis) {
-            Text(s.progressStrokesHint, color = TsmColors.TextDim, fontSize = 13.sp)
-            for (t in done) {
-                val mine = ofTrainee.filter { it.stroke == t }
-                val title = "${com.tennis.scoremanager.ui.strokeLabel(s, t)} · ${mine.size}"
-                Surface(onClick = { c.setTrainStudent(null); c.openStrokeSessions(t) }, color = TsmColors.Surface, modifier = Modifier.fillMaxWidth()) {
-                    // Con una sessione sola non c'è linea: basta il nome del colpo.
-                    if (mine.count { com.tennis.scoremanager.data.ServeTraining.count(it.serves).pct != null } >= 2) {
-                        com.tennis.scoremanager.ui.StrokeTrend(mine, title)
-                    } else {
-                        Text(title, color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
+        val line = done.joinToString(" · ") { t ->
+            val last = ofTrainee.filter { it.stroke == t }.maxByOrNull { it.startedAt }
+            val pct = last?.let { com.tennis.scoremanager.data.ServeTraining.count(it.serves).pct }
+            com.tennis.scoremanager.ui.strokeLabel(s, t) + (pct?.let { " $it%" } ?: "")
+        }
+        val trainTab by c.activeRole.collectAsState()
+        Entry(com.tennis.scoremanager.ui.TsmIcons.Strokes, s.progressStrokes, line) {
+            if (HomeTab.TRAIN in trainTab.tabs) c.homeTab.value = HomeTab.TRAIN
+            else { c.setTrainStudent(null); c.openStrokeSessions(done.first()) }
         }
     }
 }
@@ -777,7 +815,7 @@ private fun MoreTab(c: MatchController, role: com.tennis.scoremanager.Role, onTo
             if (role == com.tennis.scoremanager.Role.COACH) Entry(Icons.Filled.Computer, s.ccDeskTitle, s.ccDeskHint) { c.go(Screen.DESK) }
             // L'allenatore non ha Progressi: le racchette (sue e degli allievi) stanno qui.
             if (role == com.tennis.scoremanager.Role.COACH && PlayerFeature.RACKETS in c.features.playerFeatures.collectAsState().value) {
-                Entry(Icons.Filled.SportsTennis, s.racketMine, s.progressRacketsHint) { c.racketArea.openRackets() }
+                Entry(com.tennis.scoremanager.ui.TsmIcons.Racket, s.racketMine, s.progressRacketsHint) { c.racketArea.openRackets() }
             }
             // Prima di entrare in un circolo: da qui si usa l'invito (poi c'è la scheda Circolo).
             val bookingAccounts by c.book.bookingAccounts.collectAsState()
@@ -803,7 +841,7 @@ private fun ClubGroup(c: MatchController) {
     SectionLabel(s.moreGroupClub)
     Entry(Icons.Filled.Business, c.storage.clubName.ifBlank { s.clubNoName }, s.clubNameHint) { edit = true }
     // Campi, orari e prezzi stanno nel Planning; senza Planning i campi (per tornei e Nuova partita) si scrivono qui.
-    if (ClubFeature.PLANNING !in f) Entry(Icons.Filled.SportsTennis, s.crtTitle, if (courts.isEmpty()) s.clubNoCourts else courts.joinToString(" · ")) { manage = true }
+    if (ClubFeature.PLANNING !in f) Entry(com.tennis.scoremanager.ui.TsmIcons.Court, s.crtTitle, if (courts.isEmpty()) s.clubNoCourts else courts.joinToString(" · ")) { manage = true }
     if (ClubFeature.SERVER in f) {
         val srv by c.clubServer.collectAsState()
         Entry(Icons.Filled.Cloud, s.srvTitle, if (srv.paired) s.srvConnected(srv.club.ifBlank { srv.url }) else s.srvButtonHint) { server = true }

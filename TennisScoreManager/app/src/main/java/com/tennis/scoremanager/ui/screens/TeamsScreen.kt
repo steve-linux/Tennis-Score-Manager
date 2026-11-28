@@ -169,7 +169,7 @@ fun TeamScreen(c: MatchController) {
                     if (i > 0) IconButton(onClick = { c.competitions.saveTeam(t.copy(roster = t.roster.toMutableList().also { l -> l[i] = l[i - 1].also { l[i - 1] = l[i] } })) }) {
                         Icon(Icons.Filled.KeyboardArrowUp, null, tint = TsmColors.TextDim)
                     }
-                    IconButton(onClick = { c.competitions.saveTeam(t.copy(roster = t.roster - pid, captain = t.captain.takeIf { it != pid })) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                    IconButton(onClick = { c.competitions.saveTeam(t.copy(roster = t.roster - pid, captain = t.captain.takeIf { it != pid })) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                 }
             }
         } else {
@@ -353,8 +353,8 @@ private fun FixtureEditDialog(c: MatchController, t: Team, f0: Fixture, onDone: 
                     for (ct in courts) SwitchRow(Icons.Filled.Block, ct, null, ct in f.courts) { on -> f = f.copy(courts = if (on) f.courts + ct else f.courts - ct) }
                     if (f.courts.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(s.tmHours(f.hours), color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                        IconButton(onClick = { f = f.copy(hours = (f.hours - 1).coerceAtLeast(1)) }) { Icon(Icons.Filled.Remove, null) }
-                        IconButton(onClick = { f = f.copy(hours = (f.hours + 1).coerceAtMost(14)) }) { Icon(Icons.Filled.Add, null) }
+                        IconButton(onClick = { f = f.copy(hours = (f.hours - 1).coerceAtLeast(1)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
+                        IconButton(onClick = { f = f.copy(hours = (f.hours + 1).coerceAtMost(14)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                     }
                 }
                 OutlinedTextField(f.note, { f = f.copy(note = it.take(200)) }, Modifier.fillMaxWidth(), label = { Text(s.bkNote) })
@@ -388,9 +388,9 @@ private fun TeamEditDialog(c: MatchController, t0: Team?, onDone: (String?) -> U
     var askDelete by remember { mutableStateOf(false) }
     @Composable fun stepper(label: String, v: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-        IconButton(onClick = { onChange((v - 1).coerceAtLeast(0)) }) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = { onChange((v - 1).coerceAtLeast(0)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text("$v", color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-        IconButton(onClick = { onChange((v + 1).coerceAtMost(9)) }) { Icon(Icons.Filled.Add, null) }
+        IconButton(onClick = { onChange((v + 1).coerceAtMost(9)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
     AlertDialog(
         onDismissRequest = { onDone(null) },

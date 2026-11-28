@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -289,7 +290,7 @@ fun OptionsScreen(c: MatchController, page: OptionsPage = OptionsPage.MATCH) {
             GhostButton(s.likeLastChange, Icons.Filled.Tune, { c.quickStart.value = false }, Modifier.fillMaxWidth())
         }
         // Modalità (come l'ultima volta si vede solo coi braccialetti o i telecomandi: vanno collegati)
-        if (match && (!short || o.mode != PlayMode.REFEREE)) SectionCard(s.modeSection, Icons.Filled.SportsTennis) {
+        if (match && (!short || o.mode != PlayMode.REFEREE)) SectionCard(s.modeSection, com.tennis.scoremanager.ui.TsmIcons.Umpire) {
             // Una modalità per riga: tre nomi affiancati non ci stanno in tutte le lingue. Senza braccialetti e
             // telecomandi (Altro › Cosa usi) si segna solo da arbitro: niente scelta.
             if (c.features.uses(com.tennis.scoremanager.PlayerFeature.BANDS) || o.mode != PlayMode.REFEREE) Segmented(
@@ -894,7 +895,7 @@ private fun VoiceSection(c: MatchController, o: MatchOptions) {
             }
             SmallAction(s.generateVoice, Icons.Filled.RecordVoiceOver, Modifier.fillMaxWidth(), enabled = !generating) { c.voiceArea.generateVoice() }
         }
-        Text(c.voice.baseDir.absolutePath, color = TsmColors.TextDim, fontSize = 11.sp)
+        Text(c.voice.baseDir.absolutePath, color = TsmColors.TextDim, fontSize = 12.sp)
     }
 
     // Le registrazioni rimosse non si recuperano: si chiede conferma come per "Nuova partita" ed "Esci".
@@ -931,13 +932,15 @@ private fun SmallAction(text: String, icon: androidx.compose.ui.graphics.vector.
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.height(46.dp),
+        modifier = modifier.heightIn(min = 46.dp),
+        // Tre pulsanti in una riga: poco margine, così il testo ci sta (al massimo su due righe).
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 6.dp),
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(containerColor = TsmColors.SurfaceHigh, contentColor = TsmColors.TextMain),
     ) {
         Icon(icon, null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
-        Text(text, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, fontSize = 13.sp, maxLines = 2, lineHeight = 15.sp, overflow = TextOverflow.Ellipsis)
     }
 }
 

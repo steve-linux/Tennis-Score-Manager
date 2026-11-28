@@ -161,7 +161,7 @@ fun ServeTrainingCard(c: MatchController, coach: Boolean) {
     // Solo le sessioni del colpo scelto e di chi si allena (senza allievo: quelle senza allievo).
     val mine = sessions.filter { it.stroke == stroke && it.student == trainee }
     // Due funzioni diverse sullo stesso motore: il tuo allenamento (Tu) e quello di un allievo (Allenatore).
-    SectionCard(if (coach) s.coachTrainTitle else s.strokeTrainingTitle, Icons.Filled.SportsTennis) {
+    SectionCard(if (coach) s.coachTrainTitle else s.strokeTrainingTitle, TsmIcons.Strokes) {
         Text(s.strokeTrainingHint, color = TsmColors.TextDim, fontSize = 13.sp)
         if (coach) {
             TraineeRow(c)
@@ -239,7 +239,7 @@ fun ServeTrainingCard(c: MatchController, coach: Boolean) {
 fun TrainModeChoice(lesson: Boolean, onPick: (Boolean) -> Unit) {
     val s = LocalStrings.current
     Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        ChoiceTile(Icons.Filled.SportsTennis, s.trModeStroke, s.trModeStrokeHint, !lesson, Modifier.weight(1f)) { onPick(false) }
+        ChoiceTile(TsmIcons.Strokes, s.trModeStroke, s.trModeStrokeHint, !lesson, Modifier.weight(1f)) { onPick(false) }
         ChoiceTile(Icons.Filled.School, s.trModeLesson, s.trModeLessonHint, lesson, Modifier.weight(1f)) { onPick(true) }
     }
 }
@@ -471,7 +471,7 @@ fun PlayerEditDialog(
                     (choices.indexOfFirst { it.id == racket } + 1).coerceAtLeast(0), { i -> racket = if (i == 0) null else choices[i - 1].id }, columns = 1,
                 )
                 // Una racchetta che non c'è ancora si crea da qui, senza passare da Le mie racchette.
-                GhostButton(s.racketNew, androidx.compose.material.icons.Icons.Filled.SportsTennis, {
+                GhostButton(s.racketNew, TsmIcons.Racket, {
                     newRacket = com.tennis.scoremanager.data.Racket(c.racketArea.newRacketId(), owner = com.tennis.scoremanager.data.PlayerProfile.display(first, last, nick))
                 }, Modifier.fillMaxWidth())
             }

@@ -331,6 +331,9 @@ class ClubServerClient(private val url: String, private val token: String?) {
     fun book(b: SrvBookIn): SrvMyBooking = call("POST", "/bookings", SrvBookIn.serializer(), b, SrvMyBooking.serializer())
     fun cancelMine(id: String): SrvOk = call<Unit, SrvOk>("DELETE", "/bookings/${enc(id)}", null, null, SrvOk.serializer())
     fun logout(): SrvOk = call<Unit, SrvOk>("POST", "/logout", null, null, SrvOk.serializer())
+    /** La partita in diretta: manda lo stato del tabellone, il server risponde col codice della pagina /live/CODICE/. */
+    fun live(state: String): SrvLive = call("POST", "/live", SrvLiveIn.serializer(), SrvLiveIn(state), SrvLive.serializer())
+    fun liveStop(): SrvLive = call<Unit, SrvLive>("DELETE", "/live", null, null, SrvLive.serializer())
     /** Entra con numero e PIN (scelti dal giocatore dopo l'invito). */
     fun login(phone: String, pin: String): SrvToken = call("POST", "/login", SrvPinIn.serializer(), SrvPinIn(phone, pin), SrvToken.serializer())
     fun setPin(phone: String, pin: String): SrvOk = call("POST", "/pin", SrvPinIn.serializer(), SrvPinIn(phone, pin), SrvOk.serializer())

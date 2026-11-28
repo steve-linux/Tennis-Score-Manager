@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.Surface
@@ -129,7 +128,7 @@ fun WorkoutScreen(c: MatchController) {
         if (ui.phase == WorkoutPhase.IDLE) WorkoutStrapCard(c)
         // Racchetta dell'allenamento: l'allenamento ne tiene una copia con corde e tensione.
         if (ui.phase == WorkoutPhase.IDLE && rackets.isNotEmpty()) {
-            SectionCard(s.racketField, Icons.Filled.SportsTennis) {
+            SectionCard(s.racketField, com.tennis.scoremanager.ui.TsmIcons.Racket) {
                 RacketPicker(c, workoutRacket) { c.racketArea.setWorkoutRacket(it) }
             }
         }
@@ -165,7 +164,6 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
     val s = LocalStrings.current
     val context = LocalContext.current
     val o by c.options.collectAsState()
-    var confirmDelete by remember { mutableStateOf(false) }
     ScreenScaffold(
         onHelp = { c.openHelp("7.1") },
         title = s.workoutTitle,
@@ -200,17 +198,7 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
                 c.workoutArea.workoutShareIntent(w, pdf = true)?.let { context.startActivity(it) }
             }, Modifier.weight(1f))
         }
-        GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.fillMaxWidth())
-    }
-    if (confirmDelete) {
-        ConfirmDialog(
-            Icons.Filled.Delete, s.workoutDeleteTitle, s.workoutDeleteText, s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.workoutArea.deleteWorkout(w.id)
-            },
-            onDismiss = { confirmDelete = false },
-            danger = true,
-        )
+        // Niente conferma: l'avviso in basso ha "Annulla" per 6 secondi.
+        GhostButton(s.delete, Icons.Filled.Delete, { c.workoutArea.deleteWorkout(w.id) }, Modifier.fillMaxWidth())
     }
 }

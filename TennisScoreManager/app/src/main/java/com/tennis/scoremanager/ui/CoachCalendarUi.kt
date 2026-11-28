@@ -89,11 +89,11 @@ fun CoachMonthCalendar(c: MatchController, book: CoachBook, onLesson: (CoachLess
     }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { month = addMonths(month, -1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, tint = TsmColors.TextMain) }
+            IconButton(onClick = { month = addMonths(month, -1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, com.tennis.scoremanager.ui.LocalStrings.current.a11yPrev, tint = TsmColors.TextMain) }
             Text(java.text.SimpleDateFormat("LLLL yyyy", lang.locale).format(month).replaceFirstChar { it.titlecase(lang.locale) },
                 color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 17.sp, textAlign = TextAlign.Center, modifier = Modifier.weight(1f)
                     .clickable { month = monthStart(today); picked = today })
-            IconButton(onClick = { month = addMonths(month, 1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = TsmColors.TextMain) }
+            IconButton(onClick = { month = addMonths(month, 1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, com.tennis.scoremanager.ui.LocalStrings.current.a11yNext, tint = TsmColors.TextMain) }
         }
         // Le intestazioni da lunedì e le settimane del mese.
         Row(Modifier.fillMaxWidth()) {

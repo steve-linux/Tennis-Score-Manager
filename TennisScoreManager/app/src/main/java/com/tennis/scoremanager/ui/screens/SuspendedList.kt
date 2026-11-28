@@ -82,7 +82,8 @@ fun SuspendedList(c: MatchController) {
                         color = TsmColors.TextDim, fontSize = 12.sp)
                 }
                 IconButton(onClick = { c.resumeSaved(rec) }) { Icon(Icons.Filled.PlayArrow, s.resume, tint = TsmColors.Ball) }
-                IconButton(onClick = { ask = setOf(rec.id) }) { Icon(Icons.Filled.Delete, s.delete, tint = TsmColors.TextDim) }
+                // Una sola: subito, con "Annulla" nell'avviso in basso; più insieme chiedono ancora conferma.
+                IconButton(onClick = { c.deleteSaved(setOf(rec.id)); picked = picked - rec.id }) { Icon(Icons.Filled.Delete, s.delete, tint = TsmColors.TextDim) }
             }
         }
     }

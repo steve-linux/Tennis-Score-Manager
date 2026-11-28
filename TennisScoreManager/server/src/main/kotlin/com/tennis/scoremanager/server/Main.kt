@@ -115,6 +115,15 @@ private val TYPES = mapOf(
 /** I file della pagina web, dentro il jar (cartella web). */
 private fun serveStatic(ex: HttpExchange) {
     if (ex.requestMethod != "GET" && ex.requestMethod != "HEAD") { send(ex, 405, ByteArray(0), "text/plain"); return }
+    // La pagina della partita in diretta: il tabellone dell'app (copiato in web/live.html quando si compila).
+    if (Regex("live/[a-z0-9]{4,16}/?").matches(ex.requestURI.path.trimStart('/'))) {
+        val bytes = Api::class.java.getResourceAsStream("/web/live.html")?.use { it.readBytes() }
+        if (bytes == null) { send(ex, 404, "Not found".toByteArray(), "text/plain"); return }
+        ex.responseHeaders.add("Cache-Control", "no-cache")
+        // La pagina del tabellone ha script e stili dentro: qui sono permessi, il resto resta chiuso come altrove.
+        send(ex, 200, bytes, TYPES.getValue("html"), csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'")
+        return
+    }
     val path = ex.requestURI.path.trimStart('/').ifEmpty { "index.html" }
     if (path.contains("..") || !path.matches(Regex("[A-Za-z0-9._/-]+"))) { send(ex, 404, ByteArray(0), "text/plain"); return }
     val bytes = Api::class.java.getResourceAsStream("/web/$path")?.use { it.readBytes() }
@@ -123,12 +132,12 @@ private fun serveStatic(ex: HttpExchange) {
     send(ex, 200, bytes, TYPES[path.substringAfterLast('.')] ?: "application/octet-stream")
 }
 
-private fun send(ex: HttpExchange, status: Int, bytes: ByteArray, type: String) {
+private fun send(ex: HttpExchange, status: Int, bytes: ByteArray, type: String, csp: String = "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'") {
     ex.responseHeaders.apply {
         set("Content-Type", type)
         set("X-Content-Type-Options", "nosniff")
         set("Referrer-Policy", "no-referrer")
-        set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'")
+        set("Content-Security-Policy", csp)
     }
     if (ex.requestMethod == "HEAD") { ex.sendResponseHeaders(status, -1); return }
     ex.sendResponseHeaders(status, if (bytes.isEmpty()) -1 else bytes.size.toLong())

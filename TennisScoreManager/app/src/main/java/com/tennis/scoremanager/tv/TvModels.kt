@@ -34,6 +34,10 @@ data class TvSettings(
     val showServe: Boolean = true,
     /** Segmenti spenti visibili, come un tabellone a LED vero. */
     val ghostSegments: Boolean = true,
+    /** "segments" = cifre a LED affiancate; "tv" = fasce orizzontali come nelle dirette televisive. */
+    val style: String = "segments",
+    /** La partita in diretta sul server del circolo (pagina /live/CODICE/ da mandare a chi vuole seguirla). */
+    val liveOnline: Boolean = false,
 )
 
 object TvColors {
@@ -175,7 +179,7 @@ data class TvSet(val g1: Int, val g2: Int, val tb1: Int? = null, val tb2: Int? =
 data class TvCountdown(val label: String, val leftMs: Long, val shot: Boolean)
 
 @Serializable
-data class TvShow(val clock: Boolean, val timers: Boolean, val sets: Boolean, val messages: Boolean, val serve: Boolean, val ghost: Boolean)
+data class TvShow(val clock: Boolean, val timers: Boolean, val sets: Boolean, val messages: Boolean, val serve: Boolean, val ghost: Boolean, val style: String = "segments")
 
 @Serializable
 data class TvLabels(
@@ -293,7 +297,7 @@ object TvSnapshots {
             clockRunning = phase == "play" && i.clockRunning,
             countdown = countdown,
             message = i.message?.takeIf { phase == "play" && i.tv.showMessages },
-            show = TvShow(i.tv.showClock, i.tv.showTimers, i.tv.showSets, i.tv.showMessages, i.tv.showServe, i.tv.ghostSegments),
+            show = TvShow(i.tv.showClock, i.tv.showTimers, i.tv.showSets, i.tv.showMessages, i.tv.showServe, i.tv.ghostSegments, i.tv.style),
             labels = labels(s),
             replay = i.replay,
             club = i.club,

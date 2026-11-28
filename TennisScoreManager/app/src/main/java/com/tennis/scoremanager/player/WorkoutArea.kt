@@ -75,11 +75,15 @@ class WorkoutArea(
     }
 
     fun deleteWorkout(id: String) {
+        val w = workouts.value.firstOrNull { it.id == id }
         scope.launch {
             withContext(io) { storage.deleteWorkout(id) }
             workoutDetail.value = null
             refreshWorkouts()
         }
+        offerUndo(strings.undoWorkoutDeleted, undo = {
+            if (w != null) scope.launch { withContext(io) { storage.saveWorkout(w) }; refreshWorkouts() }
+        })
     }
 
     /** Condivide l'allenamento come CSV (secondo per secondo) o PDF di riepilogo. */

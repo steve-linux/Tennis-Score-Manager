@@ -7,6 +7,8 @@ import android.content.Context
 import android.util.Log
 import com.tennis.scoremanager.tv.TvSettings
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import java.io.File
 import androidx.core.content.edit
@@ -27,6 +29,24 @@ class Storage(context: Context) {
 
     private val app = context.applicationContext
     private val prefs = app.getSharedPreferences("tsm", Context.MODE_PRIVATE)
+
+    /**
+     * Quante volte si è aperta ogni schermata (nome della schermata → volte). Resta solo su questo telefono: serve
+     * a vedere in Impostazioni cosa si usa davvero.
+     */
+    fun featureUses(): Map<String, Int> = runCatching {
+        JSON.decodeFromString(USES, prefs.getString("feature_uses", null) ?: return emptyMap())
+    }.getOrDefault(emptyMap())
+
+    fun countUse(key: String) {
+        val m = featureUses().toMutableMap()
+        m[key] = (m[key] ?: 0) + 1
+        prefs.edit { putString("feature_uses", JSON.encodeToString(USES, m)) }
+    }
+
+    fun resetUses() = prefs.edit { remove("feature_uses") }
+
+    private val USES = MapSerializer(String.serializer(), Int.serializer())
 
     val json = JSON
 

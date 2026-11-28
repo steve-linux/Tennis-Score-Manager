@@ -19,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -112,7 +111,7 @@ fun CourtStatsScreen(c: MatchController) {
         if (r.online > 0) Text(s.stOnline(r.online), color = TsmColors.TextDim, fontSize = 13.sp)
         if (r.tournamentHours > 0) Text(s.stTournaments(hours(r.tournamentHours)), color = TsmColors.TextDim, fontSize = 13.sp)
 
-        SectionCard(s.stByCourt, Icons.Filled.SportsTennis) {
+        SectionCard(s.stByCourt, com.tennis.scoremanager.ui.TsmIcons.Court) {
             for (row in r.courts) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(row.court, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -164,6 +163,6 @@ fun CourtStatsScreen(c: MatchController) {
             }
         }
         if (r.bookings == 0) Text(s.stNone, color = TsmColors.TextDim)
-        Text(s.stRevenueHint, color = TsmColors.TextDim, fontSize = 11.sp)
+        Text(s.stRevenueHint, color = TsmColors.TextDim, fontSize = 12.sp)
     }
 }

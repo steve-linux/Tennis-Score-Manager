@@ -7580,7 +7580,7 @@ const APP_I18N = {
     ccClubCourses: "Corsi della segreteria",
     ccColor: "Colore",
     ccDeleteAsk: (it) => `Togliere il corso ${it} e le sue presenze?`,
-    ccDeskHint: "Allievi, schede, ricevute e registro dal computer di casa, sulla stessa rete",
+    ccDeskHint: "Allievi e ricevute dal computer",
     ccDeskNote: "I dati restano sul telefono: la pagina li legge da lì.",
     ccDeskPrint: "Stampa la pagina",
     ccDeskReport30: "Report 30 giorni (PDF)",
@@ -7601,7 +7601,7 @@ const APP_I18N = {
     ccMatchShare: "File della partita (per l'allenatore)",
     ccName: "Nome del corso",
     ccNew: "Nuovo corso",
-    ccNewHint: "Un corso tuo, non della segreteria: gruppi, preagonistica, camp",
+    ccNewHint: "Gruppi, preagonistica, camp",
     ccNoCourse: "Nessun corso per ora",
     ccNotYet: "La lezione non c'è ancora stata.",
     ccNothingYet: "Segna le presenze lezione per lezione, poi mandale alla segreteria.",
@@ -7636,7 +7636,7 @@ const APP_I18N = {
     cmEmptyText: "Qui compaiono le partite di tornei, squadre e sfide del tuo circolo quando sono pronte da giocare: le segni col segnapunti e il risultato torna al circolo. Arrivano con la scheda partita della segreteria o, se sei nel circolo, da sole.",
     cmHint: (it) => it === 1 ? `1 partita di torneo, squadra o sfida da giocare` : `${it} partite di tornei, squadre e sfide da giocare`,
     cmMonth: "Riepilogo del mese",
-    cmMonthHint: "Lezioni, ore, corsi e incassi: da mandare alla segreteria",
+    cmMonthHint: "Lezioni, ore e incassi del mese",
     cmMonthTitle: (it) => `Riepilogo ${it}`,
     cmNone: "Nessuna da giocare adesso",
     cmPaid: (it) => `Pacchetti incassati: ${it}`,
@@ -7645,7 +7645,7 @@ const APP_I18N = {
     cmSend: "Manda alla segreteria",
     cmTitle: "Partite del circolo",
     coAgenda: "Agenda delle lezioni",
-    coAgendaHint: "Lezioni in calendario, promemoria e lezioni rimaste",
+    coAgendaHint: "Lezioni, promemoria e lezioni rimaste",
     coAll: "Tutti",
     coAway: "Da rivedere",
     coAwayHint: "Non li vedi da più di 2 settimane",
@@ -7705,6 +7705,7 @@ const APP_I18N = {
     coSortLast: "Per ultima volta",
     coSortName: "Per nome",
     coToMark: "Passate, da segnare",
+    coTrainTab: "Allenamenti",
     coUnpaid: "Segna non pagato",
     coUnpaidAsk: (it) => `Togliere il pagamento e la ricevuta ${it}? Se l'hai già mandata, quella ricevuta non vale più.`,
     coUpcoming: "In programma",
@@ -7779,7 +7780,7 @@ const APP_I18N = {
     ctGroup: (it) => `Girone ${it}`,
     ctGroupsCount: "Gironi",
     ctGroupsFirst: "Il tabellone finale si fa a gironi finiti.",
-    ctHint: "Sociali e FITP: iscrizioni, quote, tabellone, gironi e risultati",
+    ctHint: "Iscrizioni, tabellone e risultati",
     ctInOrder: "in regola",
     ctLast16: "Ottavi di finale",
     ctLast32: "Sedicesimi di finale",
@@ -7969,7 +7970,7 @@ const APP_I18N = {
     pbFree: "Libero",
     pbFreePrice: "gratis",
     pbHaveInvite: "Ho un invito del circolo",
-    pbHaveInviteHint: "Per prenotare i campi, se il tuo circolo ha il server TSM",
+    pbHaveInviteHint: "Se il circolo ha il server TSM",
     pbHeating: "Riscaldamento",
     pbInvite: "Link o codice d'invito",
     pbInviteSend: "Invita",
@@ -7985,7 +7986,7 @@ const APP_I18N = {
     pbLoginTitle: "Hai già un PIN?",
     pbMine: "Le tue prenotazioni",
     pbMineCell: "Tuo",
-    pbMineEntryHint: "Prenotazioni, liste d'attesa, promemoria e PIN",
+    pbMineEntryHint: "Prenotazioni, attese, promemoria",
     pbMsgDelete: "Elimina",
     pbMsgDeleteAsk: "Eliminare il messaggio? Per tutti resterà «Messaggio eliminato».",
     pbMsgDeletedBy: (it) => `${it} ha eliminato il messaggio`,
@@ -8030,7 +8031,7 @@ const APP_I18N = {
     pbSeekBooked: (it) => `Campo prenotato: ${it}`,
     pbSeekDay: "Giorno",
     pbSeekDoubles: "Doppio",
-    pbSeekEntryHint: "Trova con chi giocare: al completo il campo si prenota da solo",
+    pbSeekEntryHint: "Trova con chi giocare",
     pbSeekFrom: "Dalle",
     pbSeekHint: "Gli altri giocatori lo vedono e toccano Ci sto; quando siete al completo il server prenota il primo campo libero nella fascia scelta.",
     pbSeekJoin: "Ci sto",
@@ -8197,7 +8198,7 @@ const APP_I18N = {
     scDelete: "Elimina il corso",
     scDeleteAsk: (it) => `Eliminare il corso ${it}? I campi tornano prenotabili; le quote già addebitate restano nel registro.`,
     scFee: "Quota",
-    scHint: "Corsi, allievi, orari, presenze e quote; i campi dei corsi non si prenotano",
+    scHint: "Corsi, allievi, presenze e quote",
     scLevel: "Livello (es. Principianti, Agonisti)",
     scMakeup: "Recupero in fondo al corso",
     scMakeupOn: (it) => `Recupero: ${it}`,
@@ -8414,7 +8415,7 @@ const APP_I18N = {
     tmDrawn: (it) => `N ${it}`,
     tmFitp: "Campionato FITP",
     tmFitpHint: "In rosa e tra i convocati si controllano tessera agonistica e certificato agonistico del giorno dell'incontro.",
-    tmHint: "Rosa, incontri, disponibilità, convocazioni e risultati dei campionati a squadre",
+    tmHint: "Rosa, incontri e convocazioni",
     tmHoldCourts: "Campi tenuti per l'incontro (non prenotabili nel planning)",
     tmHome: "in casa",
     tmHours: (it) => `Per ${it} ore`,
@@ -8524,7 +8525,7 @@ const APP_I18N = {
     ccClubCourses: "Club office courses",
     ccColor: "Colour",
     ccDeleteAsk: (it) => `Remove the course ${it} and its attendance?`,
-    ccDeskHint: "Students, cards, receipts and register from your home computer, on the same network",
+    ccDeskHint: "Students and receipts on the computer",
     ccDeskNote: "The data stays on the phone: the page reads it from there.",
     ccDeskPrint: "Print the page",
     ccDeskReport30: "30-day report (PDF)",
@@ -8545,7 +8546,7 @@ const APP_I18N = {
     ccMatchShare: "Match file (for the coach)",
     ccName: "Course name",
     ccNew: "New course",
-    ccNewHint: "A course of yours, not the club office's: groups, pre-competition, camps",
+    ccNewHint: "Groups, pre-competition, camps",
     ccNoCourse: "No course for now",
     ccNotYet: "The lesson hasn't taken place yet.",
     ccNothingYet: "Mark attendance lesson by lesson, then send it to the club office.",
@@ -8580,7 +8581,7 @@ const APP_I18N = {
     cmEmptyText: "Tournament, team and challenge matches from your club show up here when they are ready to play: you score them with the scoreboard and the result goes back to the club. They arrive with the match card from the club office or, if you have joined the club, by themselves.",
     cmHint: (it) => it === 1 ? `1 tournament, team or challenge match to play` : `${it} tournament, team and challenge matches to play`,
     cmMonth: "Monthly summary",
-    cmMonthHint: "Lessons, hours, courses and takings: to send to the club office",
+    cmMonthHint: "Lessons, hours and takings this month",
     cmMonthTitle: (it) => `Summary ${it}`,
     cmNone: "None to play right now",
     cmPaid: (it) => `Packs paid: ${it}`,
@@ -8589,7 +8590,7 @@ const APP_I18N = {
     cmSend: "Send to the club office",
     cmTitle: "Club matches",
     coAgenda: "Lesson schedule",
-    coAgendaHint: "Lessons on the calendar, reminders and lessons left",
+    coAgendaHint: "Lessons, reminders and lessons left",
     coAll: "All",
     coAway: "Not seen lately",
     coAwayHint: "Not seen for more than 2 weeks",
@@ -8649,6 +8650,7 @@ const APP_I18N = {
     coSortLast: "By last time",
     coSortName: "By name",
     coToMark: "Past, to be marked",
+    coTrainTab: "Training",
     coUnpaid: "Mark as unpaid",
     coUnpaidAsk: (it) => `Remove the payment and receipt ${it}? If you already sent it, that receipt is no longer valid.`,
     coUpcoming: "Scheduled",
@@ -8723,7 +8725,7 @@ const APP_I18N = {
     ctGroup: (it) => `Group ${it}`,
     ctGroupsCount: "Groups",
     ctGroupsFirst: "The final draw is made once the groups are over.",
-    ctHint: "Social and FITP: entries, fees, draw, groups and results",
+    ctHint: "Entries, draw and results",
     ctInOrder: "in order",
     ctLast16: "Round of 16",
     ctLast32: "Round of 32",
@@ -8913,7 +8915,7 @@ const APP_I18N = {
     pbFree: "Free",
     pbFreePrice: "free",
     pbHaveInvite: "I have a club invitation",
-    pbHaveInviteHint: "To book courts, if your club has the TSM server",
+    pbHaveInviteHint: "If your club has the TSM server",
     pbHeating: "Heating",
     pbInvite: "Invitation link or code",
     pbInviteSend: "Invite",
@@ -8929,7 +8931,7 @@ const APP_I18N = {
     pbLoginTitle: "Already have a PIN?",
     pbMine: "Your bookings",
     pbMineCell: "Yours",
-    pbMineEntryHint: "Bookings, waiting lists, reminders and PIN",
+    pbMineEntryHint: "Bookings, waiting lists, reminders",
     pbMsgDelete: "Delete",
     pbMsgDeleteAsk: "Delete the message? Everyone will see “Message deleted”.",
     pbMsgDeletedBy: (it) => `${it} deleted this message`,
@@ -8974,7 +8976,7 @@ const APP_I18N = {
     pbSeekBooked: (it) => `Court booked: ${it}`,
     pbSeekDay: "Day",
     pbSeekDoubles: "Doubles",
-    pbSeekEntryHint: "Find someone to play with: when it is full the court is booked by itself",
+    pbSeekEntryHint: "Find someone to play with",
     pbSeekFrom: "From",
     pbSeekHint: "Other players see it and tap I'm in; when you are complete the server books the first free court in the chosen time.",
     pbSeekJoin: "I'm in",
@@ -9141,7 +9143,7 @@ const APP_I18N = {
     scDelete: "Delete the course",
     scDeleteAsk: (it) => `Delete the course ${it}? Courts become bookable again; fees already charged stay in the register.`,
     scFee: "Fee",
-    scHint: "Courses, students, times, attendance and fees; course courts can't be booked",
+    scHint: "Courses, students, attendance, fees",
     scLevel: "Level (e.g. Beginners, Competitive)",
     scMakeup: "Make-up at the end of the course",
     scMakeupOn: (it) => `Make-up: ${it}`,
@@ -9358,7 +9360,7 @@ const APP_I18N = {
     tmDrawn: (it) => `D ${it}`,
     tmFitp: "FITP championship",
     tmFitpHint: "In the roster and call-up, the competitive card and competitive certificate for the match day are checked.",
-    tmHint: "Roster, fixtures, availability, call-ups and results for team championships",
+    tmHint: "Roster, fixtures and call-ups",
     tmHoldCourts: "Courts held for the fixture (not bookable in the planner)",
     tmHome: "home",
     tmHours: (it) => `For ${it} hours`,
@@ -9468,7 +9470,7 @@ const APP_I18N = {
     ccClubCourses: "Cours du secrétariat",
     ccColor: "Couleur",
     ccDeleteAsk: (it) => `Supprimer le cours ${it} et ses présences ?`,
-    ccDeskHint: "Élèves, fiches, reçus et registre depuis l'ordinateur de la maison, sur le même réseau",
+    ccDeskHint: "Élèves et reçus sur l'ordinateur",
     ccDeskNote: "Les données restent sur le téléphone : la page les lit là.",
     ccDeskPrint: "Imprimer la page",
     ccDeskReport30: "Rapport 30 jours (PDF)",
@@ -9489,7 +9491,7 @@ const APP_I18N = {
     ccMatchShare: "Fichier du match (pour l'entraîneur)",
     ccName: "Nom du cours",
     ccNew: "Nouveau cours",
-    ccNewHint: "Un cours à vous, pas du secrétariat : groupes, pré-compétition, stages",
+    ccNewHint: "Groupes, pré-compétition, stages",
     ccNoCourse: "Aucun cours pour l'instant",
     ccNotYet: "Le cours n'a pas encore eu lieu.",
     ccNothingYet: "Notez les présences cours par cours, puis envoyez-les au secrétariat.",
@@ -9524,7 +9526,7 @@ const APP_I18N = {
     cmEmptyText: "Les matchs de tournois, d'équipes et de défis de votre club apparaissent ici quand ils sont prêts à jouer : vous les comptez avec le marqueur et le résultat retourne au club. Ils arrivent avec la fiche de match du secrétariat ou, si vous êtes membre du club, tout seuls.",
     cmHint: (it) => it === 1 ? `1 match de tournoi, d'équipe ou de défi à jouer` : `${it} matchs de tournois, d'équipes et de défis à jouer`,
     cmMonth: "Récapitulatif du mois",
-    cmMonthHint: "Cours, heures, cours collectifs et encaissements : à envoyer au secrétariat",
+    cmMonthHint: "Leçons, heures et recettes du mois",
     cmMonthTitle: (it) => `Récapitulatif ${it}`,
     cmNone: "Aucun à jouer pour le moment",
     cmPaid: (it) => `Forfaits encaissés : ${it}`,
@@ -9533,7 +9535,7 @@ const APP_I18N = {
     cmSend: "Envoyer au secrétariat",
     cmTitle: "Matchs du club",
     coAgenda: "Agenda des cours",
-    coAgendaHint: "Cours au calendrier, rappels et cours restants",
+    coAgendaHint: "Cours, rappels et cours restants",
     coAll: "Tous",
     coAway: "À revoir",
     coAwayHint: "Pas vus depuis plus de 2 semaines",
@@ -9593,6 +9595,7 @@ const APP_I18N = {
     coSortLast: "Par dernière fois",
     coSortName: "Par nom",
     coToMark: "Passés, à marquer",
+    coTrainTab: "Entraînements",
     coUnpaid: "Marquer non payé",
     coUnpaidAsk: (it) => `Retirer le paiement et le reçu ${it} ? Si vous l'avez déjà envoyé, ce reçu n'est plus valable.`,
     coUpcoming: "Prévus",
@@ -9667,7 +9670,7 @@ const APP_I18N = {
     ctGroup: (it) => `Poule ${it}`,
     ctGroupsCount: "Poules",
     ctGroupsFirst: "Le tableau final se fait une fois les poules terminées.",
-    ctHint: "Internes et FITP : inscriptions, droits, tableau, poules et résultats",
+    ctHint: "Inscriptions, tableau et résultats",
     ctInOrder: "en règle",
     ctLast16: "Huitièmes de finale",
     ctLast32: "Seizièmes de finale",
@@ -9857,7 +9860,7 @@ const APP_I18N = {
     pbFree: "Libre",
     pbFreePrice: "gratuit",
     pbHaveInvite: "J'ai une invitation du club",
-    pbHaveInviteHint: "Pour réserver les terrains, si votre club a le serveur TSM",
+    pbHaveInviteHint: "Si votre club a le serveur TSM",
     pbHeating: "Chauffage",
     pbInvite: "Lien ou code d'invitation",
     pbInviteSend: "Inviter",
@@ -9873,7 +9876,7 @@ const APP_I18N = {
     pbLoginTitle: "Vous avez déjà un PIN ?",
     pbMine: "Vos réservations",
     pbMineCell: "À vous",
-    pbMineEntryHint: "Réservations, listes d'attente, rappels et code PIN",
+    pbMineEntryHint: "Réservations, attentes, rappels",
     pbMsgDelete: "Supprimer",
     pbMsgDeleteAsk: "Supprimer le message ? Tout le monde verra « Message supprimé ».",
     pbMsgDeletedBy: (it) => `${it} a supprimé ce message`,
@@ -9918,7 +9921,7 @@ const APP_I18N = {
     pbSeekBooked: (it) => `Terrain réservé : ${it}`,
     pbSeekDay: "Jour",
     pbSeekDoubles: "Double",
-    pbSeekEntryHint: "Trouvez avec qui jouer : une fois complet, le terrain se réserve tout seul",
+    pbSeekEntryHint: "Trouvez avec qui jouer",
     pbSeekFrom: "De",
     pbSeekHint: "Les autres joueurs la voient et touchent Je viens ; quand vous êtes au complet, le serveur réserve le premier terrain libre dans le créneau choisi.",
     pbSeekJoin: "Je viens",
@@ -10085,7 +10088,7 @@ const APP_I18N = {
     scDelete: "Supprimer le cours",
     scDeleteAsk: (it) => `Supprimer le cours ${it} ? Les terrains redeviennent réservables ; les cotisations déjà facturées restent dans le registre.`,
     scFee: "Cotisation",
-    scHint: "Cours, élèves, horaires, présences et cotisations ; les terrains des cours ne se réservent pas",
+    scHint: "Cours, élèves, présences, cotisations",
     scLevel: "Niveau (ex. Débutants, Compétition)",
     scMakeup: "Rattrapage à la fin du cours",
     scMakeupOn: (it) => `Rattrapage : ${it}`,
@@ -10302,7 +10305,7 @@ const APP_I18N = {
     tmDrawn: (it) => `N ${it}`,
     tmFitp: "Championnat FITP",
     tmFitpHint: "Dans l'effectif et les convoqués, on vérifie licence et certificat compétition du jour de la rencontre.",
-    tmHint: "Effectif, rencontres, disponibilités, convocations et résultats des championnats par équipes",
+    tmHint: "Effectif, rencontres, convocations",
     tmHoldCourts: "Terrains réservés pour la rencontre (non réservables dans le planning)",
     tmHome: "à domicile",
     tmHours: (it) => `Pendant ${it} heures`,
@@ -10412,7 +10415,7 @@ const APP_I18N = {
     ccClubCourses: "Kurse des Büros",
     ccColor: "Farbe",
     ccDeleteAsk: (it) => `Kurs ${it} und seine Anwesenheit entfernen?`,
-    ccDeskHint: "Schüler, Karten, Quittungen und Anwesenheitsliste vom Computer zu Hause, im selben Netz",
+    ccDeskHint: "Schüler und Quittungen am Computer",
     ccDeskNote: "Die Daten bleiben auf dem Telefon: die Seite liest sie von dort.",
     ccDeskPrint: "Seite drucken",
     ccDeskReport30: "Bericht 30 Tage (PDF)",
@@ -10433,7 +10436,7 @@ const APP_I18N = {
     ccMatchShare: "Spieldatei (für den Trainer)",
     ccName: "Kursname",
     ccNew: "Neuer Kurs",
-    ccNewHint: "Ein eigener Kurs, nicht vom Büro: Gruppen, Vorwettkampf, Camps",
+    ccNewHint: "Gruppen, Vorwettkampf, Camps",
     ccNoCourse: "Vorerst kein Kurs",
     ccNotYet: "Die Stunde hat noch nicht stattgefunden.",
     ccNothingYet: "Trage die Anwesenheit Stunde für Stunde ein und schicke sie dann ans Büro.",
@@ -10468,7 +10471,7 @@ const APP_I18N = {
     cmEmptyText: "Turnier-, Mannschafts- und Forderungsmatches deines Vereins erscheinen hier, sobald sie spielbereit sind: Du zählst sie mit der Anzeige und das Ergebnis geht an den Verein zurück. Sie kommen mit der Matchkarte der Geschäftsstelle oder, wenn du im Verein bist, von selbst.",
     cmHint: (it) => it === 1 ? `1 Turnier-, Mannschafts- oder Forderungsmatch zu spielen` : `${it} Turnier-, Mannschafts- und Forderungsmatches zu spielen`,
     cmMonth: "Monatsübersicht",
-    cmMonthHint: "Stunden, Kurse und Einnahmen: ans Büro zu schicken",
+    cmMonthHint: "Stunden und Einnahmen des Monats",
     cmMonthTitle: (it) => `Übersicht ${it}`,
     cmNone: "Gerade keins zu spielen",
     cmPaid: (it) => `Bezahlte Pakete: ${it}`,
@@ -10477,7 +10480,7 @@ const APP_I18N = {
     cmSend: "Ans Büro schicken",
     cmTitle: "Vereinsmatches",
     coAgenda: "Stundenplan",
-    coAgendaHint: "Stunden im Kalender, Erinnerungen und verbleibende Stunden",
+    coAgendaHint: "Stunden, Erinnerungen, Reststunden",
     coAll: "Alle",
     coAway: "Lange nicht gesehen",
     coAwayHint: "Seit mehr als 2 Wochen nicht gesehen",
@@ -10537,6 +10540,7 @@ const APP_I18N = {
     coSortLast: "Nach letztem Mal",
     coSortName: "Nach Name",
     coToMark: "Vergangen, zu markieren",
+    coTrainTab: "Training",
     coUnpaid: "Als unbezahlt markieren",
     coUnpaidAsk: (it) => `Zahlung und Quittung ${it} entfernen? Falls schon verschickt, gilt diese Quittung nicht mehr.`,
     coUpcoming: "Geplant",
@@ -10611,7 +10615,7 @@ const APP_I18N = {
     ctGroup: (it) => `Gruppe ${it}`,
     ctGroupsCount: "Gruppen",
     ctGroupsFirst: "Das Finaltableau gibt es nach den Gruppen.",
-    ctHint: "Intern und FITP: Anmeldungen, Gebühren, Tableau, Gruppen und Ergebnisse",
+    ctHint: "Anmeldungen, Tableau und Ergebnisse",
     ctInOrder: "in Ordnung",
     ctLast16: "Achtelfinale",
     ctLast32: "Sechzehntelfinale",
@@ -10801,7 +10805,7 @@ const APP_I18N = {
     pbFree: "Frei",
     pbFreePrice: "kostenlos",
     pbHaveInvite: "Ich habe eine Einladung vom Verein",
-    pbHaveInviteHint: "Zum Buchen der Plätze, wenn dein Verein den TSM-Server hat",
+    pbHaveInviteHint: "Wenn dein Verein den TSM-Server hat",
     pbHeating: "Heizung",
     pbInvite: "Einladungslink oder -code",
     pbInviteSend: "Einladen",
@@ -10817,7 +10821,7 @@ const APP_I18N = {
     pbLoginTitle: "Schon eine PIN?",
     pbMine: "Deine Buchungen",
     pbMineCell: "Deine",
-    pbMineEntryHint: "Buchungen, Wartelisten, Erinnerungen und PIN",
+    pbMineEntryHint: "Buchungen, Wartelisten, Erinnerungen",
     pbMsgDelete: "Löschen",
     pbMsgDeleteAsk: "Nachricht löschen? Alle sehen dann „Nachricht gelöscht“.",
     pbMsgDeletedBy: (it) => `${it} hat diese Nachricht gelöscht`,
@@ -10862,7 +10866,7 @@ const APP_I18N = {
     pbSeekBooked: (it) => `Platz gebucht: ${it}`,
     pbSeekDay: "Tag",
     pbSeekDoubles: "Doppel",
-    pbSeekEntryHint: "Finde Mitspieler: wenn alle da sind, wird der Platz von selbst gebucht",
+    pbSeekEntryHint: "Finde Mitspieler",
     pbSeekFrom: "Von",
     pbSeekHint: "Die anderen Spieler sehen sie und tippen auf Bin dabei; seid ihr vollständig, bucht der Server den ersten freien Platz in der gewählten Zeit.",
     pbSeekJoin: "Bin dabei",
@@ -11029,7 +11033,7 @@ const APP_I18N = {
     scDelete: "Kurs löschen",
     scDeleteAsk: (it) => `Kurs ${it} löschen? Die Plätze sind wieder buchbar; berechnete Beiträge bleiben im Register.`,
     scFee: "Beitrag",
-    scHint: "Kurse, Schüler, Zeiten, Anwesenheit und Beiträge; Kursplätze sind nicht buchbar",
+    scHint: "Kurse, Schüler, Anwesenheit, Beiträge",
     scLevel: "Niveau (z. B. Anfänger, Wettkampf)",
     scMakeup: "Nachholstunde am Kursende",
     scMakeupOn: (it) => `Nachholen: ${it}`,
@@ -11246,7 +11250,7 @@ const APP_I18N = {
     tmDrawn: (it) => `U ${it}`,
     tmFitp: "FITP-Meisterschaft",
     tmFitpHint: "Im Kader und bei der Aufstellung werden Wettkampfausweis und Wettkampfattest zum Spieltag geprüft.",
-    tmHint: "Kader, Begegnungen, Verfügbarkeit, Aufstellungen und Ergebnisse der Mannschaftsmeisterschaften",
+    tmHint: "Kader, Begegnungen, Aufstellungen",
     tmHoldCourts: "Für die Begegnung reservierte Plätze (in der Belegung nicht buchbar)",
     tmHome: "Heimspiel",
     tmHours: (it) => `Für ${it} Stunden`,
@@ -11356,7 +11360,7 @@ const APP_I18N = {
     ccClubCourses: "Cursos de la secretaría",
     ccColor: "Color de la etiqueta",
     ccDeleteAsk: (it) => `¿Quitar el curso ${it} y su asistencia?`,
-    ccDeskHint: "Alumnos, fichas, recibos y registro desde el ordenador de casa, en la misma red",
+    ccDeskHint: "Alumnos y recibos en el ordenador",
     ccDeskNote: "Los datos se quedan en el teléfono: la página los lee de allí.",
     ccDeskPrint: "Imprimir la página",
     ccDeskReport30: "Informe 30 días (PDF)",
@@ -11377,7 +11381,7 @@ const APP_I18N = {
     ccMatchShare: "Archivo del partido (para el entrenador)",
     ccName: "Nombre del curso",
     ccNew: "Nuevo curso",
-    ccNewHint: "Un curso tuyo, no de la secretaría: grupos, precompetición, campus",
+    ccNewHint: "Grupos, precompetición, campus",
     ccNoCourse: "Ningún curso por ahora",
     ccNotYet: "La clase todavía no se ha dado.",
     ccNothingYet: "Marca la asistencia clase por clase y luego envíala a la secretaría.",
@@ -11412,7 +11416,7 @@ const APP_I18N = {
     cmEmptyText: "Aquí aparecen los partidos de torneos, equipos y desafíos de tu club cuando están listos para jugarse: los apuntas con el marcador y el resultado vuelve al club. Llegan con la ficha de partido de la secretaría o, si estás en el club, solos.",
     cmHint: (it) => it === 1 ? `1 partido de torneo, equipo o desafío por jugar` : `${it} partidos de torneos, equipos y desafíos por jugar`,
     cmMonth: "Resumen del mes",
-    cmMonthHint: "Clases, horas, cursos e ingresos: para enviar a la secretaría",
+    cmMonthHint: "Clases, horas e ingresos del mes",
     cmMonthTitle: (it) => `Resumen ${it}`,
     cmNone: "Ninguno por jugar ahora",
     cmPaid: (it) => `Paquetes cobrados: ${it}`,
@@ -11421,7 +11425,7 @@ const APP_I18N = {
     cmSend: "Enviar a la secretaría",
     cmTitle: "Partidos del club",
     coAgenda: "Agenda de clases",
-    coAgendaHint: "Clases en el calendario, recordatorios y clases restantes",
+    coAgendaHint: "Clases, recordatorios y restantes",
     coAll: "Todos",
     coAway: "Por volver a ver",
     coAwayHint: "No los ves desde hace más de 2 semanas",
@@ -11481,6 +11485,7 @@ const APP_I18N = {
     coSortLast: "Por última vez",
     coSortName: "Por nombre",
     coToMark: "Pasadas, por marcar",
+    coTrainTab: "Entrenamientos",
     coUnpaid: "Marcar no pagado",
     coUnpaidAsk: (it) => `¿Quitar el pago y el recibo ${it}? Si ya lo enviaste, ese recibo deja de valer.`,
     coUpcoming: "Programadas",
@@ -11555,7 +11560,7 @@ const APP_I18N = {
     ctGroup: (it) => `Grupo ${it}`,
     ctGroupsCount: "Grupos",
     ctGroupsFirst: "El cuadro final se hace al terminar los grupos.",
-    ctHint: "Sociales y FITP: inscripciones, cuotas, cuadro, grupos y resultados",
+    ctHint: "Inscripciones, cuadro y resultados",
     ctInOrder: "en regla",
     ctLast16: "Octavos de final",
     ctLast32: "Dieciseisavos de final",
@@ -11745,7 +11750,7 @@ const APP_I18N = {
     pbFree: "Libre",
     pbFreePrice: "gratis",
     pbHaveInvite: "Tengo una invitación del club",
-    pbHaveInviteHint: "Para reservar las pistas, si tu club tiene el servidor TSM",
+    pbHaveInviteHint: "Si tu club tiene el servidor TSM",
     pbHeating: "Calefacción",
     pbInvite: "Enlace o código de invitación",
     pbInviteSend: "Invitar",
@@ -11761,7 +11766,7 @@ const APP_I18N = {
     pbLoginTitle: "¿Ya tienes un PIN?",
     pbMine: "Tus reservas",
     pbMineCell: "Tuya",
-    pbMineEntryHint: "Reservas, listas de espera, recordatorios y PIN",
+    pbMineEntryHint: "Reservas, esperas, recordatorios",
     pbMsgDelete: "Eliminar",
     pbMsgDeleteAsk: "¿Eliminar el mensaje? Todos verán «Mensaje eliminado».",
     pbMsgDeletedBy: (it) => `${it} eliminó este mensaje`,
@@ -11806,7 +11811,7 @@ const APP_I18N = {
     pbSeekBooked: (it) => `Pista reservada: ${it}`,
     pbSeekDay: "Día",
     pbSeekDoubles: "Dobles",
-    pbSeekEntryHint: "Encuentra con quién jugar: al completarse, la pista se reserva sola",
+    pbSeekEntryHint: "Encuentra con quién jugar",
     pbSeekFrom: "Desde",
     pbSeekHint: "Los demás jugadores lo ven y tocan Me apunto; cuando estéis completos el servidor reserva la primera pista libre en la franja elegida.",
     pbSeekJoin: "Me apunto",
@@ -11973,7 +11978,7 @@ const APP_I18N = {
     scDelete: "Eliminar el curso",
     scDeleteAsk: (it) => `¿Eliminar el curso ${it}? Las pistas vuelven a ser reservables; las cuotas ya cargadas quedan en el registro.`,
     scFee: "Cuota",
-    scHint: "Cursos, alumnos, horarios, asistencia y cuotas; las pistas de los cursos no se reservan",
+    scHint: "Cursos, alumnos, asistencia y cuotas",
     scLevel: "Nivel (p. ej. Iniciación, Competición)",
     scMakeup: "Recuperación al final del curso",
     scMakeupOn: (it) => `Recuperación: ${it}`,
@@ -12190,7 +12195,7 @@ const APP_I18N = {
     tmDrawn: (it) => `E ${it}`,
     tmFitp: "Campeonato FITP",
     tmFitpHint: "En la plantilla y los convocados se comprueban licencia y certificado de competición del día del encuentro.",
-    tmHint: "Plantilla, encuentros, disponibilidad, convocatorias y resultados de los campeonatos por equipos",
+    tmHint: "Plantilla, encuentros, convocatorias",
     tmHoldCourts: "Pistas reservadas para el encuentro (no reservables en el planning)",
     tmHome: "en casa",
     tmHours: (it) => `Durante ${it} horas`,
@@ -12300,7 +12305,7 @@ const APP_I18N = {
     ccClubCourses: "Cursos da secretaria",
     ccColor: "Cor",
     ccDeleteAsk: (it) => `Remover o curso ${it} e as suas presenças?`,
-    ccDeskHint: "Alunos, fichas, recibos e registo a partir do computador de casa, na mesma rede",
+    ccDeskHint: "Alunos e recibos no computador",
     ccDeskNote: "Os dados ficam no telefone: a página lê-os de lá.",
     ccDeskPrint: "Imprimir a página",
     ccDeskReport30: "Relatório 30 dias (PDF)",
@@ -12321,7 +12326,7 @@ const APP_I18N = {
     ccMatchShare: "Arquivo da partida (para o treinador)",
     ccName: "Nome do curso",
     ccNew: "Novo curso",
-    ccNewHint: "Um curso seu, não da secretaria: grupos, pré-competição, campos de férias",
+    ccNewHint: "Grupos, pré-competição, férias",
     ccNoCourse: "Nenhum curso por agora",
     ccNotYet: "A aula ainda não aconteceu.",
     ccNothingYet: "Marque as presenças aula a aula e depois envie-as à secretaria.",
@@ -12356,7 +12361,7 @@ const APP_I18N = {
     cmEmptyText: "Aqui aparecem as partidas de torneios, equipes e desafios do seu clube quando estão prontas para jogar: você marca com o placar e o resultado volta para o clube. Elas chegam com a ficha da partida da secretaria ou, se você está no clube, sozinhas.",
     cmHint: (it) => it === 1 ? `1 partida de torneio, equipe ou desafio para jogar` : `${it} partidas de torneios, equipes e desafios para jogar`,
     cmMonth: "Resumo do mês",
-    cmMonthHint: "Aulas, horas, cursos e receitas: para enviar à secretaria",
+    cmMonthHint: "Aulas, horas e receitas do mês",
     cmMonthTitle: (it) => `Resumo ${it}`,
     cmNone: "Nenhuma para jogar agora",
     cmPaid: (it) => `Pacotes recebidos: ${it}`,
@@ -12365,7 +12370,7 @@ const APP_I18N = {
     cmSend: "Enviar à secretaria",
     cmTitle: "Partidas do clube",
     coAgenda: "Agenda das aulas",
-    coAgendaHint: "Aulas no calendário, lembretes e aulas restantes",
+    coAgendaHint: "Aulas, lembretes e aulas restantes",
     coAll: "Todos",
     coAway: "Por rever",
     coAwayHint: "Não os vê há mais de 2 semanas",
@@ -12425,6 +12430,7 @@ const APP_I18N = {
     coSortLast: "Pela última vez",
     coSortName: "Por nome",
     coToMark: "Passadas, por marcar",
+    coTrainTab: "Treinos",
     coUnpaid: "Marcar como não pago",
     coUnpaidAsk: (it) => `Tirar o pagamento e o recibo ${it}? Se já o enviou, esse recibo deixa de valer.`,
     coUpcoming: "Programadas",
@@ -12499,7 +12505,7 @@ const APP_I18N = {
     ctGroup: (it) => `Grupo ${it}`,
     ctGroupsCount: "Grupos",
     ctGroupsFirst: "A chave final é feita depois dos grupos.",
-    ctHint: "Sociais e FITP: inscrições, taxas, chave, grupos e resultados",
+    ctHint: "Inscrições, chave e resultados",
     ctInOrder: "em ordem",
     ctLast16: "Oitavas de final",
     ctLast32: "Dezesseis-avos de final",
@@ -12689,7 +12695,7 @@ const APP_I18N = {
     pbFree: "Livre",
     pbFreePrice: "grátis",
     pbHaveInvite: "Tenho um convite do clube",
-    pbHaveInviteHint: "Para reservar as quadras, se o seu clube tem o servidor TSM",
+    pbHaveInviteHint: "Se o seu clube tem o servidor TSM",
     pbHeating: "Aquecimento",
     pbInvite: "Ligação ou código de convite",
     pbInviteSend: "Convidar",
@@ -12705,7 +12711,7 @@ const APP_I18N = {
     pbLoginTitle: "Já tem um PIN?",
     pbMine: "As tuas reservas",
     pbMineCell: "Tua",
-    pbMineEntryHint: "Reservas, listas de espera, lembretes e PIN",
+    pbMineEntryHint: "Reservas, esperas, lembretes",
     pbMsgDelete: "Eliminar",
     pbMsgDeleteAsk: "Eliminar a mensagem? Todos verão «Mensagem eliminada».",
     pbMsgDeletedBy: (it) => `${it} eliminou esta mensagem`,
@@ -12750,7 +12756,7 @@ const APP_I18N = {
     pbSeekBooked: (it) => `Quadra reservada: ${it}`,
     pbSeekDay: "Dia",
     pbSeekDoubles: "Pares",
-    pbSeekEntryHint: "Encontre com quem jogar: quando completo, a quadra é reservada sozinha",
+    pbSeekEntryHint: "Encontre com quem jogar",
     pbSeekFrom: "Das",
     pbSeekHint: "Os outros jogadores veem-no e tocam em Conta comigo; quando estiverem completos o servidor reserva a primeira quadra livre na faixa escolhida.",
     pbSeekJoin: "Conta comigo",
@@ -12917,7 +12923,7 @@ const APP_I18N = {
     scDelete: "Excluir o curso",
     scDeleteAsk: (it) => `Excluir o curso ${it}? As quadras voltam a ser reserváveis; as mensalidades já cobradas ficam no registro.`,
     scFee: "Mensalidade",
-    scHint: "Cursos, alunos, horários, presenças e mensalidades; as quadras dos cursos não se reservam",
+    scHint: "Cursos, alunos, presenças e mensalidades",
     scLevel: "Nível (ex. Iniciantes, Competição)",
     scMakeup: "Reposição no fim do curso",
     scMakeupOn: (it) => `Reposição: ${it}`,
@@ -13134,7 +13140,7 @@ const APP_I18N = {
     tmDrawn: (it) => `E ${it}`,
     tmFitp: "Campeonato FITP",
     tmFitpHint: "No elenco e nos convocados se verificam cartão e atestado de competição do dia do confronto.",
-    tmHint: "Elenco, confrontos, disponibilidade, convocações e resultados dos campeonatos por equipes",
+    tmHint: "Elenco, confrontos e convocações",
     tmHoldCourts: "Quadras reservadas para o confronto (não reserváveis na agenda)",
     tmHome: "em casa",
     tmHours: (it) => `Por ${it} horas`,
@@ -24008,7 +24014,7 @@ cat > "$DEST/app/src/main/assets/help/de.md" << 'TSM_EOF'
 
 Beim **ersten Start** fragt die App nach der Sprache, der Rolle (wer sie nutzt), deinem Namen, wie du sie nutzen wirst und, fürs Büro, nach dem Verein; man kann überspringen und es unter **Mehr › App-Einführung** wiederholen. Man wählt **eine einzige Rolle**, unten stehen ihre Reiter; gewechselt wird unter **Mehr › Einstellungen**, ganz oben (die Daten bleiben). **Jede Funktion steht in nur einer Rolle** (7.9): Du spielst, der Trainer betreut die Schüler, der Verein führt das Büro. Mit der Rolle **Du**:
 
-- **Spielen**: **Neues Match** (oben **Match fortsetzen**, das die Liste der unterbrochenen Matches zur Auswahl öffnet, mit dem Papierkorb zum Löschen, und, solange es leer ist, **Wie beim letzten Mal**: gleiche Spieler, Platz und Regeln, direkt zum Münzwurf; *Modus oder Regeln ändern* öffnet sie wieder), darunter zwei Kästen nebeneinander, **Vereinsmatches** (spielbereite Turnier-, Mannschafts- und Forderungsmatches, mit Anzahl) und **Turnier unter Freunden** (Americano, Mexicano) und, unter **Dieses Telefon**, die Anzeigetafel, **Match mit Schiedsrichter filmen** (Kamera-Telefon) und **Ohne Schiedsrichter filmen**. Oben der Stand der Geräte (Armbänder, Gurte, Kamera, TV): antippen, um sie zu verbinden.
+- **Spielen**: **Neues Match** (oben **Match fortsetzen**, das die Liste der unterbrochenen Matches zur Auswahl öffnet, mit dem Papierkorb zum Löschen, und, solange es leer ist, **Wie beim letzten Mal**: gleiche Spieler, Platz und Regeln, direkt zum Münzwurf; *Modus oder Regeln ändern* öffnet sie wieder), darunter zwei Kästen nebeneinander, **Vereinsmatches** (spielbereite Turnier-, Mannschafts- und Forderungsmatches, mit Anzahl) und **Turnier unter Freunden** (Americano, Mexicano) und, unter **Dieses Telefon**, die Anzeigetafel, **Match mit Schiedsrichter filmen** (Kamera-Telefon), **Ohne Schiedsrichter filmen** und **TSM Arena** (Tennis am Fernseher mit den Armbändern). Oben der Stand der Geräte (Armbänder, Gurte, Kamera, TV): antippen, um sie zu verbinden.
 - **Verein** (erst nach der Einladung deines Vereins, 7.18): die Neuigkeiten vom Vereinsbrett und aus den Chats, **Platz buchen**, deine Buchungen, **Partner gesucht** und der Vereinschat.
 - **Trainieren**: Training mit dem Brustgurt und **Schlagtraining** (Aufschlag, Vorhand, Rückhand, Volley) mit den gespeicherten Einheiten.
 - **Fortschritt**: **TSM-Wertung · Fortschritte** (mit deinem Namen erscheint sofort deine Wertung), **Verlauf**, **Deine Videos** (Kapitel, Highlights, Filter, Import), **Mein Jahr**, **Meine Schläger**.
@@ -24017,6 +24023,20 @@ Beim **ersten Start** fragt die App nach der Sprache, der Rolle (wer sie nutzt),
 **Neues Match** hat drei kurze Schritte: **wer spielt** (Einzel oder Doppel, Spieler aus der Datenbank, mit den letzten Spielern zum Antippen, und die Sportart; Ranking, Mann/Frau und Schläger stehen in einer Zeile unter den Namen und öffnen sich mit *Ändern*; Verein, Platz, Turnier und Ort unter *Weitere Angaben*), **wie gezählt wird und das Format** (die weiteren Regeln stehen in einer Zeile, *Ändern* öffnet sie) und der **Münzwurf**. Alles ist freiwillig: Es geht auch ohne Namen weiter. **Zurück** führt immer dorthin, woher du kamst.
 
 **Zurechtfinden**: Jeder Bereich hat seine Farbe, dieselbe auf dem Tab unten, auf dem Streifen seiner Einträge und oben auf jedem Bildschirm (gelbgrün Spielen, hellblau Verein und Belegung, orange Trainieren, violett Fortschritt, türkis Schüler und Mitglieder, rosa Turniere, grau Einstellungen). Oben auf dem ersten Bildschirm sammelt der Kasten **Zu erledigen**, was Aufmerksamkeit braucht (Postfach des Vereins, Backup, erreichte Ziele, zu sendende Ergebnisse), und **Erste Schritte** listet die ersten Aufgaben der Rolle auf, erledigte abgehakt (*Ausblenden* entfernt ihn). Ausgeschaltete Funktionen findest du unten unter **Weitere Funktionen** wieder. Das Profil eines Spielers ist in **Profil**, **Stunden**, **Übungen** und **Matches** aufgeteilt; *Mit einem anderen Spieler zusammenführen*, *Schüler entfernen* und *Spieler und seine Daten löschen* stehen oben im Menü **⋮**. Neues legst du **Schritt für Schritt** an (Buchung, Turnier, Beitrag, Kurs und **Armbänder Schritt für Schritt verbinden** unter *Geräte*, wo jedes Gerät eine Zeile zum Aufklappen ist); noch leere Seiten erklären, was zu tun ist. In der Belegung stehen Plätze, Sperrzeiten, Zeiten und Preise sowie Statistiken im Menü **Plätze, Zeiten und Sperrungen**.
+
+## 3.2 Schnelle Fragen
+
+- **Wie zähle ich ein Match?** **Spielen › Neues Match**: wer spielt, Regeln, Auslosung; dann ein Tipp auf die große Taste dessen, der den Punkt gewinnt. **Punkt zurück** nimmt den letzten zurück (7).
+- **Wie verbinde ich die Armbänder?** Mit der seitlichen Taste einschalten: bekannte verbinden sich von selbst. Neue: **Mehr › Einstellungen › Geräte › Armbänder Schritt für Schritt verbinden** (6).
+- **Ich habe keine Armbänder: kann ich aus der Entfernung zählen?** Ja, mit einer Bluetooth-Selfie-Fernbedienung (6.3) oder mit dem Telefon in der Hand.
+- **Wie bringe ich den Stand auf den Fernseher?** **Geräte › Anzeigetafel auf TV oder Monitor**, dann am Fernseher die Adresse öffnen oder den QR-Code scannen. Unter **Aussehen der Anzeigetafel** den Stil *Segmente* oder *Fernsehen* wählen (8).
+- **Wie können Leute zu Hause das Match verfolgen?** Wenn du einem Verein mit TSM-Server beigetreten bist: **Geräte › Match live im Internet**, dann **Link teilen** (7.18).
+- **In der Sonne sehe ich den Bildschirm nicht.** Im Match auf die **Sonne** neben dem Schloss tippen: volle Helligkeit, schwarzer Hintergrund und weiße Schrift (7).
+- **Ich habe etwas aus Versehen gelöscht.** Innerhalb von 6 Sekunden in der Meldung unten auf **Rückgängig** tippen. Für alles andere gibt es die automatischen Sicherungen (7.8).
+- **Wie wechsle ich das Telefon, ohne Daten zu verlieren?** **Mehr › Einstellungen › Sicherung und Daten**: eine Sicherung machen und auf dem anderen Telefon wiederherstellen (7.8).
+- **Wie kommen Stunden und Buchungen in den Kalender des Telefons?** **Zum Kalender hinzufügen** im **Stundenplan** (Trainer › Heute) und in **Deine Buchungen** (Verein): erneut importiert wird aktualisiert, ohne Doppelte (7.6).
+- **Ich finde eine Funktion nicht.** Vielleicht ist sie ausgeschaltet: **Mehr › Einstellungen › Rolle und Funktionen** (7.9). Unter **Über die App** siehst du auch *Die Funktionen, die du am meisten nutzt*.
+- **Die Stimme spricht nicht oder schlecht.** **Mehr › Einstellungen › Stimme des Schiedsrichters › Stimme testen**; fehlt die Sprache, **Stimme installieren** (4).
 
 ## 4. Die Stimme (funktioniert ohne Internet)
 
@@ -24205,7 +24225,7 @@ Gurte und Armbänder nehmen **jeweils nur ein Telefon** an und reichen ein paar 
    - Format (*2 Gewinnsätze*, *3 Gewinnsätze*, *2 Sätze + Match-Tie-Break bis 10*, *Pro-Satz* bis 8 oder 10 Spiele, *nur Match-Tie-Break bis 10*), Spiele pro Satz (6, oder 4 bei Kurzsätzen mit Tie-Break bei 4 beide), Tie-Break in den Sätzen an/aus (aus: der Satz läuft, bis jemand 2 Spiele vorne liegt), No-Ad. Außer dem Format stehen diese Regeln (und der Ballwechsel) zusammengeklappt unter **Weitere Regeln**, einer Zeile, die *Ändern* öffnet. Sprache und Stimme stehen unter *Mehr › Einstellungen* (4.1).
    - **Wahl (Münzwurf)** (Schritt 3, eine eigene Seite): Die Münze dreht sich und zeigt, wer gewinnt; du stellst ein, wer aufschlägt, und die Platzseiten **vom Schiedsrichterstuhl aus gesehen** (Platzskizze mit **Seiten tauschen**). Im Doppel wählst du außerdem, wer in jedem Team zuerst aufschlägt.
 3. **MATCHBEGINN** blinkt: Drücke die Schaltfläche, KEY1 an einem Armband oder eine Fernbedienung. Die Stimme sagt *„erster Satz“ · „Aufschlag [Name]“ · „spielen“* mit 1 Sekunde zwischen den Sätzen; die **Match Time** startet bei „spielen“.
-4. **Match**: oben links die Matchdauer, rechts der Countdown (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; rot in den letzten 5 s). Der orange Kasten leuchtet 5 s lang auf bei *Seitenwechsel, Tie-Break, Satzball, Matchball, Breakball …*. Die beiden quadratischen Tasten (gelb = Spieler 1, rot = Spieler 2) liegen auf der Seite, auf der die Spieler tatsächlich stehen, und tauschen bei jedem Seitenwechsel die Plätze; unter dem Aufschläger erscheint **Aufschlag**. Darunter: *Punkt zurück*, *Unterbrechen/Fortsetzen*, Audio (Lautsprechersymbol, durchgestrichen = aus), **Beenden**: öffnet ein Menü mit *Zurück zum Menü* (das Match bleibt bei den unterbrochenen), *Neues Match* und *App schließen* (auch **Zurück** öffnet es). Im Armbandmodus stehen unter den Zeiten **S1**/**S2** mit Akku und Restlaufzeit: Ein Tippen darauf öffnet die Armband-Einstellungen. Ein Doppeltipp auf *Punkt zurück* nimmt nur einen Punkt zurück (ein zweiter Tipp innerhalb 1 s zählt nicht); direkt nach einem Seitenwechsel wird der zweite Tipp eines Doppeltipps ignoriert, damit er nicht auf einer Schaltfläche der neuen Seite landet. Das **Schloss** unten sperrt den Bildschirm (etwa mit dem Telefon in der Tasche oder auf der Bank): Berührungen bewirken nichts, Armbänder und Fernbedienungen schon; Entsperren durch langes Drücken auf das Schloss. Die **Sonne** neben dem Schloss schaltet **Sonnenlicht** ein: Helligkeit auf das Maximum, reines Schwarz als Hintergrund und weiße Schrift, und es bleiben nur Spielstand, Armbänder und Tasten (Puls und Schläge werden ausgeblendet); ein weiterer Tipp schaltet es aus, beim Verlassen des Matches geht es von selbst aus.
+4. **Match**: oben links die Matchdauer, rechts der Countdown (**Shot Clock** 25 s, **Changeover Time**, **Set Break Time**; rot in den letzten 5 s). Der orange Kasten leuchtet 5 s lang auf bei *Seitenwechsel, Tie-Break, Satzball, Matchball, Breakball …*. Die beiden quadratischen Tasten (gelb = Spieler 1, rot = Spieler 2) liegen auf der Seite, auf der die Spieler tatsächlich stehen, und tauschen bei jedem Seitenwechsel die Plätze; unter dem Aufschläger erscheint **Aufschlag**. Darunter: *Punkt zurück*, *Pause/Fortsetzen*, Audio (Lautsprechersymbol, durchgestrichen = aus), **Beenden**: öffnet ein Menü mit *Zurück zum Menü* (das Match bleibt bei den unterbrochenen), *Neues Match* und *App schließen* (auch **Zurück** öffnet es). Im Armbandmodus stehen unter den Zeiten **S1**/**S2** mit Akku und Restlaufzeit: Ein Tippen darauf öffnet die Armband-Einstellungen. Ein Doppeltipp auf *Punkt zurück* nimmt nur einen Punkt zurück (ein zweiter Tipp innerhalb 1 s zählt nicht); direkt nach einem Seitenwechsel wird der zweite Tipp eines Doppeltipps ignoriert, damit er nicht auf einer Schaltfläche der neuen Seite landet. Das **Schloss** unten sperrt den Bildschirm (etwa mit dem Telefon in der Tasche oder auf der Bank): Berührungen bewirken nichts, Armbänder und Fernbedienungen schon; Entsperren durch langes Drücken auf das Schloss. Die **Sonne** neben dem Schloss schaltet **Sonnenlicht** ein: Helligkeit auf das Maximum, reines Schwarz als Hintergrund und weiße Schrift, und es bleiben nur Spielstand, Armbänder und Tasten (Puls und Schläge werden ausgeblendet); ein weiterer Tipp schaltet es aus, beim Verlassen des Matches geht es von selbst aus.
 5. Beim letzten Punkt erscheint das Popup **Match beendet / Letzten Punkt zurücknehmen**. „Match beendet“ wird **nur am Telefon** bestätigt. Eine halbe Sekunde nach dem Erscheinen ignorieren seine Schaltflächen Tipps: Ein Doppeltipp auf den letzten Punkt nimmt nichts zurück.
 6. **Zusammenfassung**: Sieger, Namen, Ergebnis Satz für Satz mit den Tie-Break-Punkten, Dauer, Beginn und Ende, Datum, Verein, Platz, Ort, Format, gewonnene Punkte und Spiele. Schaltflächen **Dateien speichern** (Dateiname + frei wählbarer Ordner + Formate .txt/.json/.png und **vollständiges PDF** mit Ergebnis, Statistik des Matches und jedes Satzes, Verlauf und Fotos). **Teilen** fragt, ob das Bild mit Text (für WhatsApp und soziale Netze) oder das vollständige PDF gesendet wird. In der Übersicht hält **Fotos vom Match** bis zu 10 Erinnerungsfotos (aus der Galerie oder direkt aufgenommen): Sie bleiben auf dem Telefon, kommen ins PDF und mit der Übertragung auf das andere Telefon, nie ins Bild für soziale Netze, **Teilen** (Bild 1080×1350 + Text für WhatsApp/Instagram/…), **Neues Match**, **Fertig** (zurück dorthin, wo das Match begonnen hat: der erste Bildschirm, das Turnier, die Mannschaft oder die Forderungsrangliste). Unter den Fotos nimmt **Notizen** freien Text auf (bis zu 2000 Zeichen): Er speichert sich von selbst, kommt ins PDF, in den geteilten Text und in die .txt- und .json-Dateien und mit der Übertragung auf das andere Telefon; ins Bild für soziale Netze kommt er nicht. Ein beendetes Match kommt von selbst in den **Verlauf** (Reiter **Fortschritt**): die Liste der Matches, mit ihrer Zusammenfassung wieder zu öffnen oder zu löschen, und der Reiter **Spieler** mit Siegen, Niederlagen und direktem Vergleich aller, deren Name unter *Neues Match* steht (Groß-/Kleinschreibung und Leerzeichen zählen nicht; im Doppel zählt jeder Spieler). **Importieren** fügt Matches hinzu, die auf einem anderen Telefon mit *Dateien speichern* als .json gespeichert wurden: beendete kommen in den Verlauf, unbeendete zu den unterbrochenen Matches zum Fortsetzen. **Übertragen** (oben rechts im Verlauf) bringt Verlauf und unterbrochene Matches per QR-Code auf ein anderes Telefon: beide Telefone müssen im selben WLAN sein oder eines im Hotspot des anderen; auf dem Telefon mit den Daten tippst du *Senden*, **wählst die Matches** (das letzte ist schon angehakt; es gibt *Alle*, *Keine*, *Letzte 7 Tage* und *Eines Spielers…*), tippst *Senden (N)* und lässt das Fenster mit dem Code offen, auf dem anderen *Empfangen* und scannst den Code (Kameraberechtigung nötig). So lässt sich auch ein laufendes Match auf einem anderen Telefon fortsetzen: unterbrechen, übertragen, fortsetzen. Die Matches kommen zu den vorhandenen hinzu. **Spielerfotos**: Tippe auf den Kreis neben dem Namen unter *Neues Match* (oder im Spielerdetail im Verlauf) und wähle ein Foto; es wird quadratisch zugeschnitten und über den Namen wiedergefunden. Es erscheint im Verlauf, in der Zusammenfassung und auf der TV-Anzeigetafel, bleibt nur auf diesem Telefon (es kommt bei der Übertragung mit) und landet nicht im geteilten Bild. Erneutes Tippen auf den Kreis ändert oder entfernt es. Schließt sich die App, während du auf der Zusammenfassung bist (Android schließt sie im Hintergrund, ein Update, ein Neustart des Telefons), findest du sie beim erneuten Öffnen wieder; nicht, wenn du sie selbst mit *Neues Match*, *Fertig* oder durch Entfernen der App aus den letzten Apps verlassen hast. Der Standardordner ist **Documents/Tennis Score Manager** (ab Android 10; unter Android 8 und 9 der App-Ordner): Er lässt sich mit jeder Dateien-App öffnen und bleibt auch nach dem Deinstallieren der App. Wird zweimal unter demselben Namen gespeichert, heißt die zweite Datei *Name (1)*; im Bild werden lange Texte (Namen, Adresse) an die Breite angepasst.
 
@@ -24227,7 +24247,7 @@ Gurte und Armbänder nehmen **jeweils nur ein Telefon** an und reichen ein paar 
 
 **Ballwechsel**: In den Regeln der Partie wählt man, wann (7 / 9, 9 / 11, 11 / 13: das erste Mal nach so vielen Spielen, dann alle so viele; der Tiebreak zählt als ein Spiel). Im richtigen Moment sagen Stimme und TV **Neue Bälle**; fällt er auf den Beginn eines Tiebreaks, kommt er zum zweiten Spiel des nächsten Satzes. Mit **Animation beim Ballwechsel** läuft auf dem Telefon und auf der TV-Anzeige eine Animation von einigen Sekunden (antippen schließt sie); **Animation ausprobieren** zeigt sie sofort.
 
-**Speichern**: Das Match speichert sich bei jedem Punkt von selbst. Im Reiter **Spielen** löscht man ein unterbrochenes Match, indem man sein *Fortsetzen* **gedrückt hält**; alle unterbrochenen Matches stehen unter **Fortschritt › Verlauf › Unterbrochen**, zum Fortsetzen oder Löschen (mehrere angehakt auch zusammen). *Unterbrechen* hält die Zeiten an; wenn du die App verlässt, das Telefon ausgeht oder die App geschlossen wird, findest du das Match unter **Fortsetzen** (Reiter **Spielen**, oder *Unterbrochenes Match fortsetzen* auf dem Bildschirm MATCHBEGINN) wieder und setzt es mit *Fortsetzen* fort. *Punkt zurück* berechnet alles von Anfang an neu und funktioniert daher auch nach dem Ende eines Spiels, eines Satzes oder des Matches. Der Papierkorb eines unterbrochenen Matches fragt nach. Wurde das Match bei gesperrtem Bildschirm über ein Armband gestartet (dann liefert Android keinen Standort), wird der Ort ermittelt, sobald du die App wieder öffnest.
+**Speichern**: Das Match speichert sich bei jedem Punkt von selbst. Im Reiter **Spielen** löscht man ein unterbrochenes Match, indem man sein *Fortsetzen* **gedrückt hält**; alle unterbrochenen Matches stehen unter **Fortschritt › Verlauf › Unterbrochen**, zum Fortsetzen oder Löschen (mehrere angehakt auch zusammen). *Pause* hält die Zeiten an; wenn du die App verlässt, das Telefon ausgeht oder die App geschlossen wird, findest du das Match unter **Fortsetzen** (Reiter **Spielen**, oder *Unterbrochenes Match fortsetzen* auf dem Bildschirm MATCHBEGINN) wieder und setzt es mit *Fortsetzen* fort. *Punkt zurück* berechnet alles von Anfang an neu und funktioniert daher auch nach dem Ende eines Spiels, eines Satzes oder des Matches. Der Papierkorb eines unterbrochenen Matches fragt nach. Wurde das Match bei gesperrtem Bildschirm über ein Armband gestartet (dann liefert Android keinen Standort), wird der Ort ermittelt, sobald du die App wieder öffnest.
 
 ### 7.1 Training mit dem Gurt
 
@@ -24344,6 +24364,7 @@ Ein Telefon auf dem Stativ filmt den Aufschläger; das Armband am Handgelenk erk
 - **Matches der Schüler und Büro**: wer ein Match mit seinem Telefon zählt, schickt es mit *Teilen › Spieldatei (für den Trainer)*; mit TSM geöffnet kommt es in den Verlauf und in die Karte des Schülers. **Dem Büro vorschlagen** (Karte des Schülers) schickt seine Daten, um ihn in einen Kurs einzuschreiben. **Monatsübersicht** (Reiter Schüler): Privatstunden und Stunden, Kursstunden und Anwesenheit, bezahlte Pakete, ans Büro zu schicken. In der Übersicht liefert **Quittungen <Jahr> (Excel)** die Liste der Paketquittungen des Jahres, für den Steuerberater.
 - **Trainer am PC** (*Mehr › Trainer am PC*): wie das Büro am PC (7.20) öffnet der Computer zu Hause eine Seite, die das Telefon im selben Netz bereitstellt, nach der Kopplung per QR oder Code. Es gibt nur die Daten des Trainers: **Schüler** (die Karte mit Tagebuch, Notizen, Bewertung, Tests, Rangliste und Turnieren, Ergebnissen, Paketen mit PDF-Quittungen und dem Bericht), **Stundenplan** (der Kalender für Monat oder Woche mit Privatstunden, Kursstunden und Turnieren der Schüler, oder die Liste mit den noch als erledigt zu markierenden), **Meine Kurse** (die Liste, Anwesenheit per Klick auf eine Stunde, PDF und Excel) und **Monatsübersicht** (mit den Quittungen des Jahres in Excel). Jede Seite lässt sich drucken; die Daten bleiben auf dem Telefon. Unter *Meine Kurse* gibt es auch **Neuer Kurs** und bei deinen eigenen Kursen (blau) **Bearbeiten** und **Entfernen**. Unter *Schüler* gibt es **Neuer Schüler** und in der Karte **Bearbeiten** (Name, Kontakte, Eltern und Einwilligung); mit demselben Vor- und Nachnamen wie ein vorhandener Spieler wird dieser zum Schüler. Auch am PC fragt **Neuer Kurs** nach der Anzahl der Stunden und berechnet das Ende; im **Kalender** und in der Liste stehen gesetzliche Feiertage rot mit Namen. Die Schülerauswahl hat eine Suche mit Aufklappliste und Gruppen. Im **Kalender** am PC fügt **Termin** einen belegten Tag hinzu (Klick auf die orange Beschriftung zum Ändern oder Entfernen); die Liste zeigt deine Termine und die Stunden, die darauf fallen.
 - **Kalender, Erinnerungen und Fortschrittskarte**: **Zum Kalender hinzufügen** trägt in den Telefonkalender eine Stunde ein (aus der Stunde), die Stunden eines Kurses jede Woche (**Kalender** im Kurs), ein Turnier des Schülers und das Match einer erhaltenen Einladung. Die **Erinnerungen** (Einstellungen, standardmäßig an) melden am Vorabend die Stunden von morgen, noch zu schickende Kursanwesenheit und, wer eingeladen ist, das Match des Tages. **Fortschrittskarte schicken** (Karte des Schülers) schickt ihm Bewertung, Ziele, Tests, Rangliste, nächste Stunden und übrige Stunden: der Schüler öffnet sie mit TSM und findet sie unter *Fortschritte › Von meinem Trainer* (Tagebuch und Notizen bleiben bei dir).
+- **Zum Kalender hinzufügen** (im **Stundenplan**): die nächsten Stunden in einer Datei für den Kalender des Telefons (Google, Samsung, Outlook); erneut importiert werden sie aktualisiert, ohne Doppelte. Genauso die eigenen Buchungen unter **Verein › Deine Buchungen**.
 
 ### 7.7 Spieler: die Datenbank
 
@@ -24387,7 +24408,7 @@ Jede Person, die spielt oder trainiert, ist ein **Spieler** der Datenbank, mit e
 
 - Die Rolle sagt, wer die App nutzt, und man wählt **nur eine**: beim ersten Start oder ganz oben unter **Mehr › Einstellungen** (**Rolle: …**), wo man sie jederzeit wechselt. **Jede Funktion steht in nur einer Rolle**, ohne Doppelungen; die Daten sind dieselben und beim Wechsel geht nichts verloren, man sieht nur andere Reiter.
   - **Du** (du spielst): **Spielen** (der Zähler, die zu spielenden **Vereinsmatches** aus Turnieren, Mannschaften und Forderungen, das Turnier unter Freunden, das Telefon als Anzeigetafel oder Kamera), **Verein** (erst nach der Einladung: Buchungen und Chat), **Trainieren**, **Fortschritt** (Wertung, Verlauf, Videos, Schläger), Mehr (deine Karte, die Spieler).
-  - **Trainer** (du trainierst): **Schüler** (halb gespielte Matches, die Liste, der Stundenplan und **Einen Schüler trainieren**, das Schlagtraining derer, die mit dir trainieren, mit ihren Übungen), **Verein** (erst nach der Einladung: Plätze für die Stunden buchen), Mehr (deine Karte, die Spieler, die Schläger). Mit **Match mit…** in der Karte eines Schülers lässt du ihn gegen einen anderen spielen, und das Match wird von dort gezählt.
+  - **Trainer** (du trainierst): **Heute** (die nächste Stunde und der Stundenplan, halb gespielte Matches, die Kurse vom Büro mit den Anwesenheiten zum Senden, die Monatsübersicht), **Schüler** (die Liste), **Training** (das Schlagtraining derer, die mit dir trainieren, mit ihren Übungen, die Übungssammlung und TSM Arena), **Verein** (erst nach der Einladung: Plätze für die Stunden buchen), Mehr (deine Karte, die Spieler, die Schläger). Mit **Match mit…** in der Karte eines Schülers lässt du ihn gegen einen anderen spielen, und das Match wird von dort gezählt.
   - **Verein** (das Büro): **Heute** (die Buchungen des Tages, was zu kassieren ist, Mitglieder mit offenen Punkten, Turniermatches, Stunden, Begegnungen und Forderungen: ein Feld antippen, um hinzugehen), **Belegung** (die Plätze des Tages, sofort), **Mitglieder** (Mitglieder, Beiträge und Zahlungen, Tennisschule, Nachricht an alle Mitglieder), **Turniere** (Turniere, Mannschaften, Forderungsrangliste: hier nur die Verwaltung und Ergebnisse von Hand: der Spielstand auf dem Platz wird in der Rolle Du geführt), Mehr (**Der Verein**: Name, Server, Büro am PC, Sicherung des Büros; Plätze und Zeiten stehen in der Belegung).
   - **Mehr** enthält in jeder Rolle, was zur App gehört: **Einstellungen** (Sprache, Stimme des Schiedsrichters, Geräte, Rolle und Funktionen, Sicherung und Daten und ganz unten **Über die App** mit App-Version, Lizenz und Quellcode), **Hilfe** und **App-Einführung**.
   - **Rolle und Funktionen** lässt in den Menüs nur, was gebraucht wird. Für Du und Trainer, **Was du nutzt**: Armbänder und Fernbedienungen, Brustgurte, Schlagtraining, Video und Kamera, Fortschritte und Wertung, Schläger, Padel; was ausgeschaltet ist, erscheint nicht, und leer gebliebene Reiter verschwinden (ohne Fortschritt wandert der Verlauf nach Spielen). Für den Verein, **Vereinsfunktionen**: Grundausstattung sind Mitglieder, Beiträge und Zahlungen, Platzbelegung und Vereinsturniere; dazu Mannschaften und Ligen, Tennisschule, Forderungsrangliste, Platzstatistik, Vereinsserver und Büro am PC. Die Daten ausgeschalteter Funktionen bleiben.
@@ -24577,6 +24598,8 @@ Das Telefon des Schiedsrichters arbeitet als **kleiner Server** im WLAN: Die Anz
 Bei eingeschalteter Anzeigetafel hält ein Vordergrunddienst (Benachrichtigung *Match läuft · TV-Anzeigetafel aktiv*) den Server auch bei ausgeschaltetem Bildschirm am Laufen, auch im Schiedsrichtermodus. Die Anzeigetafel ist **nur zum Anzeigen** da: Dort lässt sich nichts ändern. Er bleibt auch auf der Zusammenfassung und den anderen Seiten aktiv, solange die Anzeigetafel eingeschaltet ist (Benachrichtigung *TV-Anzeigetafel aktiv*); so bleibt das Endergebnis auch bei gesperrtem Telefon auf dem Monitor.
 
 Was sie außer dem Spielstand zeigt: *WARTEN AUF DAS MATCH* vor Beginn, *BEREIT ZUM SPIELEN* auf der Seite MATCHBEGINN, **TIE-BREAK** / **MATCH-TIE-BREAK** anstelle von *VS*, blinkend *MATCH UNTERBROCHEN*, **SIEGER [Name]** am Matchende mit allen Sätzen; Vorteil wird als **AD** angezeigt, auch auf den LED-Ziffern. Ein im Match-Tie-Break gewonnenes Match endet mit 1:0 bei den Spielen und 2:1 bei den Sätzen, [10-8] steht bei den beendeten Sätzen; lange Meldungen werden verkleinert, damit sie auf den Bildschirm passen.
+- **Stil der Anzeigetafel**: unter **Aussehen der Anzeigetafel** *Segmente* (LED-Ziffern) oder *Fernsehen* (Balken wie bei einer Übertragung, mit den Sätzen nebeneinander) wählen.
+- **Match live im Internet**: wer einem Verein mit TSM-Server beigetreten ist, schaltet es unter **Geräte** ein, unter der Anzeigetafel; **Link teilen** schickt die Seite an alle, die das Match am Handy oder PC verfolgen wollen (von zu Hause muss der Server aus dem Internet erreichbar sein, 7.18). Geht auch mit ausgeschalteter TV-Anzeigetafel.
 
 ### 8.3 Auf dem Anzeigetafel-Telefon
 
@@ -24649,7 +24672,7 @@ cat > "$DEST/app/src/main/assets/help/en.md" << 'TSM_EOF'
 
 At the **first start** the app asks the language, the role (who uses it), your name, how you'll use it and, for the club office, the club; you can skip it and do it again from **More › App introduction**. You pick **one role** and its tabs are at the bottom; change it from **More › Settings**, at the top (the data stays). **Each feature lives in one role only** (7.9): You plays, the Coach follows the students, the Club runs the office. With the **You** role:
 
-- **Play**: **New match** (at the top **Resume match**, which opens the list of suspended matches to pick from, with a bin to delete one, and, while it is empty, **Like last time**: same players, court and rules, straight to the coin toss; *Change mode or rules* opens them again), below it two side-by-side boxes, **Club matches** (tournament, team and challenge matches ready to play, with their number) and **Friends tournament** (Americano, Mexicano) and, under **This phone**, the scoreboard, **Film the match with an umpire** (camera phone) and **Film without an umpire**. At the top the status of the devices (wristbands, straps, camera, TV): tap it to connect them.
+- **Play**: **New match** (at the top **Resume match**, which opens the list of suspended matches to pick from, with a bin to delete one, and, while it is empty, **Like last time**: same players, court and rules, straight to the coin toss; *Change mode or rules* opens them again), below it two side-by-side boxes, **Club matches** (tournament, team and challenge matches ready to play, with their number) and **Friends tournament** (Americano, Mexicano) and, under **This phone**, the scoreboard, **Film the match with an umpire** (camera phone), **Film without an umpire** and **TSM Arena** (tennis on the TV with the wristbands). At the top the status of the devices (wristbands, straps, camera, TV): tap it to connect them.
 - **Club** (only after your club's invitation, 7.18): the news from the notice board and the chats, **Book a court**, your bookings, **Looking for a partner** and the club chat.
 - **Train**: workout with the heart-rate strap and **stroke practice** (serve, forehand, backhand, volley) with the saved sessions.
 - **Progress**: **TSM rating · Progress** (with your name it shows your rating straight away), **History**, **Your videos** (chapters, highlights, filters, import), **My year**, **My rackets**.
@@ -24658,6 +24681,20 @@ At the **first start** the app asks the language, the role (who uses it), your n
 **New match** has three short steps: **who plays** (singles or doubles, players from the database, with recent players to tap, and the sport; ranking, man/woman and racket fit in one line under the names and open with *Change*; club, court, tournament and location under *More details*), **how you keep score and the format** (the other rules fit in one line, *Change* opens them) and the **coin toss**. Everything is optional: you can go on even without names. **Back** always returns to where you came from.
 
 **Finding your way**: each area has its own colour, the same on the tab at the bottom, on the stripe of its entries and at the top of every screen (lime Play, light blue Club and Planner, orange Train, purple Progress, teal students and members, pink tournaments, grey settings). At the top of the first screen the **To do** box gathers what needs attention (club inbox, backup, goals reached, results to send) and **First steps** lists the first things to do in the role, ticking the ones done (*Hide* removes it). Features you switched off are found again under **More features**, at the bottom. A player's profile is split into **Profile**, **Lessons**, **Training** and **Matches**; *Merge with another player*, *Remove student* and *Delete player and their data* are in the **⋮** menu at the top. New things are created **step by step** (booking, tournament, fee, course, and **Connect the wristbands step by step** in *Devices*, where each device is a row that opens); pages that are still empty explain what to do. In the Planner, courts, closures, hours and prices and statistics are in the **Courts, hours and closures** menu.
+
+## 3.2 Quick questions
+
+- **How do I score a match?** **Play › New match**: who plays, rules, toss; then one tap on the big button of whoever wins the point. **Undo point** removes the last one (7).
+- **How do I connect the wristbands?** Switch them on with the side button: the ones the app knows connect by themselves. New ones: **More › Settings › Devices › Connect the wristbands step by step** (6).
+- **I have no wristbands: can I score from a distance?** Yes, with a Bluetooth selfie remote (6.3), or with the phone in your hand.
+- **How do I put the score on the TV?** **Devices › Scoreboard on a TV or monitor**, then on the TV open the address or scan the QR. In **Scoreboard look** choose the *Segments* or *Television* style (8).
+- **How can people at home follow the match?** If you joined a club with the TSM server: **Devices › Live match online**, then **Share the link** (7.18).
+- **I can't see the screen in the sun.** During the match tap the **sun** next to the lock: brightness to the maximum, black background and white text (7).
+- **I deleted something by mistake.** Tap **Undo** in the notice at the bottom within 6 seconds. For everything else there are the automatic backups (7.8).
+- **How do I change phone without losing data?** **More › Settings › Backup and data**: make a backup and restore it on the other phone (7.8).
+- **How do I put lessons and bookings in the phone's calendar?** **Add to calendar** in **Lesson schedule** (Coach › Today) and in **Your bookings** (Club): importing again updates them, with no duplicates (7.6).
+- **I can't find a feature.** It may be switched off: **More › Settings › Role and features** (7.9). Under **About** you also see *The features you use most*.
+- **The voice doesn't speak, or speaks badly.** **More › Settings › Umpire's voice › Test voice**; if the language is missing, **Install voice** (4).
 
 ## 4. The voice (works without internet)
 
@@ -24985,6 +25022,7 @@ A phone on a tripod films the server; the wristband on the wrist recognises the 
 - **Students' matches and the office**: whoever scores a match on their phone sends it with *Share › Match file (for the coach)*; opening it with TSM puts it in the history and in the student's card. **Propose to the club office** (student's card) sends their details to enrol them in a course. **Monthly summary** (Students tab): private lessons and hours, course lessons and attendance, packs paid, to send to the office. In the summary, **Receipts <year> (Excel)** gives the list of the year's pack receipts, for the accountant.
 - **Coach from PC** (*More › Coach from PC*): like the Club office from PC (7.20), the home computer opens a page served by the phone, on the same network, after pairing with a QR or code. Only the coach's data is there: **Students** (the card with diary, notes, assessment, tests, ranking and tournaments, results, packs with PDF receipts and the report), **Schedule** (the month or week calendar with private lessons, course lessons and students' tournaments, or the list with those to mark as done), **My courses** (the register, roll call by clicking a lesson, PDF and Excel) and **Monthly summary** (with the year's receipts in Excel). Every page can be printed; the data stays on the phone. In *My courses* there are also **New course** and, in your own courses (in blue), **Edit** and **Remove**. In *Students* there are **New student** and, on the card, **Edit** (name, contacts, parent and consent); with the same first and last name as an existing player, that player becomes the student. From the PC too, **New course** asks for the number of lessons and works out the end; in the **Agenda** and in the register national holidays are in red with their name. Picking students has search with a drop-down list and groups. In the PC **Agenda**, **Commitment** adds a busy day (click the orange label to change or remove it); the list shows your commitments and the lessons that fall on them.
 - **Calendar, reminders and progress card**: **Add to calendar** puts in the phone's calendar a lesson (from the lesson), a course's lessons every week (**Calendar** in the course), a student's tournament and the match of a call-up received. **Reminders** (Settings, on by default) tell you the evening before about tomorrow's lessons, a course's attendance still to send and, to whoever is called up, the match of the day. **Send the progress card** (student's card) sends them assessment, goals, tests, ranking, next lessons and lessons left: the student opens it with TSM and finds it in *Progress › From my coach* (diary and notes stay yours).
+- **Add to calendar** (in **Lesson schedule**): upcoming lessons in a file for the phone's calendar (Google, Samsung, Outlook); importing it again updates them, with no duplicates. The same for your own bookings in **Club › Your bookings**.
 
 ### 7.7 Players: the database
 
@@ -25028,7 +25066,7 @@ Everyone who plays or practises is a **player** in the database, with an ID that
 
 - The role says who uses the app and you pick **only one**: at the first start or at the top of **More › Settings** (**Role: …**), where you can change it whenever you like. **Each feature lives in one role only**, with no duplicates; the data is the same and changing role loses nothing, you just see other tabs.
   - **You** (you play): **Play** (the scorer, the **Club matches** to play from tournaments, teams and challenges, the friends tournament, the phone as scoreboard or camera), **Club** (only after the invitation: bookings and chat), **Train**, **Progress** (rating, history, videos, rackets), More (your card, the players).
-  - **Coach** (you coach): **Students** (matches left halfway, the list, the lesson schedule and **Coach a student**, the stroke practice of whoever trains with you, with its drills), **Club** (only after the invitation: book the courts for lessons), More (your card, players, rackets). With **Match with…** on a student's card you have them play another student and the match is scored from there.
+  - **Coach** (you coach): **Today** (the next lesson and the schedule, matches left halfway, the club office's courses with attendance to send, the month summary), **Students** (the list), **Training** (the stroke practice of whoever trains with you, with its drills, the drill library and TSM Arena), **Club** (only after the invitation: book the courts for lessons), More (your card, players, rackets). With **Match with…** on a student's card you have them play another student and the match is scored from there.
   - **Club** (the office): **Today** (the day's bookings, what there is to collect, members to sort out, tournament matches, lessons, fixtures and challenges: tap a box to go there), **Planner** (the day's courts, straight away), **Members** (members, fees and payments, tennis school, message to all members), **Tournaments** (tournaments, teams, challenge ladder: only management and results by hand here: the score on court is kept in the You role), More (**The club**: name, server, office from PC, office backup; courts and hours are in the Planner).
   - **More** has the app-wide things in every role: **Settings** (language, umpire's voice, devices, role and features, backup and data and, at the bottom, **About** with the app version, the licence and the source code), **Help** and **App introduction**.
   - **Role and features** keeps in the menus only what you need. For You and Coach, **What you use**: wristbands and remotes, heart rate straps, stroke training, video and camera, progress and rating, rackets, padel; what you turn off does not appear and tabs left empty disappear (without Progress the history moves to Play). For the Club, **Club features**: the basics are Members, Fees and payments, Court planner and Club tournaments; the extras are Teams and leagues, Tennis school, Challenge ladder, Court statistics, Club server and Office from PC. The data of features turned off stays.
@@ -25218,6 +25256,8 @@ The umpire's phone acts as a **small server** on the Wi-Fi network: the scoreboa
 While the scoreboard is on, a foreground service (notification *Match in progress · TV scoreboard on*) keeps the server running even with the screen off, in Umpire mode too. The scoreboard is **read-only**: nothing can be changed from it. It stays on also on the summary and the other pages as long as the scoreboard is on (notification *TV scoreboard on*), so the final result stays on the monitor even with the phone locked.
 
 What it shows besides the score: *WAITING FOR THE MATCH* before the start, *READY TO PLAY* on the MATCH START page, **TIE-BREAK** / **MATCH TIE-BREAK** in place of *VS*, a flashing *MATCH SUSPENDED*, **WINNER [name]** at the end of the match with all the sets; advantages read **AD** on the LED digits too. A match won in the match tie-break ends with 1-0 in games and 2-1 in sets, with [10-8] among the finished sets; long messages shrink to fit on the screen.
+- **Scoreboard style**: in **Scoreboard look** choose *Segments* (LED digits) or *Television* (bars like a TV broadcast, with the sets side by side).
+- **Live match online**: if you joined a club with the TSM server, switch it on in **Devices**, below the scoreboard; **Share the link** sends the page to anyone who wants to follow the match on a phone or PC (from home the server must be reachable from the internet, 7.18). It works with the TV scoreboard off too.
 
 ### 8.3 On the scoreboard phone
 
@@ -25289,7 +25329,7 @@ cat > "$DEST/app/src/main/assets/help/es.md" << 'TSM_EOF'
 
 En el **primer arranque** la app pregunta el idioma, el rol (quién la usa), tu nombre, cómo la vas a usar y, para la secretaría, el club; se puede saltar y repetir desde **Más › Presentación de la app**. Se elige **un solo rol** y abajo están sus pestañas; se cambia desde **Más › Ajustes**, arriba del todo (los datos se quedan). **Cada función está en un solo rol** (7.9): Tú juega, el Entrenador sigue a los alumnos, el Club lleva la secretaría. Con el rol **Tú**:
 
-- **Jugar**: **Nuevo partido** (arriba **Reanudar partido**, que abre la lista de partidos suspendidos para elegir, con la papelera para borrar uno, y, mientras está vacío, **Como la última vez**: mismos jugadores, pista y reglas, directo al sorteo; *Cambiar modo o reglas* las vuelve a abrir), debajo dos recuadros juntos, **Partidos del club** (torneos, equipos y desafíos listos para jugar, con su número) y **Torneo entre amigos** (Americano, Mexicano) y, bajo **Este teléfono**, el marcador, **Grabar el partido con árbitro** (teléfono-cámara) y **Grabar sin árbitro**. Arriba el estado de los dispositivos (pulseras, bandas, cámara, TV): un toque para conectarlos.
+- **Jugar**: **Nuevo partido** (arriba **Reanudar partido**, que abre la lista de partidos suspendidos para elegir, con la papelera para borrar uno, y, mientras está vacío, **Como la última vez**: mismos jugadores, pista y reglas, directo al sorteo; *Cambiar modo o reglas* las vuelve a abrir), debajo dos recuadros juntos, **Partidos del club** (torneos, equipos y desafíos listos para jugar, con su número) y **Torneo entre amigos** (Americano, Mexicano) y, bajo **Este teléfono**, el marcador, **Grabar el partido con árbitro** (teléfono-cámara), **Grabar sin árbitro** y **TSM Arena** (tenis en la tele con las pulseras). Arriba el estado de los dispositivos (pulseras, bandas, cámara, TV): un toque para conectarlos.
 - **Club** (solo después de la invitación de tu club, 7.18): las novedades del tablón y de los chats, **Reservar pista**, tus reservas, **Busco compañero** y el chat del club.
 - **Entrenar**: entrenamiento con la banda de pulso y **entrenamiento de golpes** (saque, derecha, revés, volea) con las sesiones guardadas.
 - **Progresos**: **Rating TSM · Progresos** (con tu nombre muestra enseguida tu rating), **Historial**, **Tus vídeos** (capítulos, mejores jugadas, filtros, importar), **Mi año**, **Mis raquetas**.
@@ -25298,6 +25338,20 @@ En el **primer arranque** la app pregunta el idioma, el rol (quién la usa), tu 
 **Nuevo partido** son tres pasos cortos: **quién juega** (individual o dobles, los jugadores de la base, con los recientes para tocar, y el deporte; clasificación, hombre/mujer y raqueta caben en una línea bajo los nombres y se abren con *Cambiar*; club, pista, torneo y lugar en *Más detalles*), **cómo llevas el marcador y el formato** (las otras reglas caben en una línea, *Cambiar* las abre) y el **sorteo**. Todo es opcional: se puede seguir sin nombres. **Atrás** vuelve siempre a donde estabas.
 
 **Para orientarse**: cada área tiene su color, el mismo en la pestaña de abajo, en la franja de sus entradas y arriba en cada pantalla (verde lima Jugar, azul claro Club y Reservas, naranja Entrenar, morado Progresos, verde agua alumnos y socios, rosa torneos, gris ajustes). Arriba en la primera pantalla, el recuadro **Pendiente** reúne lo que requiere atención (buzón del club, copia de seguridad, objetivos alcanzados, resultados por enviar) y **Primeros pasos** enumera lo primero que hay que hacer en el rol, marcando lo hecho (*Ocultar* lo quita). Las funciones desactivadas se encuentran en **Más funciones**, al final. La ficha de un jugador se divide en **Ficha**, **Clases**, **Entrenamiento** y **Partidos**; *Unir con otro jugador*, *Quitar alumno* y *Borrar jugador y sus datos* están en el menú **⋮** de arriba. Lo nuevo se crea **paso a paso** (reserva, torneo, cuota, curso y **Conectar las pulseras paso a paso** en *Dispositivos*, donde cada dispositivo es una fila que se abre); las páginas aún vacías explican qué hacer. En Reservas, pistas, periodos no reservables, horarios y precios y estadísticas están en el menú **Pistas, horarios y cierres**.
+
+## 3.2 Preguntas rápidas
+
+- **¿Cómo llevo el marcador de un partido?** **Jugar › Nuevo partido**: quién juega, reglas, sorteo; luego un toque en el botón grande de quien gana el punto. **Anular punto** quita el último (7).
+- **¿Cómo conecto las pulseras?** Enciéndelas con el botón lateral: las que la app conoce se conectan solas. Las nuevas: **Más › Ajustes › Dispositivos › Conectar las pulseras paso a paso** (6).
+- **No tengo pulseras: ¿puedo llevar el marcador a distancia?** Sí, con un mando de selfie Bluetooth (6.3), o con el teléfono en la mano.
+- **¿Cómo pongo el marcador en la tele?** **Dispositivos › Marcador en TV o monitor**, luego en la tele abre la dirección o escanea el QR. En **Aspecto del marcador** elige el estilo *Segmentos* o *Televisión* (8).
+- **¿Cómo pueden seguir el partido desde casa?** Si entraste en un club con el servidor TSM: **Dispositivos › Partido en directo online**, luego **Compartir el enlace** (7.18).
+- **Al sol no veo la pantalla.** En el partido toca el **sol** junto al candado: brillo al máximo, fondo negro y textos blancos (7).
+- **He borrado algo por error.** Toca **Deshacer** en el aviso de abajo antes de 6 segundos. Para lo demás están las copias automáticas (7.8).
+- **¿Cómo cambio de teléfono sin perder los datos?** **Más › Ajustes › Copia de seguridad y datos**: haz una copia y restáurala en el otro teléfono (7.8).
+- **¿Cómo pongo clases y reservas en el calendario del teléfono?** **Añadir al calendario** en **Agenda de clases** (Entrenador › Hoy) y en **Tus reservas** (Club): al importarlo de nuevo se actualiza, sin duplicados (7.6).
+- **No encuentro una función.** Quizá está apagada: **Más › Ajustes › Rol y funciones** (7.9). En **Acerca de** ves también *Las funciones que más usas*.
+- **La voz no habla, o habla mal.** **Más › Ajustes › Voz del árbitro › Probar voz**; si falta el idioma, **Instalar voz** (4).
 
 ## 4. La voz (funciona sin internet)
 
@@ -25625,6 +25679,7 @@ Un teléfono en un trípode graba a quien saca; la pulsera en la muñeca reconoc
 - **Partidos de los alumnos y secretaría**: quien marca un partido con su teléfono lo envía con *Compartir › Archivo del partido (para el entrenador)*; al abrirlo con TSM entra en el historial y en la ficha del alumno. **Proponer a la secretaría** (ficha del alumno) envía sus datos para inscribirlo en un curso. **Resumen del mes** (pestaña Alumnos): clases particulares y horas, clases de los cursos y asistencia, paquetes cobrados, para enviar a la secretaría. En el resumen, **Recibos <año> (Excel)** da la lista de recibos de paquetes del año, para el gestor.
 - **Entrenador desde el PC** (*Más › Entrenador desde el PC*): como la Secretaría desde el PC (7.20), el ordenador de casa abre una página servida por el teléfono, en la misma red, tras emparejar con QR o código. Solo están los datos del entrenador: **Alumnos** (la ficha con diario, notas, evaluación, pruebas, clasificación y torneos, resultados, paquetes con los recibos en PDF y el informe), **Agenda** (el calendario del mes o de la semana con clases particulares, clases de los cursos y torneos de los alumnos, o la lista con las que hay que marcar como hechas), **Mis cursos** (el registro, pasar lista pulsando una clase, PDF y Excel) y **Resumen del mes** (con los recibos del año en Excel). Cada página se imprime; los datos se quedan en el teléfono. En *Mis cursos* están también **Nuevo curso** y, en tus cursos (en azul), **Editar** y **Quitar**. En *Alumnos* están **Nuevo alumno** y, en la ficha, **Editar** (nombre, contactos, padre o madre y consentimiento); con el mismo nombre y apellido que un jugador que ya existe, ese pasa a ser alumno. También desde el PC, **Nuevo curso** pide el número de clases y calcula el fin; en la **Agenda** y en el registro los festivos nacionales salen en rojo con su nombre. La elección de alumnos tiene búsqueda con lista desplegable y grupos. En la **Agenda** del PC, **Compromiso** añade un día ocupado (clic en la etiqueta naranja para cambiarlo o quitarlo); la lista muestra tus compromisos y las clases que caen en ellos.
 - **Calendario, recordatorios y ficha de progresos**: **Añadir al calendario** pone en el calendario del teléfono una clase (desde la clase), las clases de un curso cada semana (**Calendario** en el curso), un torneo del alumno y el partido de una convocatoria recibida. Los **recordatorios** (Ajustes, activados por defecto) avisan la noche antes de las clases de mañana, de la asistencia de un curso por enviar y, a quien está convocado, del partido del día. **Enviar la ficha de progresos** (ficha del alumno) le envía evaluación, objetivos, pruebas, clasificación, próximas clases y clases que quedan: el alumno la abre con TSM y la encuentra en *Progresos › De mi entrenador* (el diario y las notas siguen siendo tuyos).
+- **Añadir al calendario** (en **Agenda de clases**): las próximas clases en un archivo para el calendario del teléfono (Google, Samsung, Outlook); al importarlo de nuevo se actualizan, sin duplicados. Lo mismo para tus reservas en **Club › Tus reservas**.
 
 ### 7.7 Jugadores: la base
 
@@ -25668,7 +25723,7 @@ Cada persona que juega o entrena es un **jugador** de la base, con un identifica
 
 - El rol dice quién usa la app y se elige **uno solo**: en el primer arranque o arriba del todo en **Más › Ajustes** (**Rol: …**), donde se cambia cuando quieras. **Cada función está en un solo rol**, sin duplicados; los datos son los mismos y al cambiar de rol no se pierde nada, solo se ven otras pestañas.
   - **Tú** (juegas): **Jugar** (el marcador, los **Partidos del club** por jugar de torneos, equipos y desafíos, el torneo entre amigos, el teléfono como marcador o cámara), **Club** (solo después de la invitación: reservas y chat), **Entrenar**, **Progresos** (rating, historial, vídeos, raquetas), Más (tu ficha, los jugadores).
-  - **Entrenador** (entrenas): **Alumnos** (los partidos dejados a medias, la lista, la agenda de clases y **Entrenar a un alumno**, el entrenamiento de golpes de quien entrena contigo, con sus ejercicios), **Club** (solo tras la invitación: reservar las pistas de las clases), Más (tu ficha, los jugadores, las raquetas). Con **Partido con…** en la ficha de un alumno lo haces jugar con otro y el partido se marca desde ahí.
+  - **Entrenador** (entrenas): **Hoy** (la próxima clase y la agenda, los partidos dejados a medias, los cursos de la secretaría con las asistencias que enviar, el resumen del mes), **Alumnos** (la lista), **Entrenamientos** (el entrenamiento de golpes de quien entrena contigo, con sus ejercicios, la colección de ejercicios y TSM Arena), **Club** (solo tras la invitación: reservar las pistas de las clases), Más (tu ficha, los jugadores, las raquetas). Con **Partido con…** en la ficha de un alumno lo haces jugar con otro y el partido se marca desde ahí.
   - **Club** (la secretaría): **Hoy** (las reservas del día, lo que hay que cobrar, los socios por regularizar, los partidos de los torneos, las clases, los encuentros y los desafíos: toca un recuadro para ir), **Reservas** (las pistas del día, al momento), **Socios** (socios, cuotas y pagos, escuela de tenis, mensaje a todos los socios), **Torneos** (torneos, equipos, clasificación por desafíos: aquí solo la gestión y el resultado a mano: el marcador en la pista se lleva en el rol Tú), Más (**El club**: nombre, servidor, secretaría desde el PC, copia de la secretaría; las pistas y los horarios están en Reservas).
   - **Más** tiene en todos los roles lo que es de la app: **Ajustes** (idioma, voz del árbitro, dispositivos, rol y funciones, copia de seguridad y datos y, al final, **Acerca de** con la versión de la app, la licencia y el código fuente), **Ayuda** y **Presentación de la app**.
   - **Rol y funciones** deja en los menús solo lo que hace falta. Para Tú y Entrenador, **Lo que usas**: pulseras y mandos, bandas de pulso, entrenamiento de golpes, vídeo y cámara, progresos y rating, raquetas, pádel; lo que se apaga no aparece y las pestañas que quedan vacías desaparecen (sin Progresos el historial pasa a Jugar). Para el Club, **Funciones del club**: de base Socios, Cuotas y pagos, Planning de pistas y Torneos del club; además Equipos y ligas, Escuela de tenis, Clasificación por desafíos, Estadísticas de las pistas, Servidor del club y Secretaría desde el PC. Los datos de las funciones apagadas se quedan.
@@ -25858,6 +25913,8 @@ El teléfono del juez hace de **pequeño servidor** en la red Wi-Fi: el marcador
 Con el marcador activado, un servicio en primer plano (notificación *Partido en curso · marcador de TV activo*) mantiene vivo el servidor aunque la pantalla esté apagada, también en modo juez. El marcador es **de solo lectura**: desde él no se puede cambiar nada. Sigue activo también en el resumen y en las demás páginas mientras el marcador esté activado (notificación *Marcador de TV activo*), así el resultado final se queda en el monitor aunque el teléfono esté bloqueado.
 
 Qué muestra, además del tanteo: *ESPERANDO EL PARTIDO* antes de empezar, *LISTOS PARA JUGAR* en la página INICIO DEL PARTIDO, **TIE-BREAK** / **SÚPER TIE-BREAK** en lugar de *VS*, *PARTIDO SUSPENDIDO* parpadeando, **GANADOR [nombre]** al final del partido con todos los sets; las ventajas se leen **AD** también en las cifras LED. Un partido ganado en el súper tie-break termina con 1-0 en juegos y 2-1 en sets, con [10-8] entre los sets terminados; los mensajes largos se achican para caber en la pantalla.
+- **Estilo del marcador**: en **Aspecto del marcador** eliges *Segmentos* (cifras LED) o *Televisión* (franjas como en las retransmisiones, con los sets uno al lado del otro).
+- **Partido en directo online**: si entraste en un club con el servidor TSM, actívalo en **Dispositivos**, bajo el marcador; **Compartir el enlace** manda la página a quien quiera seguir el partido en el móvil o el PC (desde casa el servidor debe ser accesible por internet, 7.18). Funciona también con el marcador de TV apagado.
 
 ### 8.3 En el teléfono-marcador
 
@@ -25929,7 +25986,7 @@ cat > "$DEST/app/src/main/assets/help/fr.md" << 'TSM_EOF'
 
 Au **premier démarrage**, l'appli demande la langue, le rôle (qui l'utilise), votre nom, comment vous l'utiliserez et, pour le secrétariat, le club ; on peut passer et recommencer depuis **Plus › Présentation de l'appli**. On choisit **un seul rôle** et ses onglets sont en bas ; il se change depuis **Plus › Réglages**, tout en haut (les données restent). **Chaque fonction se trouve dans un seul rôle** (7.9) : Vous joue, l'Entraîneur suit les élèves, le Club tient le secrétariat. Avec le rôle **Vous** :
 
-- **Jouer** : **Nouveau match** (en haut **Reprendre un match**, qui ouvre la liste des matchs suspendus à choisir, avec la corbeille pour en supprimer un, et, tant qu'il est vide, **Comme la dernière fois** : mêmes joueurs, court et règles, directement au tirage au sort ; *Changer de mode ou de règles* les rouvre), dessous deux cadres côte à côte, **Matchs du club** (tournois, équipes et défis prêts à jouer, avec leur nombre) et **Tournoi entre amis** (Americano, Mexicano) et, sous **Ce téléphone**, le tableau, **Filmer le match avec l'arbitre** (téléphone-caméra) et **Filmer sans arbitre**. En haut, l'état des appareils (bracelets, ceintures, caméra, TV) : un toucher pour les connecter.
+- **Jouer** : **Nouveau match** (en haut **Reprendre un match**, qui ouvre la liste des matchs suspendus à choisir, avec la corbeille pour en supprimer un, et, tant qu'il est vide, **Comme la dernière fois** : mêmes joueurs, court et règles, directement au tirage au sort ; *Changer de mode ou de règles* les rouvre), dessous deux cadres côte à côte, **Matchs du club** (tournois, équipes et défis prêts à jouer, avec leur nombre) et **Tournoi entre amis** (Americano, Mexicano) et, sous **Ce téléphone**, le tableau, **Filmer le match avec l'arbitre** (téléphone-caméra), **Filmer sans arbitre** et **TSM Arena** (le tennis sur la télé avec les bracelets). En haut, l'état des appareils (bracelets, ceintures, caméra, TV) : un toucher pour les connecter.
 - **Club** (seulement après l'invitation de votre club, 7.18) : les nouvelles du tableau du club et des discussions, **Réserver un terrain**, vos réservations, **Je cherche un partenaire** et la discussion du club.
 - **S'entraîner** : entraînement avec la ceinture cardio et **entraînement des coups** (service, coup droit, revers, volée) avec les séances enregistrées.
 - **Progrès** : **Classement TSM · Progrès** (avec votre nom, votre classement s'affiche tout de suite), **Historique**, **Vos vidéos** (chapitres, temps forts, filtres, import), **Mon année**, **Mes raquettes**.
@@ -25938,6 +25995,20 @@ Au **premier démarrage**, l'appli demande la langue, le rôle (qui l'utilise), 
 **Nouveau match** se fait en trois étapes courtes : **qui joue** (simple ou double, les joueurs de la base, avec les récents à toucher, et le sport ; classement, homme/femme et raquette tiennent sur une ligne sous les noms et s'ouvrent avec *Changer* ; club, court, tournoi et lieu dans *Autres détails*), **façon de compter et format** (les autres règles tiennent sur une ligne, *Changer* les ouvre) et le **tirage au sort**. Tout est facultatif : on peut continuer sans noms. **Retour** ramène toujours d'où vous venez.
 
 **Pour s'y retrouver** : chaque espace a sa couleur, la même sur l'onglet en bas, sur la bande de ses entrées et en haut de chaque écran (vert-jaune Jouer, bleu clair Club et Planning, orange S'entraîner, violet Progrès, vert d'eau élèves et adhérents, rose tournois, gris réglages). En haut du premier écran, le cadre **À faire** regroupe ce qui demande votre attention (boîte du club, sauvegarde, objectifs atteints, résultats à envoyer) et **Premiers pas** liste les premières choses à faire dans le rôle, cochées une fois faites (*Masquer* l'enlève). Les fonctions désactivées se retrouvent sous **Autres fonctions**, en bas. La fiche d'un joueur est divisée en **Fiche**, **Leçons**, **Entraînement** et **Matchs** ; *Fusionner avec un autre joueur*, *Retirer l'élève* et *Supprimer le joueur et ses données* sont dans le menu **⋮** en haut. Les nouveautés se créent **pas à pas** (réservation, tournoi, cotisation, cours, et **Connecter les bracelets pas à pas** dans *Appareils*, où chaque appareil est une ligne qui s'ouvre) ; les pages encore vides expliquent quoi faire. Dans le Planning, terrains, périodes non réservables, horaires et prix et statistiques sont dans le menu **Terrains, horaires et fermetures**.
+
+## 3.2 Questions rapides
+
+- **Comment compter un match ?** **Jouer › Nouveau match** : qui joue, règles, tirage au sort ; puis une touche sur le grand bouton de celui qui gagne le point. **Annuler le point** enlève le dernier (7).
+- **Comment connecter les bracelets ?** Allumez-les avec le bouton latéral : ceux que l'appli connaît se connectent tout seuls. Les nouveaux : **Plus › Réglages › Appareils › Connecter les bracelets pas à pas** (6).
+- **Je n'ai pas de bracelets : puis-je compter à distance ?** Oui, avec une télécommande selfie Bluetooth (6.3), ou avec le téléphone en main.
+- **Comment afficher le score sur la télé ?** **Appareils › Tableau d'affichage sur TV ou écran**, puis sur la télé ouvrez l'adresse ou scannez le QR. Dans **Apparence du tableau**, choisissez le style *Segments* ou *Télévision* (8).
+- **Comment faire suivre le match à ceux qui sont chez eux ?** Si vous êtes entré dans un club avec le serveur TSM : **Appareils › Match en direct en ligne**, puis **Partager le lien** (7.18).
+- **Au soleil, je ne vois pas l'écran.** Pendant le match, touchez le **soleil** à côté du cadenas : luminosité au maximum, fond noir et textes blancs (7).
+- **J'ai supprimé quelque chose par erreur.** Touchez **Annuler** dans l'avis en bas dans les 6 secondes. Pour le reste, il y a les sauvegardes automatiques (7.8).
+- **Comment changer de téléphone sans perdre les données ?** **Plus › Réglages › Sauvegarde et données** : faites une sauvegarde et restaurez-la sur l'autre téléphone (7.8).
+- **Comment mettre leçons et réservations dans le calendrier du téléphone ?** **Ajouter au calendrier** dans **Agenda des cours** (Entraîneur › Aujourd'hui) et dans **Vos réservations** (Club) : en l'important à nouveau tout se met à jour, sans doublons (7.6).
+- **Je ne trouve pas une fonction.** Elle est peut-être désactivée : **Plus › Réglages › Rôle et fonctions** (7.9). Dans **À propos**, vous voyez aussi *Les fonctions que vous utilisez le plus*.
+- **La voix ne parle pas, ou parle mal.** **Plus › Réglages › Voix de l'arbitre › Tester la voix** ; si la langue manque, **Installer la voix** (4).
 
 ## 4. La voix (fonctionne sans internet)
 
@@ -26265,6 +26336,7 @@ Un téléphone sur trépied filme le serveur ; le bracelet au poignet reconnaît
 - **Matchs des élèves et secrétariat** : qui compte un match sur son téléphone l'envoie avec *Partager › Fichier du match (pour l'entraîneur)* ; en l'ouvrant avec TSM il entre dans l'historique et la fiche de l'élève. **Proposer au secrétariat** (fiche de l'élève) envoie ses données pour l'inscrire à un cours. **Récapitulatif du mois** (onglet Élèves) : cours particuliers et heures, cours collectifs et présences, forfaits encaissés, à envoyer au secrétariat. Dans le récapitulatif, **Reçus <année> (Excel)** donne la liste des reçus de forfaits de l'année, pour le comptable.
 - **Entraîneur depuis le PC** (*Plus › Entraîneur depuis le PC*) : comme le Secrétariat depuis le PC (7.20), l'ordinateur de la maison ouvre une page servie par le téléphone, sur le même réseau, après l'appairage par QR ou code. Il n'y a que les données de l'entraîneur : **Élèves** (la fiche avec journal, notes, évaluation, tests, classement et tournois, résultats, forfaits avec les reçus PDF et le rapport), **Agenda** (le calendrier du mois ou de la semaine avec cours particuliers, séances des cours et tournois des élèves, ou la liste avec ceux à marquer comme faits), **Mes cours** (le registre, l'appel en cliquant sur une séance, PDF et Excel) et **Récapitulatif du mois** (avec les reçus de l'année en Excel). Chaque page s'imprime ; les données restent sur le téléphone. Dans *Mes cours* il y a aussi **Nouveau cours** et, dans vos cours (en bleu), **Modifier** et **Retirer**. Dans *Élèves* il y a **Nouvel élève** et, dans la fiche, **Modifier** (nom, contacts, parent et consentement) ; avec les mêmes nom et prénom qu'un joueur existant, c'est lui qui devient élève. Depuis le PC aussi, **Nouveau cours** demande le nombre de séances et calcule la fin ; dans l'**Agenda** et le registre, les jours fériés nationaux sont en rouge avec leur nom. Le choix des élèves a la recherche avec liste déroulante et les groupes. Dans l'**Agenda** du PC, **Indisponibilité** ajoute un jour occupé (un clic sur l'étiquette orange pour la changer ou l'enlever) ; la liste montre tes indisponibilités et les séances qui tombent dessus.
 - **Agenda, rappels et fiche de progrès** : **Ajouter à l'agenda** met dans l'agenda du téléphone un cours (depuis le cours), les séances d'un cours chaque semaine (**Agenda** dans le cours), un tournoi de l'élève et le match d'une convocation reçue. Les **rappels** (Réglages, activés par défaut) préviennent la veille des cours du lendemain, des présences d'un cours encore à envoyer et, pour qui est convoqué, du match du jour. **Envoyer la fiche de progrès** (fiche de l'élève) lui envoie évaluation, objectifs, tests, classement, prochains cours et cours restants : l'élève l'ouvre avec TSM et la trouve dans *Progrès › De mon entraîneur* (le journal et les notes restent à vous).
+- **Ajouter au calendrier** (dans **Agenda des cours**) : les prochaines leçons dans un fichier pour le calendrier du téléphone (Google, Samsung, Outlook) ; en l'important à nouveau elles se mettent à jour, sans doublons. Pareil pour vos réservations dans **Club › Vos réservations**.
 
 ### 7.7 Joueurs : la base
 
@@ -26308,7 +26380,7 @@ Chaque personne qui joue ou s'entraîne est un **joueur** de la base, avec un id
 
 - Le rôle dit qui utilise l'appli et on en choisit **un seul** : au premier démarrage ou en haut de **Plus › Réglages** (**Rôle : …**), où on le change quand on veut. **Chaque fonction se trouve dans un seul rôle**, sans doublons ; les données sont les mêmes et changer de rôle ne fait rien perdre, on voit seulement d'autres onglets.
   - **Vous** (vous jouez) : **Jouer** (le marqueur, les **Matchs du club** à jouer des tournois, équipes et défis, le tournoi entre amis, le téléphone comme tableau ou caméra), **Club** (seulement après l'invitation : réservations et discussion), **S'entraîner**, **Progrès** (classement, historique, vidéos, raquettes), Plus (votre fiche, les joueurs).
-  - **Entraîneur** (vous entraînez) : **Élèves** (les matchs laissés en cours, la liste, l'agenda des cours et **Entraîner un élève**, l'entraînement des coups de qui s'entraîne avec vous, avec ses exercices), **Club** (seulement après l'invitation : réserver les courts des cours), Plus (votre fiche, les joueurs, les raquettes). Avec **Match avec…** dans la fiche d'un élève, vous le faites jouer contre un autre et le match se compte de là.
+  - **Entraîneur** (vous entraînez) : **Aujourd'hui** (la prochaine leçon et l'agenda, les matchs laissés en cours, les cours du secrétariat avec les présences à envoyer, le récapitulatif du mois), **Élèves** (la liste), **Entraînements** (l'entraînement des coups de qui s'entraîne avec vous, avec ses exercices, le recueil d'exercices et TSM Arena), **Club** (seulement après l'invitation : réserver les courts des cours), Plus (votre fiche, les joueurs, les raquettes). Avec **Match avec…** dans la fiche d'un élève, vous le faites jouer contre un autre et le match se compte de là.
   - **Club** (le secrétariat) : **Aujourd'hui** (les réservations du jour, ce qu'il y a à encaisser, les adhérents à régulariser, les matchs des tournois, les cours, les rencontres et les défis : touchez un encadré pour y aller), **Planning** (les terrains du jour, tout de suite), **Adhérents** (adhérents, cotisations et paiements, école de tennis, message à tous les adhérents), **Tournois** (tournois, équipes, classement à défis : ici seulement la gestion et le résultat à la main : le score sur le court se tient dans le rôle Vous), Plus (**Le club** : nom, serveur, secrétariat sur PC, sauvegarde du secrétariat ; terrains et horaires sont dans le Planning).
   - **Plus** contient dans chaque rôle ce qui concerne l'appli : **Réglages** (langue, voix de l'arbitre, appareils, rôle et fonctions, sauvegarde et données et, tout en bas, **À propos** avec la version de l'appli, la licence et le code source), **Aide** et **Présentation de l'appli**.
   - **Rôle et fonctions** ne garde dans les menus que ce qui sert. Pour Vous et Entraîneur, **Ce que vous utilisez** : bracelets et télécommandes, ceintures cardio, entraînement des coups, vidéo et caméra, progrès et classement, raquettes, padel ; ce qu'on éteint n'apparaît plus et les onglets restés vides disparaissent (sans Progrès, l'historique passe dans Jouer). Pour le Club, **Fonctions du club** : de base Adhérents, Cotisations et paiements, Planning des terrains et Tournois du club ; en plus Équipes et championnats, École de tennis, Classement à défis, Statistiques des terrains, Serveur du club et Secrétariat sur PC. Les données des fonctions éteintes restent.
@@ -26498,6 +26570,8 @@ Le téléphone de l'arbitre fait office de **petit serveur** sur le réseau Wi-F
 Tant que le tableau est activé, un service au premier plan (notification *Match en cours · tableau TV actif*) maintient le serveur en marche même écran éteint, y compris en mode arbitre. Le tableau est en **lecture seule** : on ne peut rien y modifier. Il reste actif aussi sur le récapitulatif et les autres pages tant que le tableau est activé (notification *Tableau TV actif*), donc le résultat final reste à l'écran même téléphone verrouillé.
 
 Ce qu'il affiche en plus du score : *EN ATTENTE DU MATCH* avant le début, *PRÊTS À JOUER* sur la page DÉBUT DU MATCH, **JEU DÉCISIF** / **SUPER JEU DÉCISIF** à la place de *VS*, *MATCH SUSPENDU* en clignotant, **VAINQUEUR [nom]** en fin de match avec toutes les manches ; les avantages s'affichent **AD**, y compris sur les chiffres à LED. Un match gagné au super jeu décisif se termine avec 1-0 dans les jeux et 2-1 dans les manches, avec [10-8] parmi les manches terminées ; les messages longs rapetissent pour tenir à l'écran.
+- **Style du tableau** : dans **Apparence du tableau**, choisissez *Segments* (chiffres à LED) ou *Télévision* (des bandes comme à la télé, avec les manches côte à côte).
+- **Match en direct en ligne** : si vous êtes entré dans un club avec le serveur TSM, activez-le dans **Appareils**, sous le tableau ; **Partager le lien** envoie la page à qui veut suivre le match sur téléphone ou PC (depuis chez soi, le serveur doit être joignable par internet, 7.18). Ça marche aussi avec le tableau TV éteint.
 
 ### 8.3 Sur le téléphone-tableau
 
@@ -26569,7 +26643,7 @@ cat > "$DEST/app/src/main/assets/help/it.md" << 'TSM_EOF'
 
 Alla **prima accensione** l'app chiede la lingua, il ruolo (chi la usa), il tuo nome, come la userai e, per la segreteria, il circolo; si può saltare e rifare da **Altro › Presentazione dell'app**. Si sceglie **un ruolo solo** e in basso ci sono le sue schede; si cambia da **Altro › Impostazioni**, in cima (i dati restano). **Ogni funzione sta in un ruolo solo** (7.9): Tu gioca, l'Allenatore segue gli allievi, il Circolo fa la segreteria. Col ruolo **Tu**:
 
-- **Gioca**: **Nuova partita** (in cima **Riprendi partita**, che apre l'elenco delle partite sospese da scegliere, col cestino per eliminarne una, e, finché è vuota, **Come l'ultima volta**: stessi giocatori, campo e regole, e si va dritti al sorteggio; *Cambia modalità o regole* le riapre), sotto due riquadri affiancati, **Partite del circolo** (tornei, squadre e sfide pronte da giocare, col numero) e **Torneo tra amici** (Americano, Mexicano) e, sotto **Questo telefono**, il tabellone, **Filma la partita con l'arbitro** (telefono-telecamera) e **Filma senza arbitro**. In alto lo stato dei dispositivi (braccialetti, fasce, telecamera, TV): toccandolo si va a collegarli.
+- **Gioca**: **Nuova partita** (in cima **Riprendi partita**, che apre l'elenco delle partite sospese da scegliere, col cestino per eliminarne una, e, finché è vuota, **Come l'ultima volta**: stessi giocatori, campo e regole, e si va dritti al sorteggio; *Cambia modalità o regole* le riapre), sotto due riquadri affiancati, **Partite del circolo** (tornei, squadre e sfide pronte da giocare, col numero) e **Torneo tra amici** (Americano, Mexicano) e, sotto **Questo telefono**, il tabellone, **Filma la partita con l'arbitro** (telefono-telecamera), **Filma senza arbitro** e **TSM Arena** (tennis sulla TV coi braccialetti). In alto lo stato dei dispositivi (braccialetti, fasce, telecamera, TV): toccandolo si va a collegarli.
 - **Circolo** (solo dopo l'invito del tuo circolo, 7.18): le novità della bacheca e delle chat, **Prenota un campo**, le tue prenotazioni, **Cerco compagno** e la chat del circolo.
 - **Allenati**: allenamento con la fascia cardio e **allenamento dei colpi** (servizio, dritto, rovescio, volée) con le sessioni salvate.
 - **Progressi**: **Rating TSM · Progressi** (col tuo nome mostra subito il tuo rating), **Storico**, **I tuoi video** (capitoli, highlights, filtri, importa), **Il mio anno**, **Le mie racchette**.
@@ -26578,6 +26652,20 @@ Alla **prima accensione** l'app chiede la lingua, il ruolo (chi la usa), il tuo 
 **Nuova partita** sono tre passi corti: **chi gioca** (singolo o doppio, i giocatori scelti dal database, con i recenti da toccare, e lo sport; classifica, uomo/donna e racchetta stanno in una riga sotto i nomi e si aprono con *Cambia*; circolo, campo, torneo e luogo in *Altri dettagli*), **come segni il punteggio e il formato** (le altre regole stanno in una riga, *Cambia* le apre) e il **sorteggio**. Tutto è facoltativo: si può andare avanti anche senza nomi. **Indietro** torna sempre da dove sei arrivato.
 
 **Per orientarsi**: ogni area ha il suo colore, uguale nella scheda in basso, nella striscia delle voci e in alto in ogni schermata (verde-giallo Gioca, azzurro Circolo e Planning, arancio Allenati, viola Progressi, verde acqua allievi e soci, rosa tornei, grigio impostazioni). In cima alla prima schermata il riquadro **Da fare** raccoglie quello che chiede attenzione (casella del circolo, backup, obiettivi raggiunti, risultati da mandare) e **Primi passi** elenca le prime cose da fare nel ruolo, con la spunta su quelle fatte (*Nascondi* lo toglie). Le funzioni spente si ritrovano da **Altre funzioni**, in fondo. La scheda di un giocatore è divisa in **Scheda**, **Lezioni**, **Allenamento** e **Partite**; *Unisci con un altro giocatore*, *Togli l'allievo* e *Cancella il giocatore e i suoi dati* stanno nel menu **⋮** in alto. Le cose nuove si creano **a passi** (prenotazione, torneo, quota, corso, e **Collega i braccialetti passo passo** in *Dispositivi*, dove ogni dispositivo è una riga che si apre); le pagine ancora vuote spiegano cosa fare. Nel Planning campi, non prenotabili, orari e prezzi e statistiche stanno nel menu **Campi, orari e chiusure**.
+
+## 3.2 Domande veloci
+
+- **Come segno una partita?** **Gioca › Nuova partita**: chi gioca, regole, sorteggio; poi un tocco sul tasto grande di chi vince il punto. **Annulla punto** toglie l'ultimo (7).
+- **Come collego i braccialetti?** Accendili col tasto di lato: quelli che l'app conosce si collegano da soli. I nuovi: **Altro › Impostazioni › Dispositivi › Collega i braccialetti passo passo** (6).
+- **Non ho i braccialetti: posso segnare da lontano?** Sì, con un telecomando da selfie Bluetooth (6.3), oppure col telefono in mano.
+- **Come metto il punteggio sulla TV?** **Dispositivi › Tabellone su TV o monitor**, poi sulla TV apri l'indirizzo o inquadra il QR. In **Aspetto del tabellone** scegli lo stile *Segmenti* o *Televisione* (8).
+- **Come faccio vedere la partita a chi è a casa?** Se sei entrato in un circolo col server TSM: **Dispositivi › Partita in diretta online**, poi **Condividi il link** (7.18).
+- **Al sole non vedo lo schermo.** In partita tocca il **sole** accanto al lucchetto: luminosità al massimo, fondo nero e testi bianchi (7).
+- **Ho eliminato qualcosa per sbaglio.** Tocca **Annulla** nell'avviso in basso entro 6 secondi. Per il resto ci sono i backup automatici (7.8).
+- **Come cambio telefono senza perdere i dati?** **Altro › Impostazioni › Backup e dati**: fai un backup e ripristinalo sull'altro telefono (7.8).
+- **Come metto lezioni e prenotazioni nel calendario del telefono?** **Aggiungi al calendario** in **Agenda delle lezioni** (Allenatore › Oggi) e in **Le tue prenotazioni** (Circolo): reimportandolo si aggiorna, senza doppioni (7.6).
+- **Non trovo una funzione.** Forse è spenta: **Altro › Impostazioni › Ruolo e funzioni** (7.9). In **Informazioni** vedi anche *Le funzioni che usi di più*.
+- **La voce non parla, o parla male.** **Altro › Impostazioni › Voce dell'arbitro › Prova voce**; se manca la lingua, **Installa voce** (4).
 
 ## 4. La voce (funziona senza internet)
 
@@ -26905,6 +26993,7 @@ Un telefono sul cavalletto riprende chi serve; il braccialetto al polso riconosc
 - **Partite degli allievi e segreteria**: chi segna una partita col suo telefono la manda con *Condividi › File della partita (per l'allenatore)*; aprendola con TSM entra nello storico e nella scheda dell'allievo. **Proponi alla segreteria** (scheda dell'allievo) manda i suoi dati per iscriverlo a un corso. **Riepilogo del mese** (scheda Allievi): lezioni private e ore, lezioni dei corsi e presenze, pacchetti incassati, da mandare alla segreteria. Nel riepilogo, **Ricevute <anno> (Excel)** dà l'elenco delle ricevute dei pacchetti dell'anno, per il commercialista.
 - **Allenatore da PC** (*Altro › Allenatore da PC*): come la Segreteria da PC (7.20), il computer di casa apre una pagina servita dal telefono, sulla stessa rete, dopo l'abbinamento con QR o codice. Ci sono solo i dati dell'allenatore: **Allievi** (la scheda con diario, note, valutazione, test, classifica e tornei, risultati, pacchetti con le ricevute in PDF e il report), **Agenda** (il calendario del mese o della settimana con lezioni private, lezioni dei corsi e tornei degli allievi, oppure l'elenco con quelle da segnare come fatte), **I miei corsi** (il registro, l'appello cliccando una lezione, PDF ed Excel) e **Riepilogo del mese** (con le ricevute dell'anno in Excel). Ogni pagina si stampa; i dati restano sul telefono. In *I miei corsi* ci sono anche **Nuovo corso** e, nei tuoi corsi (in azzurro), **Modifica** e **Togli**. In *Allievi* ci sono **Nuovo allievo** e, nella scheda, **Modifica** (nome, contatti, genitore e consenso); con lo stesso nome e cognome di un giocatore che c'è già, diventa allievo lui. Anche da PC il **Nuovo corso** chiede il numero di lezioni e calcola la fine; nell'**Agenda** e nel registro le feste nazionali sono in rosso col loro nome. La scelta degli allievi ha la ricerca con l'elenco a tendina e i gruppi. Nell'**Agenda** del PC **Impegno** aggiunge un giorno occupato (un clic sulla scritta arancione per cambiarlo o toglierlo); nell'elenco ci sono i tuoi impegni e le lezioni che ci cadono.
 - **Calendario, promemoria e scheda progressi**: **Aggiungi al calendario** mette nel calendario del telefono una lezione (dalla lezione), le lezioni di un corso ogni settimana (**Calendario** nel corso), un torneo dell'allievo e la partita di una convocazione ricevuta. I **promemoria** (Impostazioni, accesi di serie) avvisano la sera prima delle lezioni di domani, le presenze di un corso ancora da mandare e, a chi è convocato, la partita del giorno. **Manda la scheda progressi** (scheda dell'allievo) gli manda valutazione, obiettivi, test, classifica, prossime lezioni e lezioni rimaste: l'allievo la apre con TSM e la trova in *Progressi › Dal mio allenatore* (il diario e le note restano tue).
+- **Aggiungi al calendario** (in **Agenda delle lezioni**): le prossime lezioni in un file per il calendario del telefono (Google, Samsung, Outlook); reimportandolo si aggiorna, senza doppioni. Lo stesso per le proprie prenotazioni in **Circolo › Le tue prenotazioni**.
 
 ### 7.7 Giocatori: il database
 
@@ -26948,7 +27037,7 @@ Ogni persona che gioca o si allena è un **giocatore** del database, con un iden
 
 - Il ruolo dice chi usa l'app e se ne sceglie **uno solo**: alla prima apertura o in cima ad **Altro › Impostazioni** (**Ruolo: …**), dove si cambia quando si vuole. **Ogni funzione sta in un ruolo solo**, senza doppioni; i dati sono gli stessi e cambiando ruolo non si perde niente, si vedono solo altre schede.
   - **Tu** (giochi): **Gioca** (il segnapunti, le **Partite del circolo** da giocare di tornei, squadre e sfide, il torneo tra amici, il telefono come tabellone o telecamera), **Circolo** (solo dopo l'invito: prenotazioni e chat), **Allenati**, **Progressi** (rating, storico, video, racchette), Altro (la tua scheda, i giocatori).
-  - **Allenatore** (alleni): **Allievi** (le partite lasciate a metà, l'elenco, l'agenda delle lezioni e **Allena un allievo**, l'allenamento dei colpi di chi si allena con te, coi suoi esercizi), **Circolo** (solo dopo l'invito: prenotare i campi delle lezioni), Altro (la tua scheda, i giocatori, le racchette). Con **Partita con…** nella scheda di un allievo lo fai giocare con un altro e la partita si segna da lì.
+  - **Allenatore** (alleni): **Oggi** (la prossima lezione e l'agenda, le partite lasciate a metà, i corsi della segreteria con le presenze da mandare, il riepilogo del mese), **Allievi** (l'elenco), **Allenamenti** (l'allenamento dei colpi di chi si allena con te, coi suoi esercizi, la raccolta di esercizi e TSM Arena), **Circolo** (solo dopo l'invito: prenotare i campi delle lezioni), Altro (la tua scheda, i giocatori, le racchette). Con **Partita con…** nella scheda di un allievo lo fai giocare con un altro e la partita si segna da lì.
   - **Circolo** (la segreteria): **Oggi** (le prenotazioni del giorno, cosa c'è da incassare, i soci da sistemare, le partite dei tornei, le lezioni, gli incontri e le sfide: ogni riquadro si tocca per andarci), **Planning** (i campi del giorno, subito), **Soci** (soci, quote e pagamenti, scuola tennis, messaggio a tutti i soci), **Tornei** (tornei, squadre, classifica a sfida: qui solo la gestione e il risultato a mano: il punteggio dal campo si tiene nel ruolo Tu), Altro (**Il circolo**: nome, server, segreteria da PC, backup della segreteria; campi e orari stanno nel Planning).
   - **Altro** ha in ogni ruolo le cose dell'app: **Impostazioni** (lingua, voce dell'arbitro, dispositivi, ruolo e funzioni, backup e dati e, in fondo, **Informazioni** con la versione dell'app, la licenza e il codice sorgente), **Aiuto** e **Presentazione dell'app**.
   - **Ruolo e funzioni** tiene nei menu solo quello che serve. Per Tu e Allenatore, **Cosa usi**: braccialetti e telecomandi, fasce cardio, allenamento dei colpi, video e telecamera, progressi e rating, racchette, padel; quello che si spegne non compare e le schede rimaste vuote spariscono (senza Progressi lo storico va in Gioca). Per il Circolo, **Funzioni del circolo**: di base Soci, Quote e pagamenti, Planning dei campi e Tornei del circolo; in più Squadre e campionati, Scuola tennis, Classifica a sfida, Statistiche dei campi, Server del circolo e Segreteria da PC. I dati delle funzioni spente restano.
@@ -27138,6 +27227,8 @@ Il telefono dell'arbitro fa da **piccolo server** sulla rete Wi-Fi: il tabellone
 Col tabellone acceso un servizio in primo piano (notifica *Partita in corso · tabellone TV attivo*) tiene vivo il server anche a schermo spento, pure in modalità arbitro. Il tabellone è **solo lettura**: da lì non si può cambiare niente. Resta attivo anche sul riepilogo e sulle altre pagine finché il tabellone è acceso (notifica *Tabellone TV attivo*), così il risultato finale resta sul monitor anche con il telefono bloccato.
 
 Cosa mostra, oltre al punteggio: *IN ATTESA DELLA PARTITA* prima di iniziare, *IN ATTESA DEL VIA* sulla pagina INIZIO PARTITA, **TIE-BREAK** / **MATCH TIE-BREAK** al posto di *VS*, *PARTITA SOSPESA* lampeggiante, **VINCE [nome]** a fine partita con tutti i set; i vantaggi si leggono **AD** anche sulle cifre a LED. Una partita vinta al super tie-break finisce con 1-0 nei game e 2-1 nei set, con [10-8] tra i set conclusi; i messaggi lunghi si rimpiccioliscono per stare nello schermo.
+- **Stile del tabellone**: in **Aspetto del tabellone** si sceglie *Segmenti* (le cifre a LED) o *Televisione* (le fasce come nelle dirette, coi set uno accanto all'altro).
+- **Partita in diretta online**: chi è entrato in un circolo col server TSM la accende in **Dispositivi**, sotto il tabellone; **Condividi il link** manda la pagina a chi vuole seguire la partita dal telefono o dal PC (da casa serve il server raggiungibile da internet, 7.18). Va anche col tabellone TV spento.
 
 ### 8.3 Sul telefono-tabellone
 
@@ -27209,7 +27300,7 @@ cat > "$DEST/app/src/main/assets/help/pt.md" << 'TSM_EOF'
 
 Na **primeira vez** o app pergunta o idioma, o papel (quem o usa), o seu nome, como vai usá-lo e, para a secretaria, o clube; dá para pular e refazer em **Mais › Apresentação do app**. Escolhe-se **um só papel** e embaixo ficam as suas abas; muda-se em **Mais › Configurações**, no topo (os dados ficam). **Cada função fica num só papel** (7.9): Você joga, o Treinador acompanha os alunos, o Clube cuida da secretaria. Com o papel **Você**:
 
-- **Jogar**: **Nova partida** (no alto **Retomar partida**, que abre a lista das partidas suspensas para escolher, com a lixeira para apagar uma, e, enquanto está vazia, **Como da última vez**: mesmos jogadores, quadra e regras, direto para o sorteio; *Mudar modo ou regras* reabre-as), abaixo dois quadros lado a lado, **Partidas do clube** (torneios, equipes e desafios prontos para jogar, com o número) e **Torneio entre amigos** (Americano, Mexicano) e, em **Este telefone**, o placar, **Filmar a partida com árbitro** (telefone-câmera) e **Filmar sem árbitro**. No alto o estado dos dispositivos (pulseiras, cintas, câmera, TV): um toque para conectá-los.
+- **Jogar**: **Nova partida** (no alto **Retomar partida**, que abre a lista das partidas suspensas para escolher, com a lixeira para apagar uma, e, enquanto está vazia, **Como da última vez**: mesmos jogadores, quadra e regras, direto para o sorteio; *Mudar modo ou regras* reabre-as), abaixo dois quadros lado a lado, **Partidas do clube** (torneios, equipes e desafios prontos para jogar, com o número) e **Torneio entre amigos** (Americano, Mexicano) e, em **Este telefone**, o placar, **Filmar a partida com árbitro** (telefone-câmera), **Filmar sem árbitro** e **TSM Arena** (tênis na TV com as pulseiras). No alto o estado dos dispositivos (pulseiras, cintas, câmera, TV): um toque para conectá-los.
 - **Clube** (só depois do convite do seu clube, 7.18): as novidades do mural e das conversas, **Reservar quadra**, as suas reservas, **Procuro parceiro** e o chat do clube.
 - **Treinar**: treino com a cinta cardíaca e **treino de golpes** (saque, forehand, backhand, voleio) com as sessões salvas.
 - **Progresso**: **Rating TSM · Progressos** (com o seu nome mostra na hora o seu rating), **Histórico**, **Seus vídeos** (capítulos, melhores momentos, filtros, importar), **O meu ano**, **As minhas raquetes**.
@@ -27218,6 +27309,20 @@ Na **primeira vez** o app pergunta o idioma, o papel (quem o usa), o seu nome, c
 **Nova partida** são três passos curtos: **quem joga** (simples ou duplas, os jogadores do banco, com os recentes para tocar, e o esporte; classificação, homem/mulher e raquete cabem numa linha sob os nomes e abrem-se com *Trocar*; clube, quadra, torneio e local em *Mais detalhes*), **como você marca o placar e o formato** (as outras regras cabem numa linha, *Trocar* abre-as) e o **sorteio**. Tudo é opcional: dá para seguir mesmo sem nomes. **Voltar** retorna sempre de onde você veio.
 
 **Para se orientar**: cada área tem sua cor, a mesma na aba de baixo, na faixa das entradas e no alto de cada tela (verde-limão Jogar, azul-claro Clube e Agenda, laranja Treinar, roxo Progresso, verde-água alunos e sócios, rosa torneios, cinza configurações). No alto da primeira tela, o quadro **A fazer** reúne o que pede atenção (caixa do clube, backup, metas atingidas, resultados a enviar) e **Primeiros passos** lista as primeiras coisas a fazer no papel, marcando as já feitas (*Ocultar* o remove). As funções desligadas ficam em **Mais funções**, no final. A ficha de um jogador é dividida em **Ficha**, **Aulas**, **Treino** e **Partidas**; *Juntar com outro jogador*, *Remover aluno* e *Apagar jogador e os dados dele* ficam no menu **⋮** no alto. O que é novo se cria **passo a passo** (reserva, torneio, mensalidade, curso e **Conectar as pulseiras passo a passo** em *Dispositivos*, onde cada dispositivo é uma linha que se abre); as páginas ainda vazias explicam o que fazer. Na Agenda, quadras, bloqueios, horários e preços e estatísticas ficam no menu **Quadras, horários e bloqueios**.
+
+## 3.2 Perguntas rápidas
+
+- **Como marco uma partida?** **Jogar › Nova partida**: quem joga, regras, sorteio; depois um toque no botão grande de quem ganha o ponto. **Anular ponto** tira o último (7).
+- **Como conecto as pulseiras?** Ligue-as com o botão lateral: as que o app conhece se conectam sozinhas. As novas: **Mais › Configurações › Dispositivos › Conectar as pulseiras passo a passo** (6).
+- **Não tenho pulseiras: posso marcar à distância?** Sim, com um controle de selfie Bluetooth (6.3), ou com o telefone na mão.
+- **Como coloco o placar na TV?** **Dispositivos › Placar na TV ou monitor**, depois na TV abra o endereço ou leia o QR. Em **Aparência do placar** escolha o estilo *Segmentos* ou *Televisão* (8).
+- **Como quem está em casa acompanha a partida?** Se você entrou num clube com o servidor TSM: **Dispositivos › Partida ao vivo online**, depois **Compartilhar o link** (7.18).
+- **No sol não vejo a tela.** Na partida toque no **sol** ao lado do cadeado: brilho no máximo, fundo preto e textos brancos (7).
+- **Apaguei algo sem querer.** Toque em **Desfazer** no aviso embaixo em até 6 segundos. Para o resto há os backups automáticos (7.8).
+- **Como troco de telefone sem perder os dados?** **Mais › Configurações › Backup e dados**: faça um backup e restaure-o no outro telefone (7.8).
+- **Como coloco aulas e reservas no calendário do telefone?** **Adicionar ao calendário** em **Agenda das aulas** (Treinador › Hoje) e em **As tuas reservas** (Clube): importando de novo se atualiza, sem duplicatas (7.6).
+- **Não encontro uma função.** Talvez esteja desligada: **Mais › Configurações › Papel e funções** (7.9). Em **Sobre o app** você vê também *As funções que você mais usa*.
+- **A voz não fala, ou fala mal.** **Mais › Configurações › Voz do árbitro › Testar voz**; se faltar o idioma, **Instalar voz** (4).
 
 ## 4. A voz (funciona sem internet)
 
@@ -27545,6 +27650,7 @@ Um telefone no tripé filma quem saca; a pulseira no pulso reconhece o saque e c
 - **Partidas dos alunos e secretaria**: quem marca uma partida com o seu telefone envia-a com *Compartilhar › Arquivo da partida (para o treinador)*; ao abri-la com o TSM entra no histórico e na ficha do aluno. **Propor à secretaria** (ficha do aluno) envia os seus dados para o inscrever num curso. **Resumo do mês** (separador Alunos): aulas particulares e horas, aulas dos cursos e presenças, pacotes recebidos, para enviar à secretaria. No resumo, **Recibos <ano> (Excel)** dá a lista dos recibos de pacotes do ano, para o contabilista.
 - **Treinador no PC** (*Mais › Treinador no PC*): como a Secretaria no PC (7.20), o computador de casa abre uma página servida pelo telefone, na mesma rede, depois de emparelhar com QR ou código. Só estão os dados do treinador: **Alunos** (a ficha com diário, notas, avaliação, testes, ranking e torneios, resultados, pacotes com os recibos em PDF e o relatório), **Agenda** (o calendário do mês ou da semana com aulas particulares, aulas dos cursos e torneios dos alunos, ou a lista com as que falta marcar como feitas), **Os meus cursos** (o registo, a chamada clicando numa aula, PDF e Excel) e **Resumo do mês** (com os recibos do ano em Excel). Cada página imprime-se; os dados ficam no telefone. Em *Os meus cursos* há também **Novo curso** e, nos seus cursos (a azul), **Editar** e **Remover**. Em *Alunos* há **Novo aluno** e, na ficha, **Editar** (nome, contactos, responsável e consentimento); com o mesmo nome e apelido de um jogador que já existe, é esse que passa a aluno. Também no PC, **Novo curso** pede o número de aulas e calcula o fim; na **Agenda** e no registo os feriados nacionais aparecem a vermelho com o nome. A escolha de alunos tem pesquisa com lista pendente e grupos. Na **Agenda** do PC, **Compromisso** junta um dia ocupado (clique na etiqueta laranja para o mudar ou tirar); a lista mostra os teus compromissos e as aulas que calham neles.
 - **Calendário, lembretes e ficha de progresso**: **Adicionar ao calendário** põe no calendário do telefone uma aula (a partir da aula), as aulas de um curso todas as semanas (**Calendário** no curso), um torneio do aluno e a partida de uma convocação recebida. Os **lembretes** (Configurações, ligados por defeito) avisam na véspera das aulas de amanhã, das presenças de um curso por enviar e, a quem está convocado, da partida do dia. **Enviar a ficha de progresso** (ficha do aluno) envia-lhe avaliação, objetivos, testes, ranking, próximas aulas e aulas restantes: o aluno abre-a com o TSM e encontra-a em *Progresso › Do meu treinador* (o diário e as notas ficam seus).
+- **Adicionar ao calendário** (em **Agenda das aulas**): as próximas aulas num arquivo para o calendário do telefone (Google, Samsung, Outlook); importando de novo elas se atualizam, sem duplicatas. O mesmo para as suas reservas em **Clube › As tuas reservas**.
 
 ### 7.7 Jogadores: o banco
 
@@ -27588,7 +27694,7 @@ Cada pessoa que joga ou treina é um **jogador** do banco, com um identificador 
 
 - O papel diz quem usa o app e escolhe-se **um só**: na primeira vez ou no topo de **Mais › Configurações** (**Papel: …**), onde se muda quando quiser. **Cada função fica num só papel**, sem duplicatas; os dados são os mesmos e mudar de papel não faz perder nada, só se veem outras abas.
   - **Você** (você joga): **Jogar** (o marcador, as **Partidas do clube** por jogar de torneios, equipes e desafios, o torneio entre amigos, o telefone como placar ou câmera), **Clube** (só depois do convite: reservas e chat), **Treinar**, **Progresso** (rating, histórico, vídeos, raquetes), Mais (a sua ficha, os jogadores).
-  - **Treinador** (você treina): **Alunos** (as partidas deixadas a meio, a lista, a agenda das aulas e **Treinar um aluno**, o treino de golpes de quem treina com você, com os seus exercícios), **Clube** (só depois do convite: reservar as quadras das aulas), Mais (a sua ficha, os jogadores, as raquetes). Com **Partida com…** na ficha de um aluno você o faz jogar com outro e a partida é marcada de lá.
+  - **Treinador** (você treina): **Hoje** (a próxima aula e a agenda, as partidas deixadas a meio, os cursos da secretaria com as presenças para enviar, o resumo do mês), **Alunos** (a lista), **Treinos** (o treino de golpes de quem treina com você, com os seus exercícios, a coleção de exercícios e TSM Arena), **Clube** (só depois do convite: reservar as quadras das aulas), Mais (a sua ficha, os jogadores, as raquetes). Com **Partida com…** na ficha de um aluno você o faz jogar com outro e a partida é marcada de lá.
   - **Clube** (a secretaria): **Hoje** (as reservas do dia, o que há para receber, os sócios a regularizar, as partidas dos torneios, as aulas, os confrontos e os desafios: toque num quadro para ir até lá), **Agenda** (as quadras do dia, na hora), **Sócios** (sócios, mensalidades e pagamentos, escola de tênis, mensagem a todos os sócios), **Torneios** (torneios, equipes, classificação por desafios: aqui só a gestão e o resultado à mão: o placar na quadra marca-se no papel Você), Mais (**O clube**: nome, servidor, secretaria no PC, cópia da secretaria; quadras e horários ficam na Agenda).
   - **Mais** tem em todos os papéis o que é do app: **Configurações** (idioma, voz do árbitro, dispositivos, papel e funções, backup e dados e, no fim, **Sobre o app** com a versão do app, a licença e o código-fonte), **Ajuda** e **Apresentação do app**.
   - **Papel e funções** deixa nos menus só o que é preciso. Para Você e Treinador, **O que usas**: pulseiras e controles, cintas cardíacas, treino de golpes, vídeo e câmera, progressos e rating, raquetes, padel; o que se desliga não aparece e as abas que ficam vazias somem (sem Progresso o histórico vai para Jogar). Para o Clube, **Funções do clube**: de base Sócios, Mensalidades e pagamentos, Agenda das quadras e Torneios do clube; além disso Equipes e campeonatos, Escola de tênis, Classificação por desafios, Estatísticas das quadras, Servidor do clube e Secretaria no PC. Os dados das funções desligadas ficam.
@@ -27778,6 +27884,8 @@ O telefone do árbitro funciona como um **pequeno servidor** na rede Wi-Fi: o pl
 Com o placar ativado, um serviço em primeiro plano (notificação *Partida em andamento · placar na TV ativo*) mantém o servidor vivo mesmo com a tela apagada, também no modo árbitro. O placar é **somente leitura**: não é possível mudar nada por ali. Ele continua ativo também no resumo e nas outras páginas enquanto o placar estiver ativado (notificação *Placar na TV ativo*), assim o resultado final fica no monitor mesmo com o telefone bloqueado.
 
 O que ele mostra, além da pontuação: *AGUARDANDO A PARTIDA* antes do início, *PRONTOS PARA JOGAR* na página INÍCIO DA PARTIDA, **TIE-BREAK** / **TIE-BREAK DECISIVO** no lugar de *VS*, *PARTIDA SUSPENSA* piscando, **VENCEDOR [nome]** no fim da partida com todos os sets; as vantagens aparecem como **AD** também nos dígitos de LED. Uma partida vencida no tie-break decisivo termina com 1-0 nos jogos e 2-1 nos sets, com [10-8] entre os sets concluídos; mensagens longas diminuem para caber na tela.
+- **Estilo do placar**: em **Aparência do placar** escolha *Segmentos* (dígitos de LED) ou *Televisão* (faixas como nas transmissões, com os sets lado a lado).
+- **Partida ao vivo online**: se você entrou num clube com o servidor TSM, ligue-a em **Dispositivos**, abaixo do placar; **Compartilhar o link** manda a página a quem quiser acompanhar a partida no telefone ou no PC (de casa o servidor precisa estar acessível pela internet, 7.18). Funciona também com o placar na TV desligado.
 
 ### 8.3 No telefone-placar
 
@@ -27860,7 +27968,8 @@ cat > "$DEST/app/src/main/assets/scoreboard.html" << 'TSM_EOF'
   Riceve lo stato in diretta da /events (un JSON a ogni punto e ogni 5 secondi) e fa scorrere
   da sé il tempo partita e i cronometri tra un aggiornamento e l'altro.
   Stile "LED affiancato": cifre a 7 segmenti con i segmenti spenti visibili.
-  Anteprima senza telefono: scoreboard.html?demo=1 (&lang=en, fr, de, es, pt; &state=ad, tb, end, mtb, long, idle, doubles)
+  Anteprima senza telefono: scoreboard.html?demo=1 (&lang=en, fr, de, es, pt; &state=ad, tb, end, mtb, long, idle, doubles; &style=tv)
+  Stile "TV" (show.style = "tv"): fasce orizzontali come nelle dirette, coi set uno accanto all'altro.
 -->
 <style>
   :root {
@@ -28034,6 +28143,48 @@ cat > "$DEST/app/src/main/assets/scoreboard.html" << 'TSM_EOF'
   table.ct tr.dn td { color: var(--dim); }
   table.ct td .w { color: var(--ball); font-weight: 800; }
   #cempty { font: 700 calc(4 * var(--vh)) sans-serif; color: var(--dim); margin: auto; }
+
+  /* ---------------- Stile TV: fasce orizzontali come nelle dirette televisive ---------------- */
+  #tvb {
+    display: none; position: fixed; inset: 0; box-sizing: border-box; padding: calc(5 * var(--vh)) calc(4 * var(--vw));
+    flex-direction: column; justify-content: center; gap: calc(3 * var(--vh));
+    background: radial-gradient(ellipse at 50% 0%, #1E2940 0%, #0B1220 60%, #05080F 100%);
+    font-family: "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #F1F5FB;
+  }
+  body.tvstyle #board { display: none; }
+  body.tvstyle #tvb { display: flex; }
+  #tvh { display: flex; align-items: baseline; justify-content: space-between; gap: calc(2 * var(--vw));
+    font-size: calc(4.4 * var(--vh)); font-weight: 700; color: #9AA8BD; letter-spacing: .02em; }
+  #tvh .tt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #tvh .tc { font-variant-numeric: tabular-nums; color: #F1F5FB; }
+  #tvt { border-radius: calc(1.6 * var(--vh)); overflow: hidden; box-shadow: 0 calc(1.5 * var(--vh)) calc(5 * var(--vh)) rgba(0,0,0,.55); }
+  .tvr { display: grid; align-items: stretch; height: calc(19 * var(--vh)); background: #151D2E; }
+  .tvr + .tvr { border-top: calc(.4 * var(--vh)) solid #0B1220; }
+  .tvr .bar { background: var(--c); }
+  .tvr .who { display: flex; align-items: center; gap: calc(1.6 * var(--vw)); padding: 0 calc(2 * var(--vw)); min-width: 0; }
+  .tvr .who img { width: calc(13 * var(--vh)); height: calc(13 * var(--vh)); border-radius: 50%; object-fit: cover; border: calc(.5 * var(--vh)) solid var(--c); background: #0B1220; }
+  .tvr .who img + img { margin-left: calc(-5 * var(--vh)); }
+  .tvr .nm.long { font-size: calc(6 * var(--vh)); }
+  .tvr .nm { font-size: calc(8 * var(--vh)); font-weight: 800; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tvr .sv { flex: none; width: calc(4 * var(--vh)); height: calc(4 * var(--vh)); border-radius: 50%; background: var(--ball); visibility: hidden;
+    box-shadow: 0 0 calc(2 * var(--vh)) var(--ball); }
+  .tvr.serving .sv { visibility: visible; }
+  .tvr .cell { display: flex; align-items: center; justify-content: center; font-size: calc(10 * var(--vh)); font-weight: 800;
+    font-variant-numeric: tabular-nums; color: #9AA8BD; position: relative; }
+  .tvr .cell.won { color: #F1F5FB; }
+  .tvr .cell sup { font-size: .38em; position: absolute; top: 18%; right: 12%; color: #9AA8BD; }
+  .tvr .cell.cur { color: #F1F5FB; background: #1E2940; }
+  .tvr .cell.pt { background: var(--c); color: #10151F; font-size: calc(11 * var(--vh)); }
+  .tvr .cell.pt.light { color: #FFFFFF; }
+  .tvr.win .nm::after { content: " ✓"; color: var(--ball); }
+  #tvf { display: flex; align-items: center; justify-content: space-between; gap: calc(2 * var(--vw)); min-height: calc(9 * var(--vh)); }
+  #tvm { font-size: calc(6 * var(--vh)); font-weight: 900; color: var(--orange); text-transform: uppercase; letter-spacing: .03em; }
+  #tvm.blink { animation: blink 1s steps(2, start) infinite; }
+  #tvtm { white-space: nowrap; font-size: calc(4.6 * var(--vh)); font-weight: 700; color: #F1F5FB; font-variant-numeric: tabular-nums; background: #151D2E;
+    padding: calc(1 * var(--vh)) calc(1.6 * var(--vw)); border-radius: calc(1 * var(--vh)); }
+  #tvtm.hide { display: none; }
+  #tvc.hide { visibility: hidden; }
+  #tvbr { position: absolute; bottom: calc(2 * var(--vh)); left: 0; right: 0; text-align: center; font-size: calc(2.4 * var(--vh)); color: #4A5873; }
 </style>
 </head>
 <body>
@@ -28062,6 +28213,7 @@ cat > "$DEST/app/src/main/assets/scoreboard.html" << 'TSM_EOF'
     <div id="fr"><div id="msg"></div><div id="timer"></div></div>
   </div>
 </div>
+<div id="tvb"><div id="tvh"><span class="tt" id="tvti"></span><span class="tc" id="tvc"></span></div><div id="tvt"></div><div id="tvf"><div id="tvm"></div><div id="tvtm" class="hide"></div></div><div id="tvbr">tennis-score-manager.netlify.app</div></div>
 <div id="banner"></div>
 <div id="club"><div id="ch"><div id="ct"></div><div id="cs"></div><div id="cp"></div><div id="cdots"></div></div><div id="cb"></div></div>
 <div id="drill"><div id="dh"><div id="dt"></div><div id="ds"></div><div id="dp"></div><div id="ddots"></div></div><div id="db"><div id="dimg"></div><div id="dhow"></div></div></div>
@@ -28263,7 +28415,45 @@ function render() {
   if (msg.textContent !== text) { msg.textContent = text; fitText(msg); }
   msg.style.color = col;
   msg.classList.toggle("blink", blink);
+  const tv = S.show.style === "tv";
+  document.body.classList.toggle("tvstyle", tv);
+  if (tv) renderTv(text, col, blink);
   tick();
+}
+
+// Stile TV: una fascia per giocatore coi set conclusi, i game del set in corso e i punti nel colore del giocatore.
+function renderTv(text, col, blink) {
+  const L = S.labels, playing = S.phase === "play" || S.phase === "suspended";
+  setText($("tvti"), S.title || "");
+  $("tvc").classList.toggle("hide", !S.show.clock);
+  const sets = S.show.sets ? S.done : [];
+  const cur = playing ? 1 : 0;
+  const pts = playing && S.points.some(p => p !== "") ? 1 : 0;
+  const cols = `calc(1.2 * var(--vw)) minmax(0, 1fr) repeat(${sets.length + cur}, calc(11 * var(--vw)))${pts ? " calc(15 * var(--vw))" : ""}`;
+  const light = c => { const h = c.replace("#", ""); if (h.length < 6) return false; const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); return 0.299 * r + 0.587 * g + 0.114 * b < 140; };
+  let h = "";
+  for (let i = 0; i < 2; i++) {
+    const c = color(i), o = 1 - i;
+    const photos = (S.players[i].photos || []).map(u => `<img src="${esc(u)}" alt="">`).join("");
+    let cells = "";
+    for (const d of sets) {
+      const mine = i === 0 ? d.g1 : d.g2, theirs = i === 0 ? d.g2 : d.g1;
+      const tbMine = i === 0 ? d.tb1 : d.tb2;
+      const v = d.mtb ? (i === 0 ? d.tb1 : d.tb2) : mine;
+      const sup = !d.mtb && d.tb1 != null && d.tb2 != null && mine < theirs ? `<sup>${tbMine}</sup>` : "";
+      const won = d.mtb ? (i === 0 ? d.tb1 > d.tb2 : d.tb2 > d.tb1) : mine > theirs;
+      cells += `<div class="cell${won ? " won" : ""}">${v}${sup}</div>`;
+    }
+    if (cur) cells += `<div class="cell cur">${S.games[i]}</div>`;
+    if (pts) cells += `<div class="cell pt${light(c) ? " light" : ""}">${esc(S.points[i] || "")}</div>`;
+    const cls = ["tvr", S.show.serve && S.server === i ? "serving" : "", S.phase === "finished" && S.winner === i ? "win" : ""].join(" ");
+    h += `<div class="${cls}" style="--c:${c};grid-template-columns:${cols}"><div class="bar"></div><div class="who">${photos}<span class="nm${S.players[i].name.length > 12 ? " long" : ""}">${esc(S.players[i].name)}</span><span class="sv"></span></div>${cells}</div>`;
+  }
+  if ($("tvt").innerHTML !== h) $("tvt").innerHTML = h;
+  const m = $("tvm");
+  if (m.textContent !== text) m.textContent = text;
+  m.style.color = col;
+  m.classList.toggle("blink", blink);
 }
 
 function tick() {
@@ -28271,6 +28461,7 @@ function tick() {
   if (S) {
     const clock = S.clockMs + (S.clockRunning ? now - recvAt : 0);
     setSeg($("clock"), hms(clock), "var(--green)");
+    if (S.show.style === "tv") { const s = Math.floor(clock / 1000); setText($("tvc"), `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`); }
     const timer = $("timer");
     const cd = S.countdown;
     if (cd) {
@@ -28278,8 +28469,11 @@ function tick() {
       setText(timer, `${cd.label}: ${String(left).padStart(2, "0")} ${S.labels.sec}`);
       timer.classList.toggle("pause", !cd.shot);
       timer.classList.remove("hide");
+      setText($("tvtm"), `${cd.label} ${left}"`);
+      $("tvtm").classList.toggle("hide", !S.show.timers);
     } else {
       timer.classList.add("hide");
+      $("tvtm").classList.add("hide");
     }
   }
   // collegamento: il telefono manda qualcosa almeno ogni 5 secondi
@@ -28303,9 +28497,11 @@ function tick() {
 
 function onState(json) {
   // TSM Arena aperta sul telefono: si passa al gioco (che torna qui quando lo si chiude), senza scrivere altri indirizzi.
-  if (json && json.arena && !isDemo && location.protocol !== "file:") { location.replace("/arena"); return; }
+  if (json && json.arena && !isDemo && !LIVE && location.protocol !== "file:") { location.replace("/arena"); return; }
   S = json;
-  recvAt = lastMsg = performance.now();
+  // In diretta dal server del circolo lo stato ha già qualche secondo (ageMs): orologio e cronometri ripartono da lì,
+  // e se il telefono non manda più niente compare "connessione persa".
+  recvAt = lastMsg = performance.now() - (LIVE && json.ageMs ? json.ageMs : 0);
   render();
   replayUpdate(S.replay);
   clubUpdate(S.club);
@@ -28469,7 +28665,7 @@ function playPart(posMs, paused) {
 let es = null, retryMs = 2000, retryTimer = 0, reopenAt = 0;
 function connect() {
   clearTimeout(retryTimer);
-  if (!window.EventSource) { poll(); return; }
+  if (!window.EventSource || LIVE) { poll(); return; }
   if (es) es.close();
   const src = es = new EventSource("events");
   src.onmessage = e => { retryMs = 2000; try { onState(JSON.parse(e.data)); } catch (err) {} };
@@ -28486,7 +28682,7 @@ function reopen() {
   if (window.EventSource && !isDemo) connect();
 }
 function poll() {
-  fetch("state", { cache: "no-store" }).then(r => r.json()).then(onState).catch(() => {}).finally(() => setTimeout(poll, 1000));
+  fetch(LIVE ? `/api/v1/live/${LIVE}` : "state", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { if (j) onState(j); }).catch(() => {}).finally(() => setTimeout(poll, LIVE ? 2000 : 1000));
 }
 
 // ------------------------------------------------------------------ schermo intero e schermo acceso
@@ -28525,6 +28721,8 @@ keepAwake();
 setInterval(tick, 200);
 
 // ------------------------------------------------------------------ anteprima senza telefono (?demo=1)
+// Partita in diretta dal server del circolo (/live/CODICE/): lo stato si legge ogni 2 secondi da /api/v1/live/CODICE.
+const LIVE = (location.pathname.match(/^\/live\/([a-z0-9]{4,16})\/?$/) || [])[1] || null;
 const isDemo = /[?&]demo=1/.test(location.search);
 if (isDemo) {
   const lm = location.search.match(/[?&]lang=([a-z]{2})/);
@@ -28536,7 +28734,7 @@ if (isDemo) {
     server: 0, points: ["15", "0"], games: [0, 0], sets: [1, 0], done: [{ g1: 6, g2: 0 }], tiebreak: "",
     winner: null, clockMs: 113000, clockRunning: true, countdown: { label: demo.serve, leftMs: 25000, shot: true },
     message: null, labels,
-    show: { clock: true, timers: true, sets: true, messages: true, serve: true, ghost: true },
+    show: { clock: true, timers: true, sets: true, messages: true, serve: true, ghost: true, style: /[?&]style=tv/.test(location.search) ? "tv" : "segments" },
   };
   const m = location.search.match(/[?&]state=([a-z]+)/);
   const variants = {
@@ -29016,7 +29214,7 @@ enum class Screen { HOME, SETUP, OPTIONS, TOSS, START, MATCH, SUMMARY, HISTORY, 
  * Le schede della prima schermata, organizzate per cosa si vuole fare; quali si vedono dipende dal ruolo attivo
  * ([Role.tabs]).
  */
-enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS, COURTS, PEOPLE, TODAY }
+enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS, COURTS, PEOPLE, TODAY, COACH_TODAY, COACH_TRAIN }
 
 /**
  * Chi usa l'app, un ruolo solo per volta (si cambia dalle Impostazioni, i dati restano): ogni funzione sta in un ruolo
@@ -29027,8 +29225,11 @@ enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS
 enum class Role(val tabs: List<HomeTab>) {
     /** Tu: giochi (segnapunti, tabellone, video), il tuo circolo, ti alleni, i tuoi progressi. */
     PLAYER(listOf(HomeTab.PLAY, HomeTab.BOOKING, HomeTab.TRAIN, HomeTab.PROGRESS, HomeTab.MORE)),
-    /** Allenatore: gli allievi (allenamenti, agenda, partite), il circolo dove prenota i campi. */
-    COACH(listOf(HomeTab.STUDENTS, HomeTab.BOOKING, HomeTab.MORE)),
+    /**
+     * Allenatore: oggi (prossima lezione, presenze da mandare, partite da riprendere), gli allievi, gli allenamenti
+     * (colpi, raccolta di esercizi), il circolo dove prenota i campi.
+     */
+    COACH(listOf(HomeTab.COACH_TODAY, HomeTab.STUDENTS, HomeTab.COACH_TRAIN, HomeTab.BOOKING, HomeTab.MORE)),
     /** Circolo: oggi (cosa serve adesso), il planning, i soci, i tornei; il circolo e i suoi strumenti in Altro. */
     CLUB(listOf(HomeTab.TODAY, HomeTab.COURTS, HomeTab.PEOPLE, HomeTab.TOURNAMENTS, HomeTab.MORE)),
 }
@@ -29380,6 +29581,14 @@ class MatchController(
             ).collect { publishTv() }
         }
         scope.launch {
+            // Diretta spenta: la pagina del link smette di mostrare la partita.
+            var wasOn = false
+            tv.map { it.liveOnline }.distinctUntilChanged().collect { on ->
+                if (!on && wasOn) liveShare.stop()
+                wasOn = on
+            }
+        }
+        scope.launch {
             // ...e comunque ogni 5 secondi: rimette in passo gli orologi e dice al tabellone che il telefono c'è.
             while (true) {
                 delay(5_000)
@@ -29413,8 +29622,15 @@ class MatchController(
         }
     }
 
+    /** La partita in diretta sul server del circolo (vedi [com.tennis.scoremanager.club.LiveShare]). */
+    val liveShare by lazy {
+        // All'avvio publishTv gira prima che l'area delle prenotazioni esista: fino ad allora nessun circolo.
+        com.tennis.scoremanager.club.LiveShare(scope, io) { runCatching { book.bookingAccount.value }.getOrNull() ?: com.tennis.scoremanager.data.BookingAccount() }
+    }
+
     override fun publishTv() {
-        if (!tvServer.running.value) return
+        val toLive = tv.value.liveOnline
+        if (!tvServer.running.value && !toLive) return
         val sc = screen.value
         val lm = live.value
         val match = lm ?: summary.value?.takeIf { sc == Screen.SUMMARY }
@@ -29442,7 +29658,11 @@ class MatchController(
                 arena = arenaActive,
             ),
         )
-        tvServer.publish(tvJson.encodeToString(TvSnapshot.serializer(), snap))
+        if (tvServer.running.value) tvServer.publish(tvJson.encodeToString(TvSnapshot.serializer(), snap))
+        // Per la diretta niente foto, moviola, disegni e Arena: sono indirizzi del telefono, da internet non si aprono.
+        if (toLive) liveShare.offer(tvJson.encodeToString(TvSnapshot.serializer(), snap.copy(
+            players = snap.players.map { it.copy(photos = emptyList()) }, replay = null, drill = null, arena = false, balls = null,
+        )))
     }
 
     /** Il tabellone può mostrare la moviola: il suo server è acceso (tabellone TV o secondo telefono). */
@@ -29602,6 +29822,8 @@ class MatchController(
         // Il servizio in primo piano parte ora che l'app è visibile: avviarlo dopo, da un KEY1 a schermo
         // bloccato, Android lo vieterebbe e la partita resterebbe senza protezione in background.
         if (to == Screen.START && needsService()) MatchService.start(app)
+        // Il conteggio delle funzioni usate (Impostazioni › Informazioni): i passi dopo "Nuova partita" non contano.
+        if (to !in setOf(Screen.HOME, Screen.OPTIONS, Screen.TOSS, Screen.START, Screen.MATCH, Screen.SUMMARY)) storage.countUse(to.name)
         nav.push(to)
     }
 
@@ -31348,14 +31570,49 @@ class MatchController(
             withContext(io) { storage.deleteMatch(rec.id) }
             refreshSaved()
         }
+        // Niente conferma prima: un avviso con "Annulla" la rimette tra le sospese.
+        offerUndo(strings.undoMatchDeleted, undo = {
+            scope.launch { withContext(io) { storage.saveMatch(rec) }; refreshSaved() }
+        })
     }
 
     /** Elimina più partite sospese insieme (dall'elenco delle sospese). */
     fun deleteSaved(ids: Set<String>) {
+        val recs = saved.value.filter { it.id in ids }
         scope.launch {
             withContext(io) { ids.forEach { storage.deleteMatch(it) } }
             refreshSaved()
         }
+        offerUndo(strings.undoMatchesDeleted(ids.size.toString()), undo = {
+            scope.launch { withContext(io) { recs.forEach { storage.saveMatch(it) } }; refreshSaved() }
+        })
+    }
+
+    /** L'avviso in basso con "Annulla" (null = nessuno): resta 6 secondi, poi l'eliminazione è definitiva. */
+    data class UndoOffer(val id: Long, val text: String, val undo: () -> Unit, val commit: () -> Unit)
+    val undoOffer = MutableStateFlow<UndoOffer?>(null)
+
+    /**
+     * Fatto subito, ma con 6 secondi per tornare indietro: [undo] rimette com'era; [commit] (per esempio cancellare le
+     * foto della partita) parte solo quando l'avviso sparisce senza "Annulla", o quando ne arriva un altro.
+     */
+    override fun offerUndo(text: String, undo: () -> Unit, commit: () -> Unit) {
+        undoOffer.value?.commit?.invoke()
+        val o = UndoOffer(System.nanoTime(), text, undo, commit)
+        undoOffer.value = o
+        scope.launch {
+            kotlinx.coroutines.delay(6_000)
+            if (undoOffer.value?.id == o.id) {
+                undoOffer.value = null
+                o.commit()
+            }
+        }
+    }
+
+    fun undoLast() {
+        val o = undoOffer.value ?: return
+        undoOffer.value = null
+        o.undo()
     }
 
     override fun refreshSaved() {
@@ -31517,15 +31774,23 @@ class MatchController(
     }
 
     fun deleteFromHistory(id: String) {
+        val rec = history.value.firstOrNull { it.record.id == id }?.record ?: summary.value?.record?.takeIf { it.id == id }
+        var wasLast = false
         scope.launch {
             withContext(io) {
                 storage.deleteFinished(id)
-                storage.deleteMatchPhotos(id)
                 // Altrimenti l'ultima partita finita rientrerebbe nello storico al prossimo caricamento.
-                if (storage.loadLastFinished()?.id == id) storage.clearLastFinished()
+                if (storage.loadLastFinished()?.id == id) { storage.clearLastFinished(); wasLast = true }
             }
             if (summary.value?.record?.id == id && screen.value == Screen.SUMMARY) closeSummary() else refreshHistory()
         }
+        // Le foto si cancellano solo se non si annulla; "Annulla" rimette la partita nello storico.
+        offerUndo(strings.undoMatchDeleted, undo = {
+            if (rec != null) scope.launch {
+                withContext(io) { storage.saveFinished(rec); if (wasLast) storage.saveLastFinished(rec) }
+                refreshHistory()
+            }
+        }, commit = { scope.launch(io) { storage.deleteMatchPhotos(id) } })
     }
 
     /**
@@ -35578,6 +35843,76 @@ class FeatureChoices(
 }
 TSM_EOF
 
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/club/LiveShare.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/club/LiveShare.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.club
+
+import com.tennis.scoremanager.data.BookingAccount
+import com.tennis.scoremanager.data.ClubServerClient
+import com.tennis.scoremanager.data.ClubServerError
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+/**
+ * La partita in diretta sul server del circolo: lo stato del tabellone (lo stesso JSON della TV, senza foto né video)
+ * va al server al massimo una volta al secondo; il server dà il codice della pagina /live/CODICE/, che chiunque abbia il
+ * link apre nel browser. Serve essere entrati in un circolo col server TSM ([account]).
+ */
+class LiveShare(
+    private val scope: CoroutineScope,
+    private val io: CoroutineDispatcher,
+    private val account: () -> BookingAccount,
+) {
+    /** Il codice della pagina (null = non ancora, o diretta spenta) e l'ultimo errore (null = tutto bene). */
+    val code = MutableStateFlow<String?>(null)
+    val error = MutableStateFlow<String?>(null)
+
+    @Volatile private var pending: String? = null
+    private var job: Job? = null
+
+    /** Il link da mandare: l'indirizzo del server del circolo così come lo usa l'app, più /live/CODICE/. */
+    fun link(): String? = code.value?.let { c -> account().url.trimEnd('/').takeIf { it.isNotBlank() }?.let { "$it/live/$c/" } }
+
+    /** Lo stato nuovo: parte subito se non si è mandato niente nell'ultimo secondo, altrimenti appena si può (l'ultimo vince). */
+    fun offer(state: String) {
+        val a = account()
+        if (!a.joined) return
+        pending = state
+        if (job?.isActive == true) return
+        job = scope.launch(io) {
+            while (true) {
+                val s = pending ?: break
+                pending = null
+                try {
+                    code.value = ClubServerClient(a.url, a.token).live(s).code
+                    error.value = null
+                } catch (e: ClubServerError) {
+                    error.value = e.code
+                }
+                delay(1_000)
+            }
+        }
+    }
+
+    /** Diretta spenta: la pagina non mostra più niente. */
+    fun stop() {
+        val a = account()
+        pending = null
+        job?.cancel()
+        code.value = null
+        error.value = null
+        if (a.joined) scope.launch(io) { runCatching { ClubServerClient(a.url, a.token).liveStop() } }
+    }
+}
+TSM_EOF
+
 # ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/club/MatchCardsArea.kt
 cat > "$DEST/app/src/main/java/com/tennis/scoremanager/club/MatchCardsArea.kt" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
@@ -38183,6 +38518,9 @@ class ClubServerClient(private val url: String, private val token: String?) {
     fun book(b: SrvBookIn): SrvMyBooking = call("POST", "/bookings", SrvBookIn.serializer(), b, SrvMyBooking.serializer())
     fun cancelMine(id: String): SrvOk = call<Unit, SrvOk>("DELETE", "/bookings/${enc(id)}", null, null, SrvOk.serializer())
     fun logout(): SrvOk = call<Unit, SrvOk>("POST", "/logout", null, null, SrvOk.serializer())
+    /** La partita in diretta: manda lo stato del tabellone, il server risponde col codice della pagina /live/CODICE/. */
+    fun live(state: String): SrvLive = call("POST", "/live", SrvLiveIn.serializer(), SrvLiveIn(state), SrvLive.serializer())
+    fun liveStop(): SrvLive = call<Unit, SrvLive>("DELETE", "/live", null, null, SrvLive.serializer())
     /** Entra con numero e PIN (scelti dal giocatore dopo l'invito). */
     fun login(phone: String, pin: String): SrvToken = call("POST", "/login", SrvPinIn.serializer(), SrvPinIn(phone, pin), SrvToken.serializer())
     fun setPin(phone: String, pin: String): SrvOk = call("POST", "/pin", SrvPinIn.serializer(), SrvPinIn(phone, pin), SrvOk.serializer())
@@ -40955,6 +41293,82 @@ object Holidays {
     fun on(t: Long, country: String, zone: ZoneId = ZoneId.systemDefault()): String? {
         val day = java.time.Instant.ofEpochMilli(t).atZone(zone).toLocalDate()
         return of(day.year, country)[day]
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/data/IcsCalendar.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/data/IcsCalendar.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.data
+
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+/**
+ * Un file di calendario (.ics, iCalendar RFC 5545) con lezioni o prenotazioni: lo si apre o lo si manda al calendario
+ * del telefono (Google, Samsung, Outlook…). Ogni evento ha un [Event.uid] fisso, così importandolo di nuovo il
+ * calendario aggiorna l'evento invece di farne una copia.
+ */
+object IcsCalendar {
+    data class Event(
+        val uid: String,
+        val start: Long,
+        val end: Long,
+        val title: String,
+        val place: String = "",
+        val note: String = "",
+    )
+
+    private fun utc(t: Long): String =
+        SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", Locale.ROOT).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(t))
+
+    /** Virgole, punti e virgola, barre e a capo vanno protetti (RFC 5545, 3.3.11). */
+    fun escape(s: String): String =
+        s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r\n", "\\n").replace("\n", "\\n")
+
+    /** Righe lunghe al massimo 75 byte: le altre continuano nella riga dopo, che comincia con uno spazio. */
+    fun fold(line: String): String {
+        val out = StringBuilder()
+        var count = 0
+        for (ch in line) {
+            val n = ch.toString().toByteArray(Charsets.UTF_8).size
+            if (count + n > 75) {
+                out.append("\r\n ")
+                count = 1
+            }
+            out.append(ch)
+            count += n
+        }
+        return out.toString()
+    }
+
+    fun build(events: List<Event>, calendarName: String, now: Long = System.currentTimeMillis()): String {
+        val lines = mutableListOf(
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Tennis Score Manager//TSM//IT",
+            "CALSCALE:GREGORIAN",
+            "METHOD:PUBLISH",
+            "X-WR-CALNAME:${escape(calendarName)}",
+        )
+        for (e in events) {
+            lines += "BEGIN:VEVENT"
+            lines += "UID:${escape(e.uid)}@tennis-score-manager"
+            lines += "DTSTAMP:${utc(now)}"
+            lines += "DTSTART:${utc(e.start)}"
+            lines += "DTEND:${utc(maxOf(e.end, e.start + 60_000L))}"
+            lines += "SUMMARY:${escape(e.title)}"
+            if (e.place.isNotBlank()) lines += "LOCATION:${escape(e.place)}"
+            if (e.note.isNotBlank()) lines += "DESCRIPTION:${escape(e.note)}"
+            lines += "END:VEVENT"
+        }
+        lines += "END:VCALENDAR"
+        return lines.joinToString("\r\n") { fold(it) } + "\r\n"
     }
 }
 TSM_EOF
@@ -45413,6 +45827,8 @@ import android.content.Context
 import android.util.Log
 import com.tennis.scoremanager.tv.TvSettings
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import java.io.File
 import androidx.core.content.edit
@@ -45433,6 +45849,24 @@ class Storage(context: Context) {
 
     private val app = context.applicationContext
     private val prefs = app.getSharedPreferences("tsm", Context.MODE_PRIVATE)
+
+    /**
+     * Quante volte si è aperta ogni schermata (nome della schermata → volte). Resta solo su questo telefono: serve
+     * a vedere in Impostazioni cosa si usa davvero.
+     */
+    fun featureUses(): Map<String, Int> = runCatching {
+        JSON.decodeFromString(USES, prefs.getString("feature_uses", null) ?: return emptyMap())
+    }.getOrDefault(emptyMap())
+
+    fun countUse(key: String) {
+        val m = featureUses().toMutableMap()
+        m[key] = (m[key] ?: 0) + 1
+        prefs.edit { putString("feature_uses", JSON.encodeToString(USES, m)) }
+    }
+
+    fun resetUses() = prefs.edit { remove("feature_uses") }
+
+    private val USES = MapSerializer(String.serializer(), Int.serializer())
 
     val json = JSON
 
@@ -51920,6 +52354,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 interface PlayerHost {
     val strings: Strings
+    /** Un avviso in basso con "Annulla" per 6 secondi (vedi MatchController.offerUndo). */
+    fun offerUndo(text: String, undo: () -> Unit, commit: () -> Unit = {})
     val nav: Navigator
     val options: MutableStateFlow<MatchOptions>
     fun playerById(id: String?): PlayerProfile?
@@ -52342,9 +52778,20 @@ class RacketsArea(
 
     /** Toglie la racchetta dall'elenco; le partite giocate la conservano (ne hanno una copia). */
     fun deleteRacket(id: String) {
+        val index = rackets.value.indexOfFirst { it.id == id }
+        val racket = rackets.value.getOrNull(index) ?: return
+        val wasWorkout = workoutRacket.value == id
+        var p1 = false
+        var p2 = false
         storeRackets(rackets.value.filter { it.id != id })
-        updateSetup { it.copy(p1Racket = if (it.p1Racket == id) "" else it.p1Racket, p2Racket = if (it.p2Racket == id) "" else it.p2Racket) }
-        if (workoutRacket.value == id) setWorkoutRacket("")
+        updateSetup { p1 = it.p1Racket == id; p2 = it.p2Racket == id; it.copy(p1Racket = if (p1) "" else it.p1Racket, p2Racket = if (p2) "" else it.p2Racket) }
+        if (wasWorkout) setWorkoutRacket("")
+        // "Annulla" rimette la racchetta, con le incordature, e dov'era scelta.
+        offerUndo(strings.undoRacketDeleted, undo = {
+            if (rackets.value.none { it.id == id }) storeRackets(rackets.value.toMutableList().apply { add(index.coerceAtMost(size), racket) })
+            updateSetup { it.copy(p1Racket = if (p1) id else it.p1Racket, p2Racket = if (p2) id else it.p2Racket) }
+            if (wasWorkout) setWorkoutRacket(id)
+        })
     }
 
     fun saveStringing(racketId: String, st: Stringing) {
@@ -52355,7 +52802,9 @@ class RacketsArea(
 
     fun deleteStringing(racketId: String, stringingId: String) {
         val r = racketById(racketId) ?: return
+        val st = r.stringings.firstOrNull { it.id == stringingId } ?: return
         saveRacket(r.copy(stringings = r.stringings.filter { it.id != stringingId }))
+        offerUndo(strings.undoStringDeleted, undo = { saveStringing(racketId, st) })
     }
 
     fun setWorkoutRacket(id: String) {
@@ -52741,11 +53190,15 @@ class WorkoutArea(
     }
 
     fun deleteWorkout(id: String) {
+        val w = workouts.value.firstOrNull { it.id == id }
         scope.launch {
             withContext(io) { storage.deleteWorkout(id) }
             workoutDetail.value = null
             refreshWorkouts()
         }
+        offerUndo(strings.undoWorkoutDeleted, undo = {
+            if (w != null) scope.launch { withContext(io) { storage.saveWorkout(w) }; refreshWorkouts() }
+        })
     }
 
     /** Condivide l'allenamento come CSV (secondo per secondo) o PDF di riepilogo. */
@@ -55951,6 +56404,10 @@ data class TvSettings(
     val showServe: Boolean = true,
     /** Segmenti spenti visibili, come un tabellone a LED vero. */
     val ghostSegments: Boolean = true,
+    /** "segments" = cifre a LED affiancate; "tv" = fasce orizzontali come nelle dirette televisive. */
+    val style: String = "segments",
+    /** La partita in diretta sul server del circolo (pagina /live/CODICE/ da mandare a chi vuole seguirla). */
+    val liveOnline: Boolean = false,
 )
 
 object TvColors {
@@ -56092,7 +56549,7 @@ data class TvSet(val g1: Int, val g2: Int, val tb1: Int? = null, val tb2: Int? =
 data class TvCountdown(val label: String, val leftMs: Long, val shot: Boolean)
 
 @Serializable
-data class TvShow(val clock: Boolean, val timers: Boolean, val sets: Boolean, val messages: Boolean, val serve: Boolean, val ghost: Boolean)
+data class TvShow(val clock: Boolean, val timers: Boolean, val sets: Boolean, val messages: Boolean, val serve: Boolean, val ghost: Boolean, val style: String = "segments")
 
 @Serializable
 data class TvLabels(
@@ -56210,7 +56667,7 @@ object TvSnapshots {
             clockRunning = phase == "play" && i.clockRunning,
             countdown = countdown,
             message = i.message?.takeIf { phase == "play" && i.tv.showMessages },
-            show = TvShow(i.tv.showClock, i.tv.showTimers, i.tv.showSets, i.tv.showMessages, i.tv.showServe, i.tv.ghostSegments),
+            show = TvShow(i.tv.showClock, i.tv.showTimers, i.tv.showSets, i.tv.showMessages, i.tv.showServe, i.tv.ghostSegments, i.tv.style),
             labels = labels(s),
             replay = i.replay,
             club = i.club,
@@ -56964,7 +57421,6 @@ import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Sensors
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.Button
@@ -57073,7 +57529,7 @@ fun BandSettingsPanel(c: MatchController, side: Side) {
         val other = bands[side.other]
         PanelButton(s.copyToOther, Icons.Filled.ContentCopy, Modifier.fillMaxWidth(),
             enabled = other?.state == LinkState.READY && other.settings != null) { c.copyBandSettings(side) }
-        if (settings.firmware.isNotEmpty()) Text(s.bandFirmware(settings.firmware), color = TsmColors.TextDim, fontSize = 11.sp)
+        if (settings.firmware.isNotEmpty()) Text(s.bandFirmware(settings.firmware), color = TsmColors.TextDim, fontSize = 12.sp)
     }
     if (confirmOff) {
         ConfirmDialog(
@@ -57099,7 +57555,7 @@ fun BandSettingsPanel(c: MatchController, side: Side) {
 @Composable
 private fun StrokesSection(c: MatchController, side: Side, settings: BandSettings, draft: BandSettings, commit: (BandSettings) -> Unit) {
     val s = LocalStrings.current
-    Label(Icons.Filled.SportsTennis, s.strokes)
+    Label(TsmIcons.Strokes, s.strokes)
     val examples = settings.strokeExamples
     if (examples == null) {
         Text(s.strokesFirmwareOld, color = TsmColors.TextDim, fontSize = 13.sp)
@@ -57278,6 +57734,46 @@ private fun PanelButton(text: String, icon: ImageVector, modifier: Modifier, ena
         Spacer(Modifier.width(6.dp))
         Text(text, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/ui/CalendarExport.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/ui/CalendarExport.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.ui
+
+import android.content.Context
+import android.content.Intent
+import android.widget.Toast
+import androidx.core.content.FileProvider
+import com.tennis.scoremanager.MatchController
+import com.tennis.scoremanager.data.IcsCalendar
+import java.io.File
+
+/**
+ * Manda [events] al calendario del telefono come file .ics: si sceglie se aprirlo (Samsung e altri lo importano
+ * subito) o mandarlo (Google Calendar via Drive o email, Outlook…). Senza eventi lo dice e basta.
+ */
+fun shareCalendar(context: Context, c: MatchController, name: String, events: List<IcsCalendar.Event>) {
+    val s = stringsFor(c.options.value.lang)
+    if (events.isEmpty()) {
+        Toast.makeText(context, s.icsNone, Toast.LENGTH_SHORT).show()
+        return
+    }
+    val dir = File(context.cacheDir, "share").apply { mkdirs() }
+    val file = File(dir, name.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-') + ".ics")
+    file.writeText(IcsCalendar.build(events, name))
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+    // Una scelta sola con tutte e due le strade: le app che aprono il file (i calendari che lo importano) e quelle a
+    // cui mandarlo (Google Calendar via Drive o email, Outlook…).
+    val view = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/calendar").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    val send = Intent(Intent.ACTION_SEND).setType("text/calendar").putExtra(Intent.EXTRA_STREAM, uri)
+        .putExtra(Intent.EXTRA_SUBJECT, name).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        .also { it.clipData = android.content.ClipData.newRawUri("", uri) }
+    val chooser = Intent.createChooser(send, s.icsAdd).putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(view))
+    runCatching { context.startActivity(chooser) }
 }
 TSM_EOF
 
@@ -57782,7 +58278,7 @@ fun ChatDialog(
                     Text(title, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (extra != null) Box {
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, null, tint = TsmColors.TextMain) }
+                    IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, com.tennis.scoremanager.ui.LocalStrings.current.a11yMenu, tint = TsmColors.TextMain) }
                     DropdownMenu(menu, { menu = false }) {
                         DropdownMenuItem(text = { Text(extra.first, color = TsmColors.Danger) }, leadingIcon = { Icon(Icons.Filled.Block, null, tint = TsmColors.Danger) },
                             onClick = { menu = false; extra.second() })
@@ -57833,7 +58329,7 @@ fun ChatDialog(
                                     fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
                                 else Text(m.text, color = fg, fontSize = 15.sp)
                                 Text((if (m.edited && !m.deleted) s.pbMsgEdited + " · " else "") + time.format(java.util.Date(m.at)),
-                                    color = if (m.mine) TsmColors.OnBall.copy(alpha = 0.6f) else TsmColors.TextDim, fontSize = 11.sp, modifier = Modifier.align(Alignment.End))
+                                    color = if (m.mine) TsmColors.OnBall.copy(alpha = 0.6f) else TsmColors.TextDim, fontSize = 12.sp, modifier = Modifier.align(Alignment.End))
                             }
                         }
                     }
@@ -58407,11 +58903,11 @@ fun CoachMonthCalendar(c: MatchController, book: CoachBook, onLesson: (CoachLess
     }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { month = addMonths(month, -1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, tint = TsmColors.TextMain) }
+            IconButton(onClick = { month = addMonths(month, -1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, com.tennis.scoremanager.ui.LocalStrings.current.a11yPrev, tint = TsmColors.TextMain) }
             Text(java.text.SimpleDateFormat("LLLL yyyy", lang.locale).format(month).replaceFirstChar { it.titlecase(lang.locale) },
                 color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 17.sp, textAlign = TextAlign.Center, modifier = Modifier.weight(1f)
                     .clickable { month = monthStart(today); picked = today })
-            IconButton(onClick = { month = addMonths(month, 1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = TsmColors.TextMain) }
+            IconButton(onClick = { month = addMonths(month, 1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, com.tennis.scoremanager.ui.LocalStrings.current.a11yNext, tint = TsmColors.TextMain) }
         }
         // Le intestazioni da lunedì e le settimane del mese.
         Row(Modifier.fillMaxWidth()) {
@@ -60056,6 +60552,7 @@ cat > "$DEST/app/src/main/java/com/tennis/scoremanager/ui/Components.kt" << 'TSM
 package com.tennis.scoremanager.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -60233,6 +60730,29 @@ fun AppRoot(c: MatchController) {
         // Il cambio palle sopra qualunque schermata: in partita e quando lo si prova dalle regole.
         val balls by c.ballsAnimation.collectAsState()
         if (balls != null) androidx.compose.runtime.key(balls) { NewBallsOverlay(LocalStrings.current.newBallsCall) { c.stopBallsAnimation() } }
+        // "Eliminato · Annulla" per 6 secondi, sopra la barra in basso di qualunque schermata.
+        Box(Modifier.fillMaxSize().systemBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 92.dp), contentAlignment = Alignment.BottomCenter) {
+            UndoBar(c)
+        }
+    }
+}
+
+/** L'avviso con "Annulla" dopo un'eliminazione (vedi [MatchController.offerUndo]). */
+@Composable
+private fun UndoBar(c: MatchController) {
+    val offer by c.undoOffer.collectAsState()
+    var last by remember { mutableStateOf<MatchController.UndoOffer?>(null) }
+    offer?.let { last = it }
+    androidx.compose.animation.AnimatedVisibility(offer != null, enter = fadeIn(), exit = fadeOut()) {
+        val o = last ?: return@AnimatedVisibility
+        Surface(shape = RoundedCornerShape(14.dp), color = TsmColors.TextMain, shadowElevation = 6.dp, modifier = Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(o.text, color = TsmColors.Background, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(vertical = 14.dp))
+                TextButton(onClick = { c.undoLast() }) {
+                    Text(LocalStrings.current.undoAction, color = TsmColors.Background, fontWeight = FontWeight.Black)
+                }
+            }
+        }
     }
 }
 
@@ -60295,16 +60815,32 @@ fun ScreenScaffold(
     onHelp: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // Scorrendo, l'intestazione si restringe: via il sottotitolo, icona e spazi più piccoli, il titolo su una riga.
+    // Con un margine (si chiude oltre 48 px, si riapre sotto 4) e solo se c'è molto da scorrere: altrimenti, ingrandendosi
+    // lo spazio del contenuto, la pagina tornerebbe in cima e l'intestazione si aprirebbe e chiuderebbe di continuo.
+    val scroll = rememberScrollState()
+    var collapsed by remember { mutableStateOf(false) }
+    LaunchedEffect(scroll) {
+        // Letto fuori dalla composizione: la schermata non si ridisegna a ogni pixel di scorrimento.
+        androidx.compose.runtime.snapshotFlow { scroll.value to scroll.maxValue }.collect { (v, max) ->
+            if (v > 48 && max > 400) collapsed = true else if (v < 4) collapsed = false
+        }
+    }
+    val box by androidx.compose.animation.core.animateDpAsState(if (collapsed) 36.dp else 44.dp, label = "headerIcon")
+    val pad by androidx.compose.animation.core.animateDpAsState(if (collapsed) 6.dp else 12.dp, label = "headerPad")
     Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = pad), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(LocalArea.current),
+                Modifier.size(box).clip(RoundedCornerShape(14.dp)).background(LocalArea.current),
                 contentAlignment = Alignment.Center,
             ) { Icon(icon, null, tint = TsmColors.OnArea) }
             Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.headlineMedium, color = TsmColors.TextMain)
-                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = TsmColors.TextDim)
+            Column(Modifier.weight(1f).animateContentSize()) {
+                Text(
+                    title, style = MaterialTheme.typography.headlineMedium, color = TsmColors.TextMain,
+                    maxLines = if (collapsed) 1 else 3, overflow = TextOverflow.Ellipsis,
+                )
+                if (subtitle != null && !collapsed) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = TsmColors.TextDim)
             }
             if (onHelp != null) IconButton(onClick = onHelp) {
                 Icon(Icons.AutoMirrored.Filled.HelpOutline, LocalStrings.current.moreHelp, tint = TsmColors.TextDim)
@@ -60315,7 +60851,7 @@ fun ScreenScaffold(
             }
         }
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             content()
@@ -60626,9 +61162,9 @@ fun MoveLessonDialog(c: MatchController, co: Course, l: Lesson, courts: List<Str
                 }, Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(s.bkDuration, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { minutes = (minutes - 15).coerceAtLeast(15) }) { Icon(Icons.Filled.Remove, null) }
+                    IconButton(onClick = { minutes = (minutes - 15).coerceAtLeast(15) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                     Text(s.bkMinutes(minutes), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-                    IconButton(onClick = { minutes = (minutes + 15).coerceAtMost(300) }) { Icon(Icons.Filled.Add, null) }
+                    IconButton(onClick = { minutes = (minutes + 15).coerceAtMost(300) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                 }
                 val opts = (listOf("") + courts + listOf(l.court)).distinct()
                 if (opts.size > 1) Segmented(opts.map { SegOption(it.ifBlank { "—" }) }, opts.indexOf(court).coerceAtLeast(0), { court = opts[it] }, columns = minOf(3, opts.size))
@@ -61222,6 +61758,81 @@ fun DrillTimerDialog(c: MatchController, item: DrillLibrary.Item, t: DrillLibrar
 }
 TSM_EOF
 
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/ui/FeatureUsesUi.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/ui/FeatureUsesUi.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.ui
+
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
+import com.tennis.scoremanager.MatchController
+import com.tennis.scoremanager.Screen
+
+/** Il nome di una schermata per l'elenco delle funzioni usate; null = non la si mostra. */
+fun screenLabel(s: Strings, screen: Screen): String? = when (screen) {
+    Screen.SETUP -> s.newMatch
+    Screen.HISTORY -> s.historyTitle
+    Screen.TOURNAMENT -> s.playTournament
+    Screen.WORKOUT -> s.workoutTitle
+    Screen.PROGRESS -> s.progressTitle
+    Screen.VIDEOS -> s.videoLibrary
+    Screen.RACKETS -> s.racketTitle
+    Screen.DEVICES -> s.moreDevices
+    Screen.VOICE -> s.moreVoice
+    Screen.STROKE_SESSIONS -> s.strokeTrainingTitle
+    Screen.HELP -> s.moreHelp
+    Screen.STUDENTS, Screen.STUDENT -> s.studentsTitle
+    Screen.LESSONS -> s.coAgenda
+    Screen.PLAYERS -> s.playersTitle
+    Screen.DATA -> s.dataTitle
+    Screen.SETTINGS -> s.settingsTitle
+    Screen.DRILLS -> s.drillsTitle
+    Screen.MEMBERS -> s.membersTitle
+    Screen.PAYMENTS -> s.paymentsTitle
+    Screen.CLUB_TOURNAMENTS, Screen.CLUB_TOURNAMENT -> s.ctTitle
+    Screen.COURTS_PLAN -> s.tabPlanning
+    Screen.SCHOOL, Screen.COURSE -> s.scTitle
+    Screen.TEAMS, Screen.TEAM, Screen.FIXTURE -> s.tmTitle
+    Screen.BOOK_COURT -> s.pbTitle
+    Screen.COURT_STATS -> s.stTitle
+    Screen.LADDERS, Screen.LADDER -> s.ldTitle
+    Screen.DESK -> s.deskTitle
+    Screen.ARENA -> s.arenaTitle
+    Screen.DRILL_LIBRARY -> s.dlTitle
+    else -> null
+}
+
+/** Impostazioni › Informazioni: le cinque funzioni aperte più spesso, contate solo su questo telefono. */
+@Composable
+fun FeatureUsesSection(c: MatchController) {
+    val s = LocalStrings.current
+    var uses by remember { mutableStateOf(c.storage.featureUses()) }
+    // Più schermate con lo stesso nome (l'elenco dei tornei e un torneo) contano insieme.
+    val rows = uses.entries.mapNotNull { (k, n) -> runCatching { Screen.valueOf(k) }.getOrNull()?.let { screenLabel(s, it) }?.let { it to n } }
+        .groupBy({ it.first }, { it.second }).mapValues { it.value.sum() }.entries.sortedByDescending { it.value }.take(5)
+    Text(s.usesTitle, color = TsmColors.TextMain, fontSize = 15.sp)
+    Text(s.usesHint, color = TsmColors.TextDim, fontSize = 13.sp)
+    if (rows.isEmpty()) Text(s.usesNone, color = TsmColors.TextDim, fontSize = 13.sp)
+    for ((label, n) in rows) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = TsmColors.TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f))
+        Text(s.usesTimes(n), color = TsmColors.TextDim, fontSize = 14.sp)
+    }
+    if (rows.isNotEmpty()) TextButton(onClick = { c.storage.resetUses(); uses = emptyMap() }) { Text(s.usesReset, color = TsmColors.Ball) }
+}
+TSM_EOF
+
 # ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/ui/FramingUi.kt
 cat > "$DEST/app/src/main/java/com/tennis/scoremanager/ui/FramingUi.kt" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
@@ -61783,9 +62394,9 @@ fun areaOf(screen: Screen, tab: HomeTab): Color = when (screen) {
 fun areaOf(tab: HomeTab): Color = when (tab) {
     HomeTab.PLAY -> TsmColors.AreaPlay
     HomeTab.BOOKING, HomeTab.COURTS, HomeTab.TODAY -> TsmColors.AreaClub
-    HomeTab.TRAIN -> TsmColors.AreaTrain
+    HomeTab.TRAIN, HomeTab.COACH_TRAIN -> TsmColors.AreaTrain
     HomeTab.PROGRESS -> TsmColors.AreaProgress
-    HomeTab.STUDENTS, HomeTab.PEOPLE -> TsmColors.AreaPeople
+    HomeTab.STUDENTS, HomeTab.PEOPLE, HomeTab.COACH_TODAY -> TsmColors.AreaPeople
     HomeTab.TOURNAMENTS -> TsmColors.AreaTournaments
     HomeTab.MORE -> TsmColors.AreaSettings
 }
@@ -62250,6 +62861,79 @@ fun WorkoutStrapCard(c: MatchController) {
         straps[Wearer.P1]?.let { key(it.address) { ProfileRow(profiles[Wearer.P1]) { p -> c.setHeartProfile(Wearer.P1, p) } } }
         Text(s.heartProfileHint, color = TsmColors.TextDim, fontSize = 13.sp)
     }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/ui/HeroCard.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/ui/HeroCard.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * Il numero protagonista in cima a una scheda (il rating, il risultato dell'ultima partita, la percentuale
+ * dell'ultimo allenamento): grande, nel colore dell'area, con una riga sopra che dice cos'è e una sotto col dettaglio.
+ * [dim] = numero ancora poco affidabile (il rating con meno di 5 partite): più piccolo e grigio.
+ */
+@Composable
+fun HeroCard(
+    label: String,
+    value: String,
+    detail: String?,
+    dim: Boolean = false,
+    onClick: () -> Unit,
+    extra: (@Composable ColumnScope.() -> Unit)? = null,
+) {
+    val area = LocalArea.current
+    Surface(
+        onClick = onClick, shape = RoundedCornerShape(20.dp), color = TsmColors.Surface,
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
+    ) {
+        Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(label, color = TsmColors.TextDim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = TsmColors.TextDim)
+            }
+            Text(
+                value, color = if (dim) TsmColors.TextDim else area, fontWeight = FontWeight.Black,
+                fontSize = if (dim) 30.sp else 42.sp, lineHeight = if (dim) 34.sp else 46.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            detail?.let { Text(it, color = TsmColors.TextMain, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+            extra?.invoke(this)
+        }
+    }
+}
+
+/** "27 nov" (con l'anno solo se non è quest'anno), nella lingua dell'app. */
+fun shortDay(t: Long, locale: java.util.Locale): String {
+    val year = java.util.Calendar.getInstance().apply { timeInMillis = t }.get(java.util.Calendar.YEAR)
+    val thisYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)
+    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, if (year == thisYear) "dMMM" else "dMMMyyyy")
+    return java.text.SimpleDateFormat(pattern, locale).format(java.util.Date(t))
 }
 TSM_EOF
 
@@ -63067,7 +63751,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MonitorHeart
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Videocam
@@ -63098,7 +63781,7 @@ fun playerFeatureInfo(s: Strings, f: PlayerFeature): Triple<String, String, Imag
     PlayerFeature.TRAINING -> Triple(s.pfTraining, s.pfTrainingHint, Icons.Filled.FitnessCenter)
     PlayerFeature.VIDEO -> Triple(s.pfVideo, s.pfVideoHint, Icons.Filled.Videocam)
     PlayerFeature.PROGRESS -> Triple(s.pfProgress, s.pfProgressHint, Icons.Filled.Timeline)
-    PlayerFeature.RACKETS -> Triple(s.pfRackets, s.pfRacketsHint, Icons.Filled.SportsTennis)
+    PlayerFeature.RACKETS -> Triple(s.pfRackets, s.pfRacketsHint, TsmIcons.Racket)
     PlayerFeature.PADEL -> Triple(s.sportPadel, s.pfPadelHint, Icons.Filled.SportsBaseball)
 }
 
@@ -63657,11 +64340,11 @@ fun RatingSection(c: MatchController, key: String?) {
 
 /** Andamento del rating partita dopo partita, con la linea di partenza tratteggiata in chiaro. */
 @Composable
-private fun RatingTrend(values: List<Int>) {
+internal fun RatingTrend(values: List<Int>, color: androidx.compose.ui.graphics.Color = TsmColors.Ball, height: androidx.compose.ui.unit.Dp = 64.dp) {
     val all = values + Rating.START
     val lo = all.min() - 10
     val hi = all.max() + 10
-    Canvas(Modifier.fillMaxWidth().height(64.dp)) {
+    Canvas(Modifier.fillMaxWidth().height(height)) {
         fun y(v: Int) = size.height * (1f - (v - lo).toFloat() / (hi - lo))
         drawLine(TsmColors.Outline, Offset(0f, y(Rating.START)), Offset(size.width, y(Rating.START)), strokeWidth = 1.5f)
         val path = Path()
@@ -63669,7 +64352,7 @@ private fun RatingTrend(values: List<Int>) {
             val x = if (values.size == 1) 0f else size.width * i / (values.size - 1)
             if (i == 0) path.moveTo(x, y(v)) else path.lineTo(x, y(v))
         }
-        drawPath(path, TsmColors.Ball, style = Stroke(width = 2.5f * density))
+        drawPath(path, color, style = Stroke(width = 2.5f * density))
     }
 }
 
@@ -64632,9 +65315,9 @@ import com.tennis.scoremanager.model.Side
 @Composable
 private fun Counter(value: Int, max: Int, color: androidx.compose.ui.graphics.Color, onChange: (Int) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { onChange((value - 1).coerceAtLeast(0)) }, enabled = value > 0) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = { onChange((value - 1).coerceAtLeast(0)) }, enabled = value > 0) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text(value.toString(), color = color, fontSize = 22.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, modifier = Modifier.width(36.dp))
-        IconButton(onClick = { onChange((value + 1).coerceAtMost(max)) }, enabled = value < max) { Icon(Icons.Filled.Add, null) }
+        IconButton(onClick = { onChange((value + 1).coerceAtMost(max)) }, enabled = value < max) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
 }
 
@@ -64675,7 +65358,7 @@ fun ScoreSetDialog(state: MatchState, names: Names, onSet: (List<SetScore>, Int,
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Counter(set.g1, maxGames, TsmColors.player(Side.P1)) { v -> sets = sets.mapIndexed { k, x -> if (k == i) x.copy(g1 = v) else x } }
                         Counter(set.g2, maxGames, TsmColors.player(Side.P2)) { v -> sets = sets.mapIndexed { k, x -> if (k == i) x.copy(g2 = v) else x } }
-                        IconButton(onClick = { sets = sets.filterIndexed { k, _ -> k != i } }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                        IconButton(onClick = { sets = sets.filterIndexed { k, _ -> k != i } }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                     }
                 }
                 if (sets.size < rules.setsToWin * 2 - 2) TextButton(onClick = { sets = sets + SetScore(rules.gamesPerSet, 0) }) { Text(s.scoreSetAdd) }
@@ -64882,7 +65565,7 @@ fun ServeTrainingCard(c: MatchController, coach: Boolean) {
     // Solo le sessioni del colpo scelto e di chi si allena (senza allievo: quelle senza allievo).
     val mine = sessions.filter { it.stroke == stroke && it.student == trainee }
     // Due funzioni diverse sullo stesso motore: il tuo allenamento (Tu) e quello di un allievo (Allenatore).
-    SectionCard(if (coach) s.coachTrainTitle else s.strokeTrainingTitle, Icons.Filled.SportsTennis) {
+    SectionCard(if (coach) s.coachTrainTitle else s.strokeTrainingTitle, TsmIcons.Strokes) {
         Text(s.strokeTrainingHint, color = TsmColors.TextDim, fontSize = 13.sp)
         if (coach) {
             TraineeRow(c)
@@ -64960,7 +65643,7 @@ fun ServeTrainingCard(c: MatchController, coach: Boolean) {
 fun TrainModeChoice(lesson: Boolean, onPick: (Boolean) -> Unit) {
     val s = LocalStrings.current
     Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        ChoiceTile(Icons.Filled.SportsTennis, s.trModeStroke, s.trModeStrokeHint, !lesson, Modifier.weight(1f)) { onPick(false) }
+        ChoiceTile(TsmIcons.Strokes, s.trModeStroke, s.trModeStrokeHint, !lesson, Modifier.weight(1f)) { onPick(false) }
         ChoiceTile(Icons.Filled.School, s.trModeLesson, s.trModeLessonHint, lesson, Modifier.weight(1f)) { onPick(true) }
     }
 }
@@ -65192,7 +65875,7 @@ fun PlayerEditDialog(
                     (choices.indexOfFirst { it.id == racket } + 1).coerceAtLeast(0), { i -> racket = if (i == 0) null else choices[i - 1].id }, columns = 1,
                 )
                 // Una racchetta che non c'è ancora si crea da qui, senza passare da Le mie racchette.
-                GhostButton(s.racketNew, androidx.compose.material.icons.Icons.Filled.SportsTennis, {
+                GhostButton(s.racketNew, TsmIcons.Racket, {
                     newRacket = com.tennis.scoremanager.data.Racket(c.racketArea.newRacketId(), owner = com.tennis.scoremanager.data.PlayerProfile.display(first, last, nick))
                 }, Modifier.fillMaxWidth())
             }
@@ -67881,6 +68564,13 @@ interface Strings {
     val tvScreens: (Int) -> String
     val tvQrHint: String
     val tvLook: String
+    val liveText: (String) -> String
+    val liveWaiting: String
+    val liveShareLink: String
+    val liveHint: String
+    val liveTitle: String
+    val tvStyleTv: String
+    val tvStyleSegments: String
     val tvTitle: String
     val tvTitleHint: (String) -> String
     val tvColorOf: (String) -> String
@@ -68021,6 +68711,36 @@ interface Strings {
     val coGoalTarget: String
     val coGoalWindow: String
     val coAgenda: String
+    val a11yClear: String
+    val a11yMenu: String
+    val a11yNext: String
+    val a11yPrev: String
+    val a11yRemove: String
+    val a11yMore: String
+    val a11yLess: String
+    val undoAction: String
+    val undoWorkoutDeleted: String
+    val undoStringDeleted: String
+    val undoRacketDeleted: String
+    val undoMatchesDeleted: (String) -> String
+    val undoMatchDeleted: String
+    val usesReset: String
+    val usesTimes: (Int) -> String
+    val usesNone: String
+    val usesHint: String
+    val usesTitle: String
+    val heroInOf: (String) -> String
+    val heroWinner: (String, String) -> String
+    val heroLastTraining: (String) -> String
+    val heroLastMatch: (String) -> String
+    val coTrainTab: String
+    val icsNone: String
+    val icsBooking: (String) -> String
+    val icsLesson: (String) -> String
+    val icsBookingsName: String
+    val icsLessonsName: String
+    val icsAddHint: String
+    val icsAdd: String
     val coAgendaHint: String
     val coNextLesson: (String) -> String
     val coLessons: String
@@ -69113,7 +69833,7 @@ object ItStrings : Strings {
     override val ttsEngine = "Motore sintesi vocale"
     override val engineDefault = "Predefinito del telefono"
     override val ttsVoice = "Voce"
-    override val voiceAuto = "Automatica (migliore offline)"
+    override val voiceAuto = "Automatica"
     override val voiceName: (String) -> String = { "Voce $it" }
     override val online = "online"
     override val offline = "offline"
@@ -69379,7 +70099,7 @@ object ItStrings : Strings {
     override val pbOfflineShort = "Server del circolo non raggiungibile"
     override val pbRetry = "Riprova"
     override val pbHaveInvite = "Ho un invito del circolo"
-    override val pbHaveInviteHint = "Per prenotare i campi, se il tuo circolo ha il server TSM"
+    override val pbHaveInviteHint = "Se il circolo ha il server TSM"
     override val pbCachedMine = "Le tue prenotazioni, dall'ultimo controllo"
     override val pbSomeOffline: (String) -> String = { "Non risponde: $it" }
     override val pbChat = "Chat"
@@ -69644,7 +70364,7 @@ object ItStrings : Strings {
     override val poseRedo = "Rifai l'analisi"
     override val strokeTrainingTitle = "Allenamento dei colpi"
     override val moreHelp = "Aiuto"
-    override val moreHelpHint = "Guida completa: come si usa ogni funzione, passo per passo"
+    override val moreHelpHint = "Come si usa ogni funzione"
     override val helpSearch = "Cerca nella guida"
     override val helpNoResults = "Nessun risultato: prova con un'altra parola."
     override val helpNext = "Sezione dopo"
@@ -69667,7 +70387,7 @@ object ItStrings : Strings {
     override val trainNoStudent = "Nessun allievo"
     override val trainChange = "Cambia"
     override val studentsTitle = "Allievi"
-    override val studentsHint = "Per l'allenatore: allenamenti, movimento, partite e note di ogni allievo"
+    override val studentsHint = "Allenamenti, partite e note"
     override val studentNew = "Nuovo allievo"
     override val studentEdit = "Modifica"
     override val studentName = "Nome (come nelle partite)"
@@ -69703,7 +70423,7 @@ object ItStrings : Strings {
     override val studentPickExisting = "Tocca il giocatore se è lui: le sue partite sono già nel database."
     override val studentFromExisting = "Allievo dal database dei giocatori: con le sue partite."
     override val playersTitle = "Giocatori"
-    override val playersHint = "Tutti i giocatori delle partite e gli allievi: unisci chi è scritto in due modi, separa gli omonimi"
+    override val playersHint = "Unisci i doppioni, separa gli omonimi"
     override val playersSearch = "Cerca"
     override val playersNone = "Ancora nessun giocatore: si aggiungono da soli con le partite."
     override val playerTwin = "omonimo"
@@ -69732,7 +70452,7 @@ object ItStrings : Strings {
     override val meIsYou = "Sei tu"
     override val meThisIsMe = "Sono io"
     override val dataTitle = "Backup e dati"
-    override val dataHint = "Backup in un file che resta tuo, ripristino su questo o su un altro telefono, cancellazione di tutto"
+    override val dataHint = "Backup, ripristino e cancellazione"
     override val dataBackup = "Backup"
     override val dataBackupHint = "Un file ZIP con partite, giocatori, allievi, sessioni dei colpi con le analisi, racchette, allenamenti, tornei, foto, impostazioni e registrazioni della voce. Salvalo dove vuoi (anche su un PC o in una chiavetta): nessun cloud."
     override val dataVideosHint = "Le clip dei colpi, la moviola e gli highlights: il file diventa grande."
@@ -69780,7 +70500,7 @@ object ItStrings : Strings {
     override val drillsHint = "Esercizi guidati: un colpo e i passi in fila (es. 20 dritti incrociati, poi 20 lungolinea)"
 
     // TSM Arena
-    override val arenaHint = "Tennis sulla TV con il braccialetto come racchetta"
+    override val arenaHint = "Tennis sulla TV col braccialetto"
     override val arenaNow = "Partita sulla TV"
     override val arenaPause = "Pausa"
     override val arenaResume = "Riprendi"
@@ -69856,7 +70576,7 @@ object ItStrings : Strings {
     override val compareOverlay = "Sovrapponi"
     override val compareThisSession = "questa sessione"
     override val membersTitle = "Soci"
-    override val membersHint = "Iscritti al circolo: tessera FITP, certificato medico, consensi e contatti"
+    override val membersHint = "Tessere, certificati e contatti"
     override val membersNone = "Ancora nessun socio: aggiungilo con Nuovo socio."
     override val membersNew = "Nuovo socio"
     override val membersAll = "Tutti"
@@ -69904,7 +70624,7 @@ object ItStrings : Strings {
     override val issueMedicalSoon: (String) -> String = { "certificato in scadenza il $it" }
     override val memberMedicalShort: (String) -> String = { "certificato fino al $it" }
     override val paymentsTitle = "Quote e pagamenti"
-    override val paymentsHint = "Quote sociali, tessere e corsi: chi deve, chi ha pagato, ricevute ed esportazione"
+    override val paymentsHint = "Chi deve, chi ha pagato, ricevute"
     override val paymentsExport = "Esporta i pagamenti (CSV)"
     override val paymentsExportHint = "Tutti i pagamenti dell'anno, con numero di ricevuta, metodo e riferimento: si apre con un foglio di calcolo, per il commercialista."
     override val paymentsCsvName = "Pagamenti"
@@ -69967,7 +70687,7 @@ object ItStrings : Strings {
     override val payReceiptNo: (String) -> String = { "Ricevuta n. $it" }
     override val issueFeeDue: (String) -> String = { "da pagare: $it" }
     override val ctTitle = "Tornei del circolo"
-    override val ctHint = "Sociali e FITP: iscrizioni, quote, tabellone, gironi e risultati"
+    override val ctHint = "Iscrizioni, tabellone e risultati"
     override val ctNew = "Nuovo torneo"
     override val ctNone = "Nessun torneo: crealo con Nuovo torneo."
     override val ctOpen = "Iscrizioni aperte"
@@ -70195,7 +70915,7 @@ object ItStrings : Strings {
     override val crtPhotoAdd = "Aggiungi foto"
     override val crtPhotoRemove = "Togli la foto"
     override val blkShort = "Non prenotabili"
-    override val clubNameHint = "Il nome del circolo, negli avvisi e sulle ricevute"
+    override val clubNameHint = "Negli avvisi e sulle ricevute"
     override val clubCourtsElsewhere = "I campi si creano, si rinominano e si eliminano in Campi › I campi."
     override val ntPayOnline: (String) -> String = { "Si paga a distanza: $it a testa." }
     override val bkPaidWith: (String) -> String = { "Pagato: $it" }
@@ -70207,7 +70927,7 @@ object ItStrings : Strings {
     override val ctTvOff = "Tabellone TV spento: accendilo in Dispositivi"
     override val tvNoMatches = "Nessuna partita in programma"
     override val scTitle = "Scuola tennis"
-    override val scHint = "Corsi, allievi, orari, presenze e quote; i campi dei corsi non si prenotano"
+    override val scHint = "Corsi, allievi, presenze e quote"
     override val scNew = "Nuovo corso"
     override val scNone = "Nessun corso: crealo con Nuovo corso."
     override val scSoon = "Da iniziare"
@@ -70252,7 +70972,7 @@ object ItStrings : Strings {
     override val scDeleteAsk: (String) -> String = { "Eliminare il corso $it? I campi tornano prenotabili; le quote già addebitate restano nel registro." }
     override val scCancelledNotice: (String) -> String = { "La lezione del corso $it è annullata:" }
     override val tmTitle = "Squadre e campionati"
-    override val tmHint = "Rosa, incontri, disponibilità, convocazioni e risultati dei campionati a squadre"
+    override val tmHint = "Rosa, incontri e convocazioni"
     override val tmNew = "Nuova squadra"
     override val tmNone = "Nessuna squadra: creala con Nuova squadra."
     override val tmNewFixture = "Nuovo incontro"
@@ -70341,7 +71061,7 @@ object ItStrings : Strings {
     override val playerAge: (Int) -> String = { "$it anni" }
     override val memberValidUntil: (String) -> String = { "fino al $it" }
     override val deskTitle = "Segreteria da PC"
-    override val deskHint = "Soci, pagamenti e planning dal computer, sulla stessa rete"
+    override val deskHint = "Soci, pagamenti e planning dal PC"
     override val deskIntro = "Il computer apre una pagina servita da questo telefono: i dati restano qui, cifrati durante il viaggio. Telefono e computer devono stare sulla stessa rete. Si spegne da solo dopo mezz'ora senza nessuno collegato."
     override val deskStart = "Accendi"
     override val deskShare = "Condividi l'indirizzo"
@@ -70537,7 +71257,7 @@ object ItStrings : Strings {
     override val pbSeekAlertFound = "Partita trovata: campo prenotato!"
     override val pbSeekAlertNoCourt = "Giocatori trovati, ma nessun campo libero"
     override val ldTitle = "Classifica a sfida"
-    override val ldHint = "Si sfida chi sta più su: chi vince prende il suo posto"
+    override val ldHint = "Chi vince prende il posto dell'altro"
     override val ldNew = "Nuova classifica"
     override val ldName = "Nome (es. Singolare maschile)"
     override val ldNone = "Nessuna classifica: creane una e aggiungi i giocatori."
@@ -70621,7 +71341,7 @@ object ItStrings : Strings {
     override val deskFirstWhy = "È normale e non è un pericolo: la pagina la serve questo telefono, con un certificato fatto da lui e non da un'azienda che il browser conosce. Il collegamento resta cifrato."
     override val deskFirstSteps = "• Chrome o Edge: Avanzate › Procedi su … (non sicuro)\n• Firefox: Avanzate… › Accetta il rischio e continua\n• Safari: Mostra dettagli › visita questo sito web"
     override val obTitle = "Backup della segreteria"
-    override val obHint = "Soci, pagamenti, planning, tornei, corsi e squadre in un file"
+    override val obHint = "Tutti i dati del circolo in un file"
     override val obAuto = "Backup automatico ogni giorno"
     override val obAutoHint = "Solo se è cambiato qualcosa. Sul telefono restano le ultime 14 copie, e sul server del circolo se c'è."
     override val obNever = "Ancora nessun backup"
@@ -70660,7 +71380,7 @@ object ItStrings : Strings {
     override val goalWorkoutsWeek = "Allenamenti in 7 giorni"
     override val goalDelete = "Togli"
     override val yrTitle = "Il mio anno"
-    override val yrHint = "Partite, vittorie, rivale e mesi più attivi in un'immagine da condividere"
+    override val yrHint = "Il tuo anno in un'immagine"
     override val yrMatches = "partite"
     override val yrWon = "vinte"
     override val yrHours = "ore in campo"
@@ -70731,25 +71451,25 @@ object ItStrings : Strings {
     override val tabTrain = "Allenati"
     override val tabProgress = "Progressi"
     override val tabMore = "Altro"
-    override val playNewMatchHint = "Chi gioca, regole e come segni il punteggio"
+    override val playNewMatchHint = "Chi gioca, regole e punteggio"
     override val playResume: (String) -> String = { "Riprendi: $it" }
-    override val playTournamentHint = "Americano o Mexicano, a coppie che girano"
-    override val playAsBoardHint = "Lo schermo diventa il tabellone di una partita"
+    override val playTournamentHint = "Americano o Mexicano"
+    override val playAsBoardHint = "Lo schermo diventa il tabellone"
     override val playAsCamera = "Filma la partita con l'arbitro"
-    override val playAsCameraHint = "Questo telefono riprende, il punteggio arriva dall'arbitro"
+    override val playAsCameraHint = "Il punteggio arriva dall'arbitro"
     override val trainCardio = "Allenamento con la fascia"
     override val trainCardioHint = "Battito, giri, HRV e recupero"
     override val videoRecord = "Filma senza arbitro"
     override val videoRecordHint = "Registra un video di allenamento o di partita"
     override val videoLibrary = "I tuoi video"
-    override val videoLibraryHint = "Capitoli punto per punto, highlights, filtri, importa"
-    override val progressHistoryHint = "Le partite finite: riepiloghi, PDF, giocatori"
+    override val videoLibraryHint = "Capitoli, highlights e moviola"
+    override val progressHistoryHint = "Le partite finite, riepiloghi e PDF"
     override val progressTrendHint = "Rating TSM, classifica e confronto nel tempo"
     override val progressRacketsHint = "Statistiche e sensazioni per racchetta"
     override val moreDevices = "Dispositivi"
-    override val moreDevicesHint = "Braccialetti, fasce, telecomandi, secondo telefono, tabellone TV"
+    override val moreDevicesHint = "Braccialetti, fasce, telecomandi, TV"
     override val moreVoice = "Voce dell'arbitro"
-    override val moreVoiceHint = "Chiamate vocali, motore e voce, voci registrate da te"
+    override val moreVoiceHint = "Chiamate, motore e voci registrate"
     override val statusBands: (Int) -> String = { "Braccialetti $it/2" }
     override val statusStraps: (Int) -> String = { "Fasce $it" }
     override val statusCamera = "Telecamera collegata"
@@ -70872,6 +71592,13 @@ object ItStrings : Strings {
     override val tvScreens: (Int) -> String = { if (it == 0) "Nessun tabellone collegato" else if (it == 1) "1 tabellone collegato" else "$it tabelloni collegati" }
     override val tvQrHint = "Sull'altro telefono: apri Tennis Score Manager e tocca «Usa come tabellone» (si collega da solo), oppure inquadra il codice con la fotocamera e aprilo nel browser."
     override val tvLook = "Aspetto del tabellone"
+    override val liveText: (String) -> String = { x -> "Segui la partita in diretta: $x" }
+    override val liveWaiting = "Il link compare appena il server risponde."
+    override val liveShareLink = "Condividi il link"
+    override val liveHint = "Chi ha il link segue il punteggio dal telefono o dal PC; da casa se il server del circolo è raggiungibile da internet."
+    override val liveTitle = "Partita in diretta online"
+    override val tvStyleTv = "Televisione"
+    override val tvStyleSegments = "Segmenti"
     override val tvTitle = "Scritta in basso"
     override val tvTitleHint: (String) -> String = { if (it.isEmpty()) "Vuota: nessuna scritta" else "Vuota: «$it» (circolo e campo di Nuova partita)" }
     override val tvColorOf: (String) -> String = { "Colore di $it" }
@@ -70982,13 +71709,13 @@ object ItStrings : Strings {
     override val tabPlanning = "Planning"
     override val playThisPhone = "Questo telefono"
     override val rolesFeatures = "Ruolo e funzioni"
-    override val rolesFeaturesHint = "Cambia ruolo e scegli cosa tenere nei menu: il resto non compare, i dati restano"
+    override val rolesFeaturesHint = "Cambia ruolo e scegli cosa tenere"
     override val moreGroupClub = "Il circolo"
-    override val pbMineEntryHint = "Prenotazioni, liste d'attesa, promemoria e PIN"
-    override val pbSeekEntryHint = "Trova con chi giocare: al completo il campo si prenota da solo"
+    override val pbMineEntryHint = "Prenotazioni, attese, promemoria"
+    override val pbSeekEntryHint = "Trova con chi giocare"
 
     override val settingsTitle = "Impostazioni"
-    override val settingsHint = "Lingua, voce, dispositivi, ruolo e funzioni, backup e versione dell'app"
+    override val settingsHint = "Lingua, voce, dispositivi, backup"
     override val aboutTitle = "Informazioni"
     override val aboutVersion: (String, Int) -> String = { v, n -> "Versione $v (build $n)" }
     override val aboutSite = "Sito e guida"
@@ -71008,7 +71735,37 @@ object ItStrings : Strings {
     override val coGoalTarget = "Colpi dentro (%)"
     override val coGoalWindow = "Sulla media delle ultime sessioni"
     override val coAgenda = "Agenda delle lezioni"
-    override val coAgendaHint = "Lezioni in calendario, promemoria e lezioni rimaste"
+    override val a11yClear = "Cancella il testo"
+    override val a11yMenu = "Altre azioni"
+    override val a11yNext = "Successivo"
+    override val a11yPrev = "Precedente"
+    override val a11yRemove = "Togli"
+    override val a11yMore = "Più"
+    override val a11yLess = "Meno"
+    override val undoAction = "Annulla"
+    override val undoWorkoutDeleted = "Allenamento eliminato"
+    override val undoStringDeleted = "Incordatura eliminata"
+    override val undoRacketDeleted = "Racchetta eliminata"
+    override val undoMatchesDeleted: (String) -> String = { x -> "Partite eliminate: $x" }
+    override val undoMatchDeleted = "Partita eliminata"
+    override val usesReset = "Azzera"
+    override val usesTimes: (Int) -> String = { n -> if (n == 1) "1 volta" else "$n volte" }
+    override val usesNone = "Ancora niente: si conta da questa versione."
+    override val usesHint = "Contate solo su questo telefono, non vanno a nessuno: servono a capire cosa tenere e cosa spegnere in Ruolo e funzioni."
+    override val usesTitle = "Le funzioni che usi di più"
+    override val heroInOf: (String) -> String = { x -> "$x dentro" }
+    override val heroWinner: (String, String) -> String = { a, b -> "$a batte $b" }
+    override val heroLastTraining: (String) -> String = { x -> "Ultimo allenamento · $x" }
+    override val heroLastMatch: (String) -> String = { x -> "Ultima partita · $x" }
+    override val coTrainTab = "Allenamenti"
+    override val icsNone = "Niente da aggiungere: nessun appuntamento in arrivo"
+    override val icsBooking: (String) -> String = { x -> "Tennis · $x" }
+    override val icsLesson: (String) -> String = { x -> "Lezione: $x" }
+    override val icsBookingsName = "Prenotazioni TSM"
+    override val icsLessonsName = "Lezioni TSM"
+    override val icsAddHint = "Le prossime lezioni in un file per il calendario del telefono (Google, Samsung, Outlook): importandolo di nuovo si aggiornano, senza doppioni."
+    override val icsAdd = "Aggiungi al calendario"
+    override val coAgendaHint = "Lezioni, promemoria e lezioni rimaste"
     override val coNextLesson: (String) -> String = { "Prossima: $it" }
     override val coLessons = "Lezioni"
     override val coLessonNew = "Nuova lezione"
@@ -71181,7 +71938,7 @@ object ItStrings : Strings {
     override val ccMatchPrefix = "Partita"
     override val ccMatchShare = "File della partita (per l'allenatore)"
     override val cmMonth = "Riepilogo del mese"
-    override val cmMonthHint = "Lezioni, ore, corsi e incassi: da mandare alla segreteria"
+    override val cmMonthHint = "Lezioni, ore e incassi del mese"
     override val cmMonthTitle: (String) -> String = { "Riepilogo $it" }
     override val cmPrivate: (Int, String, Int) -> String = { a, b, c -> "Lezioni private: $a ($b), $c allievi" }
     override val cmCourses: (Int, String) -> String = { a, b -> "Lezioni dei corsi: $a ($b)" }
@@ -71213,7 +71970,7 @@ object ItStrings : Strings {
     override val xlNumber = "Numero"
     override val xlReceipts = "Ricevute"
     override val ccDeskTitle = "Allenatore da PC"
-    override val ccDeskHint = "Allievi, schede, ricevute e registro dal computer di casa, sulla stessa rete"
+    override val ccDeskHint = "Allievi e ricevute dal computer"
     override val ccDeskNote = "I dati restano sul telefono: la pagina li legge da lì."
     override val ccDeskPrint = "Stampa la pagina"
     override val ccDeskReport30 = "Report 30 giorni (PDF)"
@@ -71248,7 +72005,7 @@ object ItStrings : Strings {
     override val ibSentServer = "Mandato alla segreteria dal server del circolo."
     override val ibTitle: (Int) -> String = { if (it == 1) "Dal circolo: 1 file da aprire" else "Dal circolo: $it file da aprire" }
     override val ccNew = "Nuovo corso"
-    override val ccNewHint = "Un corso tuo, non della segreteria: gruppi, preagonistica, camp"
+    override val ccNewHint = "Gruppi, preagonistica, camp"
     override val ccName = "Nome del corso"
     override val ccSlots = "Orari"
     override val ccAddSlot = "Aggiungi l'orario"
@@ -71540,7 +72297,7 @@ object ItStrings : Strings {
     override val trModeLessonHint = "Non premi niente: ogni colpo diventa una clip, divisa da sola per tipo."
 
     override val dlTitle = "Raccolta di esercizi"
-    override val dlHint = "Esercizi illustrati per colpo, livello e giocatori"
+    override val dlHint = "Esercizi illustrati per colpo e livello"
     override val dlFromLibrary = "Esercizi pronti da aggiungere ai tuoi"
     override val dlReturn = "Risposta"
     override val dlOverhead = "Smash"
@@ -72111,7 +72868,7 @@ object EnStrings : Strings {
     override val ttsEngine = "Speech engine"
     override val engineDefault = "Phone default"
     override val ttsVoice = "Voice"
-    override val voiceAuto = "Automatic (best offline)"
+    override val voiceAuto = "Automatic"
     override val voiceName: (String) -> String = { "Voice $it" }
     override val online = "online"
     override val offline = "offline"
@@ -72377,7 +73134,7 @@ object EnStrings : Strings {
     override val pbOfflineShort = "Club server not reachable"
     override val pbRetry = "Try again"
     override val pbHaveInvite = "I have a club invitation"
-    override val pbHaveInviteHint = "To book courts, if your club has the TSM server"
+    override val pbHaveInviteHint = "If your club has the TSM server"
     override val pbCachedMine = "Your bookings, as of the last check"
     override val pbSomeOffline: (String) -> String = { "Not answering: $it" }
     override val pbChat = "Chat"
@@ -72642,7 +73399,7 @@ object EnStrings : Strings {
     override val poseRedo = "Analyse again"
     override val strokeTrainingTitle = "Stroke practice"
     override val moreHelp = "Help"
-    override val moreHelpHint = "Full guide: how to use every feature, step by step"
+    override val moreHelpHint = "How to use every feature"
     override val helpSearch = "Search the guide"
     override val helpNoResults = "No results: try another word."
     override val helpNext = "Next section"
@@ -72665,7 +73422,7 @@ object EnStrings : Strings {
     override val trainNoStudent = "No student"
     override val trainChange = "Change"
     override val studentsTitle = "Students"
-    override val studentsHint = "For the coach: practice, movement, matches and notes of each student"
+    override val studentsHint = "Practice, matches and notes"
     override val studentNew = "New student"
     override val studentEdit = "Edit"
     override val studentName = "Name (as in matches)"
@@ -72701,7 +73458,7 @@ object EnStrings : Strings {
     override val studentPickExisting = "Tap the player if it's them: their matches are already in the database."
     override val studentFromExisting = "Student from the players database: with their matches."
     override val playersTitle = "Players"
-    override val playersHint = "Everyone from the matches and the students: merge those written two ways, split homonyms"
+    override val playersHint = "Merge duplicates, split homonyms"
     override val playersSearch = "Search"
     override val playersNone = "No players yet: they add themselves with the matches."
     override val playerTwin = "same name"
@@ -72730,7 +73487,7 @@ object EnStrings : Strings {
     override val meIsYou = "This is you"
     override val meThisIsMe = "This is me"
     override val dataTitle = "Backup and data"
-    override val dataHint = "Backup in a file that stays yours, restore on this or another phone, delete everything"
+    override val dataHint = "Backup, restore and delete"
     override val dataBackup = "Backup"
     override val dataBackupHint = "A ZIP file with matches, players, students, stroke sessions with their analysis, rackets, workouts, tournaments, photos, settings and voice recordings. Save it wherever you like (even on a PC or a USB stick): no cloud."
     override val dataVideosHint = "Stroke clips, replay and highlights: the file gets big."
@@ -72778,7 +73535,7 @@ object EnStrings : Strings {
     override val drillsHint = "Guided drills: a stroke and its steps in a row (e.g. 20 cross-court forehands, then 20 down the line)"
 
     // TSM Arena
-    override val arenaHint = "Tennis on the TV with the wristband as your racket"
+    override val arenaHint = "Tennis on the TV with your wristband"
     override val arenaNow = "Game on the TV"
     override val arenaPause = "Pause"
     override val arenaResume = "Resume"
@@ -72854,7 +73611,7 @@ object EnStrings : Strings {
     override val compareOverlay = "Overlay"
     override val compareThisSession = "this session"
     override val membersTitle = "Members"
-    override val membersHint = "Club members: FITP card, medical certificate, consents and contacts"
+    override val membersHint = "Cards, certificates and contacts"
     override val membersNone = "No members yet: add one with New member."
     override val membersNew = "New member"
     override val membersAll = "All"
@@ -72902,7 +73659,7 @@ object EnStrings : Strings {
     override val issueMedicalSoon: (String) -> String = { "certificate expires on $it" }
     override val memberMedicalShort: (String) -> String = { "certificate until $it" }
     override val paymentsTitle = "Fees and payments"
-    override val paymentsHint = "Membership fees, cards and courses: who owes, who paid, receipts and export"
+    override val paymentsHint = "Who owes, who paid, receipts"
     override val paymentsExport = "Export payments (CSV)"
     override val paymentsExportHint = "All the year's payments, with receipt number, method and reference: it opens in a spreadsheet, for the accountant."
     override val paymentsCsvName = "Payments"
@@ -72965,7 +73722,7 @@ object EnStrings : Strings {
     override val payReceiptNo: (String) -> String = { "Receipt no. $it" }
     override val issueFeeDue: (String) -> String = { "to pay: $it" }
     override val ctTitle = "Club tournaments"
-    override val ctHint = "Social and FITP: entries, fees, draw, groups and results"
+    override val ctHint = "Entries, draw and results"
     override val ctNew = "New tournament"
     override val ctNone = "No tournaments: create one with New tournament."
     override val ctOpen = "Entries open"
@@ -73193,7 +73950,7 @@ object EnStrings : Strings {
     override val crtPhotoAdd = "Add photos"
     override val crtPhotoRemove = "Remove photo"
     override val blkShort = "Not bookable"
-    override val clubNameHint = "The club's name, in notices and on receipts"
+    override val clubNameHint = "In notices and on receipts"
     override val clubCourtsElsewhere = "Courts are created, renamed and deleted in Courts › Courts."
     override val ntPayOnline: (String) -> String = { "Pay remotely: $it each." }
     override val bkPaidWith: (String) -> String = { "Paid: $it" }
@@ -73205,7 +73962,7 @@ object EnStrings : Strings {
     override val ctTvOff = "TV scoreboard off: turn it on in Devices"
     override val tvNoMatches = "No matches scheduled"
     override val scTitle = "Tennis school"
-    override val scHint = "Courses, students, times, attendance and fees; course courts can't be booked"
+    override val scHint = "Courses, students, attendance, fees"
     override val scNew = "New course"
     override val scNone = "No courses: create one with New course."
     override val scSoon = "Starting soon"
@@ -73250,7 +74007,7 @@ object EnStrings : Strings {
     override val scDeleteAsk: (String) -> String = { "Delete the course $it? Courts become bookable again; fees already charged stay in the register." }
     override val scCancelledNotice: (String) -> String = { "The $it lesson is cancelled:" }
     override val tmTitle = "Teams and leagues"
-    override val tmHint = "Roster, fixtures, availability, call-ups and results for team championships"
+    override val tmHint = "Roster, fixtures and call-ups"
     override val tmNew = "New team"
     override val tmNone = "No teams: create one with New team."
     override val tmNewFixture = "New fixture"
@@ -73339,7 +74096,7 @@ object EnStrings : Strings {
     override val playerAge: (Int) -> String = { "$it years old" }
     override val memberValidUntil: (String) -> String = { "until $it" }
     override val deskTitle = "Office from PC"
-    override val deskHint = "Members, payments and planner from a computer on the same network"
+    override val deskHint = "Members, payments and planner on a PC"
     override val deskIntro = "The computer opens a page served by this phone: the data stays here and is encrypted in transit. Phone and computer must be on the same network. It turns itself off after half an hour with nobody connected."
     override val deskStart = "Turn on"
     override val deskShare = "Share the address"
@@ -73535,7 +74292,7 @@ object EnStrings : Strings {
     override val pbSeekAlertFound = "Match found: court booked!"
     override val pbSeekAlertNoCourt = "Players found, but no free court"
     override val ldTitle = "Challenge ladder"
-    override val ldHint = "Challenge someone above you: the winner takes the place"
+    override val ldHint = "The winner takes the other's place"
     override val ldNew = "New ladder"
     override val ldName = "Name (e.g. Men's singles)"
     override val ldNone = "No ladders: create one and add the players."
@@ -73619,7 +74376,7 @@ object EnStrings : Strings {
     override val deskFirstWhy = "That's normal and not a danger: the page is served by this phone, with a certificate it made itself rather than one from a company the browser knows. The connection stays encrypted."
     override val deskFirstSteps = "• Chrome or Edge: Advanced › Proceed to … (unsafe)\n• Firefox: Advanced… › Accept the Risk and Continue\n• Safari: Show Details › visit this website"
     override val obTitle = "Office backup"
-    override val obHint = "Members, payments, planner, tournaments, courses and teams in one file"
+    override val obHint = "All the club's data in one file"
     override val obAuto = "Automatic backup every day"
     override val obAutoHint = "Only if something changed. The phone keeps the last 14 copies, and so does the club server if there is one."
     override val obNever = "No backup yet"
@@ -73658,7 +74415,7 @@ object EnStrings : Strings {
     override val goalWorkoutsWeek = "Workouts in 7 days"
     override val goalDelete = "Remove"
     override val yrTitle = "My year"
-    override val yrHint = "Matches, wins, rival and busiest months in a picture to share"
+    override val yrHint = "Your year in one picture"
     override val yrMatches = "matches"
     override val yrWon = "won"
     override val yrHours = "hours on court"
@@ -73729,25 +74486,25 @@ object EnStrings : Strings {
     override val tabTrain = "Train"
     override val tabProgress = "Progress"
     override val tabMore = "More"
-    override val playNewMatchHint = "Who plays, rules and how you keep score"
+    override val playNewMatchHint = "Who plays, rules and scoring"
     override val playResume: (String) -> String = { "Resume: $it" }
-    override val playTournamentHint = "Americano or Mexicano, with rotating pairs"
-    override val playAsBoardHint = "The screen becomes a match scoreboard"
+    override val playTournamentHint = "Americano or Mexicano"
+    override val playAsBoardHint = "The screen becomes the scoreboard"
     override val playAsCamera = "Film the match with an umpire"
-    override val playAsCameraHint = "This phone films, the score comes from the umpire"
+    override val playAsCameraHint = "The score comes from the umpire"
     override val trainCardio = "Workout with the strap"
     override val trainCardioHint = "Heart rate, laps, HRV and recovery"
     override val videoRecord = "Film without an umpire"
     override val videoRecordHint = "Record a practice or match video"
     override val videoLibrary = "Your videos"
-    override val videoLibraryHint = "Point-by-point chapters, highlights, filters, import"
-    override val progressHistoryHint = "Finished matches: summaries, PDF, players"
+    override val videoLibraryHint = "Chapters, highlights and replays"
+    override val progressHistoryHint = "Finished matches, summaries and PDF"
     override val progressTrendHint = "TSM rating, ranking and comparison over time"
     override val progressRacketsHint = "Statistics and feel per racket"
     override val moreDevices = "Devices"
-    override val moreDevicesHint = "Wristbands, straps, remotes, second phone, TV scoreboard"
+    override val moreDevicesHint = "Wristbands, straps, remotes, TV"
     override val moreVoice = "Umpire's voice"
-    override val moreVoiceHint = "Voice calls, engine and voice, your own recordings"
+    override val moreVoiceHint = "Calls, engine and your recordings"
     override val statusBands: (Int) -> String = { "Wristbands $it/2" }
     override val statusStraps: (Int) -> String = { "Straps $it" }
     override val statusCamera = "Camera connected"
@@ -73871,6 +74628,13 @@ object EnStrings : Strings {
     override val tvScreens: (Int) -> String = { if (it == 0) "No scoreboard connected" else if (it == 1) "1 scoreboard connected" else "$it scoreboards connected" }
     override val tvQrHint = "On the other phone: open Tennis Score Manager and tap «Use as scoreboard» (it connects by itself), or scan the code with the camera and open it in the browser."
     override val tvLook = "Scoreboard look"
+    override val liveText: (String) -> String = { x -> "Follow the match live: $x" }
+    override val liveWaiting = "The link appears as soon as the server answers."
+    override val liveShareLink = "Share the link"
+    override val liveHint = "Anyone with the link follows the score on a phone or PC; from home if the club server is reachable from the internet."
+    override val liveTitle = "Live match online"
+    override val tvStyleTv = "Television"
+    override val tvStyleSegments = "Segments"
     override val tvTitle = "Bottom line"
     override val tvTitleHint: (String) -> String = { if (it.isEmpty()) "Empty: no text" else "Empty: «$it» (club and court from New match)" }
     override val tvColorOf: (String) -> String = { "Colour of $it" }
@@ -73981,13 +74745,13 @@ object EnStrings : Strings {
     override val tabPlanning = "Planner"
     override val playThisPhone = "This phone"
     override val rolesFeatures = "Role and features"
-    override val rolesFeaturesHint = "Change role and choose what to keep in the menus: the rest does not appear, the data stays"
+    override val rolesFeaturesHint = "Change role and choose what to keep"
     override val moreGroupClub = "The club"
-    override val pbMineEntryHint = "Bookings, waiting lists, reminders and PIN"
-    override val pbSeekEntryHint = "Find someone to play with: when it is full the court is booked by itself"
+    override val pbMineEntryHint = "Bookings, waiting lists, reminders"
+    override val pbSeekEntryHint = "Find someone to play with"
 
     override val settingsTitle = "Settings"
-    override val settingsHint = "Language, voice, devices, role and features, backup and app version"
+    override val settingsHint = "Language, voice, devices, backup"
     override val aboutTitle = "About"
     override val aboutVersion: (String, Int) -> String = { v, n -> "Version $v (build $n)" }
     override val aboutSite = "Website and guide"
@@ -74007,7 +74771,37 @@ object EnStrings : Strings {
     override val coGoalTarget = "Shots in (%)"
     override val coGoalWindow = "On the average of the last sessions"
     override val coAgenda = "Lesson schedule"
-    override val coAgendaHint = "Lessons on the calendar, reminders and lessons left"
+    override val a11yClear = "Clear text"
+    override val a11yMenu = "More actions"
+    override val a11yNext = "Next"
+    override val a11yPrev = "Previous"
+    override val a11yRemove = "Remove"
+    override val a11yMore = "More"
+    override val a11yLess = "Less"
+    override val undoAction = "Undo"
+    override val undoWorkoutDeleted = "Workout deleted"
+    override val undoStringDeleted = "Stringing deleted"
+    override val undoRacketDeleted = "Racket deleted"
+    override val undoMatchesDeleted: (String) -> String = { x -> "Matches deleted: $x" }
+    override val undoMatchDeleted = "Match deleted"
+    override val usesReset = "Reset"
+    override val usesTimes: (Int) -> String = { n -> if (n == 1) "once" else "$n times" }
+    override val usesNone = "Nothing yet: counting starts with this version."
+    override val usesHint = "Counted only on this phone and sent to nobody: they help you see what to keep and what to switch off in Role and features."
+    override val usesTitle = "The features you use most"
+    override val heroInOf: (String) -> String = { x -> "$x in" }
+    override val heroWinner: (String, String) -> String = { a, b -> "$a beat $b" }
+    override val heroLastTraining: (String) -> String = { x -> "Last practice · $x" }
+    override val heroLastMatch: (String) -> String = { x -> "Last match · $x" }
+    override val coTrainTab = "Training"
+    override val icsNone = "Nothing to add: no upcoming appointments"
+    override val icsBooking: (String) -> String = { x -> "Tennis · $x" }
+    override val icsLesson: (String) -> String = { x -> "Lesson: $x" }
+    override val icsBookingsName = "TSM bookings"
+    override val icsLessonsName = "TSM lessons"
+    override val icsAddHint = "Upcoming lessons in a file for your phone's calendar (Google, Samsung, Outlook): importing it again updates them, with no duplicates."
+    override val icsAdd = "Add to calendar"
+    override val coAgendaHint = "Lessons, reminders and lessons left"
     override val coNextLesson: (String) -> String = { "Next: $it" }
     override val coLessons = "Lessons"
     override val coLessonNew = "New lesson"
@@ -74180,7 +74974,7 @@ object EnStrings : Strings {
     override val ccMatchPrefix = "Match"
     override val ccMatchShare = "Match file (for the coach)"
     override val cmMonth = "Monthly summary"
-    override val cmMonthHint = "Lessons, hours, courses and takings: to send to the club office"
+    override val cmMonthHint = "Lessons, hours and takings this month"
     override val cmMonthTitle: (String) -> String = { "Summary $it" }
     override val cmPrivate: (Int, String, Int) -> String = { a, b, c -> "Private lessons: $a ($b), $c students" }
     override val cmCourses: (Int, String) -> String = { a, b -> "Course lessons: $a ($b)" }
@@ -74212,7 +75006,7 @@ object EnStrings : Strings {
     override val xlNumber = "Number"
     override val xlReceipts = "Receipts"
     override val ccDeskTitle = "Coach from PC"
-    override val ccDeskHint = "Students, cards, receipts and register from your home computer, on the same network"
+    override val ccDeskHint = "Students and receipts on the computer"
     override val ccDeskNote = "The data stays on the phone: the page reads it from there."
     override val ccDeskPrint = "Print the page"
     override val ccDeskReport30 = "30-day report (PDF)"
@@ -74247,7 +75041,7 @@ object EnStrings : Strings {
     override val ibSentServer = "Sent to the club office through the club server."
     override val ibTitle: (Int) -> String = { if (it == 1) "From the club: 1 file to open" else "From the club: $it files to open" }
     override val ccNew = "New course"
-    override val ccNewHint = "A course of yours, not the club office's: groups, pre-competition, camps"
+    override val ccNewHint = "Groups, pre-competition, camps"
     override val ccName = "Course name"
     override val ccSlots = "Times"
     override val ccAddSlot = "Add the time"
@@ -74539,7 +75333,7 @@ object EnStrings : Strings {
     override val trModeLessonHint = "You press nothing: every stroke becomes a clip, sorted by type by itself."
 
     override val dlTitle = "Drill library"
-    override val dlHint = "Illustrated drills by stroke, level and players"
+    override val dlHint = "Illustrated drills by stroke and level"
     override val dlFromLibrary = "Ready-made drills to add to yours"
     override val dlReturn = "Return"
     override val dlOverhead = "Overhead"
@@ -75132,7 +75926,7 @@ object DeStrings : Strings {
     override val ttsEngine = "Sprachausgabe-Engine"
     override val engineDefault = "Standard des Telefons"
     override val ttsVoice = "Stimme"
-    override val voiceAuto = "Automatisch (beste offline)"
+    override val voiceAuto = "Automatisch"
     override val voiceName: (String) -> String = { "Stimme $it" }
     override val online = "online"
     override val offline = "offline"
@@ -75235,7 +76029,7 @@ object DeStrings : Strings {
     override val lockScreen = "Bildschirm sperren"
     override val lockedTitle = "Bildschirm gesperrt"
     override val unlockHint = "Schloss gedrückt halten zum Entsperren. Armbänder und Fernbedienungen funktionieren weiter."
-    override val suspend = "Unterbrechen"
+    override val suspend = "Pause"
     override val resume = "Fortsetzen"
     override val audioOn = "Ton an"
     override val audioOff = "Ton aus"
@@ -75398,7 +76192,7 @@ object DeStrings : Strings {
     override val pbOfflineShort = "Vereinsserver nicht erreichbar"
     override val pbRetry = "Erneut versuchen"
     override val pbHaveInvite = "Ich habe eine Einladung vom Verein"
-    override val pbHaveInviteHint = "Zum Buchen der Plätze, wenn dein Verein den TSM-Server hat"
+    override val pbHaveInviteHint = "Wenn dein Verein den TSM-Server hat"
     override val pbCachedMine = "Deine Buchungen, Stand der letzten Prüfung"
     override val pbSomeOffline: (String) -> String = { "Antwortet nicht: $it" }
     override val pbChat = "Chat"
@@ -75663,7 +76457,7 @@ object DeStrings : Strings {
     override val poseRedo = "Erneut analysieren"
     override val strokeTrainingTitle = "Schlagtraining"
     override val moreHelp = "Hilfe"
-    override val moreHelpHint = "Vollständige Anleitung: jede Funktion Schritt für Schritt"
+    override val moreHelpHint = "Wie jede Funktion geht"
     override val helpSearch = "In der Anleitung suchen"
     override val helpNoResults = "Keine Treffer: Versuche ein anderes Wort."
     override val helpNext = "Nächster Abschnitt"
@@ -75686,7 +76480,7 @@ object DeStrings : Strings {
     override val trainNoStudent = "Kein Schüler"
     override val trainChange = "Ändern"
     override val studentsTitle = "Schüler"
-    override val studentsHint = "Für den Trainer: Training, Bewegung, Matches und Notizen jedes Schülers"
+    override val studentsHint = "Training, Matches und Notizen"
     override val studentNew = "Neuer Schüler"
     override val studentEdit = "Bearbeiten"
     override val studentName = "Name (wie in den Matches)"
@@ -75722,7 +76516,7 @@ object DeStrings : Strings {
     override val studentPickExisting = "Tippe den Spieler an, wenn er es ist: seine Matches sind schon in der Datenbank."
     override val studentFromExisting = "Schüler aus der Spielerdatenbank: mit seinen Matches."
     override val playersTitle = "Spieler"
-    override val playersHint = "Alle Spieler aus den Matches und die Schüler: zweimal geschriebene zusammenführen, Namensvettern trennen"
+    override val playersHint = "Doppelte zusammenführen, Namensvettern trennen"
     override val playersSearch = "Suchen"
     override val playersNone = "Noch keine Spieler: sie kommen mit den Matches von selbst dazu."
     override val playerTwin = "gleicher Name"
@@ -75751,7 +76545,7 @@ object DeStrings : Strings {
     override val meIsYou = "Das bist du"
     override val meThisIsMe = "Das bin ich"
     override val dataTitle = "Sicherung und Daten"
-    override val dataHint = "Sicherung in einer Datei, die dir gehört, Wiederherstellung auf diesem oder einem anderen Telefon, alles löschen"
+    override val dataHint = "Sicherung, Wiederherstellung, Löschen"
     override val dataBackup = "Sicherung"
     override val dataBackupHint = "Eine ZIP-Datei mit Matches, Spielern, Schülern, Schlageinheiten mit Analyse, Schlägern, Trainings, Turnieren, Fotos, Einstellungen und Sprachaufnahmen. Speichere sie, wo du willst (auch auf einem PC oder USB-Stick): keine Cloud."
     override val dataVideosHint = "Schlag-Clips, Zeitlupe und Highlights: die Datei wird groß."
@@ -75799,7 +76593,7 @@ object DeStrings : Strings {
     override val drillsHint = "Geführte Übungen: ein Schlag und seine Schritte nacheinander (z. B. 20 Vorhand cross, dann 20 longline)"
 
     // TSM Arena
-    override val arenaHint = "Tennis am Fernseher mit dem Armband als Schläger"
+    override val arenaHint = "Tennis am Fernseher mit dem Armband"
     override val arenaNow = "Spiel am Fernseher"
     override val arenaPause = "Anhalten"
     override val arenaResume = "Weiter"
@@ -75875,7 +76669,7 @@ object DeStrings : Strings {
     override val compareOverlay = "Überlagern"
     override val compareThisSession = "diese Einheit"
     override val membersTitle = "Mitglieder"
-    override val membersHint = "Vereinsmitglieder: FITP-Ausweis, ärztliches Attest, Einwilligungen und Kontakte"
+    override val membersHint = "Ausweise, Atteste und Kontakte"
     override val membersNone = "Noch keine Mitglieder: mit Neues Mitglied hinzufügen."
     override val membersNew = "Neues Mitglied"
     override val membersAll = "Alle"
@@ -75923,7 +76717,7 @@ object DeStrings : Strings {
     override val issueMedicalSoon: (String) -> String = { "Attest läuft am $it ab" }
     override val memberMedicalShort: (String) -> String = { "Attest bis $it" }
     override val paymentsTitle = "Beiträge und Zahlungen"
-    override val paymentsHint = "Mitgliedsbeiträge, Ausweise und Kurse: wer schuldet, wer gezahlt hat, Quittungen und Export"
+    override val paymentsHint = "Wer schuldet, wer zahlte, Quittungen"
     override val paymentsExport = "Zahlungen exportieren (CSV)"
     override val paymentsExportHint = "Alle Zahlungen des Jahres mit Quittungsnummer, Zahlungsart und Referenz: öffnet sich in einer Tabellenkalkulation, für den Steuerberater."
     override val paymentsCsvName = "Zahlungen"
@@ -75986,7 +76780,7 @@ object DeStrings : Strings {
     override val payReceiptNo: (String) -> String = { "Quittung Nr. $it" }
     override val issueFeeDue: (String) -> String = { "offen: $it" }
     override val ctTitle = "Vereinsturniere"
-    override val ctHint = "Intern und FITP: Anmeldungen, Gebühren, Tableau, Gruppen und Ergebnisse"
+    override val ctHint = "Anmeldungen, Tableau und Ergebnisse"
     override val ctNew = "Neues Turnier"
     override val ctNone = "Keine Turniere: mit Neues Turnier anlegen."
     override val ctOpen = "Anmeldung offen"
@@ -76214,7 +77008,7 @@ object DeStrings : Strings {
     override val crtPhotoAdd = "Fotos hinzufügen"
     override val crtPhotoRemove = "Foto entfernen"
     override val blkShort = "Nicht buchbar"
-    override val clubNameHint = "Der Name des Vereins, in Nachrichten und auf Quittungen"
+    override val clubNameHint = "In Nachrichten und auf Quittungen"
     override val clubCourtsElsewhere = "Plätze werden unter Plätze › Plätze angelegt, umbenannt und gelöscht."
     override val ntPayOnline: (String) -> String = { "Bezahlt wird aus der Ferne: $it pro Person." }
     override val bkPaidWith: (String) -> String = { "Bezahlt: $it" }
@@ -76226,7 +77020,7 @@ object DeStrings : Strings {
     override val ctTvOff = "TV-Anzeigetafel aus: unter Geräte einschalten"
     override val tvNoMatches = "Keine Matches angesetzt"
     override val scTitle = "Tennisschule"
-    override val scHint = "Kurse, Schüler, Zeiten, Anwesenheit und Beiträge; Kursplätze sind nicht buchbar"
+    override val scHint = "Kurse, Schüler, Anwesenheit, Beiträge"
     override val scNew = "Neuer Kurs"
     override val scNone = "Keine Kurse: mit Neuer Kurs anlegen."
     override val scSoon = "Demnächst"
@@ -76271,7 +77065,7 @@ object DeStrings : Strings {
     override val scDeleteAsk: (String) -> String = { "Kurs $it löschen? Die Plätze sind wieder buchbar; berechnete Beiträge bleiben im Register." }
     override val scCancelledNotice: (String) -> String = { "Die Stunde des Kurses $it ist abgesagt:" }
     override val tmTitle = "Mannschaften und Ligen"
-    override val tmHint = "Kader, Begegnungen, Verfügbarkeit, Aufstellungen und Ergebnisse der Mannschaftsmeisterschaften"
+    override val tmHint = "Kader, Begegnungen, Aufstellungen"
     override val tmNew = "Neue Mannschaft"
     override val tmNone = "Keine Mannschaften: mit Neue Mannschaft anlegen."
     override val tmNewFixture = "Neue Begegnung"
@@ -76360,7 +77154,7 @@ object DeStrings : Strings {
     override val playerAge: (Int) -> String = { "$it Jahre" }
     override val memberValidUntil: (String) -> String = { "bis $it" }
     override val deskTitle = "Büro am PC"
-    override val deskHint = "Mitglieder, Zahlungen und Platzplan am Computer, im selben Netz"
+    override val deskHint = "Mitglieder, Zahlungen und Plan am PC"
     override val deskIntro = "Der Computer öffnet eine Seite, die dieses Telefon bereitstellt: Die Daten bleiben hier und werden verschlüsselt übertragen. Telefon und Computer müssen im selben Netz sein. Nach einer halben Stunde ohne Verbindung schaltet es sich selbst aus."
     override val deskStart = "Einschalten"
     override val deskShare = "Adresse teilen"
@@ -76556,7 +77350,7 @@ object DeStrings : Strings {
     override val pbSeekAlertFound = "Spiel gefunden: Platz gebucht!"
     override val pbSeekAlertNoCourt = "Spieler gefunden, aber kein Platz frei"
     override val ldTitle = "Forderungsrangliste"
-    override val ldHint = "Fordere jemanden weiter oben: Wer gewinnt, übernimmt den Platz"
+    override val ldHint = "Wer gewinnt, übernimmt den Platz"
     override val ldNew = "Neue Rangliste"
     override val ldName = "Name (z. B. Herreneinzel)"
     override val ldNone = "Keine Rangliste: Leg eine an und füge die Spieler hinzu."
@@ -76640,7 +77434,7 @@ object DeStrings : Strings {
     override val deskFirstWhy = "Das ist normal und keine Gefahr: Die Seite kommt von diesem Handy, mit einem selbst erstellten Zertifikat statt einem von einer Firma, die der Browser kennt. Die Verbindung bleibt verschlüsselt."
     override val deskFirstSteps = "• Chrome oder Edge: Erweitert › Weiter zu … (unsicher)\n• Firefox: Erweitert… › Risiko akzeptieren und fortfahren\n• Safari: Details einblenden › diese Website besuchen"
     override val obTitle = "Sicherung des Büros"
-    override val obHint = "Mitglieder, Zahlungen, Platzplan, Turniere, Kurse und Mannschaften in einer Datei"
+    override val obHint = "Alle Vereinsdaten in einer Datei"
     override val obAuto = "Automatische Sicherung jeden Tag"
     override val obAutoHint = "Nur wenn sich etwas geändert hat. Das Handy behält die letzten 14 Kopien, der Vereinsserver auch, wenn es einen gibt."
     override val obNever = "Noch keine Sicherung"
@@ -76679,7 +77473,7 @@ object DeStrings : Strings {
     override val goalWorkoutsWeek = "Trainings in 7 Tagen"
     override val goalDelete = "Entfernen"
     override val yrTitle = "Mein Jahr"
-    override val yrHint = "Matches, Siege, Rivale und aktivste Monate in einem Bild zum Teilen"
+    override val yrHint = "Dein Jahr in einem Bild"
     override val yrMatches = "Matches"
     override val yrWon = "gewonnen"
     override val yrHours = "Stunden auf dem Platz"
@@ -76750,25 +77544,25 @@ object DeStrings : Strings {
     override val tabTrain = "Trainieren"
     override val tabProgress = "Fortschritt"
     override val tabMore = "Mehr"
-    override val playNewMatchHint = "Wer spielt, Regeln und wie gezählt wird"
+    override val playNewMatchHint = "Wer spielt, Regeln und Zählweise"
     override val playResume: (String) -> String = { "Fortsetzen: $it" }
-    override val playTournamentHint = "Americano oder Mexicano, mit wechselnden Paaren"
-    override val playAsBoardHint = "Der Bildschirm wird zur Anzeigetafel eines Matches"
+    override val playTournamentHint = "Americano oder Mexicano"
+    override val playAsBoardHint = "Der Bildschirm wird zur Anzeigetafel"
     override val playAsCamera = "Match mit Schiedsrichter filmen"
-    override val playAsCameraHint = "Dieses Telefon filmt, der Stand kommt vom Schiedsrichter"
+    override val playAsCameraHint = "Der Stand kommt vom Schiedsrichter"
     override val trainCardio = "Training mit dem Gurt"
     override val trainCardioHint = "Herzfrequenz, Runden, HRV und Erholung"
     override val videoRecord = "Ohne Schiedsrichter filmen"
     override val videoRecordHint = "Ein Trainings- oder Matchvideo aufnehmen"
     override val videoLibrary = "Deine Videos"
-    override val videoLibraryHint = "Kapitel Punkt für Punkt, Highlights, Filter, Import"
-    override val progressHistoryHint = "Beendete Matches: Übersichten, PDF, Spieler"
+    override val videoLibraryHint = "Kapitel, Highlights und Zeitlupe"
+    override val progressHistoryHint = "Beendete Matches, Übersichten, PDF"
     override val progressTrendHint = "TSM-Wertung, Rangliste und Verlauf"
     override val progressRacketsHint = "Statistiken und Gefühl pro Schläger"
     override val moreDevices = "Geräte"
-    override val moreDevicesHint = "Armbänder, Gurte, Fernbedienungen, zweites Telefon, TV-Anzeige"
+    override val moreDevicesHint = "Armbänder, Gurte, Fernbedienungen, TV"
     override val moreVoice = "Stimme des Schiedsrichters"
-    override val moreVoiceHint = "Ansagen, Sprachausgabe und Stimme, eigene Aufnahmen"
+    override val moreVoiceHint = "Ansagen, Stimme und Aufnahmen"
     override val statusBands: (Int) -> String = { "Armbänder $it/2" }
     override val statusStraps: (Int) -> String = { "Gurte $it" }
     override val statusCamera = "Kamera verbunden"
@@ -76895,6 +77689,13 @@ object DeStrings : Strings {
     override val tvScreens: (Int) -> String = { if (it == 0) "Keine Anzeigetafel verbunden" else if (it == 1) "1 Anzeigetafel verbunden" else "$it Anzeigetafeln verbunden" }
     override val tvQrHint = "Auf dem anderen Telefon: Tennis Score Manager öffnen und «Als Anzeigetafel verwenden» tippen (verbindet sich von selbst), oder den Code mit der Kamera scannen und im Browser öffnen."
     override val tvLook = "Aussehen der Anzeigetafel"
+    override val liveText: (String) -> String = { x -> "Verfolge das Match live: $x" }
+    override val liveWaiting = "Der Link erscheint, sobald der Server antwortet."
+    override val liveShareLink = "Link teilen"
+    override val liveHint = "Wer den Link hat, verfolgt den Stand am Handy oder PC; von zu Hause, wenn der Vereinsserver aus dem Internet erreichbar ist."
+    override val liveTitle = "Match live im Internet"
+    override val tvStyleTv = "Fernsehen"
+    override val tvStyleSegments = "Segmente"
     override val tvTitle = "Text unten"
     override val tvTitleHint: (String) -> String = { if (it.isEmpty()) "Leer: kein Text" else "Leer: «$it» (Verein und Platz aus „Neues Match“)" }
     override val tvColorOf: (String) -> String = { "Farbe von $it" }
@@ -77005,13 +77806,13 @@ object DeStrings : Strings {
     override val tabPlanning = "Belegung"
     override val playThisPhone = "Dieses Telefon"
     override val rolesFeatures = "Rolle und Funktionen"
-    override val rolesFeaturesHint = "Rolle wechseln und wählen, was in den Menüs bleibt: der Rest erscheint nicht, die Daten bleiben"
+    override val rolesFeaturesHint = "Rolle wechseln, Funktionen wählen"
     override val moreGroupClub = "Der Verein"
-    override val pbMineEntryHint = "Buchungen, Wartelisten, Erinnerungen und PIN"
-    override val pbSeekEntryHint = "Finde Mitspieler: wenn alle da sind, wird der Platz von selbst gebucht"
+    override val pbMineEntryHint = "Buchungen, Wartelisten, Erinnerungen"
+    override val pbSeekEntryHint = "Finde Mitspieler"
 
     override val settingsTitle = "Einstellungen"
-    override val settingsHint = "Sprache, Stimme, Geräte, Rolle und Funktionen, Sicherung und App-Version"
+    override val settingsHint = "Sprache, Stimme, Geräte, Sicherung"
     override val aboutTitle = "Über die App"
     override val aboutVersion: (String, Int) -> String = { v, n -> "Version $v (Build $n)" }
     override val aboutSite = "Website und Anleitung"
@@ -77031,7 +77832,37 @@ object DeStrings : Strings {
     override val coGoalTarget = "Schläge im Feld (%)"
     override val coGoalWindow = "Im Schnitt der letzten Einheiten"
     override val coAgenda = "Stundenplan"
-    override val coAgendaHint = "Stunden im Kalender, Erinnerungen und verbleibende Stunden"
+    override val a11yClear = "Text löschen"
+    override val a11yMenu = "Weitere Aktionen"
+    override val a11yNext = "Weiter"
+    override val a11yPrev = "Zurück"
+    override val a11yRemove = "Entfernen"
+    override val a11yMore = "Mehr"
+    override val a11yLess = "Weniger"
+    override val undoAction = "Rückgängig"
+    override val undoWorkoutDeleted = "Training gelöscht"
+    override val undoStringDeleted = "Besaitung gelöscht"
+    override val undoRacketDeleted = "Schläger gelöscht"
+    override val undoMatchesDeleted: (String) -> String = { x -> "Matches gelöscht: $x" }
+    override val undoMatchDeleted = "Match gelöscht"
+    override val usesReset = "Zurücksetzen"
+    override val usesTimes: (Int) -> String = { n -> if (n == 1) "einmal" else "$n-mal" }
+    override val usesNone = "Noch nichts: gezählt wird ab dieser Version."
+    override val usesHint = "Nur auf diesem Telefon gezählt und an niemanden gesendet: so siehst du, was du in Rolle und Funktionen behalten oder ausschalten willst."
+    override val usesTitle = "Die Funktionen, die du am meisten nutzt"
+    override val heroInOf: (String) -> String = { x -> "$x drin" }
+    override val heroWinner: (String, String) -> String = { a, b -> "$a schlägt $b" }
+    override val heroLastTraining: (String) -> String = { x -> "Letztes Training · $x" }
+    override val heroLastMatch: (String) -> String = { x -> "Letztes Match · $x" }
+    override val coTrainTab = "Training"
+    override val icsNone = "Nichts hinzuzufügen: keine anstehenden Termine"
+    override val icsBooking: (String) -> String = { x -> "Tennis · $x" }
+    override val icsLesson: (String) -> String = { x -> "Stunde: $x" }
+    override val icsBookingsName = "TSM-Buchungen"
+    override val icsLessonsName = "TSM-Stunden"
+    override val icsAddHint = "Die nächsten Stunden in einer Datei für den Kalender des Telefons (Google, Samsung, Outlook): erneut importiert werden sie aktualisiert, ohne Doppelte."
+    override val icsAdd = "Zum Kalender hinzufügen"
+    override val coAgendaHint = "Stunden, Erinnerungen, Reststunden"
     override val coNextLesson: (String) -> String = { "Nächste: $it" }
     override val coLessons = "Stunden"
     override val coLessonNew = "Neue Stunde"
@@ -77204,7 +78035,7 @@ object DeStrings : Strings {
     override val ccMatchPrefix = "Spiel"
     override val ccMatchShare = "Spieldatei (für den Trainer)"
     override val cmMonth = "Monatsübersicht"
-    override val cmMonthHint = "Stunden, Kurse und Einnahmen: ans Büro zu schicken"
+    override val cmMonthHint = "Stunden und Einnahmen des Monats"
     override val cmMonthTitle: (String) -> String = { "Übersicht $it" }
     override val cmPrivate: (Int, String, Int) -> String = { a, b, c -> "Privatstunden: $a ($b), $c Schüler" }
     override val cmCourses: (Int, String) -> String = { a, b -> "Kursstunden: $a ($b)" }
@@ -77236,7 +78067,7 @@ object DeStrings : Strings {
     override val xlNumber = "Nummer"
     override val xlReceipts = "Quittungen"
     override val ccDeskTitle = "Trainer am PC"
-    override val ccDeskHint = "Schüler, Karten, Quittungen und Anwesenheitsliste vom Computer zu Hause, im selben Netz"
+    override val ccDeskHint = "Schüler und Quittungen am Computer"
     override val ccDeskNote = "Die Daten bleiben auf dem Telefon: die Seite liest sie von dort."
     override val ccDeskPrint = "Seite drucken"
     override val ccDeskReport30 = "Bericht 30 Tage (PDF)"
@@ -77271,7 +78102,7 @@ object DeStrings : Strings {
     override val ibSentServer = "Über den Vereinsserver ans Büro geschickt."
     override val ibTitle: (Int) -> String = { if (it == 1) "Vom Verein: 1 Datei zu öffnen" else "Vom Verein: $it Dateien zu öffnen" }
     override val ccNew = "Neuer Kurs"
-    override val ccNewHint = "Ein eigener Kurs, nicht vom Büro: Gruppen, Vorwettkampf, Camps"
+    override val ccNewHint = "Gruppen, Vorwettkampf, Camps"
     override val ccName = "Kursname"
     override val ccSlots = "Zeiten"
     override val ccAddSlot = "Zeit hinzufügen"
@@ -77563,7 +78394,7 @@ object DeStrings : Strings {
     override val trModeLessonHint = "Du drückst nichts: Jeder Schlag wird ein Clip, von selbst nach Art sortiert."
 
     override val dlTitle = "Übungssammlung"
-    override val dlHint = "Illustrierte Übungen nach Schlag, Niveau und Spielern"
+    override val dlHint = "Übungen mit Bild nach Schlag und Niveau"
     override val dlFromLibrary = "Fertige Übungen zum Hinzufügen"
     override val dlReturn = "Rückschlag"
     override val dlOverhead = "Schmetterball"
@@ -78145,7 +78976,7 @@ object EsStrings : Strings {
     override val ttsEngine = "Motor de síntesis de voz"
     override val engineDefault = "Predeterminado del teléfono"
     override val ttsVoice = "Voz"
-    override val voiceAuto = "Automática (la mejor sin conexión)"
+    override val voiceAuto = "Automática"
     override val voiceName: (String) -> String = { "Voz $it" }
     override val online = "en línea"
     override val offline = "sin conexión"
@@ -78412,7 +79243,7 @@ object EsStrings : Strings {
     override val pbOfflineShort = "Servidor del club no disponible"
     override val pbRetry = "Reintentar"
     override val pbHaveInvite = "Tengo una invitación del club"
-    override val pbHaveInviteHint = "Para reservar las pistas, si tu club tiene el servidor TSM"
+    override val pbHaveInviteHint = "Si tu club tiene el servidor TSM"
     override val pbCachedMine = "Tus reservas, de la última comprobación"
     override val pbSomeOffline: (String) -> String = { "No responde: $it" }
     override val pbChat = "Chat"
@@ -78677,7 +79508,7 @@ object EsStrings : Strings {
     override val poseRedo = "Repetir el análisis"
     override val strokeTrainingTitle = "Entrenamiento de golpes"
     override val moreHelp = "Ayuda"
-    override val moreHelpHint = "Guía completa: cómo se usa cada función, paso a paso"
+    override val moreHelpHint = "Cómo se usa cada función"
     override val helpSearch = "Buscar en la guía"
     override val helpNoResults = "Sin resultados: prueba con otra palabra."
     override val helpNext = "Sección siguiente"
@@ -78700,7 +79531,7 @@ object EsStrings : Strings {
     override val trainNoStudent = "Ningún alumno"
     override val trainChange = "Cambiar"
     override val studentsTitle = "Alumnos"
-    override val studentsHint = "Para el entrenador: entrenamientos, movimiento, partidos y notas de cada alumno"
+    override val studentsHint = "Entrenamientos, partidos y notas"
     override val studentNew = "Nuevo alumno"
     override val studentEdit = "Editar"
     override val studentName = "Nombre (como en los partidos)"
@@ -78736,7 +79567,7 @@ object EsStrings : Strings {
     override val studentPickExisting = "Toca al jugador si es él: sus partidos ya están en la base."
     override val studentFromExisting = "Alumno de la base de jugadores: con sus partidos."
     override val playersTitle = "Jugadores"
-    override val playersHint = "Todos los jugadores de los partidos y los alumnos: une a quien está escrito de dos formas, separa a los homónimos"
+    override val playersHint = "Une duplicados, separa homónimos"
     override val playersSearch = "Buscar"
     override val playersNone = "Todavía no hay jugadores: se añaden solos con los partidos."
     override val playerTwin = "homónimo"
@@ -78765,7 +79596,7 @@ object EsStrings : Strings {
     override val meIsYou = "Eres tú"
     override val meThisIsMe = "Soy yo"
     override val dataTitle = "Copia de seguridad y datos"
-    override val dataHint = "Copia de seguridad en un archivo que es tuyo, restauración en este u otro teléfono, borrar todo"
+    override val dataHint = "Copia, restauración y borrado"
     override val dataBackup = "Copia de seguridad"
     override val dataBackupHint = "Un archivo ZIP con partidos, jugadores, alumnos, sesiones de golpes con su análisis, raquetas, entrenamientos, torneos, fotos, ajustes y grabaciones de la voz. Guárdalo donde quieras (también en un PC o un pendrive): nada de nube."
     override val dataVideosHint = "Los clips de golpes, la moviola y los highlights: el archivo se hace grande."
@@ -78813,7 +79644,7 @@ object EsStrings : Strings {
     override val drillsHint = "Ejercicios guiados: un golpe y sus pasos seguidos (p. ej. 20 derechas cruzadas, luego 20 paralelas)"
 
     // TSM Arena
-    override val arenaHint = "Tenis en la tele con la pulsera como raqueta"
+    override val arenaHint = "Tenis en la tele con la pulsera"
     override val arenaNow = "Partido en la tele"
     override val arenaPause = "Pausa"
     override val arenaResume = "Seguir"
@@ -78889,7 +79720,7 @@ object EsStrings : Strings {
     override val compareOverlay = "Superponer"
     override val compareThisSession = "esta sesión"
     override val membersTitle = "Socios"
-    override val membersHint = "Inscritos en el club: licencia FITP, certificado médico, consentimientos y contactos"
+    override val membersHint = "Licencias, certificados y contactos"
     override val membersNone = "Todavía no hay socios: añade uno con Nuevo socio."
     override val membersNew = "Nuevo socio"
     override val membersAll = "Todos"
@@ -78937,7 +79768,7 @@ object EsStrings : Strings {
     override val issueMedicalSoon: (String) -> String = { "certificado caduca el $it" }
     override val memberMedicalShort: (String) -> String = { "certificado hasta el $it" }
     override val paymentsTitle = "Cuotas y pagos"
-    override val paymentsHint = "Cuotas de socio, licencias y cursos: quién debe, quién ha pagado, recibos y exportación"
+    override val paymentsHint = "Quién debe, quién pagó, recibos"
     override val paymentsExport = "Exportar los pagos (CSV)"
     override val paymentsExportHint = "Todos los pagos del año, con número de recibo, método y referencia: se abre con una hoja de cálculo, para el gestor."
     override val paymentsCsvName = "Pagos"
@@ -79000,7 +79831,7 @@ object EsStrings : Strings {
     override val payReceiptNo: (String) -> String = { "Recibo n.º $it" }
     override val issueFeeDue: (String) -> String = { "por pagar: $it" }
     override val ctTitle = "Torneos del club"
-    override val ctHint = "Sociales y FITP: inscripciones, cuotas, cuadro, grupos y resultados"
+    override val ctHint = "Inscripciones, cuadro y resultados"
     override val ctNew = "Nuevo torneo"
     override val ctNone = "Ningún torneo: crea uno con Nuevo torneo."
     override val ctOpen = "Inscripciones abiertas"
@@ -79228,7 +80059,7 @@ object EsStrings : Strings {
     override val crtPhotoAdd = "Añadir fotos"
     override val crtPhotoRemove = "Quitar la foto"
     override val blkShort = "No reservables"
-    override val clubNameHint = "El nombre del club, en los avisos y en los recibos"
+    override val clubNameHint = "En los avisos y en los recibos"
     override val clubCourtsElsewhere = "Las pistas se crean, se renombran y se eliminan en Pistas › Pistas."
     override val ntPayOnline: (String) -> String = { "Se paga a distancia: $it por persona." }
     override val bkPaidWith: (String) -> String = { "Pagado: $it" }
@@ -79240,7 +80071,7 @@ object EsStrings : Strings {
     override val ctTvOff = "Marcador de la TV apagado: enciéndelo en Dispositivos"
     override val tvNoMatches = "Ningún partido programado"
     override val scTitle = "Escuela de tenis"
-    override val scHint = "Cursos, alumnos, horarios, asistencia y cuotas; las pistas de los cursos no se reservan"
+    override val scHint = "Cursos, alumnos, asistencia y cuotas"
     override val scNew = "Nuevo curso"
     override val scNone = "Ningún curso: crea uno con Nuevo curso."
     override val scSoon = "Por empezar"
@@ -79285,7 +80116,7 @@ object EsStrings : Strings {
     override val scDeleteAsk: (String) -> String = { "¿Eliminar el curso $it? Las pistas vuelven a ser reservables; las cuotas ya cargadas quedan en el registro." }
     override val scCancelledNotice: (String) -> String = { "La clase del curso $it está anulada:" }
     override val tmTitle = "Equipos y ligas"
-    override val tmHint = "Plantilla, encuentros, disponibilidad, convocatorias y resultados de los campeonatos por equipos"
+    override val tmHint = "Plantilla, encuentros, convocatorias"
     override val tmNew = "Nuevo equipo"
     override val tmNone = "Ningún equipo: crea uno con Nuevo equipo."
     override val tmNewFixture = "Nuevo encuentro"
@@ -79374,7 +80205,7 @@ object EsStrings : Strings {
     override val playerAge: (Int) -> String = { "$it años" }
     override val memberValidUntil: (String) -> String = { "hasta el $it" }
     override val deskTitle = "Secretaría desde el PC"
-    override val deskHint = "Socios, pagos y planning desde el ordenador, en la misma red"
+    override val deskHint = "Socios, pagos y planning en el PC"
     override val deskIntro = "El ordenador abre una página servida por este teléfono: los datos se quedan aquí y viajan cifrados. Teléfono y ordenador deben estar en la misma red. Se apaga solo tras media hora sin nadie conectado."
     override val deskStart = "Encender"
     override val deskShare = "Compartir la dirección"
@@ -79570,7 +80401,7 @@ object EsStrings : Strings {
     override val pbSeekAlertFound = "Partido encontrado: ¡pista reservada!"
     override val pbSeekAlertNoCourt = "Jugadores encontrados, pero ninguna pista libre"
     override val ldTitle = "Clasificación por desafíos"
-    override val ldHint = "Se desafía a quien está más arriba: quien gana ocupa su puesto"
+    override val ldHint = "Quien gana ocupa el puesto del otro"
     override val ldNew = "Nueva clasificación"
     override val ldName = "Nombre (p. ej. Individual masculino)"
     override val ldNone = "Ninguna clasificación: crea una y añade a los jugadores."
@@ -79654,7 +80485,7 @@ object EsStrings : Strings {
     override val deskFirstWhy = "Es normal y no es un peligro: la página la sirve este teléfono, con un certificado hecho por él y no por una empresa que el navegador conoce. La conexión sigue cifrada."
     override val deskFirstSteps = "• Chrome o Edge: Configuración avanzada › Acceder a … (sitio no seguro)\n• Firefox: Avanzado… › Aceptar el riesgo y continuar\n• Safari: Mostrar detalles › visitar este sitio web"
     override val obTitle = "Copia de la secretaría"
-    override val obHint = "Socios, pagos, planning, torneos, cursos y equipos en un archivo"
+    override val obHint = "Todos los datos del club en un archivo"
     override val obAuto = "Copia automática cada día"
     override val obAutoHint = "Solo si algo ha cambiado. El teléfono guarda las últimas 14 copias, y el servidor del club también si lo hay."
     override val obNever = "Todavía ninguna copia"
@@ -79693,7 +80524,7 @@ object EsStrings : Strings {
     override val goalWorkoutsWeek = "Entrenamientos en 7 días"
     override val goalDelete = "Quitar"
     override val yrTitle = "Mi año"
-    override val yrHint = "Partidos, victorias, rival y meses más activos en una imagen para compartir"
+    override val yrHint = "Tu año en una imagen"
     override val yrMatches = "partidos"
     override val yrWon = "ganados"
     override val yrHours = "horas en pista"
@@ -79764,25 +80595,25 @@ object EsStrings : Strings {
     override val tabTrain = "Entrenar"
     override val tabProgress = "Progresos"
     override val tabMore = "Más"
-    override val playNewMatchHint = "Quién juega, reglas y cómo llevas el marcador"
+    override val playNewMatchHint = "Quién juega, reglas y marcador"
     override val playResume: (String) -> String = { "Reanudar: $it" }
-    override val playTournamentHint = "Americano o Mexicano, con parejas que rotan"
-    override val playAsBoardHint = "La pantalla se convierte en el marcador de un partido"
+    override val playTournamentHint = "Americano o Mexicano"
+    override val playAsBoardHint = "La pantalla se vuelve el marcador"
     override val playAsCamera = "Grabar el partido con árbitro"
-    override val playAsCameraHint = "Este teléfono graba, el marcador llega del árbitro"
+    override val playAsCameraHint = "El marcador llega del árbitro"
     override val trainCardio = "Entrenamiento con la banda"
     override val trainCardioHint = "Pulso, vueltas, VFC y recuperación"
     override val videoRecord = "Grabar sin árbitro"
     override val videoRecordHint = "Graba un vídeo de entrenamiento o de partido"
     override val videoLibrary = "Tus vídeos"
-    override val videoLibraryHint = "Capítulos punto a punto, mejores jugadas, filtros, importar"
-    override val progressHistoryHint = "Partidos terminados: resúmenes, PDF, jugadores"
+    override val videoLibraryHint = "Capítulos, mejores jugadas, repeticiones"
+    override val progressHistoryHint = "Partidos terminados, resúmenes y PDF"
     override val progressTrendHint = "Rating TSM, clasificación y evolución"
     override val progressRacketsHint = "Estadísticas y sensaciones por raqueta"
     override val moreDevices = "Dispositivos"
-    override val moreDevicesHint = "Pulseras, bandas, mandos, segundo teléfono, marcador en TV"
+    override val moreDevicesHint = "Pulseras, bandas, mandos, TV"
     override val moreVoice = "Voz del árbitro"
-    override val moreVoiceHint = "Anuncios por voz, motor y voz, tus grabaciones"
+    override val moreVoiceHint = "Anuncios, motor y grabaciones"
     override val statusBands: (Int) -> String = { "Pulseras $it/2" }
     override val statusStraps: (Int) -> String = { "Bandas $it" }
     override val statusCamera = "Cámara conectada"
@@ -79909,6 +80740,13 @@ object EsStrings : Strings {
     override val tvScreens: (Int) -> String = { if (it == 0) "Ningún marcador conectado" else if (it == 1) "1 marcador conectado" else "$it marcadores conectados" }
     override val tvQrHint = "En el otro teléfono: abre Tennis Score Manager y toca «Usar como marcador» (se conecta solo), o escanea el código con la cámara y ábrelo en el navegador."
     override val tvLook = "Aspecto del marcador"
+    override val liveText: (String) -> String = { x -> "Sigue el partido en directo: $x" }
+    override val liveWaiting = "El enlace aparece en cuanto responde el servidor."
+    override val liveShareLink = "Compartir el enlace"
+    override val liveHint = "Quien tenga el enlace sigue el marcador en el móvil o el PC; desde casa si el servidor del club es accesible por internet."
+    override val liveTitle = "Partido en directo online"
+    override val tvStyleTv = "Televisión"
+    override val tvStyleSegments = "Segmentos"
     override val tvTitle = "Texto inferior"
     override val tvTitleHint: (String) -> String = { if (it.isEmpty()) "Vacío: sin texto" else "Vacío: «$it» (club y pista de Nuevo partido)" }
     override val tvColorOf: (String) -> String = { "Color de $it" }
@@ -80019,13 +80857,13 @@ object EsStrings : Strings {
     override val tabPlanning = "Reservas"
     override val playThisPhone = "Este teléfono"
     override val rolesFeatures = "Rol y funciones"
-    override val rolesFeaturesHint = "Cambia de rol y elige qué dejar en los menús: lo demás no aparece, los datos se quedan"
+    override val rolesFeaturesHint = "Cambia de rol y elige qué dejar"
     override val moreGroupClub = "El club"
-    override val pbMineEntryHint = "Reservas, listas de espera, recordatorios y PIN"
-    override val pbSeekEntryHint = "Encuentra con quién jugar: al completarse, la pista se reserva sola"
+    override val pbMineEntryHint = "Reservas, esperas, recordatorios"
+    override val pbSeekEntryHint = "Encuentra con quién jugar"
 
     override val settingsTitle = "Ajustes"
-    override val settingsHint = "Idioma, voz, dispositivos, rol y funciones, copia de seguridad y versión de la app"
+    override val settingsHint = "Idioma, voz, dispositivos, copia"
     override val aboutTitle = "Acerca de"
     override val aboutVersion: (String, Int) -> String = { v, n -> "Versión $v (compilación $n)" }
     override val aboutSite = "Web y guía"
@@ -80045,7 +80883,37 @@ object EsStrings : Strings {
     override val coGoalTarget = "Golpes dentro (%)"
     override val coGoalWindow = "Sobre la media de las últimas sesiones"
     override val coAgenda = "Agenda de clases"
-    override val coAgendaHint = "Clases en el calendario, recordatorios y clases restantes"
+    override val a11yClear = "Borrar el texto"
+    override val a11yMenu = "Más acciones"
+    override val a11yNext = "Siguiente"
+    override val a11yPrev = "Anterior"
+    override val a11yRemove = "Quitar"
+    override val a11yMore = "Más"
+    override val a11yLess = "Menos"
+    override val undoAction = "Deshacer"
+    override val undoWorkoutDeleted = "Entrenamiento eliminado"
+    override val undoStringDeleted = "Encordado eliminado"
+    override val undoRacketDeleted = "Raqueta eliminada"
+    override val undoMatchesDeleted: (String) -> String = { x -> "Partidos eliminados: $x" }
+    override val undoMatchDeleted = "Partido eliminado"
+    override val usesReset = "Poner a cero"
+    override val usesTimes: (Int) -> String = { n -> if (n == 1) "1 vez" else "$n veces" }
+    override val usesNone = "Nada todavía: se cuenta desde esta versión."
+    override val usesHint = "Contadas solo en este teléfono, no se envían a nadie: ayudan a ver qué mantener y qué apagar en Rol y funciones."
+    override val usesTitle = "Las funciones que más usas"
+    override val heroInOf: (String) -> String = { x -> "$x dentro" }
+    override val heroWinner: (String, String) -> String = { a, b -> "$a gana a $b" }
+    override val heroLastTraining: (String) -> String = { x -> "Último entrenamiento · $x" }
+    override val heroLastMatch: (String) -> String = { x -> "Último partido · $x" }
+    override val coTrainTab = "Entrenamientos"
+    override val icsNone = "Nada que añadir: ninguna cita próxima"
+    override val icsBooking: (String) -> String = { x -> "Tenis · $x" }
+    override val icsLesson: (String) -> String = { x -> "Clase: $x" }
+    override val icsBookingsName = "Reservas TSM"
+    override val icsLessonsName = "Clases TSM"
+    override val icsAddHint = "Las próximas clases en un archivo para el calendario del teléfono (Google, Samsung, Outlook): al importarlo de nuevo se actualizan, sin duplicados."
+    override val icsAdd = "Añadir al calendario"
+    override val coAgendaHint = "Clases, recordatorios y restantes"
     override val coNextLesson: (String) -> String = { "Próxima: $it" }
     override val coLessons = "Clases"
     override val coLessonNew = "Nueva clase"
@@ -80218,7 +81086,7 @@ object EsStrings : Strings {
     override val ccMatchPrefix = "Partido"
     override val ccMatchShare = "Archivo del partido (para el entrenador)"
     override val cmMonth = "Resumen del mes"
-    override val cmMonthHint = "Clases, horas, cursos e ingresos: para enviar a la secretaría"
+    override val cmMonthHint = "Clases, horas e ingresos del mes"
     override val cmMonthTitle: (String) -> String = { "Resumen $it" }
     override val cmPrivate: (Int, String, Int) -> String = { a, b, c -> "Clases particulares: $a ($b), $c alumnos" }
     override val cmCourses: (Int, String) -> String = { a, b -> "Clases de los cursos: $a ($b)" }
@@ -80250,7 +81118,7 @@ object EsStrings : Strings {
     override val xlNumber = "Número"
     override val xlReceipts = "Recibos"
     override val ccDeskTitle = "Entrenador desde el PC"
-    override val ccDeskHint = "Alumnos, fichas, recibos y registro desde el ordenador de casa, en la misma red"
+    override val ccDeskHint = "Alumnos y recibos en el ordenador"
     override val ccDeskNote = "Los datos se quedan en el teléfono: la página los lee de allí."
     override val ccDeskPrint = "Imprimir la página"
     override val ccDeskReport30 = "Informe 30 días (PDF)"
@@ -80285,7 +81153,7 @@ object EsStrings : Strings {
     override val ibSentServer = "Enviado a la secretaría por el servidor del club."
     override val ibTitle: (Int) -> String = { if (it == 1) "Del club: 1 archivo por abrir" else "Del club: $it archivos por abrir" }
     override val ccNew = "Nuevo curso"
-    override val ccNewHint = "Un curso tuyo, no de la secretaría: grupos, precompetición, campus"
+    override val ccNewHint = "Grupos, precompetición, campus"
     override val ccName = "Nombre del curso"
     override val ccSlots = "Horarios"
     override val ccAddSlot = "Añadir el horario"
@@ -80577,7 +81445,7 @@ object EsStrings : Strings {
     override val trModeLessonHint = "No pulsas nada: cada golpe se convierte en un clip, ordenado solo por tipo."
 
     override val dlTitle = "Colección de ejercicios"
-    override val dlHint = "Ejercicios ilustrados por golpe, nivel y jugadores"
+    override val dlHint = "Ejercicios ilustrados por golpe y nivel"
     override val dlFromLibrary = "Ejercicios listos para añadir a los tuyos"
     override val dlReturn = "Resto"
     override val dlOverhead = "Remate"
@@ -81162,7 +82030,7 @@ object FrStrings : Strings {
     override val ttsEngine = "Moteur de synthèse vocale"
     override val engineDefault = "Par défaut du téléphone"
     override val ttsVoice = "Voix"
-    override val voiceAuto = "Automatique (meilleure hors ligne)"
+    override val voiceAuto = "Automatique"
     override val voiceName: (String) -> String = { "Voix $it" }
     override val online = "en ligne"
     override val offline = "hors ligne"
@@ -81428,7 +82296,7 @@ object FrStrings : Strings {
     override val pbOfflineShort = "Serveur du club injoignable"
     override val pbRetry = "Réessayer"
     override val pbHaveInvite = "J'ai une invitation du club"
-    override val pbHaveInviteHint = "Pour réserver les terrains, si votre club a le serveur TSM"
+    override val pbHaveInviteHint = "Si votre club a le serveur TSM"
     override val pbCachedMine = "Vos réservations, au dernier contrôle"
     override val pbSomeOffline: (String) -> String = { "Ne répond pas : $it" }
     override val pbChat = "Discussion"
@@ -81693,7 +82561,7 @@ object FrStrings : Strings {
     override val poseRedo = "Refaire l'analyse"
     override val strokeTrainingTitle = "Entraînement des coups"
     override val moreHelp = "Aide"
-    override val moreHelpHint = "Guide complet : comment utiliser chaque fonction, pas à pas"
+    override val moreHelpHint = "Comment utiliser chaque fonction"
     override val helpSearch = "Chercher dans le guide"
     override val helpNoResults = "Aucun résultat : essayez un autre mot."
     override val helpNext = "Section suivante"
@@ -81716,7 +82584,7 @@ object FrStrings : Strings {
     override val trainNoStudent = "Aucun élève"
     override val trainChange = "Changer"
     override val studentsTitle = "Élèves"
-    override val studentsHint = "Pour l'entraîneur : entraînements, mouvement, matchs et notes de chaque élève"
+    override val studentsHint = "Entraînements, matchs et notes"
     override val studentNew = "Nouvel élève"
     override val studentEdit = "Modifier"
     override val studentName = "Nom (comme dans les matchs)"
@@ -81752,7 +82620,7 @@ object FrStrings : Strings {
     override val studentPickExisting = "Touchez le joueur si c'est lui : ses matchs sont déjà dans la base."
     override val studentFromExisting = "Élève tiré de la base des joueurs : avec ses matchs."
     override val playersTitle = "Joueurs"
-    override val playersHint = "Tous les joueurs des matchs et les élèves : fusionnez ceux écrits de deux façons, séparez les homonymes"
+    override val playersHint = "Fusionner doublons, séparer homonymes"
     override val playersSearch = "Chercher"
     override val playersNone = "Pas encore de joueurs : ils s'ajoutent tout seuls avec les matchs."
     override val playerTwin = "homonyme"
@@ -81781,7 +82649,7 @@ object FrStrings : Strings {
     override val meIsYou = "C'est vous"
     override val meThisIsMe = "C'est moi"
     override val dataTitle = "Sauvegarde et données"
-    override val dataHint = "Sauvegarde dans un fichier qui reste à vous, restauration sur ce téléphone ou un autre, effacement de tout"
+    override val dataHint = "Sauvegarde, restauration, effacement"
     override val dataBackup = "Sauvegarde"
     override val dataBackupHint = "Un fichier ZIP avec matchs, joueurs, élèves, séances de coups avec leur analyse, raquettes, entraînements, tournois, photos, réglages et enregistrements de la voix. Enregistrez-le où vous voulez (même sur un PC ou une clé USB) : pas de cloud."
     override val dataVideosHint = "Les clips des coups, le ralenti et les highlights : le fichier devient gros."
@@ -81829,7 +82697,7 @@ object FrStrings : Strings {
     override val drillsHint = "Exercices guidés : un coup et ses étapes à la suite (p. ex. 20 coups droits croisés, puis 20 le long de la ligne)"
 
     // TSM Arena
-    override val arenaHint = "Le tennis sur la télé avec le bracelet comme raquette"
+    override val arenaHint = "Tennis sur la télé avec le bracelet"
     override val arenaNow = "Partie sur la télé"
     override val arenaPause = "Mettre en pause"
     override val arenaResume = "Reprendre"
@@ -81905,7 +82773,7 @@ object FrStrings : Strings {
     override val compareOverlay = "Superposer"
     override val compareThisSession = "cette séance"
     override val membersTitle = "Adhérents"
-    override val membersHint = "Inscrits au club : licence FITP, certificat médical, consentements et contacts"
+    override val membersHint = "Licences, certificats et contacts"
     override val membersNone = "Aucun adhérent pour l'instant : ajoutez-en un avec Nouvel adhérent."
     override val membersNew = "Nouvel adhérent"
     override val membersAll = "Tous"
@@ -81953,7 +82821,7 @@ object FrStrings : Strings {
     override val issueMedicalSoon: (String) -> String = { "certificat expire le $it" }
     override val memberMedicalShort: (String) -> String = { "certificat jusqu'au $it" }
     override val paymentsTitle = "Cotisations et paiements"
-    override val paymentsHint = "Cotisations, licences et cours : qui doit, qui a payé, reçus et export"
+    override val paymentsHint = "Qui doit, qui a payé, reçus"
     override val paymentsExport = "Exporter les paiements (CSV)"
     override val paymentsExportHint = "Tous les paiements de l'année, avec numéro de reçu, mode et référence : s'ouvre dans un tableur, pour le comptable."
     override val paymentsCsvName = "Paiements"
@@ -82016,7 +82884,7 @@ object FrStrings : Strings {
     override val payReceiptNo: (String) -> String = { "Reçu n° $it" }
     override val issueFeeDue: (String) -> String = { "à payer : $it" }
     override val ctTitle = "Tournois du club"
-    override val ctHint = "Internes et FITP : inscriptions, droits, tableau, poules et résultats"
+    override val ctHint = "Inscriptions, tableau et résultats"
     override val ctNew = "Nouveau tournoi"
     override val ctNone = "Aucun tournoi : créez-en un avec Nouveau tournoi."
     override val ctOpen = "Inscriptions ouvertes"
@@ -82244,7 +83112,7 @@ object FrStrings : Strings {
     override val crtPhotoAdd = "Ajouter des photos"
     override val crtPhotoRemove = "Retirer la photo"
     override val blkShort = "Non réservables"
-    override val clubNameHint = "Le nom du club, dans les avis et sur les reçus"
+    override val clubNameHint = "Dans les avis et sur les reçus"
     override val clubCourtsElsewhere = "Les terrains se créent, se renomment et se suppriment dans Terrains › Terrains."
     override val ntPayOnline: (String) -> String = { "Paiement à distance : $it par personne." }
     override val bkPaidWith: (String) -> String = { "Payé : $it" }
@@ -82256,7 +83124,7 @@ object FrStrings : Strings {
     override val ctTvOff = "Tableau TV éteint : allumez-le dans Appareils"
     override val tvNoMatches = "Aucun match programmé"
     override val scTitle = "École de tennis"
-    override val scHint = "Cours, élèves, horaires, présences et cotisations ; les terrains des cours ne se réservent pas"
+    override val scHint = "Cours, élèves, présences, cotisations"
     override val scNew = "Nouveau cours"
     override val scNone = "Aucun cours : créez-en un avec Nouveau cours."
     override val scSoon = "Bientôt"
@@ -82301,7 +83169,7 @@ object FrStrings : Strings {
     override val scDeleteAsk: (String) -> String = { "Supprimer le cours $it ? Les terrains redeviennent réservables ; les cotisations déjà facturées restent dans le registre." }
     override val scCancelledNotice: (String) -> String = { "La leçon du cours $it est annulée :" }
     override val tmTitle = "Équipes et championnats"
-    override val tmHint = "Effectif, rencontres, disponibilités, convocations et résultats des championnats par équipes"
+    override val tmHint = "Effectif, rencontres, convocations"
     override val tmNew = "Nouvelle équipe"
     override val tmNone = "Aucune équipe : créez-en une avec Nouvelle équipe."
     override val tmNewFixture = "Nouvelle rencontre"
@@ -82390,7 +83258,7 @@ object FrStrings : Strings {
     override val playerAge: (Int) -> String = { "$it ans" }
     override val memberValidUntil: (String) -> String = { "jusqu'au $it" }
     override val deskTitle = "Secrétariat sur PC"
-    override val deskHint = "Adhérents, paiements et planning depuis l'ordinateur, sur le même réseau"
+    override val deskHint = "Adhérents, paiements et planning sur PC"
     override val deskIntro = "L'ordinateur ouvre une page servie par ce téléphone : les données restent ici et sont chiffrées pendant le transfert. Téléphone et ordinateur doivent être sur le même réseau. Il s'éteint seul après une demi-heure sans connexion."
     override val deskStart = "Activer"
     override val deskShare = "Partager l'adresse"
@@ -82586,7 +83454,7 @@ object FrStrings : Strings {
     override val pbSeekAlertFound = "Match trouvé : terrain réservé !"
     override val pbSeekAlertNoCourt = "Joueurs trouvés, mais aucun terrain libre"
     override val ldTitle = "Classement à défis"
-    override val ldHint = "On défie quelqu'un placé plus haut : le gagnant prend sa place"
+    override val ldHint = "Le gagnant prend la place de l'autre"
     override val ldNew = "Nouveau classement"
     override val ldName = "Nom (ex. Simple messieurs)"
     override val ldNone = "Aucun classement : créez-en un et ajoutez les joueurs."
@@ -82670,7 +83538,7 @@ object FrStrings : Strings {
     override val deskFirstWhy = "C'est normal et sans danger : la page est servie par ce téléphone, avec un certificat qu'il a créé lui-même et non par une société que le navigateur connaît. La liaison reste chiffrée."
     override val deskFirstSteps = "• Chrome ou Edge : Paramètres avancés › Continuer vers … (dangereux)\n• Firefox : Avancé… › Accepter le risque et poursuivre\n• Safari : Afficher les détails › visiter ce site web"
     override val obTitle = "Sauvegarde du secrétariat"
-    override val obHint = "Adhérents, paiements, planning, tournois, cours et équipes dans un fichier"
+    override val obHint = "Toutes les données du club en un fichier"
     override val obAuto = "Sauvegarde automatique chaque jour"
     override val obAutoHint = "Seulement si quelque chose a changé. Le téléphone garde les 14 dernières copies, et le serveur du club aussi s'il y en a un."
     override val obNever = "Pas encore de sauvegarde"
@@ -82709,7 +83577,7 @@ object FrStrings : Strings {
     override val goalWorkoutsWeek = "Entraînements en 7 jours"
     override val goalDelete = "Retirer"
     override val yrTitle = "Mon année"
-    override val yrHint = "Matchs, victoires, rival et mois les plus actifs dans une image à partager"
+    override val yrHint = "Votre année en une image"
     override val yrMatches = "matchs"
     override val yrWon = "gagnés"
     override val yrHours = "heures sur le court"
@@ -82780,25 +83648,25 @@ object FrStrings : Strings {
     override val tabTrain = "S'entraîner"
     override val tabProgress = "Progrès"
     override val tabMore = "Plus"
-    override val playNewMatchHint = "Qui joue, règles et façon de compter"
+    override val playNewMatchHint = "Qui joue, règles et score"
     override val playResume: (String) -> String = { "Reprendre : $it" }
-    override val playTournamentHint = "Americano ou Mexicano, avec des paires qui tournent"
-    override val playAsBoardHint = "L'écran devient le tableau d'un match"
+    override val playTournamentHint = "Americano ou Mexicano"
+    override val playAsBoardHint = "L'écran devient le tableau"
     override val playAsCamera = "Filmer le match avec l'arbitre"
-    override val playAsCameraHint = "Ce téléphone filme, le score vient de l'arbitre"
+    override val playAsCameraHint = "Le score vient de l'arbitre"
     override val trainCardio = "Entraînement avec la ceinture"
     override val trainCardioHint = "Fréquence cardiaque, tours, VFC et récupération"
     override val videoRecord = "Filmer sans arbitre"
     override val videoRecordHint = "Enregistrer une vidéo d'entraînement ou de match"
     override val videoLibrary = "Vos vidéos"
-    override val videoLibraryHint = "Chapitres point par point, temps forts, filtres, import"
-    override val progressHistoryHint = "Matchs terminés : récapitulatifs, PDF, joueurs"
+    override val videoLibraryHint = "Chapitres, temps forts et ralentis"
+    override val progressHistoryHint = "Matchs terminés, récaps et PDF"
     override val progressTrendHint = "Classement TSM, classement des joueurs et évolution"
     override val progressRacketsHint = "Statistiques et sensations par raquette"
     override val moreDevices = "Appareils"
-    override val moreDevicesHint = "Bracelets, ceintures, télécommandes, deuxième téléphone, tableau TV"
+    override val moreDevicesHint = "Bracelets, ceintures, télécommandes, TV"
     override val moreVoice = "Voix de l'arbitre"
-    override val moreVoiceHint = "Annonces vocales, moteur et voix, vos enregistrements"
+    override val moreVoiceHint = "Annonces, moteur et enregistrements"
     override val statusBands: (Int) -> String = { "Bracelets $it/2" }
     override val statusStraps: (Int) -> String = { "Ceintures $it" }
     override val statusCamera = "Caméra connectée"
@@ -82925,6 +83793,13 @@ object FrStrings : Strings {
     override val tvScreens: (Int) -> String = { if (it == 0) "Aucun tableau connecté" else if (it == 1) "1 tableau connecté" else "$it tableaux connectés" }
     override val tvQrHint = "Sur l'autre téléphone : ouvrez Tennis Score Manager et touchez « Utiliser comme tableau » (il se connecte tout seul), ou scannez le code avec l'appareil photo et ouvrez-le dans le navigateur."
     override val tvLook = "Apparence du tableau"
+    override val liveText: (String) -> String = { x -> "Suivez le match en direct : $x" }
+    override val liveWaiting = "Le lien apparaît dès que le serveur répond."
+    override val liveShareLink = "Partager le lien"
+    override val liveHint = "Qui a le lien suit le score sur téléphone ou PC ; depuis chez soi si le serveur du club est joignable par internet."
+    override val liveTitle = "Match en direct en ligne"
+    override val tvStyleTv = "Télévision"
+    override val tvStyleSegments = "Segments"
     override val tvTitle = "Texte en bas"
     override val tvTitleHint: (String) -> String = { if (it.isEmpty()) "Vide : aucun texte" else "Vide : « $it » (club et court de Nouveau match)" }
     override val tvColorOf: (String) -> String = { "Couleur ${de(it)}" }
@@ -83035,13 +83910,13 @@ object FrStrings : Strings {
     override val tabPlanning = "Planning"
     override val playThisPhone = "Ce téléphone"
     override val rolesFeatures = "Rôle et fonctions"
-    override val rolesFeaturesHint = "Changer de rôle et choisir quoi garder dans les menus : le reste n'apparaît pas, les données restent"
+    override val rolesFeaturesHint = "Changer de rôle, choisir quoi garder"
     override val moreGroupClub = "Le club"
-    override val pbMineEntryHint = "Réservations, listes d'attente, rappels et code PIN"
-    override val pbSeekEntryHint = "Trouvez avec qui jouer : une fois complet, le terrain se réserve tout seul"
+    override val pbMineEntryHint = "Réservations, attentes, rappels"
+    override val pbSeekEntryHint = "Trouvez avec qui jouer"
 
     override val settingsTitle = "Réglages"
-    override val settingsHint = "Langue, voix, appareils, rôle et fonctions, sauvegarde et version de l'appli"
+    override val settingsHint = "Langue, voix, appareils, sauvegarde"
     override val aboutTitle = "À propos"
     override val aboutVersion: (String, Int) -> String = { v, n -> "Version $v (compilation $n)" }
     override val aboutSite = "Site et guide"
@@ -83061,7 +83936,37 @@ object FrStrings : Strings {
     override val coGoalTarget = "Coups dans le court (%)"
     override val coGoalWindow = "Sur la moyenne des dernières séances"
     override val coAgenda = "Agenda des cours"
-    override val coAgendaHint = "Cours au calendrier, rappels et cours restants"
+    override val a11yClear = "Effacer le texte"
+    override val a11yMenu = "Autres actions"
+    override val a11yNext = "Suivant"
+    override val a11yPrev = "Précédent"
+    override val a11yRemove = "Retirer"
+    override val a11yMore = "Plus"
+    override val a11yLess = "Moins"
+    override val undoAction = "Annuler"
+    override val undoWorkoutDeleted = "Entraînement supprimé"
+    override val undoStringDeleted = "Cordage supprimé"
+    override val undoRacketDeleted = "Raquette supprimée"
+    override val undoMatchesDeleted: (String) -> String = { x -> "Matchs supprimés : $x" }
+    override val undoMatchDeleted = "Match supprimé"
+    override val usesReset = "Remettre à zéro"
+    override val usesTimes: (Int) -> String = { n -> "$n fois" }
+    override val usesNone = "Rien pour l'instant : le comptage commence avec cette version."
+    override val usesHint = "Comptées seulement sur ce téléphone, envoyées à personne : elles aident à voir quoi garder et quoi désactiver dans Rôle et fonctions."
+    override val usesTitle = "Les fonctions que vous utilisez le plus"
+    override val heroInOf: (String) -> String = { x -> "$x bons" }
+    override val heroWinner: (String, String) -> String = { a, b -> "$a bat $b" }
+    override val heroLastTraining: (String) -> String = { x -> "Dernier entraînement · $x" }
+    override val heroLastMatch: (String) -> String = { x -> "Dernier match · $x" }
+    override val coTrainTab = "Entraînements"
+    override val icsNone = "Rien à ajouter : aucun rendez-vous à venir"
+    override val icsBooking: (String) -> String = { x -> "Tennis · $x" }
+    override val icsLesson: (String) -> String = { x -> "Leçon : $x" }
+    override val icsBookingsName = "Réservations TSM"
+    override val icsLessonsName = "Leçons TSM"
+    override val icsAddHint = "Les prochaines leçons dans un fichier pour le calendrier du téléphone (Google, Samsung, Outlook) : en l'important à nouveau elles se mettent à jour, sans doublons."
+    override val icsAdd = "Ajouter au calendrier"
+    override val coAgendaHint = "Cours, rappels et cours restants"
     override val coNextLesson: (String) -> String = { "Prochain : $it" }
     override val coLessons = "Cours"
     override val coLessonNew = "Nouveau cours"
@@ -83234,7 +84139,7 @@ object FrStrings : Strings {
     override val ccMatchPrefix = "Partie"
     override val ccMatchShare = "Fichier du match (pour l'entraîneur)"
     override val cmMonth = "Récapitulatif du mois"
-    override val cmMonthHint = "Cours, heures, cours collectifs et encaissements : à envoyer au secrétariat"
+    override val cmMonthHint = "Leçons, heures et recettes du mois"
     override val cmMonthTitle: (String) -> String = { "Récapitulatif $it" }
     override val cmPrivate: (Int, String, Int) -> String = { a, b, c -> "Cours particuliers : $a ($b), $c élèves" }
     override val cmCourses: (Int, String) -> String = { a, b -> "Cours collectifs : $a ($b)" }
@@ -83266,7 +84171,7 @@ object FrStrings : Strings {
     override val xlNumber = "Numéro"
     override val xlReceipts = "Reçus"
     override val ccDeskTitle = "Entraîneur depuis le PC"
-    override val ccDeskHint = "Élèves, fiches, reçus et registre depuis l'ordinateur de la maison, sur le même réseau"
+    override val ccDeskHint = "Élèves et reçus sur l'ordinateur"
     override val ccDeskNote = "Les données restent sur le téléphone : la page les lit là."
     override val ccDeskPrint = "Imprimer la page"
     override val ccDeskReport30 = "Rapport 30 jours (PDF)"
@@ -83301,7 +84206,7 @@ object FrStrings : Strings {
     override val ibSentServer = "Envoyé au secrétariat par le serveur du club."
     override val ibTitle: (Int) -> String = { if (it == 1) "Du club : 1 fichier à ouvrir" else "Du club : $it fichiers à ouvrir" }
     override val ccNew = "Nouveau cours"
-    override val ccNewHint = "Un cours à vous, pas du secrétariat : groupes, pré-compétition, stages"
+    override val ccNewHint = "Groupes, pré-compétition, stages"
     override val ccName = "Nom du cours"
     override val ccSlots = "Horaires"
     override val ccAddSlot = "Ajouter l'horaire"
@@ -83593,7 +84498,7 @@ object FrStrings : Strings {
     override val trModeLessonHint = "Vous n'appuyez sur rien : chaque coup devient un clip, classé tout seul par type."
 
     override val dlTitle = "Recueil d'exercices"
-    override val dlHint = "Exercices illustrés par coup, niveau et joueurs"
+    override val dlHint = "Exercices illustrés par coup et niveau"
     override val dlFromLibrary = "Exercices prêts à ajouter aux vôtres"
     override val dlReturn = "Retour"
     override val dlOverhead = "Smash"
@@ -84178,7 +85083,7 @@ object PtStrings : Strings {
     override val ttsEngine = "Mecanismo de síntese de voz"
     override val engineDefault = "Padrão do telefone"
     override val ttsVoice = "Voz"
-    override val voiceAuto = "Automática (melhor offline)"
+    override val voiceAuto = "Automática"
     override val voiceName: (String) -> String = { "Voz $it" }
     override val online = "online"
     override val offline = "offline"
@@ -84445,7 +85350,7 @@ object PtStrings : Strings {
     override val pbOfflineShort = "Servidor do clube indisponível"
     override val pbRetry = "Tentar de novo"
     override val pbHaveInvite = "Tenho um convite do clube"
-    override val pbHaveInviteHint = "Para reservar as quadras, se o seu clube tem o servidor TSM"
+    override val pbHaveInviteHint = "Se o seu clube tem o servidor TSM"
     override val pbCachedMine = "As suas reservas, da última verificação"
     override val pbSomeOffline: (String) -> String = { "Não responde: $it" }
     override val pbChat = "Chat"
@@ -84710,7 +85615,7 @@ object PtStrings : Strings {
     override val poseRedo = "Refazer a análise"
     override val strokeTrainingTitle = "Treino de golpes"
     override val moreHelp = "Ajuda"
-    override val moreHelpHint = "Guia completo: como usar cada função, passo a passo"
+    override val moreHelpHint = "Como usar cada função"
     override val helpSearch = "Pesquisar no guia"
     override val helpNoResults = "Nenhum resultado: tente outra palavra."
     override val helpNext = "Próxima seção"
@@ -84733,7 +85638,7 @@ object PtStrings : Strings {
     override val trainNoStudent = "Nenhum aluno"
     override val trainChange = "Trocar"
     override val studentsTitle = "Alunos"
-    override val studentsHint = "Para o treinador: treinos, movimento, partidas e notas de cada aluno"
+    override val studentsHint = "Treinos, partidas e notas"
     override val studentNew = "Novo aluno"
     override val studentEdit = "Editar"
     override val studentName = "Nome (como nas partidas)"
@@ -84769,7 +85674,7 @@ object PtStrings : Strings {
     override val studentPickExisting = "Toque no jogador se for ele: as partidas dele já estão no banco."
     override val studentFromExisting = "Aluno do banco de jogadores: com as partidas dele."
     override val playersTitle = "Jogadores"
-    override val playersHint = "Todos os jogadores das partidas e os alunos: junte quem está escrito de dois jeitos, separe os homônimos"
+    override val playersHint = "Junte duplicados, separe homônimos"
     override val playersSearch = "Pesquisar"
     override val playersNone = "Ainda não há jogadores: entram sozinhos com as partidas."
     override val playerTwin = "homônimo"
@@ -84798,7 +85703,7 @@ object PtStrings : Strings {
     override val meIsYou = "É você"
     override val meThisIsMe = "Sou eu"
     override val dataTitle = "Backup e dados"
-    override val dataHint = "Backup num arquivo que é seu, restauração neste ou em outro telefone, apagar tudo"
+    override val dataHint = "Backup, restauração e exclusão"
     override val dataBackup = "Backup"
     override val dataBackupHint = "Um arquivo ZIP com partidas, jogadores, alunos, sessões de golpes com a análise, raquetes, treinos, torneios, fotos, configurações e gravações da voz. Salve onde quiser (também num PC ou pen drive): sem nuvem."
     override val dataVideosHint = "Os clipes de golpes, o replay e os highlights: o arquivo fica grande."
@@ -84846,7 +85751,7 @@ object PtStrings : Strings {
     override val drillsHint = "Exercícios guiados: um golpe e os passos em sequência (ex. 20 forehands cruzados, depois 20 na paralela)"
 
     // TSM Arena
-    override val arenaHint = "Tênis na TV com a pulseira como raquete"
+    override val arenaHint = "Tênis na TV com a pulseira"
     override val arenaNow = "Partida na TV"
     override val arenaPause = "Pausa"
     override val arenaResume = "Continuar"
@@ -84922,7 +85827,7 @@ object PtStrings : Strings {
     override val compareOverlay = "Sobrepor"
     override val compareThisSession = "esta sessão"
     override val membersTitle = "Sócios"
-    override val membersHint = "Inscritos no clube: cartão FITP, atestado médico, consentimentos e contatos"
+    override val membersHint = "Cartões, atestados e contatos"
     override val membersNone = "Ainda nenhum sócio: adicione um com Novo sócio."
     override val membersNew = "Novo sócio"
     override val membersAll = "Todos"
@@ -84970,7 +85875,7 @@ object PtStrings : Strings {
     override val issueMedicalSoon: (String) -> String = { "atestado vence em $it" }
     override val memberMedicalShort: (String) -> String = { "atestado até $it" }
     override val paymentsTitle = "Mensalidades e pagamentos"
-    override val paymentsHint = "Mensalidades, cartões e cursos: quem deve, quem pagou, recibos e exportação"
+    override val paymentsHint = "Quem deve, quem pagou, recibos"
     override val paymentsExport = "Exportar os pagamentos (CSV)"
     override val paymentsExportHint = "Todos os pagamentos do ano, com número do recibo, método e referência: abre numa planilha, para o contador."
     override val paymentsCsvName = "Pagamentos"
@@ -85033,7 +85938,7 @@ object PtStrings : Strings {
     override val payReceiptNo: (String) -> String = { "Recibo n.º $it" }
     override val issueFeeDue: (String) -> String = { "a pagar: $it" }
     override val ctTitle = "Torneios do clube"
-    override val ctHint = "Sociais e FITP: inscrições, taxas, chave, grupos e resultados"
+    override val ctHint = "Inscrições, chave e resultados"
     override val ctNew = "Novo torneio"
     override val ctNone = "Nenhum torneio: crie um com Novo torneio."
     override val ctOpen = "Inscrições abertas"
@@ -85261,7 +86166,7 @@ object PtStrings : Strings {
     override val crtPhotoAdd = "Adicionar fotos"
     override val crtPhotoRemove = "Tirar a foto"
     override val blkShort = "Não reserváveis"
-    override val clubNameHint = "O nome do clube, nos avisos e nos recibos"
+    override val clubNameHint = "Nos avisos e nos recibos"
     override val clubCourtsElsewhere = "As quadras se criam, renomeiam e excluem em Quadras › Quadras."
     override val ntPayOnline: (String) -> String = { "Paga-se a distância: $it por pessoa." }
     override val bkPaidWith: (String) -> String = { "Pago: $it" }
@@ -85273,7 +86178,7 @@ object PtStrings : Strings {
     override val ctTvOff = "Placar da TV desligado: ligue em Dispositivos"
     override val tvNoMatches = "Nenhuma partida programada"
     override val scTitle = "Escola de tênis"
-    override val scHint = "Cursos, alunos, horários, presenças e mensalidades; as quadras dos cursos não se reservam"
+    override val scHint = "Cursos, alunos, presenças e mensalidades"
     override val scNew = "Novo curso"
     override val scNone = "Nenhum curso: crie um com Novo curso."
     override val scSoon = "A começar"
@@ -85318,7 +86223,7 @@ object PtStrings : Strings {
     override val scDeleteAsk: (String) -> String = { "Excluir o curso $it? As quadras voltam a ser reserváveis; as mensalidades já cobradas ficam no registro." }
     override val scCancelledNotice: (String) -> String = { "A aula do curso $it está cancelada:" }
     override val tmTitle = "Equipes e campeonatos"
-    override val tmHint = "Elenco, confrontos, disponibilidade, convocações e resultados dos campeonatos por equipes"
+    override val tmHint = "Elenco, confrontos e convocações"
     override val tmNew = "Nova equipe"
     override val tmNone = "Nenhuma equipe: crie uma com Nova equipe."
     override val tmNewFixture = "Novo confronto"
@@ -85407,7 +86312,7 @@ object PtStrings : Strings {
     override val playerAge: (Int) -> String = { "$it anos" }
     override val memberValidUntil: (String) -> String = { "até $it" }
     override val deskTitle = "Secretaria no PC"
-    override val deskHint = "Sócios, pagamentos e agenda no computador, na mesma rede"
+    override val deskHint = "Sócios, pagamentos e agenda no PC"
     override val deskIntro = "O computador abre uma página servida por este telefone: os dados ficam aqui e viajam cifrados. Telefone e computador devem estar na mesma rede. Desliga-se sozinho após meia hora sem ninguém conectado."
     override val deskStart = "Ativar"
     override val deskShare = "Compartilhar o endereço"
@@ -85603,7 +86508,7 @@ object PtStrings : Strings {
     override val pbSeekAlertFound = "Jogo encontrado: quadra reservada!"
     override val pbSeekAlertNoCourt = "Jogadores encontrados, mas nenhuma quadra livre"
     override val ldTitle = "Classificação por desafios"
-    override val ldHint = "Desafia-se quem está mais acima: quem ganha fica com o lugar"
+    override val ldHint = "Quem ganha fica com o lugar do outro"
     override val ldNew = "Nova classificação"
     override val ldName = "Nome (ex. Singulares masculinos)"
     override val ldNone = "Nenhuma classificação: cria uma e adiciona os jogadores."
@@ -85687,7 +86592,7 @@ object PtStrings : Strings {
     override val deskFirstWhy = "É normal e não é um perigo: a página é servida por este telefone, com um certificado feito por ele e não por uma empresa que o navegador conhece. A ligação continua cifrada."
     override val deskFirstSteps = "• Chrome ou Edge: Avançadas › Continuar para … (não seguro)\n• Firefox: Avançado… › Aceitar o risco e continuar\n• Safari: Mostrar detalhes › visitar este site"
     override val obTitle = "Cópia da secretaria"
-    override val obHint = "Sócios, pagamentos, agenda, torneios, cursos e equipes num arquivo"
+    override val obHint = "Todos os dados do clube num arquivo"
     override val obAuto = "Cópia automática todos os dias"
     override val obAutoHint = "Só se algo mudou. O telefone guarda as últimas 14 cópias, e o servidor do clube também, se houver."
     override val obNever = "Ainda nenhuma cópia"
@@ -85726,7 +86631,7 @@ object PtStrings : Strings {
     override val goalWorkoutsWeek = "Treinos em 7 dias"
     override val goalDelete = "Tirar"
     override val yrTitle = "O meu ano"
-    override val yrHint = "Partidas, vitórias, rival e meses mais ativos numa imagem para partilhar"
+    override val yrHint = "O seu ano numa imagem"
     override val yrMatches = "partidas"
     override val yrWon = "ganhas"
     override val yrHours = "horas em quadra"
@@ -85797,25 +86702,25 @@ object PtStrings : Strings {
     override val tabTrain = "Treinar"
     override val tabProgress = "Progresso"
     override val tabMore = "Mais"
-    override val playNewMatchHint = "Quem joga, regras e como você marca o placar"
+    override val playNewMatchHint = "Quem joga, regras e placar"
     override val playResume: (String) -> String = { "Retomar: $it" }
-    override val playTournamentHint = "Americano ou Mexicano, com duplas que trocam"
-    override val playAsBoardHint = "A tela vira o placar de uma partida"
+    override val playTournamentHint = "Americano ou Mexicano"
+    override val playAsBoardHint = "A tela vira o placar"
     override val playAsCamera = "Filmar a partida com árbitro"
-    override val playAsCameraHint = "Este telefone filma, o placar vem do árbitro"
+    override val playAsCameraHint = "O placar vem do árbitro"
     override val trainCardio = "Treino com a cinta"
     override val trainCardioHint = "Batimentos, voltas, VFC e recuperação"
     override val videoRecord = "Filmar sem árbitro"
     override val videoRecordHint = "Grave um vídeo de treino ou de partida"
     override val videoLibrary = "Seus vídeos"
-    override val videoLibraryHint = "Capítulos ponto a ponto, melhores momentos, filtros, importar"
-    override val progressHistoryHint = "Partidas terminadas: resumos, PDF, jogadores"
+    override val videoLibraryHint = "Capítulos, melhores momentos, replays"
+    override val progressHistoryHint = "Partidas terminadas, resumos e PDF"
     override val progressTrendHint = "Rating TSM, classificação e evolução"
     override val progressRacketsHint = "Estatísticas e sensações por raquete"
     override val moreDevices = "Dispositivos"
-    override val moreDevicesHint = "Pulseiras, cintas, controles, segundo telefone, placar na TV"
+    override val moreDevicesHint = "Pulseiras, cintas, controles, TV"
     override val moreVoice = "Voz do árbitro"
-    override val moreVoiceHint = "Anúncios por voz, motor e voz, as suas gravações"
+    override val moreVoiceHint = "Anúncios, motor e gravações"
     override val statusBands: (Int) -> String = { "Pulseiras $it/2" }
     override val statusStraps: (Int) -> String = { "Cintas $it" }
     override val statusCamera = "Câmera conectada"
@@ -85942,6 +86847,13 @@ object PtStrings : Strings {
     override val tvScreens: (Int) -> String = { if (it == 0) "Nenhum placar conectado" else if (it == 1) "1 placar conectado" else "$it placares conectados" }
     override val tvQrHint = "No outro telefone: abra o Tennis Score Manager e toque em «Usar como placar» (conecta sozinho), ou leia o código com a câmera e abra no navegador."
     override val tvLook = "Aparência do placar"
+    override val liveText: (String) -> String = { x -> "Acompanhe a partida ao vivo: $x" }
+    override val liveWaiting = "O link aparece assim que o servidor responder."
+    override val liveShareLink = "Compartilhar o link"
+    override val liveHint = "Quem tiver o link acompanha o placar no telefone ou no PC; de casa se o servidor do clube estiver acessível pela internet."
+    override val liveTitle = "Partida ao vivo online"
+    override val tvStyleTv = "Televisão"
+    override val tvStyleSegments = "Segmentos"
     override val tvTitle = "Texto embaixo"
     override val tvTitleHint: (String) -> String = { if (it.isEmpty()) "Vazio: sem texto" else "Vazio: «$it» (clube e quadra de Nova partida)" }
     override val tvColorOf: (String) -> String = { "Cor de $it" }
@@ -86052,13 +86964,13 @@ object PtStrings : Strings {
     override val tabPlanning = "Agenda"
     override val playThisPhone = "Este telefone"
     override val rolesFeatures = "Papel e funções"
-    override val rolesFeaturesHint = "Mude de papel e escolha o que manter nos menus: o resto não aparece, os dados ficam"
+    override val rolesFeaturesHint = "Mude de papel e escolha o que manter"
     override val moreGroupClub = "O clube"
-    override val pbMineEntryHint = "Reservas, listas de espera, lembretes e PIN"
-    override val pbSeekEntryHint = "Encontre com quem jogar: quando completo, a quadra é reservada sozinha"
+    override val pbMineEntryHint = "Reservas, esperas, lembretes"
+    override val pbSeekEntryHint = "Encontre com quem jogar"
 
     override val settingsTitle = "Configurações"
-    override val settingsHint = "Idioma, voz, dispositivos, papel e funções, backup e versão do app"
+    override val settingsHint = "Idioma, voz, dispositivos, backup"
     override val aboutTitle = "Sobre o app"
     override val aboutVersion: (String, Int) -> String = { v, n -> "Versão $v (compilação $n)" }
     override val aboutSite = "Site e guia"
@@ -86078,7 +86990,37 @@ object PtStrings : Strings {
     override val coGoalTarget = "Golpes dentro (%)"
     override val coGoalWindow = "Na média das últimas sessões"
     override val coAgenda = "Agenda das aulas"
-    override val coAgendaHint = "Aulas no calendário, lembretes e aulas restantes"
+    override val a11yClear = "Apagar o texto"
+    override val a11yMenu = "Mais ações"
+    override val a11yNext = "Próximo"
+    override val a11yPrev = "Anterior"
+    override val a11yRemove = "Remover"
+    override val a11yMore = "Mais"
+    override val a11yLess = "Menos"
+    override val undoAction = "Desfazer"
+    override val undoWorkoutDeleted = "Treino excluído"
+    override val undoStringDeleted = "Encordoamento excluído"
+    override val undoRacketDeleted = "Raquete excluída"
+    override val undoMatchesDeleted: (String) -> String = { x -> "Partidas excluídas: $x" }
+    override val undoMatchDeleted = "Partida excluída"
+    override val usesReset = "Zerar"
+    override val usesTimes: (Int) -> String = { n -> if (n == 1) "1 vez" else "$n vezes" }
+    override val usesNone = "Nada ainda: a contagem começa nesta versão."
+    override val usesHint = "Contadas só neste telefone, não vão para ninguém: ajudam a ver o que manter e o que desligar em Papel e funções."
+    override val usesTitle = "As funções que você mais usa"
+    override val heroInOf: (String) -> String = { x -> "$x dentro" }
+    override val heroWinner: (String, String) -> String = { a, b -> "$a vence $b" }
+    override val heroLastTraining: (String) -> String = { x -> "Último treino · $x" }
+    override val heroLastMatch: (String) -> String = { x -> "Última partida · $x" }
+    override val coTrainTab = "Treinos"
+    override val icsNone = "Nada a adicionar: nenhum compromisso próximo"
+    override val icsBooking: (String) -> String = { x -> "Tênis · $x" }
+    override val icsLesson: (String) -> String = { x -> "Aula: $x" }
+    override val icsBookingsName = "Reservas TSM"
+    override val icsLessonsName = "Aulas TSM"
+    override val icsAddHint = "As próximas aulas num arquivo para o calendário do telefone (Google, Samsung, Outlook): importando de novo elas se atualizam, sem duplicatas."
+    override val icsAdd = "Adicionar ao calendário"
+    override val coAgendaHint = "Aulas, lembretes e aulas restantes"
     override val coNextLesson: (String) -> String = { "Próxima: $it" }
     override val coLessons = "Aulas"
     override val coLessonNew = "Nova aula"
@@ -86251,7 +87193,7 @@ object PtStrings : Strings {
     override val ccMatchPrefix = "Partida"
     override val ccMatchShare = "Arquivo da partida (para o treinador)"
     override val cmMonth = "Resumo do mês"
-    override val cmMonthHint = "Aulas, horas, cursos e receitas: para enviar à secretaria"
+    override val cmMonthHint = "Aulas, horas e receitas do mês"
     override val cmMonthTitle: (String) -> String = { "Resumo $it" }
     override val cmPrivate: (Int, String, Int) -> String = { a, b, c -> "Aulas particulares: $a ($b), $c alunos" }
     override val cmCourses: (Int, String) -> String = { a, b -> "Aulas dos cursos: $a ($b)" }
@@ -86283,7 +87225,7 @@ object PtStrings : Strings {
     override val xlNumber = "Número"
     override val xlReceipts = "Recibos"
     override val ccDeskTitle = "Treinador no PC"
-    override val ccDeskHint = "Alunos, fichas, recibos e registo a partir do computador de casa, na mesma rede"
+    override val ccDeskHint = "Alunos e recibos no computador"
     override val ccDeskNote = "Os dados ficam no telefone: a página lê-os de lá."
     override val ccDeskPrint = "Imprimir a página"
     override val ccDeskReport30 = "Relatório 30 dias (PDF)"
@@ -86318,7 +87260,7 @@ object PtStrings : Strings {
     override val ibSentServer = "Enviado à secretaria pelo servidor do clube."
     override val ibTitle: (Int) -> String = { if (it == 1) "Do clube: 1 arquivo por abrir" else "Do clube: $it arquivos por abrir" }
     override val ccNew = "Novo curso"
-    override val ccNewHint = "Um curso seu, não da secretaria: grupos, pré-competição, campos de férias"
+    override val ccNewHint = "Grupos, pré-competição, férias"
     override val ccName = "Nome do curso"
     override val ccSlots = "Horários"
     override val ccAddSlot = "Adicionar o horário"
@@ -86610,7 +87552,7 @@ object PtStrings : Strings {
     override val trModeLessonHint = "Você não aperta nada: cada golpe vira um clipe, separado sozinho por tipo."
 
     override val dlTitle = "Coleção de exercícios"
-    override val dlHint = "Exercícios ilustrados por golpe, nível e jogadores"
+    override val dlHint = "Exercícios ilustrados por golpe e nível"
     override val dlFromLibrary = "Exercícios prontos para adicionar aos seus"
     override val dlReturn = "Devolução"
     override val dlOverhead = "Smash"
@@ -86701,7 +87643,8 @@ object TsmColors {
     val OnPlayer2 = Color(0xFFFFFFFF)
     val Orange = Color(0xFFFF9800)
     val OnOrange = Color(0xFF231300)
-    val Danger = Color(0xFFFF3B30)
+    /** Rosso tendente al rosa: si distingue dal rosso del giocatore 2. */
+    val Danger = Color(0xFFFF4D6D)
     val TextMain get() = if (sun) Color(0xFFFFFFFF) else Color(0xFFF1F5FB)
     val TextDim get() = if (sun) Color(0xFFE6E6E6) else Color(0xFF9AA8BD)
     val Court = Color(0xFF1F7A4D)
@@ -86764,6 +87707,90 @@ fun TsmTheme(content: @Composable () -> Unit) {
 val LocalArea = androidx.compose.runtime.staticCompositionLocalOf { TsmColors.AreaPlay }
 TSM_EOF
 
+# ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/ui/TsmIcons.kt
+cat > "$DEST/app/src/main/java/com/tennis/scoremanager/ui/TsmIcons.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.ui
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.GpsFixed
+import androidx.compose.material.icons.filled.SportsTennis
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.unit.dp
+
+/**
+ * Un'icona per ogni concetto, così la stessa figura non vuol dire due cose: il tennista è solo "Gioca", la racchetta
+ * le racchette, il bersaglio l'allenamento dei colpi, il martelletto l'arbitro, il campo i campi.
+ */
+object TsmIcons {
+    val Play: ImageVector get() = Icons.Filled.SportsTennis
+    val Strokes: ImageVector get() = Icons.Filled.GpsFixed
+    val Umpire: ImageVector get() = Icons.Filled.Gavel
+
+    /** Racchetta: ovale del piatto con le corde e il manico in diagonale. */
+    val Racket: ImageVector by lazy {
+        ImageVector.Builder("Racket", 24.dp, 24.dp, 24f, 24f).apply {
+            // Piatto (anello).
+            path(fill = SolidColor(Color.Black), pathFillType = PathFillType.EvenOdd) {
+                moveTo(14.5f, 1.5f)
+                curveTo(18.6f, 1.5f, 22.5f, 5.4f, 22.5f, 9.5f)
+                curveTo(22.5f, 13.6f, 19.2f, 16.0f, 15.5f, 16.0f)
+                curveTo(11.4f, 16.0f, 8.0f, 12.6f, 8.0f, 8.5f)
+                curveTo(8.0f, 4.6f, 10.6f, 1.5f, 14.5f, 1.5f)
+                close()
+                moveTo(14.5f, 3.5f)
+                curveTo(11.8f, 3.5f, 10.0f, 5.7f, 10.0f, 8.5f)
+                curveTo(10.0f, 11.5f, 12.5f, 14.0f, 15.5f, 14.0f)
+                curveTo(18.3f, 14.0f, 20.5f, 12.2f, 20.5f, 9.5f)
+                curveTo(20.5f, 6.5f, 17.5f, 3.5f, 14.5f, 3.5f)
+                close()
+            }
+            // Corde.
+            path(fill = SolidColor(Color.Black)) {
+                moveTo(12.0f, 6.2f); lineTo(19.6f, 6.2f); lineTo(19.9f, 7.2f); lineTo(11.6f, 7.2f); close()
+                moveTo(10.9f, 9.2f); lineTo(20.4f, 9.2f); lineTo(20.4f, 10.2f); lineTo(11.0f, 10.2f); close()
+                moveTo(11.9f, 12.2f); lineTo(19.6f, 12.2f); lineTo(18.6f, 13.2f); lineTo(12.9f, 13.2f); close()
+                moveTo(13.1f, 3.9f); lineTo(14.1f, 3.6f); lineTo(14.1f, 14.0f); lineTo(13.1f, 13.6f); close()
+                moveTo(16.4f, 3.7f); lineTo(17.4f, 4.1f); lineTo(17.4f, 13.8f); lineTo(16.4f, 14.0f); close()
+            }
+            // Manico.
+            path(fill = SolidColor(Color.Black)) {
+                moveTo(9.6f, 13.0f); lineTo(11.0f, 14.4f); lineTo(4.2f, 21.9f)
+                curveTo(3.7f, 22.4f, 2.9f, 22.4f, 2.4f, 21.9f)
+                lineTo(2.1f, 21.6f)
+                curveTo(1.6f, 21.1f, 1.6f, 20.3f, 2.1f, 19.8f)
+                close()
+            }
+        }.build()
+    }
+
+    /** Campo visto dall'alto: rettangolo, rete al centro e linee del servizio. */
+    val Court: ImageVector by lazy {
+        ImageVector.Builder("Court", 24.dp, 24.dp, 24f, 24f).apply {
+            path(fill = SolidColor(Color.Black), pathFillType = PathFillType.EvenOdd) {
+                moveTo(2f, 5f); lineTo(22f, 5f); lineTo(22f, 19f); lineTo(2f, 19f); close()
+                moveTo(4f, 7f); lineTo(4f, 17f); lineTo(11f, 17f); lineTo(11f, 7f); close()
+                moveTo(13f, 7f); lineTo(13f, 17f); lineTo(20f, 17f); lineTo(20f, 7f); close()
+            }
+            path(fill = SolidColor(Color.Black)) {
+                // Linee del servizio e linea centrale, nelle due metà.
+                moveTo(7f, 7f); lineTo(8f, 7f); lineTo(8f, 17f); lineTo(7f, 17f); close()
+                moveTo(16f, 7f); lineTo(17f, 7f); lineTo(17f, 17f); lineTo(16f, 17f); close()
+                moveTo(8f, 11.5f); lineTo(11f, 11.5f); lineTo(11f, 12.5f); lineTo(8f, 12.5f); close()
+                moveTo(13f, 11.5f); lineTo(16f, 11.5f); lineTo(16f, 12.5f); lineTo(13f, 12.5f); close()
+            }
+        }.build()
+    }
+}
+TSM_EOF
+
 # ---------------------------------------------------------------- app/src/main/java/com/tennis/scoremanager/ui/TvSection.kt
 cat > "$DEST/app/src/main/java/com/tennis/scoremanager/ui/TvSection.kt" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
@@ -86802,6 +87829,8 @@ import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.WatchLater
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -86869,6 +87898,11 @@ fun TvSection(c: MatchController) {
             Icon(if (lookOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = TsmColors.TextDim)
         }
         if (lookOpen) {
+            // Due stili: le cifre a LED affiancate o le fasce come in televisione.
+            Segmented(
+                listOf(SegOption(s.tvStyleSegments), SegOption(s.tvStyleTv)), if (tv.style == "tv") 1 else 0,
+                { i -> c.updateTv { it.copy(style = if (i == 1) "tv" else "segments") } },
+            )
             val names = c.names(su)
             ColorRow(s.tvColorOf(names.short(Side.P1)), tv.color1) { hex -> c.updateTv { it.copy(color1 = hex) } }
             ColorRow(s.tvColorOf(names.short(Side.P2)), tv.color2) { hex -> c.updateTv { it.copy(color2 = hex) } }
@@ -86877,7 +87911,7 @@ fun TvSection(c: MatchController) {
             SwitchRow(Icons.Filled.FormatListNumbered, s.tvShowSets, null, tv.showSets) { v -> c.updateTv { it.copy(showSets = v) } }
             SwitchRow(Icons.Filled.Message, s.tvShowMessages, null, tv.showMessages) { v -> c.updateTv { it.copy(showMessages = v) } }
             SwitchRow(Icons.Filled.SportsTennis, s.tvShowServe, null, tv.showServe) { v -> c.updateTv { it.copy(showServe = v) } }
-            SwitchRow(Icons.Filled.Grid4x4, s.tvGhost, null, tv.ghostSegments) { v -> c.updateTv { it.copy(ghostSegments = v) } }
+            if (tv.style != "tv") SwitchRow(Icons.Filled.Grid4x4, s.tvGhost, null, tv.ghostSegments) { v -> c.updateTv { it.copy(ghostSegments = v) } }
             OutlinedTextField(
                 value = tv.title,
                 onValueChange = { v -> c.updateTv { it.copy(title = v.take(60)) } },
@@ -86887,6 +87921,38 @@ fun TvSection(c: MatchController) {
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
+        }
+    }
+    LiveOnlineCard(c)
+}
+
+/**
+ * La partita in diretta sul server del circolo: solo per chi è entrato in un circolo col server TSM. Accesa, il link
+ * /live/CODICE/ si manda a chi vuole seguire la partita (anche senza il tabellone TV acceso).
+ */
+@Composable
+private fun LiveOnlineCard(c: MatchController) {
+    val s = LocalStrings.current
+    val account by c.book.bookingAccount.collectAsState()
+    if (!account.joined) return
+    val tv by c.tv.collectAsState()
+    val code by c.liveShare.code.collectAsState()
+    val error by c.liveShare.error.collectAsState()
+    val context = LocalContext.current
+    SectionCard(s.liveTitle, Icons.Filled.Public) {
+        SwitchRow(Icons.Filled.Public, s.liveTitle, s.liveHint, tv.liveOnline) { v -> c.updateTv { it.copy(liveOnline = v) } }
+        if (!tv.liveOnline) return@SectionCard
+        val link = code?.let { c.liveShare.link() }
+        when {
+            error != null -> Text(s.pbOfflineShort, color = TsmColors.Orange, fontSize = 13.sp)
+            link == null -> Text(s.liveWaiting, color = TsmColors.TextDim, fontSize = 13.sp)
+            else -> {
+                Text(link, color = TsmColors.Ball, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                GhostButton(s.liveShareLink, Icons.Filled.Share, {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s.liveText(link))
+                    runCatching { context.startActivity(Intent.createChooser(send, s.liveShareLink)) }
+                }, Modifier.fillMaxWidth())
+            }
         }
     }
 }
@@ -87270,6 +88336,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Login
 import androidx.compose.material.icons.filled.Remove
@@ -87277,7 +88344,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
@@ -87648,6 +88714,15 @@ private fun BookingView(c: MatchController, onAddClub: () -> Unit) {
             1 -> {
                 Text(s.pbMine, color = TsmColors.TextDim, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 if (m.bookings.isEmpty()) Text(s.pbNone, color = TsmColors.TextDim)
+                // Le prenotazioni nel calendario del telefono (file .ics: reimportato aggiorna, niente doppioni).
+                else GhostButton(s.icsAdd, Icons.Filled.Event, {
+                    val events = m.bookings.map { b ->
+                        com.tennis.scoremanager.data.IcsCalendar.Event(
+                            "booking-" + b.id, b.start, b.start + b.minutes * 60_000L, s.icsBooking(b.court), m.club,
+                        )
+                    }
+                    com.tennis.scoremanager.ui.shareCalendar(context, c, s.icsBookingsName, events)
+                }, Modifier.fillMaxWidth())
                 for (b in m.bookings) Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(TsmColors.Surface).padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -87830,7 +88905,7 @@ private fun BookingView(c: MatchController, onAddClub: () -> Unit) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(ct.whenText(start), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
                         Text(s.pbWaitText, color = TsmColors.TextDim, fontSize = 13.sp)
-                        SwitchRow(Icons.Filled.SportsTennis, s.pbWaitAny, null, any) { any = it }
+                        SwitchRow(com.tennis.scoremanager.ui.TsmIcons.Court, s.pbWaitAny, null, any) { any = it }
                         err?.let { Text(it, color = TsmColors.Orange, fontSize = 13.sp) }
                     }
                 },
@@ -87897,7 +88972,7 @@ private fun DayGrid(s: Strings, d: SrvDay, ct: ClubTime, onBusy: (CourtInfo, Lon
             Box(Modifier.width(B_TIME_W.dp))
             for (court in d.courts) Column(Modifier.width(B_CELL_W.dp).padding(horizontal = 4.dp, vertical = 6.dp)) {
                 Text(court.name, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(courtTraits(s, court), color = TsmColors.TextDim, fontSize = 11.sp, maxLines = 2, lineHeight = 13.sp)
+                Text(courtTraits(s, court), color = TsmColors.TextDim, fontSize = 12.sp, maxLines = 2, lineHeight = 15.sp)
             }
         }
         for (start in starts) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -87998,9 +89073,9 @@ private fun SeekDialog(c: MatchController, me: SrvMe, day: SrvDay?, date: String
     var busy by remember { mutableStateOf(false) }
     @Composable fun stepper(label: String, v: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-        androidx.compose.material3.IconButton(onClick = { onChange(v - step) }) { androidx.compose.material3.Icon(Icons.Filled.Remove, null) }
+        androidx.compose.material3.IconButton(onClick = { onChange(v - step) }) { androidx.compose.material3.Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text(ct.hhmm(v), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-        androidx.compose.material3.IconButton(onClick = { onChange(v + step) }) { androidx.compose.material3.Icon(Icons.Filled.Add, null) }
+        androidx.compose.material3.IconButton(onClick = { onChange(v + step) }) { androidx.compose.material3.Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
     AlertDialog(
         onDismissRequest = { onDone(false) },
@@ -88288,9 +89363,9 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
     @Composable fun stepper(label: String, v: Int, min: Int, max: Int, step: Int = 1, fmt: (Int) -> String = { it.toString() }, onChange: (Int) -> Unit) =
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, color = TsmColors.TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f))
-            IconButton(onClick = { onChange((v - step).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, null) }
+            IconButton(onClick = { onChange((v - step).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
             Text(fmt(v), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-            IconButton(onClick = { onChange((v + step).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, null) }
+            IconButton(onClick = { onChange((v + step).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
         }
 
     fun save() { if (conf.paired) c.serverArea.saveServerRules(rules, pay, publicUrl) }
@@ -88303,9 +89378,9 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
                 if (!conf.paired) {
                     Text(s.srvIntro, color = TsmColors.TextDim, fontSize = 13.sp)
                     OutlinedTextField(url, { url = it }, label = { Text(s.srvAddress) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), supportingText = { Text(s.srvAddressHint, fontSize = 11.sp) })
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), supportingText = { Text(s.srvAddressHint, fontSize = 12.sp) })
                     OutlinedTextField(code, { code = it }, label = { Text(s.srvSetupCode) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters), supportingText = { Text(s.srvSetupHint, fontSize = 11.sp) })
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters), supportingText = { Text(s.srvSetupHint, fontSize = 12.sp) })
                     GhostButton(s.srvPair, Icons.Filled.Link, {
                         busy = true; msg = null
                         scope.launch { msg = c.serverArea.pairServer(url, code)?.let { srvErrorText(s, it) }; busy = false }
@@ -88324,7 +89399,7 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
                         scope.launch { c.serverArea.saveServerRules(rules, pay, publicUrl); msg = c.serverArea.syncServerNow()?.let { srvErrorText(s, it) } ?: s.srvSynced; busy = false }
                     }, Modifier.fillMaxWidth(), enabled = !busy)
                     OutlinedTextField(publicUrl, { publicUrl = it }, label = { Text(s.srvPublicUrl) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), supportingText = { Text(s.srvPublicUrlHint, fontSize = 11.sp) })
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), supportingText = { Text(s.srvPublicUrlHint, fontSize = 12.sp) })
                     TunnelSection(c, publicUrl) { publicUrl = it; c.serverArea.saveServerRules(rules, pay, it) }
                     SwitchRow(Icons.Filled.NotificationsActive, s.srvAlerts, s.srvAlertsHint, conf.alerts) { on ->
                         c.serverArea.setServerAlerts(on)
@@ -88350,7 +89425,7 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
                     if (courts.size > 1) {
                         Text(s.srvCourts, color = TsmColors.TextDim, fontSize = 13.sp)
                         val on = rules.courts.ifEmpty { courts }
-                        for (ct in courts) SwitchRow(Icons.Filled.SportsTennis, ct, null, ct in on) { yes ->
+                        for (ct in courts) SwitchRow(com.tennis.scoremanager.ui.TsmIcons.Court, ct, null, ct in on) { yes ->
                             val list = (if (yes) on + ct else on - ct).distinct().ifEmpty { listOf(ct) }
                             // Tutti i campi = lista vuota, così un campo nuovo è subito prenotabile.
                             rules = rules.copy(courts = if (courts.all { it in list }) emptyList() else courts.filter { it in list })
@@ -88982,9 +90057,9 @@ private fun EntryDialog(c: MatchController, t: ClubTournament, e: CTEntry, onDon
                 if (!t.drawn) {
                     Text(s.ctSeedHint, color = TsmColors.TextDim, fontSize = 13.sp)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { seed = seed?.let { if (it <= 1) null else it - 1 } }) { Icon(Icons.Filled.Remove, null) }
+                        IconButton(onClick = { seed = seed?.let { if (it <= 1) null else it - 1 } }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                         Text(seed?.let { s.ctSeedN(it) } ?: s.ctSeedAuto, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                        IconButton(onClick = { seed = (seed ?: 0) + 1 }) { Icon(Icons.Filled.Add, null) }
+                        IconButton(onClick = { seed = (seed ?: 0) + 1 }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                     }
                     TextButton(onClick = { c.competitions.removeClubEntry(t, e.id); onDone() }) { Text(s.ctRemoveEntry, color = TsmColors.Danger) }
                 }
@@ -89097,9 +90172,9 @@ private fun TournamentEditDialog(c: MatchController, t: ClubTournament?, onDone:
         OutlinedTextField(v, { onChange(it.take(60)) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(label) })
     @Composable fun stepper(label: String, v: Int, min: Int, max: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-        IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text("$v", color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-        IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, null) }
+        IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
     val wz = t == null
     var step by remember { androidx.compose.runtime.mutableIntStateOf(0) }
@@ -89206,7 +90281,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -89299,7 +90373,7 @@ fun CourtStatsScreen(c: MatchController) {
         if (r.online > 0) Text(s.stOnline(r.online), color = TsmColors.TextDim, fontSize = 13.sp)
         if (r.tournamentHours > 0) Text(s.stTournaments(hours(r.tournamentHours)), color = TsmColors.TextDim, fontSize = 13.sp)
 
-        SectionCard(s.stByCourt, Icons.Filled.SportsTennis) {
+        SectionCard(s.stByCourt, com.tennis.scoremanager.ui.TsmIcons.Court) {
             for (row in r.courts) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(row.court, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -89351,7 +90425,7 @@ fun CourtStatsScreen(c: MatchController) {
             }
         }
         if (r.bookings == 0) Text(s.stNone, color = TsmColors.TextDim)
-        Text(s.stRevenueHint, color = TsmColors.TextDim, fontSize = 11.sp)
+        Text(s.stRevenueHint, color = TsmColors.TextDim, fontSize = 12.sp)
     }
 }
 TSM_EOF
@@ -89391,7 +90465,6 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Thermostat
@@ -89534,17 +90607,17 @@ fun ColumnScope.PlanBody(c: MatchController, inTab: Boolean = false) {
     // Senza campi non c'è planning: prima si scrivono.
     if (courts.isEmpty()) {
         Text(s.clubNoCourts, color = TsmColors.TextDim)
-        BigButton(s.crtTitle, Icons.Filled.SportsTennis, { manage = true }, Modifier.fillMaxWidth())
+        BigButton(s.crtTitle, com.tennis.scoremanager.ui.TsmIcons.Court, { manage = true }, Modifier.fillMaxWidth())
         if (manage) CourtsManageDialog(c) { manage = false }
         return
     }
     run {
         // Il giorno: indietro, oggi, il calendario, avanti.
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { day = CourtPlans.addDays(day, -1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, tint = TsmColors.TextMain) }
+            IconButton(onClick = { day = CourtPlans.addDays(day, -1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, com.tennis.scoremanager.ui.LocalStrings.current.a11yPrev, tint = TsmColors.TextMain) }
             // Il giorno prende lo spazio che resta: le due frecce restano a vista.
             DateButton(s.planDay, day, lang, Modifier.weight(1f)) { day = CourtPlans.dayStart(it) }
-            IconButton(onClick = { day = CourtPlans.addDays(day, 1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = TsmColors.TextMain) }
+            IconButton(onClick = { day = CourtPlans.addDays(day, 1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, com.tennis.scoremanager.ui.LocalStrings.current.a11yNext, tint = TsmColors.TextMain) }
         }
         // Festa nazionale: in rosso, così si vede subito.
         com.tennis.scoremanager.data.Holidays.on(day + 12 * 3_600_000L, com.tennis.scoremanager.data.Holidays.country(lang.code))?.let { name ->
@@ -89560,7 +90633,7 @@ fun ColumnScope.PlanBody(c: MatchController, inTab: Boolean = false) {
         Box {
             GhostButton(s.planManage, Icons.Filled.Settings, { manageMenu = true }, Modifier.fillMaxWidth())
             androidx.compose.material3.DropdownMenu(expanded = manageMenu, onDismissRequest = { manageMenu = false }) {
-                androidx.compose.material3.DropdownMenuItem(text = { Text(s.crtTitle) }, leadingIcon = { Icon(Icons.Filled.SportsTennis, null) }, onClick = { manageMenu = false; manage = true })
+                androidx.compose.material3.DropdownMenuItem(text = { Text(s.crtTitle) }, leadingIcon = { Icon(com.tennis.scoremanager.ui.TsmIcons.Court, null) }, onClick = { manageMenu = false; manage = true })
                 androidx.compose.material3.DropdownMenuItem(text = { Text(s.blkShort) }, leadingIcon = { Icon(Icons.Filled.Block, null) }, onClick = { manageMenu = false; blocks = true })
                 androidx.compose.material3.DropdownMenuItem(text = { Text(s.planSettings) }, leadingIcon = { Icon(Icons.Filled.Schedule, null) }, onClick = { manageMenu = false; settings = true })
                 if (com.tennis.scoremanager.ClubFeature.STATS in features) androidx.compose.material3.DropdownMenuItem(text = { Text(s.stTitle) }, leadingIcon = { Icon(Icons.Filled.BarChart, null) }, onClick = { manageMenu = false; c.openCourtStats() })
@@ -89576,7 +90649,7 @@ fun ColumnScope.PlanBody(c: MatchController, inTab: Boolean = false) {
                 Box(Modifier.width(TIME_W.dp))
                 for (ct in courts) Column(Modifier.width(CELL_W.dp).padding(horizontal = 4.dp, vertical = 6.dp)) {
                     Text(ct, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(courtTraits(s, plan.settings.info(ct)), color = TsmColors.TextDim, fontSize = 11.sp, maxLines = 2, lineHeight = 13.sp)
+                    Text(courtTraits(s, plan.settings.info(ct)), color = TsmColors.TextDim, fontSize = 12.sp, maxLines = 2, lineHeight = 15.sp)
                 }
             }
             for (slot in slots) {
@@ -89667,9 +90740,9 @@ private fun BookingDialog(c: MatchController, b0: CourtBooking, isNew: Boolean, 
                 }, Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(s.bkDuration, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { b = b.copy(minutes = (b.minutes - 30).coerceAtLeast(30)) }) { Icon(Icons.Filled.Remove, null) }
+                    IconButton(onClick = { b = b.copy(minutes = (b.minutes - 30).coerceAtLeast(30)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                     Text(s.bkMinutes(b.minutes), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-                    IconButton(onClick = { b = b.copy(minutes = (b.minutes + 30).coerceAtMost(600)) }) { Icon(Icons.Filled.Add, null) }
+                    IconButton(onClick = { b = b.copy(minutes = (b.minutes + 30).coerceAtMost(600)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                 }
                 val kinds = BookingKind.entries
                 Segmented(kinds.map { SegOption(bookingKindName(s, it)) }, kinds.indexOf(b.kind), { b = b.copy(kind = kinds[it]) }, columns = 2)
@@ -89682,7 +90755,7 @@ private fun BookingDialog(c: MatchController, b0: CourtBooking, isNew: Boolean, 
                     for (id in b.players) c.playerById(id)?.let { p ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(p.name, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                            IconButton(onClick = { b = b.copy(players = b.players - id) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                            IconButton(onClick = { b = b.copy(players = b.players - id) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                         }
                     }
                     if (b.players.size < 4) GhostButton(s.bkAddPlayer, Icons.Filled.PersonAdd, { picking = true }, Modifier.fillMaxWidth())
@@ -89723,8 +90796,8 @@ private fun BookingDialog(c: MatchController, b0: CourtBooking, isNew: Boolean, 
                 if (isNew) Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Repeat, null, tint = TsmColors.TextDim)
                     Text(if (weeks == 1) s.bkRepeatNo else s.bkRepeatWeeks(weeks), color = TsmColors.TextMain, modifier = Modifier.weight(1f).padding(start = 8.dp))
-                    IconButton(onClick = { weeks = (weeks - 1).coerceAtLeast(1) }) { Icon(Icons.Filled.Remove, null) }
-                    IconButton(onClick = { weeks = (weeks + 1).coerceAtMost(40) }) { Icon(Icons.Filled.Add, null) }
+                    IconButton(onClick = { weeks = (weeks - 1).coerceAtLeast(1) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
+                    IconButton(onClick = { weeks = (weeks + 1).coerceAtMost(40) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                 }
                 if (!isNew) {
                     if (b0.players.isNotEmpty()) GhostButton(s.bkNotify, Icons.Filled.Campaign, { onDone(null); c.planning.noticeBooking(b0) }, Modifier.fillMaxWidth())
@@ -89803,9 +90876,9 @@ internal fun PlanSettingsDialog(c: MatchController, st0: CourtSettings, onDone: 
     var priceL by remember { mutableStateOf(plain(st0.centsPerHourLights, lang)) }
     @Composable fun stepper(label: String, v: Int, min: Int, max: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-        IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text("%02d:00".format(v), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-        IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, null) }
+        IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
     AlertDialog(
         onDismissRequest = onDone,
@@ -90445,7 +91518,7 @@ fun DeskScreen(c: MatchController) {
             }
         }
         Text(s.deskFingerprint, color = TsmColors.TextDim, fontSize = 12.sp)
-        Text(ui.fingerprint, color = TsmColors.TextDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+        Text(ui.fingerprint, color = TsmColors.TextDim, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
         GhostButton(s.deskStop, Icons.Filled.PowerSettingsNew, { c.desk.stop() }, Modifier.fillMaxWidth())
     }
     ui.waitingIp?.let { ip ->
@@ -90583,7 +91656,7 @@ fun DrillLibraryScreen(c: MatchController) {
                 }
             }
         }
-        Text(s.dlOriginal, color = TsmColors.TextDim, fontSize = 11.sp)
+        Text(s.dlOriginal, color = TsmColors.TextDim, fontSize = 12.sp)
     }
     open?.let { item -> texts[item.id]?.let { DrillDetail(c, item, it) { open = null } } }
 }
@@ -90819,10 +91892,10 @@ private fun DrillEditDialog(c: MatchController, drill: Drill?, onDone: () -> Uni
                 for ((i, st) in steps.withIndex()) {
                     SectionCard(s.drillStep(i + 1), Icons.Filled.FormatListNumbered) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = { set(i, st.copy(count = (st.count - 5).coerceAtLeast(1))) }) { Icon(Icons.Filled.Remove, null) }
+                            IconButton(onClick = { set(i, st.copy(count = (st.count - 5).coerceAtLeast(1))) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                             Text(s.drillShots(st.count), color = TsmColors.TextMain, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                            IconButton(onClick = { set(i, st.copy(count = (st.count + 5).coerceAtMost(200))) }) { Icon(Icons.Filled.Add, null) }
-                            if (steps.size > 1) IconButton(onClick = { steps = steps.filterIndexed { k, _ -> k != i } }) { Icon(Icons.Filled.Delete, null, tint = TsmColors.Danger) }
+                            IconButton(onClick = { set(i, st.copy(count = (st.count + 5).coerceAtMost(200))) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
+                            if (steps.size > 1) IconButton(onClick = { steps = steps.filterIndexed { k, _ -> k != i } }) { Icon(Icons.Filled.Delete, com.tennis.scoremanager.ui.LocalStrings.current.delete, tint = TsmColors.Danger) }
                         }
                         @Composable fun <T> pick(values: List<T?>, label: (T) -> String, cur: T?, onPick: (T?) -> Unit) =
                             Segmented(values.map { v -> SegOption(v?.let(label) ?: "—") }, values.indexOf(cur), { onPick(values[it]) })
@@ -90968,7 +92041,7 @@ fun HelpScreen(c: MatchController) {
         OutlinedTextField(
             query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
             label = { Text(s.helpSearch) }, leadingIcon = { Icon(Icons.Filled.Search, null) },
-            trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, null) } },
+            trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yClear) } },
         )
         if (query.isNotBlank()) {
             val hits = HelpDoc.search(sections, query)
@@ -91665,6 +92738,8 @@ fun HomeScreen(c: MatchController) {
             HomeTab.PROGRESS -> ProgressTab(c)
             HomeTab.MORE -> MoreTab(c, role) { tour = true }
             HomeTab.STUDENTS -> CoachTab(c)
+            HomeTab.COACH_TODAY -> CoachTodayTab(c)
+            HomeTab.COACH_TRAIN -> CoachTrainTab(c)
             HomeTab.TOURNAMENTS -> TournamentsTab(c)
             HomeTab.COURTS -> PlanBody(c, inTab = true)
             HomeTab.PEOPLE -> PeopleTab(c)
@@ -91748,7 +92823,8 @@ private fun MoreFeaturesEntry(c: MatchController, role: com.tennis.scoremanager.
     else PlayerFeature.entries.filter { it !in pf }.map { com.tennis.scoremanager.ui.playerFeatureInfo(s, it).first }
     if (off.isEmpty()) return
     androidx.compose.runtime.CompositionLocalProvider(com.tennis.scoremanager.ui.LocalArea provides TsmColors.AreaSettings) {
-        Entry(Icons.Filled.Tune, s.mfTitle(off.size), off.joinToString(", ")) { open = true }
+        // Le prime due e quante altre: l'elenco intero si vede toccando.
+        Entry(Icons.Filled.Tune, s.mfTitle(off.size), off.take(2).joinToString(", ") + if (off.size > 2) " +${off.size - 2}" else "") { open = true }
     }
     if (open) {
         if (role == com.tennis.scoremanager.Role.CLUB) com.tennis.scoremanager.ui.ClubFeaturesDialog(c) { open = false; c.storage.clubFeaturesSeen = true }
@@ -91764,6 +92840,8 @@ private fun tabInfo(s: com.tennis.scoremanager.ui.Strings, t: HomeTab): Pair<Str
     HomeTab.PROGRESS -> s.tabProgress to Icons.AutoMirrored.Filled.TrendingUp
     HomeTab.MORE -> s.tabMore to Icons.Filled.MoreHoriz
     HomeTab.STUDENTS -> s.studentsTitle to Icons.Filled.Groups
+    HomeTab.COACH_TODAY -> s.tdTitle to Icons.Filled.Today
+    HomeTab.COACH_TRAIN -> s.coTrainTab to com.tennis.scoremanager.ui.TsmIcons.Strokes
     HomeTab.TOURNAMENTS -> s.tabTournaments to Icons.Filled.EmojiEvents
     HomeTab.COURTS -> s.tabPlanning to Icons.Filled.CalendarMonth
     HomeTab.PEOPLE -> s.membersTitle to Icons.Filled.CardMembership
@@ -91776,7 +92854,8 @@ private fun tabHelp(t: HomeTab): String = when (t) {
     HomeTab.BOOKING -> "7.18"
     HomeTab.TRAIN -> "7.1"
     HomeTab.PROGRESS -> "7.2"
-    HomeTab.STUDENTS -> "7.6"
+    HomeTab.STUDENTS, HomeTab.COACH_TODAY -> "7.6"
+    HomeTab.COACH_TRAIN -> "7.5"
     HomeTab.TOURNAMENTS -> "7.13"
     HomeTab.COURTS -> "7.15"
     HomeTab.PEOPLE -> "7.11"
@@ -91800,24 +92879,38 @@ fun roleIcon(r: com.tennis.scoremanager.Role): ImageVector = when (r) {
 private fun CoachTab(c: MatchController) {
     val s = LocalStrings.current
     val students by c.students.collectAsState()
-    // Le partite lasciate a metà (da "Partita con…"), da riprendere con un tocco.
-    ResumeEntries(c, club = false)
     Entry(Icons.Filled.Groups, s.studentsTitle, s.studentsHint, main = true) { c.openStudents() }
-    for (st in students.take(6)) Entry(Icons.Filled.Person, st.name, c.playersArea.playerHint(st)) { c.openStudent(st.id) }
-    // L'agenda delle lezioni: la prossima nella riga, e dentro il promemoria di quelle di domani.
+    for (st in students.take(10)) Entry(Icons.Filled.Person, st.name, c.playersArea.playerHint(st)) { c.openStudent(st.id) }
+}
+
+/**
+ * Allenatore › Oggi: la prossima lezione (l'agenda), le partite lasciate a metà, i corsi della segreteria con le
+ * presenze da mandare e il riepilogo del mese.
+ */
+@Composable
+private fun CoachTodayTab(c: MatchController) {
+    val s = LocalStrings.current
     val book by c.coaching.coachBook.collectAsState()
     val next = com.tennis.scoremanager.data.Coaching.upcoming(book.lessons, System.currentTimeMillis()).firstOrNull()
-    Entry(Icons.Filled.CalendarMonth, s.coAgenda, next?.let { s.coNextLesson(c.coaching.lessonWhen(it)) } ?: s.coAgendaHint) { c.coaching.openLessons() }
+    Entry(Icons.Filled.CalendarMonth, s.coAgenda, next?.let { s.coNextLesson(c.coaching.lessonWhen(it)) } ?: s.coAgendaHint, main = true) { c.coaching.openLessons() }
+    // Le partite lasciate a metà (da "Partita con…"), da riprendere con un tocco.
+    ResumeEntries(c, club = false)
     // I corsi della scuola ricevuti dalla segreteria (scheda corso), con le presenze da mandare.
     com.tennis.scoremanager.ui.CoachCoursesSection(c)
     var month by remember { mutableStateOf(false) }
     Entry(Icons.Filled.EventNote, s.cmMonth, s.cmMonthHint) { month = true }
     if (month) com.tennis.scoremanager.ui.MonthSummaryDialog(c) { month = false }
+}
+
+/** Allenatore › Allenamenti: i colpi degli allievi, la raccolta di esercizi e TSM Arena. */
+@Composable
+private fun CoachTrainTab(c: MatchController) {
+    val s = LocalStrings.current
     // Gli esercizi si scelgono e si gestiscono dentro l'allenamento (Esercizio › Gestisci), una strada sola.
     ServeTrainingCard(c, coach = true)
     // La raccolta di esercizi illustrati, per preparare le lezioni.
     Entry(Icons.AutoMirrored.Filled.MenuBook, s.dlTitle, s.dlHint) { c.go(Screen.DRILL_LIBRARY) }
-    // TSM Arena: tennis sulla TV coi braccialetti, da casa tra una lezione e l'altra.
+    // TSM Arena: tennis sulla TV coi braccialetti.
     Entry(Icons.Filled.SportsEsports, s.arenaTitle, s.arenaHint) { c.openArena() }
 }
 
@@ -91890,7 +92983,8 @@ internal fun Entry(icon: ImageVector, title: String, hint: String?, main: Boolea
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(title, color = if (main) on else TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = if (main) 19.sp else 16.sp)
-                    hint?.let { Text(it, color = if (main) on else TsmColors.TextDim, fontSize = 13.sp) }
+                    // Una riga di spiegazione (al massimo due col carattere grande): il resto sta nel "?".
+                    hint?.let { Text(it, color = if (main) on else TsmColors.TextDim, fontSize = 13.sp, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
                 }
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = if (main) on else TsmColors.TextDim)
             }
@@ -91970,6 +93064,21 @@ private fun PlayTab(c: MatchController, historyHere: Boolean) {
         text = { Text(s.cmEmptyText) },
         confirmButton = { androidx.compose.material3.TextButton(onClick = { clubEmpty = false }) { Text(s.ok) } },
     )
+    // L'ultima partita finita, col risultato in grande: un tocco apre lo storico.
+    val last = remember(history) { history.filter { it.state.winner != null }.maxByOrNull { it.record.endedAt ?: it.record.updatedAt } }
+    if (last != null) {
+        val names = remember(last.record.id, s) { com.tennis.scoremanager.data.Names(last.record.setup, s) }
+        val w = last.state.winner!!
+        val lang = c.options.collectAsState().value.lang
+        val day = com.tennis.scoremanager.ui.shortDay(last.record.endedAt ?: last.record.updatedAt, lang.locale)
+        com.tennis.scoremanager.ui.HeroCard(
+            // I set dalla parte di chi ha vinto; un ritiro prima della fine lo dice sotto.
+            label = s.heroLastMatch(day),
+            value = if (last.state.sets.isEmpty()) com.tennis.scoremanager.data.Reports.resultLine(last.state, w, s) else com.tennis.scoremanager.data.Reports.scoreLine(last.state, w),
+            detail = s.heroWinner(names.short(w), names.short(w.other)) + (last.state.retired?.let { " · " + (if (last.state.disqualified) s.ctDisqualified else s.ctRetired) } ?: ""),
+            onClick = { c.openHistory() },
+        )
+    }
     // Senza la scheda Progressi (spenta in Cosa usi) lo storico, con le partite sospese, resta qui.
     if (historyHere) Entry(Icons.Filled.History, s.historyTitle, s.progressHistoryHint) { c.openHistory() }
     // Questo telefono come tabellone, come telecamera dell'arbitro o per riprendere da solo.
@@ -91977,6 +93086,8 @@ private fun PlayTab(c: MatchController, historyHere: Boolean) {
     Entry(Icons.Filled.Tv, s.displayMode, s.playAsBoardHint) { context.startActivity(Intent(context, DisplayActivity::class.java)) }
     if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.Videocam, s.playAsCamera, s.playAsCameraHint) { c.go(Screen.DEVICES) }
     if (PlayerFeature.VIDEO in pf) Entry(Icons.Filled.FiberManualRecord, s.videoRecord, s.videoRecordHint) { context.startActivity(Intent(context, CameraActivity::class.java)) }
+    // TSM Arena: tennis sulla TV coi braccialetti come racchette (sta col tabellone: è un gioco sulla TV).
+    if (PlayerFeature.BANDS in pf || PlayerFeature.TRAINING in pf) Entry(Icons.Filled.SportsEsports, s.arenaTitle, s.arenaHint) { c.openArena() }
 }
 
 /**
@@ -92039,7 +93150,6 @@ private fun ResumeEntries(c: MatchController, club: Boolean?) {
     val lang = c.options.collectAsState().value.lang
     val list = saved.filter { club == null || c.isClubRecord(it.id) == club }.sortedByDescending { it.updatedAt }
     var open by remember { mutableStateOf(false) }
-    var toDelete by remember { mutableStateOf<com.tennis.scoremanager.data.MatchRecord?>(null) }
     if (list.isNotEmpty()) {
         // Una voce sola: quante sono e l'ultima; un tocco apre l'elenco per scegliere quale riprendere.
         Entry(Icons.Filled.History, s.resumeMatch, s.historySuspended(list.size) + " · " + matchNames(list.first(), s)) { open = true }
@@ -92053,29 +93163,13 @@ private fun ResumeEntries(c: MatchController, club: Boolean?) {
             else androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(list.size, key = { list[it].id }) { k ->
                     val rec = list[k]
-                    SavedRow(rec, lang, onOpen = { open = false; c.resumeSaved(rec) }, onDelete = { toDelete = rec })
+                    SavedRow(rec, lang, onOpen = { open = false; c.resumeSaved(rec) }, onDelete = { c.deleteSaved(rec); if (list.size <= 1) open = false })
                 }
             }
         },
         confirmButton = { androidx.compose.material3.TextButton(onClick = { open = false }) { Text(s.back) } },
     )
-    toDelete?.let { rec ->
-        val n = matchNames(rec, s, " ${s.vs} ")
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { toDelete = null },
-            title = { Text(s.deleteSavedTitle) },
-            text = { Text(s.deleteSavedText(n)) },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = {
-                    c.deleteSaved(rec)
-                    toDelete = null
-                    // Era l'ultima: l'elenco vuoto non serve più.
-                    if (list.size <= 1) open = false
-                }) { Text(s.delete, color = TsmColors.Danger) }
-            },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { toDelete = null }) { Text(s.back) } },
-        )
-    }
+
 }
 
 /**
@@ -92127,13 +93221,25 @@ private fun BookingTab(c: MatchController) {
 private fun TrainTab(c: MatchController) {
     val s = LocalStrings.current
     val pf by c.features.playerFeatures.collectAsState()
+    // L'ultimo allenamento dei colpi, con la percentuale di colpi dentro in grande: un tocco apre le sue sessioni.
+    val sessions by c.serveSessions.collectAsState()
+    LaunchedEffect(Unit) { c.refreshServeSessions() }
+    val lastSession = sessions.filter { it.student == null && com.tennis.scoremanager.data.ServeTraining.count(it.serves).pct != null }.maxByOrNull { it.startedAt }
+    if (PlayerFeature.TRAINING in pf && lastSession != null) {
+        val n = com.tennis.scoremanager.data.ServeTraining.count(lastSession.serves)
+        val lang = c.options.collectAsState().value.lang
+        val day = com.tennis.scoremanager.ui.shortDay(lastSession.startedAt, lang.locale)
+        com.tennis.scoremanager.ui.HeroCard(
+            label = s.heroLastTraining("${com.tennis.scoremanager.ui.strokeLabel(s, lastSession.stroke)} · $day"),
+            value = s.heroInOf("${n.pct}%"), detail = s.serveCountLine(n.inPlay, n.total),
+            onClick = { c.setTrainStudent(null); c.openStrokeSessions(lastSession.stroke) },
+        )
+    }
     if (PlayerFeature.HEART in pf) Entry(Icons.Filled.MonitorHeart, s.trainCardio, s.trainCardioHint, main = true) { c.workoutArea.openWorkouts() }
     // Servizio, dritto, rovescio e volée: avvio, sessioni salvate, clip e analisi del movimento.
     if (PlayerFeature.TRAINING in pf) ServeTrainingCard(c, coach = false)
     // La raccolta di esercizi illustrati (da aggiungere ai propri).
     Entry(Icons.AutoMirrored.Filled.MenuBook, s.dlTitle, s.dlHint) { c.go(Screen.DRILL_LIBRARY) }
-    // TSM Arena: tennis sulla TV coi braccialetti come racchette.
-    if (PlayerFeature.BANDS in pf || PlayerFeature.TRAINING in pf) Entry(Icons.Filled.SportsEsports, s.arenaTitle, s.arenaHint) { c.openArena() }
 }
 
 @Composable
@@ -92146,14 +93252,23 @@ private fun ProgressTab(c: MatchController) {
         if (me.isBlank()) null else c.progress.ratingSports().firstOrNull()?.let { c.progress.ratingTable(it).player(c.myKey()) }
     }
     val pf by c.features.playerFeatures.collectAsState()
-    if (PlayerFeature.PROGRESS in pf) Entry(
-        Icons.AutoMirrored.Filled.TrendingUp, "${s.ratingTitle} · ${s.progressTitle}",
-        // Con meno di 5 partite il numero dice ancora poco: "in calcolo" al posto del numero.
-        mine?.let {
-            if (it.provisional) "$me · ${s.ratingCalc(com.tennis.scoremanager.data.Rating.PROVISIONAL - it.matches)}"
-            else "$me: ${it.rating} · ${s.ratingMatches(it.matches, it.wins)}"
-        } ?: s.progressTrendHint, main = true,
-    ) { c.progress.openProgress() }
+    // Il numero protagonista: il proprio rating, grande, con l'andamento; con meno di 5 partite in grigio, "in calcolo".
+    if (PlayerFeature.PROGRESS in pf && mine != null) com.tennis.scoremanager.ui.HeroCard(
+        label = "${s.ratingTitle} · $me", value = mine.rating.toString(),
+        detail = if (mine.provisional) s.ratingCalc(com.tennis.scoremanager.data.Rating.PROVISIONAL - mine.matches)
+        else listOfNotNull(
+            s.ratingMatches(mine.matches, mine.wins),
+            mine.history.size.takeIf { it >= 2 }?.let { s.ratingLast(com.tennis.scoremanager.ui.ratingDelta(mine.history[it - 1].second - mine.history[it - 2].second)) },
+        ).joinToString(" · "),
+        dim = mine.provisional, onClick = { c.progress.openProgress() },
+    ) {
+        if (!mine.provisional && mine.history.size >= 2) {
+            com.tennis.scoremanager.ui.RatingTrend(mine.history.takeLast(12).map { it.second }, com.tennis.scoremanager.ui.LocalArea.current, 40.dp)
+        }
+    }
+    else if (PlayerFeature.PROGRESS in pf) Entry(Icons.AutoMirrored.Filled.TrendingUp, "${s.ratingTitle} · ${s.progressTitle}", s.progressTrendHint, main = true) {
+        c.progress.openProgress()
+    }
     // La scheda progressi mandata dal proprio allenatore (valutazione, obiettivi, test, lezioni).
     com.tennis.scoremanager.ui.MyCoachSection(c)
     Entry(Icons.Filled.History, s.historyTitle, s.progressHistoryHint) { c.openHistory() }
@@ -92162,28 +93277,24 @@ private fun ProgressTab(c: MatchController) {
     var year by remember { mutableStateOf(false) }
     Entry(Icons.Filled.CalendarMonth, s.yrTitle, s.yrHint) { year = true }
     if (year) com.tennis.scoremanager.ui.YearReviewDialog(c) { year = false }
-    if (PlayerFeature.RACKETS in pf) Entry(Icons.Filled.SportsTennis, s.racketMine, s.progressRacketsHint) { c.racketArea.openRackets() }
+    if (PlayerFeature.RACKETS in pf) Entry(com.tennis.scoremanager.ui.TsmIcons.Racket, s.racketMine, s.progressRacketsHint) { c.racketArea.openRackets() }
     // Allenamento dei tuoi colpi: per ogni colpo la percentuale di colpi dentro, sessione dopo sessione (quelli degli
     // allievi stanno nelle loro schede).
     val sessions by c.serveSessions.collectAsState()
     LaunchedEffect(Unit) { c.refreshServeSessions() }
     val ofTrainee = sessions.filter { it.student == null }
     val done = com.tennis.scoremanager.data.TrainedStroke.entries.filter { t -> ofTrainee.any { it.stroke == t } }
+    // Qui solo il riassunto (l'ultima percentuale di ogni colpo): i grafici e le sessioni stanno in Allenati.
     if (done.isNotEmpty() && PlayerFeature.TRAINING in pf) {
-        com.tennis.scoremanager.ui.SectionCard(s.progressStrokes, Icons.Filled.SportsTennis) {
-            Text(s.progressStrokesHint, color = TsmColors.TextDim, fontSize = 13.sp)
-            for (t in done) {
-                val mine = ofTrainee.filter { it.stroke == t }
-                val title = "${com.tennis.scoremanager.ui.strokeLabel(s, t)} · ${mine.size}"
-                Surface(onClick = { c.setTrainStudent(null); c.openStrokeSessions(t) }, color = TsmColors.Surface, modifier = Modifier.fillMaxWidth()) {
-                    // Con una sessione sola non c'è linea: basta il nome del colpo.
-                    if (mine.count { com.tennis.scoremanager.data.ServeTraining.count(it.serves).pct != null } >= 2) {
-                        com.tennis.scoremanager.ui.StrokeTrend(mine, title)
-                    } else {
-                        Text(title, color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
+        val line = done.joinToString(" · ") { t ->
+            val last = ofTrainee.filter { it.stroke == t }.maxByOrNull { it.startedAt }
+            val pct = last?.let { com.tennis.scoremanager.data.ServeTraining.count(it.serves).pct }
+            com.tennis.scoremanager.ui.strokeLabel(s, t) + (pct?.let { " $it%" } ?: "")
+        }
+        val trainTab by c.activeRole.collectAsState()
+        Entry(com.tennis.scoremanager.ui.TsmIcons.Strokes, s.progressStrokes, line) {
+            if (HomeTab.TRAIN in trainTab.tabs) c.homeTab.value = HomeTab.TRAIN
+            else { c.setTrainStudent(null); c.openStrokeSessions(done.first()) }
         }
     }
 }
@@ -92213,7 +93324,7 @@ private fun MoreTab(c: MatchController, role: com.tennis.scoremanager.Role, onTo
             if (role == com.tennis.scoremanager.Role.COACH) Entry(Icons.Filled.Computer, s.ccDeskTitle, s.ccDeskHint) { c.go(Screen.DESK) }
             // L'allenatore non ha Progressi: le racchette (sue e degli allievi) stanno qui.
             if (role == com.tennis.scoremanager.Role.COACH && PlayerFeature.RACKETS in c.features.playerFeatures.collectAsState().value) {
-                Entry(Icons.Filled.SportsTennis, s.racketMine, s.progressRacketsHint) { c.racketArea.openRackets() }
+                Entry(com.tennis.scoremanager.ui.TsmIcons.Racket, s.racketMine, s.progressRacketsHint) { c.racketArea.openRackets() }
             }
             // Prima di entrare in un circolo: da qui si usa l'invito (poi c'è la scheda Circolo).
             val bookingAccounts by c.book.bookingAccounts.collectAsState()
@@ -92239,7 +93350,7 @@ private fun ClubGroup(c: MatchController) {
     SectionLabel(s.moreGroupClub)
     Entry(Icons.Filled.Business, c.storage.clubName.ifBlank { s.clubNoName }, s.clubNameHint) { edit = true }
     // Campi, orari e prezzi stanno nel Planning; senza Planning i campi (per tornei e Nuova partita) si scrivono qui.
-    if (ClubFeature.PLANNING !in f) Entry(Icons.Filled.SportsTennis, s.crtTitle, if (courts.isEmpty()) s.clubNoCourts else courts.joinToString(" · ")) { manage = true }
+    if (ClubFeature.PLANNING !in f) Entry(com.tennis.scoremanager.ui.TsmIcons.Court, s.crtTitle, if (courts.isEmpty()) s.clubNoCourts else courts.joinToString(" · ")) { manage = true }
     if (ClubFeature.SERVER in f) {
         val srv by c.clubServer.collectAsState()
         Entry(Icons.Filled.Cloud, s.srvTitle, if (srv.paired) s.srvConnected(srv.club.ifBlank { srv.url }) else s.srvButtonHint) { server = true }
@@ -92585,9 +93696,9 @@ fun LadderScreen(c: MatchController) {
         var del by remember { mutableStateOf(false) }
         @Composable fun stepper(label: String, v: Int, min: Int, max: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, color = TsmColors.TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f))
-            IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, null) }
+            IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
             Text(v.toString(), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-            IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, null) }
+            IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
         }
         AlertDialog(
             onDismissRequest = { settings = false },
@@ -92680,6 +93791,18 @@ fun LessonsScreen(c: MatchController) {
     ) {
         val tomorrow = tomorrowLessons(book, now)
         if (tomorrow.isNotEmpty()) BigButton(s.coRemindTomorrow(tomorrow.size), Icons.Filled.NotificationsActive, { c.coaching.noticeLessons(tomorrow) }, Modifier.fillMaxWidth())
+        // Le prossime lezioni nel calendario del telefono (file .ics: reimportato aggiorna, niente doppioni).
+        val context = androidx.compose.ui.platform.LocalContext.current
+        GhostButton(s.icsAdd, Icons.Filled.Event, {
+            val events = Coaching.upcoming(book.lessons, now).map { l ->
+                val who = l.group?.let { g -> book.groups.firstOrNull { it.id == g }?.name }
+                    ?: l.students.mapNotNull { c.playerById(it)?.name }.joinToString(", ")
+                com.tennis.scoremanager.data.IcsCalendar.Event(
+                    "lesson-" + l.id, l.start, l.start + l.minutes * 60_000L, s.icsLesson(who.ifBlank { s.coAgenda }), l.place, l.note,
+                )
+            }
+            com.tennis.scoremanager.ui.shareCalendar(context, c, s.icsLessonsName, events)
+        }, Modifier.fillMaxWidth())
         // Il mese (lezioni private, corsi, tornei, feste e impegni) o l'elenco delle prossime.
         var asList by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         com.tennis.scoremanager.ui.Segmented(listOf(com.tennis.scoremanager.ui.SegOption(s.agMonth), com.tennis.scoremanager.ui.SegOption(s.agList)), if (asList) 1 else 0, { asList = it == 1 })
@@ -93449,7 +94572,7 @@ private fun Scoreboard(state: MatchState, names: Names, s: Strings) {
 
 @Composable
 private fun HeaderCell(text: String, width: androidx.compose.ui.unit.Dp) {
-    Text(text, color = TsmColors.TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.width(width))
+    Text(text, color = TsmColors.TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.width(width))
 }
 
 @Composable
@@ -93669,7 +94792,7 @@ private fun PadButton(
             Text(text, color = fg, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center)
             if (sub != null) {
-                Text(sub, color = fg.copy(alpha = 0.8f), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(sub, color = fg.copy(alpha = 0.8f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -94028,7 +95151,7 @@ internal fun StatCard(title: String, content: @Composable () -> Unit) {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(TsmColors.Surface).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(title.uppercase(), color = TsmColors.TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp,
+        Text(title.uppercase(), color = TsmColors.TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp,
             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         content()
     }
@@ -94150,7 +95273,7 @@ private fun GameRow(g: MatchStats.GameLog, s: Strings) {
                     withStyle(SpanStyle(color = TsmColors.player(g.winner), fontWeight = FontWeight.Bold)) { append(end) }
                 }
             },
-            color = TsmColors.TextDim, fontSize = 11.sp, lineHeight = 16.sp, textAlign = TextAlign.Center,
+            color = TsmColors.TextDim, fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center,
         )
     }
 }
@@ -94464,7 +95587,7 @@ private fun DateField(label: String, value: Long?, lang: com.tennis.scoremanager
             DatePickerDialog(context, { _, y, mo, d -> onPick(Calendar.getInstance().apply { set(y, mo, d, 12, 0, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis) },
                 cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
         }, Modifier.weight(1f))
-        if (value != null) IconButton(onClick = { onPick(null) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+        if (value != null) IconButton(onClick = { onPick(null) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
     }
 }
 
@@ -94735,6 +95858,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -94994,7 +96118,7 @@ fun OptionsScreen(c: MatchController, page: OptionsPage = OptionsPage.MATCH) {
             GhostButton(s.likeLastChange, Icons.Filled.Tune, { c.quickStart.value = false }, Modifier.fillMaxWidth())
         }
         // Modalità (come l'ultima volta si vede solo coi braccialetti o i telecomandi: vanno collegati)
-        if (match && (!short || o.mode != PlayMode.REFEREE)) SectionCard(s.modeSection, Icons.Filled.SportsTennis) {
+        if (match && (!short || o.mode != PlayMode.REFEREE)) SectionCard(s.modeSection, com.tennis.scoremanager.ui.TsmIcons.Umpire) {
             // Una modalità per riga: tre nomi affiancati non ci stanno in tutte le lingue. Senza braccialetti e
             // telecomandi (Altro › Cosa usi) si segna solo da arbitro: niente scelta.
             if (c.features.uses(com.tennis.scoremanager.PlayerFeature.BANDS) || o.mode != PlayMode.REFEREE) Segmented(
@@ -95599,7 +96723,7 @@ private fun VoiceSection(c: MatchController, o: MatchOptions) {
             }
             SmallAction(s.generateVoice, Icons.Filled.RecordVoiceOver, Modifier.fillMaxWidth(), enabled = !generating) { c.voiceArea.generateVoice() }
         }
-        Text(c.voice.baseDir.absolutePath, color = TsmColors.TextDim, fontSize = 11.sp)
+        Text(c.voice.baseDir.absolutePath, color = TsmColors.TextDim, fontSize = 12.sp)
     }
 
     // Le registrazioni rimosse non si recuperano: si chiede conferma come per "Nuova partita" ed "Esci".
@@ -95636,13 +96760,15 @@ private fun SmallAction(text: String, icon: androidx.compose.ui.graphics.vector.
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.height(46.dp),
+        modifier = modifier.heightIn(min = 46.dp),
+        // Tre pulsanti in una riga: poco margine, così il testo ci sta (al massimo su due righe).
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 6.dp),
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(containerColor = TsmColors.SurfaceHigh, contentColor = TsmColors.TextMain),
     ) {
         Icon(icon, null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
-        Text(text, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, fontSize = 13.sp, maxLines = 2, lineHeight = 15.sp, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -96774,7 +97900,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Mood
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -96859,7 +97984,7 @@ fun RacketsScreen(c: MatchController) {
         onHelp = { c.openHelp("7.4") },
         title = s.racketTitle,
         subtitle = s.racketHint,
-        icon = Icons.Filled.SportsTennis,
+        icon = com.tennis.scoremanager.ui.TsmIcons.Racket,
         bottomBar = { GhostButton(s.back, Icons.AutoMirrored.Filled.ArrowBack, { c.back() }, Modifier.weight(1f)) },
     ) {
         Segmented(listOf(SegOption(s.racketMine), SegOption(s.racketCompare)), selected = tab, onSelect = { tab = it })
@@ -96932,7 +98057,7 @@ private fun RacketCard(
     onStringing: (Stringing) -> Unit,
 ) {
     val s = LocalStrings.current
-    SectionCard(r.label.ifBlank { s.racketNew }, Icons.Filled.SportsTennis, accent = if (r.retired) TsmColors.TextDim else TsmColors.Ball) {
+    SectionCard(r.label.ifBlank { s.racketNew }, com.tennis.scoremanager.ui.TsmIcons.Racket, accent = if (r.retired) TsmColors.TextDim else TsmColors.Ball) {
         val specs = specsLine(r.weightG, r.balanceMm, r.headCm2, r.pattern)
         if (specs.isNotEmpty()) Text(specs, color = TsmColors.TextDim, fontSize = 13.sp)
         if (r.owner.isNotBlank()) Text(r.owner, color = TsmColors.TextDim, fontSize = 13.sp)
@@ -97021,7 +98146,6 @@ fun RacketEditor(c: MatchController, start: Racket, isNew: Boolean, onClose: () 
     var owner by remember { mutableStateOf(start.owner) }
     var check by remember { mutableStateOf(start.checkHours.toString()) }
     var retired by remember { mutableStateOf(start.retired) }
-    var confirmDelete by remember { mutableStateOf(false) }
     fun build() = start.copy(
         name = name.trim(), brand = brand.trim(), model = model.trim(),
         weightG = weight.toIntOrNullTrim(), balanceMm = balance.toIntOrNullTrim(), headCm2 = head.toIntOrNullTrim(),
@@ -97032,7 +98156,7 @@ fun RacketEditor(c: MatchController, start: Racket, isNew: Boolean, onClose: () 
         onHelp = { c.openHelp("7.4") },
         title = if (isNew) s.racketNew else s.racketEdit,
         subtitle = start.label.takeIf { !isNew && it.isNotBlank() },
-        icon = Icons.Filled.SportsTennis,
+        icon = com.tennis.scoremanager.ui.TsmIcons.Racket,
         bottomBar = {
             GhostButton(s.cancel, Icons.AutoMirrored.Filled.ArrowBack, onClose, Modifier.weight(1f))
             BigButton(s.save, Icons.Filled.Save, {
@@ -97053,7 +98177,7 @@ fun RacketEditor(c: MatchController, start: Racket, isNew: Boolean, onClose: () 
             }
             Text(s.racketCatalogHint, color = TsmColors.TextDim, fontSize = 12.sp)
         }
-        SectionCard(s.racketField, Icons.Filled.SportsTennis) {
+        SectionCard(s.racketField, com.tennis.scoremanager.ui.TsmIcons.Racket) {
             TextInput(name, s.racketName) { name = it }
             TextInput(brand, s.racketBrand) { brand = it }
             TextInput(model, s.racketModel) { model = it }
@@ -97072,19 +98196,8 @@ fun RacketEditor(c: MatchController, start: Racket, isNew: Boolean, onClose: () 
             Text(s.stringCheckNote, color = TsmColors.TextDim, fontSize = 12.sp)
             SwitchRow(Icons.Filled.Inventory2, s.racketRetired, s.racketRetiredHint, retired) { retired = it }
         }
-        if (!isNew) GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.fillMaxWidth())
-    }
-    if (confirmDelete) {
-        ConfirmDialog(
-            Icons.Filled.Delete, s.racketDeleteTitle, s.racketDeleteText, s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.racketArea.deleteRacket(start.id)
-                onClose()
-            },
-            onDismiss = { confirmDelete = false },
-            danger = true,
-        )
+        // Niente conferma: l'avviso in basso ha "Annulla" per 6 secondi.
+        if (!isNew) GhostButton(s.delete, Icons.Filled.Delete, { c.racketArea.deleteRacket(start.id); onClose() }, Modifier.fillMaxWidth())
     }
 }
 
@@ -97103,12 +98216,11 @@ private fun StringingEditor(c: MatchController, racketId: String, start: Stringi
     var crosses by remember { mutableStateOf(start.crossesKg.field(lang)) }
     var date by remember { mutableLongStateOf(start.date) }
     var notes by remember { mutableStateOf(start.notes) }
-    var confirmDelete by remember { mutableStateOf(false) }
     ScreenScaffold(
         onHelp = { c.openHelp("7.4") },
         title = if (isNew) s.stringNew else s.stringTitle,
         subtitle = racket?.label,
-        icon = Icons.Filled.SportsTennis,
+        icon = com.tennis.scoremanager.ui.TsmIcons.Racket,
         bottomBar = {
             GhostButton(s.cancel, Icons.AutoMirrored.Filled.ArrowBack, onClose, Modifier.weight(1f))
             BigButton(s.save, Icons.Filled.Save, {
@@ -97124,7 +98236,7 @@ private fun StringingEditor(c: MatchController, racketId: String, start: Stringi
             }, Modifier.weight(1f))
         },
     ) {
-        SectionCard(s.stringTitle, Icons.Filled.SportsTennis) {
+        SectionCard(s.stringTitle, com.tennis.scoremanager.ui.TsmIcons.Racket) {
             Picker(s.stringCatalog, listOf(brand, model).filter { it.isNotBlank() }.joinToString(" ").ifBlank { "–" },
                 RacketCatalog.strings.map { it to it.label }) { m ->
                 brand = m.brand
@@ -97157,19 +98269,7 @@ private fun StringingEditor(c: MatchController, racketId: String, start: Stringi
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (!isNew) GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.fillMaxWidth())
-    }
-    if (confirmDelete) {
-        ConfirmDialog(
-            Icons.Filled.Delete, s.stringDeleteTitle, s.racketDeleteText, s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.racketArea.deleteStringing(racketId, start.id)
-                onClose()
-            },
-            onDismiss = { confirmDelete = false },
-            danger = true,
-        )
+        if (!isNew) GhostButton(s.delete, Icons.Filled.Delete, { c.racketArea.deleteStringing(racketId, start.id); onClose() }, Modifier.fillMaxWidth())
     }
 }
 
@@ -97252,7 +98352,7 @@ private fun CompareTab(sessions: List<RacketStats.Session>, lang: Lang) {
 private fun Legend(color: Color, tag: String, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(18.dp).clip(RoundedCornerShape(5.dp)).background(color), contentAlignment = Alignment.Center) {
-            Text(tag, color = TsmColors.Background, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(tag, color = TsmColors.Background, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
         Spacer8()
         Text(text, color = TsmColors.TextMain, fontSize = 13.sp)
@@ -97319,7 +98419,7 @@ internal fun RacketSessionCard(
     val s = LocalStrings.current
     val rackets by c.racketArea.rackets.collectAsState()
     if (rackets.isEmpty() && use == null) return
-    SectionCard(title, Icons.Filled.SportsTennis, accent = accent) {
+    SectionCard(title, com.tennis.scoremanager.ui.TsmIcons.Racket, accent = accent) {
         // Una racchetta tolta dall'elenco resta nella partita: la si mostra col suo nome.
         if (use != null && rackets.none { it.id == use.racketId }) {
             Text(use.label, color = TsmColors.TextMain, fontWeight = FontWeight.SemiBold)
@@ -97716,7 +98816,7 @@ private fun CourseEditDialog(c: MatchController, co: Course?, onDone: (String?) 
                 val coach = x.coach?.let { c.playerById(it)?.name }
                 if (coach != null) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(s.scCoachLine(coach), color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { x = x.copy(coach = null) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                    IconButton(onClick = { x = x.copy(coach = null) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                 } else {
                     OutlinedTextField(x.coachName, { x = x.copy(coachName = it.take(40)) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(s.scCoach) })
                     GhostButton(s.scCoachPick, Icons.Filled.PersonAdd, { pickCoach = true }, Modifier.fillMaxWidth())
@@ -97727,7 +98827,7 @@ private fun CourseEditDialog(c: MatchController, co: Course?, onDone: (String?) 
                 Text(s.scSchedule, color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
                 for (sl in x.slots) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(slotLine(s, sl, lang), color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { x = x.copy(slots = x.slots - sl) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                    IconButton(onClick = { x = x.copy(slots = x.slots - sl) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                 }
                 GhostButton(s.scAddSlot, Icons.Filled.Schedule, { newSlot = CourseSlot(1, 17 * 60, 60, courts.firstOrNull().orEmpty()) }, Modifier.fillMaxWidth())
                 Text(s.scScheduleHint, color = TsmColors.TextDim, fontSize = 12.sp)
@@ -97742,8 +98842,8 @@ private fun CourseEditDialog(c: MatchController, co: Course?, onDone: (String?) 
                 if (!wz || step == 2) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(if (x.maxStudents == 0) s.scNoMax else s.scMax(x.maxStudents), color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { x = x.copy(maxStudents = (x.maxStudents - 1).coerceAtLeast(0)) }) { Icon(Icons.Filled.Remove, null) }
-                    IconButton(onClick = { x = x.copy(maxStudents = (x.maxStudents + 1).coerceAtMost(40)) }) { Icon(Icons.Filled.Add, null) }
+                    IconButton(onClick = { x = x.copy(maxStudents = (x.maxStudents - 1).coerceAtLeast(0)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
+                    IconButton(onClick = { x = x.copy(maxStudents = (x.maxStudents + 1).coerceAtMost(40)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                 }
                 MoneyField(fee, s.scFee) { fee = it }
                 Segmented(listOf(SegOption(s.scMonthly), SegOption(s.scSeasonFee)), if (x.feeKind == CourseFee.MONTHLY) 0 else 1, { x = x.copy(feeKind = if (it == 0) CourseFee.MONTHLY else CourseFee.SEASON) })
@@ -97786,9 +98886,9 @@ private fun CourseEditDialog(c: MatchController, co: Course?, onDone: (String?) 
                     }, Modifier.fillMaxWidth())
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(s.bkDuration, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                        IconButton(onClick = { sl = sl.copy(minutes = (sl.minutes - 30).coerceAtLeast(30)) }) { Icon(Icons.Filled.Remove, null) }
+                        IconButton(onClick = { sl = sl.copy(minutes = (sl.minutes - 30).coerceAtLeast(30)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                         Text(s.bkMinutes(sl.minutes), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-                        IconButton(onClick = { sl = sl.copy(minutes = (sl.minutes + 30).coerceAtMost(300)) }) { Icon(Icons.Filled.Add, null) }
+                        IconButton(onClick = { sl = sl.copy(minutes = (sl.minutes + 30).coerceAtMost(300)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                     }
                     val opts = listOf("") + courts
                     Segmented(opts.map { SegOption(it.ifBlank { "—" }) }, opts.indexOf(sl.court).coerceAtLeast(0), { sl = sl.copy(court = opts[it]) }, columns = minOf(3, opts.size))
@@ -97909,6 +99009,7 @@ fun SettingsScreen(c: MatchController) {
             fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
             GhostButton(s.aboutSite, Icons.Filled.Public, { open(Reports.siteUrl(o.lang)) }, Modifier.fillMaxWidth())
             GhostButton(s.aboutSource, Icons.Filled.Code, { open(SOURCE_URL) }, Modifier.fillMaxWidth())
+            com.tennis.scoremanager.ui.FeatureUsesSection(c)
         }
     }
     if (roles) RolesFeaturesDialog(c) { roles = false }
@@ -98405,7 +99506,6 @@ fun StartScreen(c: MatchController) {
     val remotesOnline by c.remotes.connected.collectAsState()
     val names = remember(su, s) { Names(su, s) }
     var showSaved by remember { mutableStateOf(false) }
-    var toDelete by remember { mutableStateOf<MatchRecord?>(null) }
     BackHandler { c.back() }
 
     val pulse = rememberInfiniteTransition(label = "pulse")
@@ -98515,7 +99615,7 @@ fun StartScreen(c: MatchController) {
                             SavedRow(rec, o.lang, onOpen = {
                                 showSaved = false
                                 c.resumeSaved(rec)
-                            }, onDelete = { toDelete = rec })
+                            }, onDelete = { c.deleteSaved(rec) })
                         }
                     }
                 }
@@ -98525,21 +99625,7 @@ fun StartScreen(c: MatchController) {
     }
 
     // Il cestino sta nella stessa riga che riprende la partita: un tocco storto non deve cancellarla.
-    toDelete?.let { rec ->
-        val n = Names(rec.setup, s)
-        ConfirmDialog(
-            icon = Icons.Filled.Delete,
-            title = s.deleteSavedTitle,
-            text = s.deleteSavedText("${n.short(Side.P1)} ${s.vs} ${n.short(Side.P2)}"),
-            confirm = s.delete,
-            danger = true,
-            onConfirm = {
-                toDelete = null
-                c.deleteSaved(rec)
-            },
-            onDismiss = { toDelete = null },
-        )
-    }
+
 }
 
 @Composable
@@ -99071,7 +100157,7 @@ fun StudentScreen(c: MatchController) {
         }
         if (tab == StudentTab.TRAINING) {
         // Colpi: per ciascuno sessioni, colpi e la linea dei colpi dentro; toccando, le sue sessioni.
-        SectionCard(s.studentStrokes, Icons.Filled.SportsTennis) {
+        SectionCard(s.studentStrokes, com.tennis.scoremanager.ui.TsmIcons.Strokes) {
             val lines = Students.strokeLines(mine)
             if (lines.isEmpty()) Text(s.studentStrokesNone, color = TsmColors.TextDim, fontSize = 13.sp)
             for (l in lines) {
@@ -99368,7 +100454,6 @@ import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Timer
@@ -99442,7 +100527,6 @@ fun SummaryScreen(c: MatchController) {
     /** 0 = riassunto, 1 = statistiche, 2 = cronologia punto per punto. */
     var tab by remember(rec.id) { mutableIntStateOf(0) }
     val fromHistory by c.summaryFromHistory.collectAsState()
-    var confirmDelete by remember { mutableStateOf(false) }
     /** "Condividi": immagine e testo per i social, oppure il PDF completo. */
     var shareChoice by remember { mutableStateOf(false) }
     // Indietro come "Fatto": si torna da dove era partita la partita (un torneo, la prima schermata) o allo storico.
@@ -99566,7 +100650,7 @@ fun SummaryScreen(c: MatchController) {
                 // La partita finita è già nello storico: uscire non fa perdere niente.
                 if (fromHistory) {
                     GhostButton(s.back, Icons.AutoMirrored.Filled.ArrowBack, { c.closeSummary() }, Modifier.weight(1f))
-                    GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.weight(1f))
+                    GhostButton(s.delete, Icons.Filled.Delete, { c.deleteFromHistory(rec.id) }, Modifier.weight(1f))
                 } else {
                     GhostButton(s.newMatch, Icons.Filled.Replay, { c.newMatch() }, Modifier.weight(1f))
                     GhostButton(s.done, Icons.Filled.Check, { c.closeSummary() }, Modifier.weight(1f))
@@ -99605,19 +100689,7 @@ fun SummaryScreen(c: MatchController) {
             },
         )
     }
-    if (confirmDelete) {
-        ConfirmDialog(
-            icon = Icons.Filled.Delete,
-            title = s.historyDeleteTitle,
-            text = s.historyDeleteText,
-            confirm = s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.deleteFromHistory(rec.id)
-            },
-            onDismiss = { confirmDelete = false },
-        )
-    }
+
 }
 
 /** Scheda "Riassunto": durata, orari, luogo, formato, punti e game, batteria e colpi dei braccialetti. */
@@ -99651,7 +100723,7 @@ private fun SummaryInfo(rec: MatchRecord, state: MatchState, names: Names) {
             InfoRow(Icons.Filled.BatteryStd, s.bandsBattery, Reports.batteryLine(rec, s))
         }
         for (side in Side.entries) {
-            Reports.strokesLine(rec, side, s)?.let { InfoRow(Icons.Filled.SportsTennis, "${s.strokes} ${names.short(side)}", it) }
+            Reports.strokesLine(rec, side, s)?.let { InfoRow(com.tennis.scoremanager.ui.TsmIcons.Strokes, "${s.strokes} ${names.short(side)}", it) }
         }
         for (side in Side.entries) {
             Reports.wristSpeedLine(rec, side, s)?.let { InfoRow(Icons.Filled.Speed, "${s.wristSpeed} ${names.short(side)}", it) }
@@ -99945,7 +101017,8 @@ fun SuspendedList(c: MatchController) {
                         color = TsmColors.TextDim, fontSize = 12.sp)
                 }
                 IconButton(onClick = { c.resumeSaved(rec) }) { Icon(Icons.Filled.PlayArrow, s.resume, tint = TsmColors.Ball) }
-                IconButton(onClick = { ask = setOf(rec.id) }) { Icon(Icons.Filled.Delete, s.delete, tint = TsmColors.TextDim) }
+                // Una sola: subito, con "Annulla" nell'avviso in basso; più insieme chiedono ancora conferma.
+                IconButton(onClick = { c.deleteSaved(setOf(rec.id)); picked = picked - rec.id }) { Icon(Icons.Filled.Delete, s.delete, tint = TsmColors.TextDim) }
             }
         }
     }
@@ -100151,7 +101224,7 @@ fun TeamScreen(c: MatchController) {
                     if (i > 0) IconButton(onClick = { c.competitions.saveTeam(t.copy(roster = t.roster.toMutableList().also { l -> l[i] = l[i - 1].also { l[i - 1] = l[i] } })) }) {
                         Icon(Icons.Filled.KeyboardArrowUp, null, tint = TsmColors.TextDim)
                     }
-                    IconButton(onClick = { c.competitions.saveTeam(t.copy(roster = t.roster - pid, captain = t.captain.takeIf { it != pid })) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                    IconButton(onClick = { c.competitions.saveTeam(t.copy(roster = t.roster - pid, captain = t.captain.takeIf { it != pid })) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                 }
             }
         } else {
@@ -100335,8 +101408,8 @@ private fun FixtureEditDialog(c: MatchController, t: Team, f0: Fixture, onDone: 
                     for (ct in courts) SwitchRow(Icons.Filled.Block, ct, null, ct in f.courts) { on -> f = f.copy(courts = if (on) f.courts + ct else f.courts - ct) }
                     if (f.courts.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(s.tmHours(f.hours), color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                        IconButton(onClick = { f = f.copy(hours = (f.hours - 1).coerceAtLeast(1)) }) { Icon(Icons.Filled.Remove, null) }
-                        IconButton(onClick = { f = f.copy(hours = (f.hours + 1).coerceAtMost(14)) }) { Icon(Icons.Filled.Add, null) }
+                        IconButton(onClick = { f = f.copy(hours = (f.hours - 1).coerceAtLeast(1)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
+                        IconButton(onClick = { f = f.copy(hours = (f.hours + 1).coerceAtMost(14)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                     }
                 }
                 OutlinedTextField(f.note, { f = f.copy(note = it.take(200)) }, Modifier.fillMaxWidth(), label = { Text(s.bkNote) })
@@ -100370,9 +101443,9 @@ private fun TeamEditDialog(c: MatchController, t0: Team?, onDone: (String?) -> U
     var askDelete by remember { mutableStateOf(false) }
     @Composable fun stepper(label: String, v: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-        IconButton(onClick = { onChange((v - 1).coerceAtLeast(0)) }) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = { onChange((v - 1).coerceAtLeast(0)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text("$v", color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-        IconButton(onClick = { onChange((v + 1).coerceAtMost(9)) }) { Icon(Icons.Filled.Add, null) }
+        IconButton(onClick = { onChange((v + 1).coerceAtMost(9)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
     AlertDialog(
         onDismissRequest = { onDone(null) },
@@ -100655,7 +101728,6 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.Icon
@@ -100826,7 +101898,7 @@ private fun NewTournament(c: MatchController, onCancel: () -> Unit) {
             }
             if (error && !valid) Text(s.tournamentNeedPlayers, color = TsmColors.Danger, fontSize = 13.sp)
         }
-        SectionCard(s.tournamentCourts, Icons.Filled.SportsTennis) {
+        SectionCard(s.tournamentCourts, com.tennis.scoremanager.ui.TsmIcons.Court) {
             Segmented((1..Tournaments.MAX_COURTS).map { SegOption("$it") }, selected = courts - 1, onSelect = { courts = it + 1 })
             val per = minOf(courts, names.size / 4)
             val rest = names.size - per * 4
@@ -101224,7 +102296,7 @@ fun VideosScreen(c: MatchController) {
                                 color = TsmColors.TextDim, fontSize = 12.sp,
                             )
                         }
-                        IconButton(onClick = { toDelete = e }) { Icon(Icons.Filled.Delete, null, tint = TsmColors.TextDim) }
+                        IconButton(onClick = { toDelete = e }) { Icon(Icons.Filled.Delete, com.tennis.scoremanager.ui.LocalStrings.current.delete, tint = TsmColors.TextDim) }
                     }
                 }
             }
@@ -101268,7 +102340,6 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.Surface
@@ -101378,7 +102449,7 @@ fun WorkoutScreen(c: MatchController) {
         if (ui.phase == WorkoutPhase.IDLE) WorkoutStrapCard(c)
         // Racchetta dell'allenamento: l'allenamento ne tiene una copia con corde e tensione.
         if (ui.phase == WorkoutPhase.IDLE && rackets.isNotEmpty()) {
-            SectionCard(s.racketField, Icons.Filled.SportsTennis) {
+            SectionCard(s.racketField, com.tennis.scoremanager.ui.TsmIcons.Racket) {
                 RacketPicker(c, workoutRacket) { c.racketArea.setWorkoutRacket(it) }
             }
         }
@@ -101414,7 +102485,6 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
     val s = LocalStrings.current
     val context = LocalContext.current
     val o by c.options.collectAsState()
-    var confirmDelete by remember { mutableStateOf(false) }
     ScreenScaffold(
         onHelp = { c.openHelp("7.1") },
         title = s.workoutTitle,
@@ -101449,18 +102519,8 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
                 c.workoutArea.workoutShareIntent(w, pdf = true)?.let { context.startActivity(it) }
             }, Modifier.weight(1f))
         }
-        GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.fillMaxWidth())
-    }
-    if (confirmDelete) {
-        ConfirmDialog(
-            Icons.Filled.Delete, s.workoutDeleteTitle, s.workoutDeleteText, s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.workoutArea.deleteWorkout(w.id)
-            },
-            onDismiss = { confirmDelete = false },
-            danger = true,
-        )
+        // Niente conferma: l'avviso in basso ha "Annulla" per 6 secondi.
+        GhostButton(s.delete, Icons.Filled.Delete, { c.workoutArea.deleteWorkout(w.id) }, Modifier.fillMaxWidth())
     }
 }
 TSM_EOF
@@ -123277,6 +124337,54 @@ class HolidaysTest {
 }
 TSM_EOF
 
+# ---------------------------------------------------------------- app/src/test/java/com/tennis/scoremanager/data/IcsCalendarTest.kt
+cat > "$DEST/app/src/test/java/com/tennis/scoremanager/data/IcsCalendarTest.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class IcsCalendarTest {
+    // 1 dicembre 2026, 17:00 UTC.
+    private val start = 1796144400000L
+
+    @Test
+    fun anEventHasUtcTimesAndEscapedText() {
+        val ics = IcsCalendar.build(
+            listOf(IcsCalendar.Event("l1", start, start + 3_600_000L, "Lezione: Rossi, Bianchi", "Campo 2; coperto", "riga 1\nriga 2")),
+            "Lezioni", now = start,
+        )
+        assertTrue(ics.startsWith("BEGIN:VCALENDAR\r\n"))
+        assertTrue(ics.endsWith("END:VCALENDAR\r\n"))
+        assertTrue("DTSTART:20261201T170000Z" in ics)
+        assertTrue("DTEND:20261201T180000Z" in ics)
+        assertTrue("UID:l1@tennis-score-manager" in ics)
+        assertTrue("SUMMARY:Lezione: Rossi\\, Bianchi" in ics)
+        assertTrue("LOCATION:Campo 2\\; coperto" in ics)
+        assertTrue("DESCRIPTION:riga 1\\nriga 2" in ics)
+        assertEquals(1, Regex("BEGIN:VEVENT").findAll(ics).count())
+    }
+
+    @Test
+    fun longLinesAreFoldedAt75Bytes() {
+        val ics = IcsCalendar.build(listOf(IcsCalendar.Event("x", start, start, "è".repeat(80))), "C", now = start)
+        for (line in ics.split("\r\n")) assertTrue(line, line.toByteArray(Charsets.UTF_8).size <= 75)
+        // Ricucendo le righe si ritrova il titolo intero.
+        assertTrue("SUMMARY:" + "è".repeat(80) in ics.replace("\r\n ", ""))
+    }
+
+    @Test
+    fun anEventWithoutLengthLastsAtLeastOneMinute() {
+        val ics = IcsCalendar.build(listOf(IcsCalendar.Event("x", start, start, "T")), "C", now = start)
+        assertTrue("DTEND:20261201T170100Z" in ics)
+    }
+}
+TSM_EOF
+
 # ---------------------------------------------------------------- app/src/test/java/com/tennis/scoremanager/data/KineticChainTest.kt
 cat > "$DEST/app/src/test/java/com/tennis/scoremanager/data/KineticChainTest.kt" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
@@ -128508,7 +129616,7 @@ class StartupTest {
         rule.onAllNodes(hasText(s.roleCoach))[0].performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
         assertEquals(Role.COACH, c.activeRole.value)
-        assertEquals(HomeTab.STUDENTS, c.homeTab.value)
+        assertEquals(HomeTab.COACH_TODAY, c.homeTab.value)
         rule.onNode(hasContentDescription("${s.roleSwitch}: ${s.roleCoach}")).assertExists()
     }
 
@@ -128532,6 +129640,127 @@ class StartupTest {
         rule.onAllNodes(hasText(s.back))[0].performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
         rule.onNode(hasText("4 / 5")).assertExists()
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/test/java/com/tennis/scoremanager/ui/StoreScreenshotsTest.kt
+cat > "$DEST/app/src/test/java/com/tennis/scoremanager/ui/StoreScreenshotsTest.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+package com.tennis.scoremanager.ui
+
+import android.app.Application
+import android.content.Context
+import android.graphics.Bitmap
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.core.app.ApplicationProvider
+import com.tennis.scoremanager.HomeTab
+import com.tennis.scoremanager.MatchController
+import com.tennis.scoremanager.Role
+import com.tennis.scoremanager.Screen
+import com.tennis.scoremanager.ble.BleManager
+import com.tennis.scoremanager.ble.HeartRateManager
+import com.tennis.scoremanager.data.Storage
+import com.tennis.scoremanager.model.Lang
+import com.tennis.scoremanager.model.Side
+import com.tennis.scoremanager.voice.Announcer
+import com.tennis.scoremanager.voice.VoicePack
+import org.junit.Assume.assumeTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+import java.io.File
+import java.util.concurrent.TimeUnit
+
+/**
+ * Le schermate per F-Droid e per il sito, in ogni lingua, con nomi di prova (Rossi, Bianchi): Gioca, la partita,
+ * il riepilogo e i Progressi. Non gira con gli altri test: solo con TSM_SCREENS=1
+ * (`TSM_SCREENS=1 ./gradlew testDebugUnitTest --tests '*StoreScreenshotsTest*'`), poi deliver/make_store_images.py
+ * ci mette sopra le scritte e le copia in fastlane.
+ */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h914dp-xxhdpi", application = Application::class)
+class StoreScreenshotsTest(private val lang: Lang) {
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun langs() = Lang.entries.map { arrayOf<Any>(it) }
+    }
+
+    @get:Rule val rule = createAndroidComposeRule<androidx.activity.ComponentActivity>()
+
+    private val app: Application = ApplicationProvider.getApplicationContext()
+    private val out = File("build/store-screens/${lang.name.lowercase()}").apply { mkdirs() }
+
+    private fun shot(name: String) {
+        // In partita l'orologio gira sempre: niente attesa "a riposo", si va avanti a mano e si fotografa.
+        ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        rule.mainClock.advanceTimeBy(1_500)
+        // La finestra disegnata su un'immagine (captureToImage aspetterebbe una quiete che in partita non arriva).
+        val v = rule.activity.window.decorView
+        val bmp = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+        v.draw(android.graphics.Canvas(bmp))
+        File(out, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun screens() {
+        assumeTrue("solo con TSM_SCREENS=1", System.getenv("TSM_SCREENS") == "1")
+        app.getSharedPreferences("tsm", Context.MODE_PRIVATE).edit().putString("active_role", Role.PLAYER.name).commit()
+        val voice = VoicePack(app)
+        val ble = BleManager(app)
+        val c = MatchController(app, Storage(app), ble, HeartRateManager(app, ble), voice, Announcer(app, voice))
+        c.updateOptions { it.copy(lang = lang, audio = false) }
+        c.storage.myName = "Rossi"
+        // Niente avvisi della prima volta nelle foto.
+        c.storage.autoBackupNoticeSeen = true
+        c.storage.playerFeaturesSeen = true
+        c.storage.setFirstStepsHidden(Role.PLAYER.name)
+        c.updateSetup { it.copy(p1a = "Rossi", p2a = "Bianchi", club = "Tennis Club", court = "1") }
+        rule.setContent {
+            val options by c.options.collectAsState()
+            TsmTheme { CompositionLocalProvider(LocalStrings provides stringsFor(options.lang)) { AppRoot(c) } }
+        }
+        rule.waitForIdle()
+        rule.mainClock.autoAdvance = false
+
+        // Una partita: 6-4, poi 3-2 e 30-15 nel secondo set.
+        c.go(Screen.START)
+        rule.mainClock.advanceTimeBy(500)
+        c.startMatch()
+        rule.mainClock.advanceTimeBy(500)
+        // L'app ignora i tocchi troppo ravvicinati: tra un punto e l'altro passa un secondo e mezzo.
+        fun point(side: Side) { ShadowLooper.idleMainLooper(1_500, TimeUnit.MILLISECONDS); c.awardPoint(side) }
+        fun game(side: Side) = repeat(4) { point(side) }
+        repeat(4) { game(Side.P1); game(Side.P2) }
+        game(Side.P1); game(Side.P1)
+        game(Side.P1); game(Side.P2); game(Side.P1); game(Side.P2); game(Side.P1)
+        point(Side.P1); point(Side.P2); point(Side.P1)
+        shot("2-partita")
+
+        // Fino alla fine (6-4 6-2) e al riepilogo.
+        repeat(3) { game(Side.P1) }
+        rule.mainClock.advanceTimeBy(500)
+        c.confirmEnd()
+        shot("3-riepilogo")
+
+        c.home(HomeTab.PLAY)
+        // Lo storico si carica su un altro filo: si aspetta che arrivi, per il riquadro dell'ultima partita.
+        c.refreshHistory()
+        repeat(20) { if (c.history.value.isEmpty()) { Thread.sleep(100); ShadowLooper.idleMainLooper() } }
+        shot("1-gioca")
+        c.home(HomeTab.PROGRESS)
+        shot("4-progressi")
     }
 }
 TSM_EOF
@@ -128665,6 +129894,126 @@ class StringsTest {
         // Le impostazioni scritte dal pannello non toccano la lingua (quella la manda l'app da sola).
         assertTrue("lang" !in s.encode())
     }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- app/src/test/java/com/tennis/scoremanager/ui/TextFitTest.kt
+cat > "$DEST/app/src/test/java/com/tennis/scoremanager/ui/TextFitTest.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+package com.tennis.scoremanager.ui
+
+import android.app.Application
+import android.content.Context
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.test.core.app.ApplicationProvider
+import com.tennis.scoremanager.MatchController
+import com.tennis.scoremanager.Role
+import com.tennis.scoremanager.Screen
+import com.tennis.scoremanager.ble.BleManager
+import com.tennis.scoremanager.ble.HeartRateManager
+import com.tennis.scoremanager.data.Storage
+import com.tennis.scoremanager.model.Lang
+import com.tennis.scoremanager.voice.Announcer
+import com.tennis.scoremanager.voice.VoicePack
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
+import java.io.File
+
+/**
+ * Testi tagliati: ogni scheda e alcune schermate, in tedesco (le parole più lunghe) col carattere di sistema a 1,3×
+ * su un telefono stretto (360 dp). Un testo che finisce coi puntini fa fallire il test (l'elenco va anche in
+ * build/reports/testi-tagliati.txt): va accorciato o lasciato andare a capo.
+ */
+@RunWith(RobolectricTestRunner::class)
+@ConscryptMode(ConscryptMode.Mode.OFF)
+// Grafica vera: le misure dei testi sono quelle del telefono, non una stima.
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "de-w360dp-h780dp-xxhdpi", application = Application::class)
+class TextFitTest {
+    @get:Rule val rule = createComposeRule()
+
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    private fun controller(role: Role): MatchController {
+        app.getSharedPreferences("tsm", Context.MODE_PRIVATE).edit().putString("active_role", role.name).commit()
+        val voice = VoicePack(app)
+        val ble = BleManager(app)
+        return MatchController(app, Storage(app), ble, HeartRateManager(app, ble), voice, Announcer(app, voice)).also {
+            it.updateOptions { o -> o.copy(lang = Lang.DE) }
+            it.setRole(role)
+        }
+    }
+
+    private data class Cut(val where: String, val text: String)
+
+    /** I testi della schermata di adesso che non ci stanno. */
+    private fun cuts(where: String): List<Cut> {
+        val out = mutableListOf<Cut>()
+        for (node in rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("ogni nodo") { true }, useUnmergedTree = true).fetchSemanticsNodes()) {
+            val action = node.config.getOrNull(SemanticsActions.GetTextLayoutResult) ?: continue
+            val results = mutableListOf<TextLayoutResult>()
+            if (action.action?.invoke(results) != true) continue
+            val text = node.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text } ?: continue
+            // La larghezza "sforata" non dice niente qui (Robolectric misura anche i testi fuori schermo): contano i puntini.
+            for (r in results) if (r.lineCount > 0 && r.isLineEllipsized(r.lineCount - 1)) out += Cut(where, text)
+        }
+        return out
+    }
+
+    private fun check(role: Role): List<Cut> {
+        val c = controller(role)
+        rule.setContent {
+            val options by c.options.collectAsState()
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 1.3f)) {
+                TsmTheme { CompositionLocalProvider(LocalStrings provides stringsFor(options.lang)) { AppRoot(c) } }
+            }
+        }
+        rule.waitForIdle()
+        val all = mutableListOf<Cut>()
+        for (tab in role.tabs) {
+            c.home(tab)
+            rule.waitForIdle()
+            all += cuts("$role/$tab")
+        }
+        for (s in listOf(Screen.SETUP, Screen.SETTINGS, Screen.DEVICES, Screen.VOICE, Screen.DATA, Screen.HELP, Screen.PLAYERS)) {
+            c.go(s)
+            rule.waitForIdle()
+            all += cuts("$role/$s")
+            c.home()
+            rule.waitForIdle()
+        }
+        return all
+    }
+
+    private fun report(role: Role) {
+        val cuts = check(role).distinct()
+        val file = File("build/reports/testi-tagliati.txt")
+        file.parentFile?.mkdirs()
+        file.appendText(cuts.joinToString("") { "${it.where}: …${it.text}\n" })
+        assertTrue("Testi tagliati coi puntini:\n" + cuts.joinToString("\n") { "${it.where}: ${it.text}" }, cuts.isEmpty())
+    }
+
+    @Test fun player() = report(Role.PLAYER)
+
+    @Test fun coach() = report(Role.COACH)
+
+    @Test fun club() = report(Role.CLUB)
 }
 TSM_EOF
 
@@ -133073,6 +134422,13 @@ const val CHAT_EDIT_MINUTES = 15
 @Serializable data class SrvOk(val ok: Boolean = true)
 
 /**
+ * La partita in diretta: il telefono di chi segna manda lo stato del tabellone ([state], il JSON della pagina del
+ * tabellone) e riceve il [code] della pagina /live/CODICE/, da mandare a chi vuole seguirla.
+ */
+@Serializable data class SrvLiveIn(val state: String)
+@Serializable data class SrvLive(val code: String)
+
+/**
  * Un file lasciato sul server per qualcuno (la casella): scheda partita, risultato, scheda corso, presenze, allievo
  * proposto, scheda progressi. [kind] dice cos'è; [text] è il file (JSON). Chi lo riceve lo prende e lo toglie.
  */
@@ -134959,6 +136315,14 @@ application {
     applicationName = "tsm-server"
 }
 
+// La pagina della partita in diretta è il tabellone dell'app: una copia sola, presa da lì quando si compila.
+tasks.processResources {
+    from(rootProject.file("app/src/main/assets/scoreboard.html")) {
+        into("web")
+        rename { "live.html" }
+    }
+}
+
 dependencies {
     implementation(project(":courtcore"))
     testImplementation(libs.junit)
@@ -136041,6 +137405,8 @@ import com.tennis.scoremanager.data.SrvPushSub
 import com.tennis.scoremanager.data.SrvToken
 import com.tennis.scoremanager.data.SrvTunnel
 import com.tennis.scoremanager.data.SrvTunnelIn
+import com.tennis.scoremanager.data.SrvLive
+import com.tennis.scoremanager.data.SrvLiveIn
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -136058,6 +137424,9 @@ const val CHAT_MAX = 500
 const val CHAT_BURST = 30
 const val PIN_TRIES = 5
 const val PIN_MAX = 20
+/** La diretta: stato al massimo di 64 kB, dimenticata dopo 3 ore senza aggiornamenti. */
+const val LIVE_MAX = 64 * 1024
+const val LIVE_KEEP_MS = 3 * 3_600_000L
 
 /** Una risposta: codice HTTP e corpo JSON. */
 data class Resp(val status: Int, val body: String)
@@ -136162,8 +137531,42 @@ class Api(
             r.method == "GET" && p == listOf("push", "key") -> { player(r); ok(SrvPushKey.serializer(), SrvPushKey(vapid().publicKey)) }
             r.method == "POST" && p == listOf("push", "subscribe") -> subscribe(player(r), r)
             r.method == "POST" && p == listOf("push", "unsubscribe") -> unsubscribe(player(r), r)
+            // La partita in diretta: chi segna manda lo stato, chiunque abbia il codice lo legge (senza chiave).
+            r.method == "POST" && p == listOf("live") -> liveSend(player(r), r)
+            r.method == "DELETE" && p == listOf("live") -> liveStop(player(r))
+            r.method == "GET" && p.size == 2 && p[0] == "live" -> liveRead(p[1])
             else -> throw ApiError(404, "NOT_FOUND")
         }
+    }
+
+    // --- Partita in diretta ---
+
+    /** Una diretta: di chi è, l'ultimo stato del tabellone e quando è arrivato. Solo in memoria: dura finché gira il server. */
+    private class Live(val player: String, val code: String, @Volatile var state: String, @Volatile var at: Long)
+    private val lives = java.util.concurrent.ConcurrentHashMap<String, Live>()
+
+    private fun liveSend(pl: Player, r: Req): Resp {
+        val state = read(SrvLiveIn.serializer(), r).state
+        // Un oggetto JSON non troppo grande: è lo stato della pagina del tabellone, pochi kB.
+        if (state.length > LIVE_MAX || !state.trimStart().startsWith("{")) throw ApiError(400, "BAD_REQUEST")
+        val now = store.now()
+        val l = lives.values.firstOrNull { it.player == pl.id }?.also { it.state = state; it.at = now }
+            ?: Live(pl.id, Secrets.code(8).lowercase(), state, now).also { lives[it.code] = it }
+        // Le dirette ferme da ore spariscono.
+        lives.values.removeIf { now - it.at > LIVE_KEEP_MS }
+        return ok(SrvLive.serializer(), SrvLive(l.code))
+    }
+
+    private fun liveStop(pl: Player): Resp {
+        lives.values.removeIf { it.player == pl.id }
+        return ok(SrvLive.serializer(), SrvLive(""))
+    }
+
+    /** Lo stato per la pagina, con quanti millisecondi ha ([ageMs]): la pagina rimette in passo orologio e cronometri. */
+    private fun liveRead(code: String): Resp {
+        val l = lives[code.lowercase()]?.takeIf { store.now() - it.at <= LIVE_KEEP_MS } ?: throw ApiError(404, "NOT_FOUND")
+        val body = l.state.trimStart().removePrefix("{")
+        return Resp(200, "{\"ageMs\":${store.now() - l.at}" + (if (body.trimStart().startsWith("}")) "" else ",") + body)
     }
 
     private fun setTunnel(r: Req): Resp {
@@ -136997,6 +138400,15 @@ private val TYPES = mapOf(
 /** I file della pagina web, dentro il jar (cartella web). */
 private fun serveStatic(ex: HttpExchange) {
     if (ex.requestMethod != "GET" && ex.requestMethod != "HEAD") { send(ex, 405, ByteArray(0), "text/plain"); return }
+    // La pagina della partita in diretta: il tabellone dell'app (copiato in web/live.html quando si compila).
+    if (Regex("live/[a-z0-9]{4,16}/?").matches(ex.requestURI.path.trimStart('/'))) {
+        val bytes = Api::class.java.getResourceAsStream("/web/live.html")?.use { it.readBytes() }
+        if (bytes == null) { send(ex, 404, "Not found".toByteArray(), "text/plain"); return }
+        ex.responseHeaders.add("Cache-Control", "no-cache")
+        // La pagina del tabellone ha script e stili dentro: qui sono permessi, il resto resta chiuso come altrove.
+        send(ex, 200, bytes, TYPES.getValue("html"), csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'")
+        return
+    }
     val path = ex.requestURI.path.trimStart('/').ifEmpty { "index.html" }
     if (path.contains("..") || !path.matches(Regex("[A-Za-z0-9._/-]+"))) { send(ex, 404, ByteArray(0), "text/plain"); return }
     val bytes = Api::class.java.getResourceAsStream("/web/$path")?.use { it.readBytes() }
@@ -137005,12 +138417,12 @@ private fun serveStatic(ex: HttpExchange) {
     send(ex, 200, bytes, TYPES[path.substringAfterLast('.')] ?: "application/octet-stream")
 }
 
-private fun send(ex: HttpExchange, status: Int, bytes: ByteArray, type: String) {
+private fun send(ex: HttpExchange, status: Int, bytes: ByteArray, type: String, csp: String = "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'") {
     ex.responseHeaders.apply {
         set("Content-Type", type)
         set("X-Content-Type-Options", "nosniff")
         set("Referrer-Policy", "no-referrer")
-        set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'")
+        set("Content-Security-Policy", csp)
     }
     if (ex.requestMethod == "HEAD") { ex.sendResponseHeaders(status, -1); return }
     ex.sendResponseHeaders(status, if (bytes.isEmpty()) -1 else bytes.size.toLong())
@@ -139851,6 +141263,80 @@ class ChatApiTest {
         assertEquals(DELETED_MARK, msgs("club", luca).single().text)
         // La segreteria lo vede ancora.
         assertTrue(call("GET", "/admin/chat/club", token = admin).body.contains("insulto"))
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- server/src/test/kotlin/com/tennis/scoremanager/server/LiveApiTest.kt
+cat > "$DEST/server/src/test/kotlin/com/tennis/scoremanager/server/LiveApiTest.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.server
+
+import com.tennis.scoremanager.data.ClubSync
+import com.tennis.scoremanager.data.CourtSettings
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Before
+import org.junit.Test
+import java.nio.file.Files
+
+/** La partita in diretta: chi segna manda lo stato del tabellone, chi ha il codice lo legge senza chiave. */
+class LiveApiTest {
+    private var now = 1_796_000_000_000L
+    private lateinit var store: Store
+    private lateinit var api: Api
+    private lateinit var admin: String
+
+    private fun call(method: String, path: String, body: String = "", token: String? = null) = api.handle(Req(method, "/api/v1$path", body = body, token = token, ip = "1.1.1.1"))
+    private fun field(j: String, k: String) = Json.parseToJsonElement(j).jsonObject[k]!!.jsonPrimitive.content
+
+    private fun player(id: String, name: String): String {
+        val code = field(call("POST", "/admin/invites", """{"player":"$id","name":"$name"}""", admin).body, "code")
+        return field(call("POST", "/claim", """{"code":"$code"}""").body, "token")
+    }
+
+    private fun send(t: String, state: String) = call("POST", "/live", Json.encodeToString(com.tennis.scoremanager.data.SrvLiveIn.serializer(), com.tennis.scoremanager.data.SrvLiveIn(state)), t)
+
+    @Before fun setUp() {
+        store = Store(Files.createTempDirectory("tsm-live").toFile()) { now }
+        api = Api(store, Limiter { now }, async = false)
+        admin = field(call("POST", "/admin/pair", """{"code":"${store.ensureSetupCode()}"}""").body, "token")
+        call("PUT", "/admin/sync", Json.encodeToString(ClubSync.serializer(), ClubSync(club = "TC Prova", courts = listOf("Campo 1"), settings = CourtSettings())), admin)
+    }
+
+    @Test fun sendReadAndStop() {
+        val mario = player("p1", "Mario")
+        val code = field(send(mario, """{"phase":"play","points":["15","0"]}""").body, "code")
+        // Lo stesso giocatore tiene lo stesso codice: il link mandato prima continua a valere.
+        now += 4_000
+        assertEquals(code, field(send(mario, """{"phase":"play","points":["30","0"]}""").body, "code"))
+        now += 1_500
+        val read = call("GET", "/live/$code")
+        assertEquals(200, read.status)
+        assertEquals("1500", field(read.body, "ageMs"))
+        assertEquals("play", field(read.body, "phase"))
+        // Un altro giocatore ha un'altra diretta.
+        assertNotEquals(code, field(send(player("p2", "Luca"), """{"phase":"ready"}""").body, "code"))
+        // Finita: la pagina non trova più niente.
+        call("DELETE", "/live", token = mario)
+        assertEquals(404, call("GET", "/live/$code").status)
+    }
+
+    @Test fun withoutKeyOrWithJunkNothingIsStored() {
+        assertEquals(401, send("chiave-falsa", """{"phase":"play"}""").status)
+        assertEquals(400, send(player("p1", "Mario"), "non è json").status)
+        assertEquals(404, call("GET", "/live/abcdefgh").status)
+    }
+
+    @Test fun oldLivesExpire() {
+        val code = field(send(player("p1", "Mario"), """{"phase":"play"}""").body, "code")
+        now += LIVE_KEEP_MS + 1
+        assertEquals(404, call("GET", "/live/$code").status)
     }
 }
 TSM_EOF
@@ -143569,6 +145055,6 @@ class SwingDetector {
 }  // namespace swing
 TSM_EOF
 
-echo ">> Fatto / done: 471 file del progetto / project files in $DEST"
+echo ">> Fatto / done: 481 file del progetto / project files in $DEST"
 echo ">> Sketch del braccialetto / wristband sketch: $FWDIR/TSM_Band.ino"
 echo ">> Ora apri la cartella del progetto con Android Studio / now open the project folder in Android Studio (File > Open)."

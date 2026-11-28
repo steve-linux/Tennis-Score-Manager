@@ -513,9 +513,9 @@ private fun EntryDialog(c: MatchController, t: ClubTournament, e: CTEntry, onDon
                 if (!t.drawn) {
                     Text(s.ctSeedHint, color = TsmColors.TextDim, fontSize = 13.sp)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { seed = seed?.let { if (it <= 1) null else it - 1 } }) { Icon(Icons.Filled.Remove, null) }
+                        IconButton(onClick = { seed = seed?.let { if (it <= 1) null else it - 1 } }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                         Text(seed?.let { s.ctSeedN(it) } ?: s.ctSeedAuto, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                        IconButton(onClick = { seed = (seed ?: 0) + 1 }) { Icon(Icons.Filled.Add, null) }
+                        IconButton(onClick = { seed = (seed ?: 0) + 1 }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                     }
                     TextButton(onClick = { c.competitions.removeClubEntry(t, e.id); onDone() }) { Text(s.ctRemoveEntry, color = TsmColors.Danger) }
                 }
@@ -628,9 +628,9 @@ private fun TournamentEditDialog(c: MatchController, t: ClubTournament?, onDone:
         OutlinedTextField(v, { onChange(it.take(60)) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(label) })
     @Composable fun stepper(label: String, v: Int, min: Int, max: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-        IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text("$v", color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-        IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, null) }
+        IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
     val wz = t == null
     var step by remember { androidx.compose.runtime.mutableIntStateOf(0) }

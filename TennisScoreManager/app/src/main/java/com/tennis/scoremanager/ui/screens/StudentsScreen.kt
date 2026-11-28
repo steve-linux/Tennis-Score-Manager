@@ -307,7 +307,7 @@ fun StudentScreen(c: MatchController) {
         }
         if (tab == StudentTab.TRAINING) {
         // Colpi: per ciascuno sessioni, colpi e la linea dei colpi dentro; toccando, le sue sessioni.
-        SectionCard(s.studentStrokes, Icons.Filled.SportsTennis) {
+        SectionCard(s.studentStrokes, com.tennis.scoremanager.ui.TsmIcons.Strokes) {
             val lines = Students.strokeLines(mine)
             if (lines.isEmpty()) Text(s.studentStrokesNone, color = TsmColors.TextDim, fontSize = 13.sp)
             for (l in lines) {

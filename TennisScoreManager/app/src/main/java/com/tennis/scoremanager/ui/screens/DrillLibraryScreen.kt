@@ -119,7 +119,7 @@ fun DrillLibraryScreen(c: MatchController) {
                 }
             }
         }
-        Text(s.dlOriginal, color = TsmColors.TextDim, fontSize = 11.sp)
+        Text(s.dlOriginal, color = TsmColors.TextDim, fontSize = 12.sp)
     }
     open?.let { item -> texts[item.id]?.let { DrillDetail(c, item, it) { open = null } } }
 }

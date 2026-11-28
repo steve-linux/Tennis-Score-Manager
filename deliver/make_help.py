@@ -14,15 +14,15 @@ OUT = ROOT / "TennisScoreManager" / "app" / "src" / "main" / "assets" / "help"
 GUIDES = {"it": "GUIDA.md", "en": "GUIDE.en.md", "fr": "GUIDE.fr.md", "de": "GUIDE.de.md", "es": "GUIDE.es.md", "pt": "GUIDE.pt.md"}
 # Capitoli per chi usa l'app: 3.1 (com'è fatta), voce e lingue, braccialetti e altri dispositivi, uso, TV, regole,
 # problemi. Fuori: 0-3 (repository, computer, compilazione, installazione), 5 (firmware), 10 (codice).
-KEEP = {"3.1", "4", "6", "7", "8", "9", "11"}
+KEEP = {"3.1", "3.2", "4", "6", "7", "8", "9", "11"}
 # Righe da togliere: problemi del computer o del firmware e percorsi del progetto.
 DEV = ("Android Studio", "Arduino", "Gradle", "baud", "TennisScoreManager/", "udev", "dialout", "`Calls.kt`")
 HEADING = re.compile(r"^(#{2,3}) (\d+(?:\.\d+)?)\.? ")
 
 
 def chapter(num: str) -> str:
-    """Il capitolo di una sezione: 6.4 sta nel 6; la 3.1 è un capitolo a sé (il 3 è l'installazione)."""
-    return num if num == "3.1" else num.split(".")[0]
+    """Il capitolo di una sezione: 6.4 sta nel 6; la 3.1 e la 3.2 sono capitoli a sé (il 3 è l'installazione)."""
+    return num if num in ("3.1", "3.2") else num.split(".")[0]
 
 
 def extract(text: str) -> str:
@@ -35,8 +35,8 @@ def extract(text: str) -> str:
             if keep:
                 # La versione da cui c'è una funzione ("(app 2.5)", "(firmware 2.4, app 2.5)") nell'app non serve.
                 line = re.sub(r"\s*\((?:app|firmware|App|Firmware)[^)]*\)\s*$", "", line)
-                # La 3.1 diventa un capitolo: è la prima cosa da leggere.
-                if m.group(2) == "3.1":
+                # La 3.1 (com'è fatta) e la 3.2 (domande veloci) diventano capitoli: sono le prime cose da leggere.
+                if m.group(2) in ("3.1", "3.2"):
                     line = "## " + line[4:]
         elif line.startswith("# ") or line.startswith("## "):
             keep = False

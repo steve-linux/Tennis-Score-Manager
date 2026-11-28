@@ -13,7 +13,8 @@
   Riceve lo stato in diretta da /events (un JSON a ogni punto e ogni 5 secondi) e fa scorrere
   da sé il tempo partita e i cronometri tra un aggiornamento e l'altro.
   Stile "LED affiancato": cifre a 7 segmenti con i segmenti spenti visibili.
-  Anteprima senza telefono: scoreboard.html?demo=1 (&lang=en, fr, de, es, pt; &state=ad, tb, end, mtb, long, idle, doubles)
+  Anteprima senza telefono: scoreboard.html?demo=1 (&lang=en, fr, de, es, pt; &state=ad, tb, end, mtb, long, idle, doubles; &style=tv)
+  Stile "TV" (show.style = "tv"): fasce orizzontali come nelle dirette, coi set uno accanto all'altro.
 -->
 <style>
   :root {
@@ -187,6 +188,48 @@
   table.ct tr.dn td { color: var(--dim); }
   table.ct td .w { color: var(--ball); font-weight: 800; }
   #cempty { font: 700 calc(4 * var(--vh)) sans-serif; color: var(--dim); margin: auto; }
+
+  /* ---------------- Stile TV: fasce orizzontali come nelle dirette televisive ---------------- */
+  #tvb {
+    display: none; position: fixed; inset: 0; box-sizing: border-box; padding: calc(5 * var(--vh)) calc(4 * var(--vw));
+    flex-direction: column; justify-content: center; gap: calc(3 * var(--vh));
+    background: radial-gradient(ellipse at 50% 0%, #1E2940 0%, #0B1220 60%, #05080F 100%);
+    font-family: "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #F1F5FB;
+  }
+  body.tvstyle #board { display: none; }
+  body.tvstyle #tvb { display: flex; }
+  #tvh { display: flex; align-items: baseline; justify-content: space-between; gap: calc(2 * var(--vw));
+    font-size: calc(4.4 * var(--vh)); font-weight: 700; color: #9AA8BD; letter-spacing: .02em; }
+  #tvh .tt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #tvh .tc { font-variant-numeric: tabular-nums; color: #F1F5FB; }
+  #tvt { border-radius: calc(1.6 * var(--vh)); overflow: hidden; box-shadow: 0 calc(1.5 * var(--vh)) calc(5 * var(--vh)) rgba(0,0,0,.55); }
+  .tvr { display: grid; align-items: stretch; height: calc(19 * var(--vh)); background: #151D2E; }
+  .tvr + .tvr { border-top: calc(.4 * var(--vh)) solid #0B1220; }
+  .tvr .bar { background: var(--c); }
+  .tvr .who { display: flex; align-items: center; gap: calc(1.6 * var(--vw)); padding: 0 calc(2 * var(--vw)); min-width: 0; }
+  .tvr .who img { width: calc(13 * var(--vh)); height: calc(13 * var(--vh)); border-radius: 50%; object-fit: cover; border: calc(.5 * var(--vh)) solid var(--c); background: #0B1220; }
+  .tvr .who img + img { margin-left: calc(-5 * var(--vh)); }
+  .tvr .nm.long { font-size: calc(6 * var(--vh)); }
+  .tvr .nm { font-size: calc(8 * var(--vh)); font-weight: 800; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tvr .sv { flex: none; width: calc(4 * var(--vh)); height: calc(4 * var(--vh)); border-radius: 50%; background: var(--ball); visibility: hidden;
+    box-shadow: 0 0 calc(2 * var(--vh)) var(--ball); }
+  .tvr.serving .sv { visibility: visible; }
+  .tvr .cell { display: flex; align-items: center; justify-content: center; font-size: calc(10 * var(--vh)); font-weight: 800;
+    font-variant-numeric: tabular-nums; color: #9AA8BD; position: relative; }
+  .tvr .cell.won { color: #F1F5FB; }
+  .tvr .cell sup { font-size: .38em; position: absolute; top: 18%; right: 12%; color: #9AA8BD; }
+  .tvr .cell.cur { color: #F1F5FB; background: #1E2940; }
+  .tvr .cell.pt { background: var(--c); color: #10151F; font-size: calc(11 * var(--vh)); }
+  .tvr .cell.pt.light { color: #FFFFFF; }
+  .tvr.win .nm::after { content: " ✓"; color: var(--ball); }
+  #tvf { display: flex; align-items: center; justify-content: space-between; gap: calc(2 * var(--vw)); min-height: calc(9 * var(--vh)); }
+  #tvm { font-size: calc(6 * var(--vh)); font-weight: 900; color: var(--orange); text-transform: uppercase; letter-spacing: .03em; }
+  #tvm.blink { animation: blink 1s steps(2, start) infinite; }
+  #tvtm { white-space: nowrap; font-size: calc(4.6 * var(--vh)); font-weight: 700; color: #F1F5FB; font-variant-numeric: tabular-nums; background: #151D2E;
+    padding: calc(1 * var(--vh)) calc(1.6 * var(--vw)); border-radius: calc(1 * var(--vh)); }
+  #tvtm.hide { display: none; }
+  #tvc.hide { visibility: hidden; }
+  #tvbr { position: absolute; bottom: calc(2 * var(--vh)); left: 0; right: 0; text-align: center; font-size: calc(2.4 * var(--vh)); color: #4A5873; }
 </style>
 </head>
 <body>
@@ -215,6 +258,7 @@
     <div id="fr"><div id="msg"></div><div id="timer"></div></div>
   </div>
 </div>
+<div id="tvb"><div id="tvh"><span class="tt" id="tvti"></span><span class="tc" id="tvc"></span></div><div id="tvt"></div><div id="tvf"><div id="tvm"></div><div id="tvtm" class="hide"></div></div><div id="tvbr">tennis-score-manager.netlify.app</div></div>
 <div id="banner"></div>
 <div id="club"><div id="ch"><div id="ct"></div><div id="cs"></div><div id="cp"></div><div id="cdots"></div></div><div id="cb"></div></div>
 <div id="drill"><div id="dh"><div id="dt"></div><div id="ds"></div><div id="dp"></div><div id="ddots"></div></div><div id="db"><div id="dimg"></div><div id="dhow"></div></div></div>
@@ -416,7 +460,45 @@ function render() {
   if (msg.textContent !== text) { msg.textContent = text; fitText(msg); }
   msg.style.color = col;
   msg.classList.toggle("blink", blink);
+  const tv = S.show.style === "tv";
+  document.body.classList.toggle("tvstyle", tv);
+  if (tv) renderTv(text, col, blink);
   tick();
+}
+
+// Stile TV: una fascia per giocatore coi set conclusi, i game del set in corso e i punti nel colore del giocatore.
+function renderTv(text, col, blink) {
+  const L = S.labels, playing = S.phase === "play" || S.phase === "suspended";
+  setText($("tvti"), S.title || "");
+  $("tvc").classList.toggle("hide", !S.show.clock);
+  const sets = S.show.sets ? S.done : [];
+  const cur = playing ? 1 : 0;
+  const pts = playing && S.points.some(p => p !== "") ? 1 : 0;
+  const cols = `calc(1.2 * var(--vw)) minmax(0, 1fr) repeat(${sets.length + cur}, calc(11 * var(--vw)))${pts ? " calc(15 * var(--vw))" : ""}`;
+  const light = c => { const h = c.replace("#", ""); if (h.length < 6) return false; const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); return 0.299 * r + 0.587 * g + 0.114 * b < 140; };
+  let h = "";
+  for (let i = 0; i < 2; i++) {
+    const c = color(i), o = 1 - i;
+    const photos = (S.players[i].photos || []).map(u => `<img src="${esc(u)}" alt="">`).join("");
+    let cells = "";
+    for (const d of sets) {
+      const mine = i === 0 ? d.g1 : d.g2, theirs = i === 0 ? d.g2 : d.g1;
+      const tbMine = i === 0 ? d.tb1 : d.tb2;
+      const v = d.mtb ? (i === 0 ? d.tb1 : d.tb2) : mine;
+      const sup = !d.mtb && d.tb1 != null && d.tb2 != null && mine < theirs ? `<sup>${tbMine}</sup>` : "";
+      const won = d.mtb ? (i === 0 ? d.tb1 > d.tb2 : d.tb2 > d.tb1) : mine > theirs;
+      cells += `<div class="cell${won ? " won" : ""}">${v}${sup}</div>`;
+    }
+    if (cur) cells += `<div class="cell cur">${S.games[i]}</div>`;
+    if (pts) cells += `<div class="cell pt${light(c) ? " light" : ""}">${esc(S.points[i] || "")}</div>`;
+    const cls = ["tvr", S.show.serve && S.server === i ? "serving" : "", S.phase === "finished" && S.winner === i ? "win" : ""].join(" ");
+    h += `<div class="${cls}" style="--c:${c};grid-template-columns:${cols}"><div class="bar"></div><div class="who">${photos}<span class="nm${S.players[i].name.length > 12 ? " long" : ""}">${esc(S.players[i].name)}</span><span class="sv"></span></div>${cells}</div>`;
+  }
+  if ($("tvt").innerHTML !== h) $("tvt").innerHTML = h;
+  const m = $("tvm");
+  if (m.textContent !== text) m.textContent = text;
+  m.style.color = col;
+  m.classList.toggle("blink", blink);
 }
 
 function tick() {
@@ -424,6 +506,7 @@ function tick() {
   if (S) {
     const clock = S.clockMs + (S.clockRunning ? now - recvAt : 0);
     setSeg($("clock"), hms(clock), "var(--green)");
+    if (S.show.style === "tv") { const s = Math.floor(clock / 1000); setText($("tvc"), `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`); }
     const timer = $("timer");
     const cd = S.countdown;
     if (cd) {
@@ -431,8 +514,11 @@ function tick() {
       setText(timer, `${cd.label}: ${String(left).padStart(2, "0")} ${S.labels.sec}`);
       timer.classList.toggle("pause", !cd.shot);
       timer.classList.remove("hide");
+      setText($("tvtm"), `${cd.label} ${left}"`);
+      $("tvtm").classList.toggle("hide", !S.show.timers);
     } else {
       timer.classList.add("hide");
+      $("tvtm").classList.add("hide");
     }
   }
   // collegamento: il telefono manda qualcosa almeno ogni 5 secondi
@@ -456,9 +542,11 @@ function tick() {
 
 function onState(json) {
   // TSM Arena aperta sul telefono: si passa al gioco (che torna qui quando lo si chiude), senza scrivere altri indirizzi.
-  if (json && json.arena && !isDemo && location.protocol !== "file:") { location.replace("/arena"); return; }
+  if (json && json.arena && !isDemo && !LIVE && location.protocol !== "file:") { location.replace("/arena"); return; }
   S = json;
-  recvAt = lastMsg = performance.now();
+  // In diretta dal server del circolo lo stato ha già qualche secondo (ageMs): orologio e cronometri ripartono da lì,
+  // e se il telefono non manda più niente compare "connessione persa".
+  recvAt = lastMsg = performance.now() - (LIVE && json.ageMs ? json.ageMs : 0);
   render();
   replayUpdate(S.replay);
   clubUpdate(S.club);
@@ -622,7 +710,7 @@ function playPart(posMs, paused) {
 let es = null, retryMs = 2000, retryTimer = 0, reopenAt = 0;
 function connect() {
   clearTimeout(retryTimer);
-  if (!window.EventSource) { poll(); return; }
+  if (!window.EventSource || LIVE) { poll(); return; }
   if (es) es.close();
   const src = es = new EventSource("events");
   src.onmessage = e => { retryMs = 2000; try { onState(JSON.parse(e.data)); } catch (err) {} };
@@ -639,7 +727,7 @@ function reopen() {
   if (window.EventSource && !isDemo) connect();
 }
 function poll() {
-  fetch("state", { cache: "no-store" }).then(r => r.json()).then(onState).catch(() => {}).finally(() => setTimeout(poll, 1000));
+  fetch(LIVE ? `/api/v1/live/${LIVE}` : "state", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { if (j) onState(j); }).catch(() => {}).finally(() => setTimeout(poll, LIVE ? 2000 : 1000));
 }
 
 // ------------------------------------------------------------------ schermo intero e schermo acceso
@@ -678,6 +766,8 @@ keepAwake();
 setInterval(tick, 200);
 
 // ------------------------------------------------------------------ anteprima senza telefono (?demo=1)
+// Partita in diretta dal server del circolo (/live/CODICE/): lo stato si legge ogni 2 secondi da /api/v1/live/CODICE.
+const LIVE = (location.pathname.match(/^\/live\/([a-z0-9]{4,16})\/?$/) || [])[1] || null;
 const isDemo = /[?&]demo=1/.test(location.search);
 if (isDemo) {
   const lm = location.search.match(/[?&]lang=([a-z]{2})/);
@@ -689,7 +779,7 @@ if (isDemo) {
     server: 0, points: ["15", "0"], games: [0, 0], sets: [1, 0], done: [{ g1: 6, g2: 0 }], tiebreak: "",
     winner: null, clockMs: 113000, clockRunning: true, countdown: { label: demo.serve, leftMs: 25000, shot: true },
     message: null, labels,
-    show: { clock: true, timers: true, sets: true, messages: true, serve: true, ghost: true },
+    show: { clock: true, timers: true, sets: true, messages: true, serve: true, ghost: true, style: /[?&]style=tv/.test(location.search) ? "tv" : "segments" },
   };
   const m = location.search.match(/[?&]state=([a-z]+)/);
   const variants = {
