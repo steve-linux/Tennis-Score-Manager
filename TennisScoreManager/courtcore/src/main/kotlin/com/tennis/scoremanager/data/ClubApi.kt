@@ -46,6 +46,13 @@ const val CHAT_EDIT_MINUTES = 15
 @Serializable data class SrvOk(val ok: Boolean = true)
 
 /**
+ * La partita in diretta: il telefono di chi segna manda lo stato del tabellone ([state], il JSON della pagina del
+ * tabellone) e riceve il [code] della pagina /live/CODICE/, da mandare a chi vuole seguirla.
+ */
+@Serializable data class SrvLiveIn(val state: String)
+@Serializable data class SrvLive(val code: String)
+
+/**
  * Un file lasciato sul server per qualcuno (la casella): scheda partita, risultato, scheda corso, presenze, allievo
  * proposto, scheda progressi. [kind] dice cos'è; [text] è il file (JSON). Chi lo riceve lo prende e lo toglie.
  */

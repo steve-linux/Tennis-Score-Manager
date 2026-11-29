@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -79,6 +80,8 @@ fun DrillsScreen(c: MatchController) {
             BigButton(s.drillNew, Icons.Filled.Add, { creating = true }, Modifier.weight(1f))
         },
     ) {
+        // Dalla raccolta illustrata se ne aggiungono di pronti.
+        Entry(Icons.AutoMirrored.Filled.MenuBook, s.dlTitle, s.dlFromLibrary) { c.go(com.tennis.scoremanager.Screen.DRILL_LIBRARY) }
         if (drills.isEmpty()) Text(s.drillsNone, color = TsmColors.TextDim)
         for (t in TrainedStroke.entries) {
             val mine = drills.filter { it.stroke == t }
@@ -118,10 +121,10 @@ private fun DrillEditDialog(c: MatchController, drill: Drill?, onDone: () -> Uni
                 for ((i, st) in steps.withIndex()) {
                     SectionCard(s.drillStep(i + 1), Icons.Filled.FormatListNumbered) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = { set(i, st.copy(count = (st.count - 5).coerceAtLeast(1))) }) { Icon(Icons.Filled.Remove, null) }
+                            IconButton(onClick = { set(i, st.copy(count = (st.count - 5).coerceAtLeast(1))) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                             Text(s.drillShots(st.count), color = TsmColors.TextMain, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                            IconButton(onClick = { set(i, st.copy(count = (st.count + 5).coerceAtMost(200))) }) { Icon(Icons.Filled.Add, null) }
-                            if (steps.size > 1) IconButton(onClick = { steps = steps.filterIndexed { k, _ -> k != i } }) { Icon(Icons.Filled.Delete, null, tint = TsmColors.Danger) }
+                            IconButton(onClick = { set(i, st.copy(count = (st.count + 5).coerceAtMost(200))) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
+                            if (steps.size > 1) IconButton(onClick = { steps = steps.filterIndexed { k, _ -> k != i } }) { Icon(Icons.Filled.Delete, com.tennis.scoremanager.ui.LocalStrings.current.delete, tint = TsmColors.Danger) }
                         }
                         @Composable fun <T> pick(values: List<T?>, label: (T) -> String, cur: T?, onPick: (T?) -> Unit) =
                             Segmented(values.map { v -> SegOption(v?.let(label) ?: "—") }, values.indexOf(cur), { onPick(values[it]) })

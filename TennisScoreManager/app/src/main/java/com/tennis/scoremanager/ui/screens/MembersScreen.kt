@@ -120,7 +120,8 @@ fun MembersScreen(c: MatchController) {
         },
     ) {
         if (members.isEmpty()) {
-            Text(s.membersNone, color = TsmColors.TextDim)
+            // Nessun socio: cosa fare, passo per passo.
+            com.tennis.scoremanager.ui.EmptyGuide(Icons.Filled.PersonAdd, s.egMembersTitle, listOf(s.egMembers1, s.egMembers2, s.egMembers3), s.membersNew) { adding = true }
         } else {
             Text(s.membersCount(members.size, todo), color = if (todo > 0) TsmColors.Orange else TsmColors.Ok, fontWeight = FontWeight.Bold)
             Segmented(listOf(SegOption(s.membersAll), SegOption(s.membersTodo)), if (todoOnly) 1 else 0, { todoOnly = it == 1 })
@@ -289,7 +290,7 @@ private fun DateField(label: String, value: Long?, lang: com.tennis.scoremanager
             DatePickerDialog(context, { _, y, mo, d -> onPick(Calendar.getInstance().apply { set(y, mo, d, 12, 0, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis) },
                 cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
         }, Modifier.weight(1f))
-        if (value != null) IconButton(onClick = { onPick(null) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+        if (value != null) IconButton(onClick = { onPick(null) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
     }
 }
 

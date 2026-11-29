@@ -37,6 +37,8 @@ import com.tennis.scoremanager.ble.StrapGaps
 import com.tennis.scoremanager.ble.StrapInfo
 import com.tennis.scoremanager.ble.StrapState
 import com.tennis.scoremanager.data.HeartBucket
+import com.tennis.scoremanager.data.heartTracks
+import com.tennis.scoremanager.data.withHeart
 import com.tennis.scoremanager.data.HeartProfile
 import com.tennis.scoremanager.data.HeartStats
 import com.tennis.scoremanager.data.HeartTrack
@@ -132,13 +134,13 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import androidx.core.net.toUri
 
-enum class Screen { HOME, SETUP, OPTIONS, TOSS, START, MATCH, SUMMARY, HISTORY, TOURNAMENT, WORKOUT, PROGRESS, VIDEOS, RACKETS, DEVICES, VOICE, STROKE_SESSIONS, HELP, STUDENTS, STUDENT, LESSONS, COACH_COURSE, PLAYERS, DATA, SETTINGS, DRILLS, MEMBERS, PAYMENTS, CLUB_TOURNAMENTS, CLUB_TOURNAMENT, NOTICE, COURTS_PLAN, SCHOOL, COURSE, TEAMS, TEAM, FIXTURE, BOOK_COURT, COURT_STATS, LADDERS, LADDER, DESK, ARENA }
+enum class Screen { HOME, SETUP, OPTIONS, TOSS, START, MATCH, SUMMARY, HISTORY, TOURNAMENT, WORKOUT, PROGRESS, VIDEOS, RACKETS, DEVICES, VOICE, STROKE_SESSIONS, HELP, STUDENTS, STUDENT, LESSONS, COACH_COURSE, PLAYERS, DATA, SETTINGS, DRILLS, MEMBERS, PAYMENTS, CLUB_TOURNAMENTS, CLUB_TOURNAMENT, NOTICE, COURTS_PLAN, SCHOOL, COURSE, TEAMS, TEAM, FIXTURE, BOOK_COURT, COURT_STATS, LADDERS, LADDER, DESK, ARENA, DRILL_LIBRARY }
 
 /**
  * Le schede della prima schermata, organizzate per cosa si vuole fare; quali si vedono dipende dal ruolo attivo
  * ([Role.tabs]).
  */
-enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS, COURTS, PEOPLE, TODAY }
+enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS, COURTS, PEOPLE, TODAY, COACH_TODAY, COACH_TRAIN }
 
 /**
  * Chi usa l'app, un ruolo solo per volta (si cambia dalle Impostazioni, i dati restano): ogni funzione sta in un ruolo
@@ -149,8 +151,11 @@ enum class HomeTab { PLAY, BOOKING, TRAIN, PROGRESS, MORE, STUDENTS, TOURNAMENTS
 enum class Role(val tabs: List<HomeTab>) {
     /** Tu: giochi (segnapunti, tabellone, video), il tuo circolo, ti alleni, i tuoi progressi. */
     PLAYER(listOf(HomeTab.PLAY, HomeTab.BOOKING, HomeTab.TRAIN, HomeTab.PROGRESS, HomeTab.MORE)),
-    /** Allenatore: gli allievi (allenamenti, agenda, partite), il circolo dove prenota i campi. */
-    COACH(listOf(HomeTab.STUDENTS, HomeTab.BOOKING, HomeTab.MORE)),
+    /**
+     * Allenatore: oggi (prossima lezione, presenze da mandare, partite da riprendere), gli allievi, gli allenamenti
+     * (colpi, raccolta di esercizi), il circolo dove prenota i campi.
+     */
+    COACH(listOf(HomeTab.COACH_TODAY, HomeTab.STUDENTS, HomeTab.COACH_TRAIN, HomeTab.BOOKING, HomeTab.MORE)),
     /** Circolo: oggi (cosa serve adesso), il planning, i soci, i tornei; il circolo e i suoi strumenti in Altro. */
     CLUB(listOf(HomeTab.TODAY, HomeTab.COURTS, HomeTab.PEOPLE, HomeTab.TOURNAMENTS, HomeTab.MORE)),
 }
@@ -270,6 +275,8 @@ class MatchController(
      * del blocco init, che la ascolta per aggiornare il tabellone.
      */
     val tvReplay = MutableStateFlow<TvReplay?>(null)
+    /** L'esercizio della raccolta sul tabellone (null = niente): dichiarato qui, prima che il tabellone parta. */
+    val tvDrill = MutableStateFlow<com.tennis.scoremanager.tv.TvDrill?>(null)
     /** Il torneo del circolo mostrato sul tabellone (ClubTournament.id), null = nessuno. */
     override val tvClubTournament = MutableStateFlow<String?>(null)
     /** Storico: partite finite salvate sul telefono, dalla più recente. */
@@ -280,7 +287,7 @@ class MatchController(
     val voiceArea = com.tennis.scoremanager.player.VoiceSettings(this, app, storage, scope, io)
     val bandBattery = MutableStateFlow<Map<Side, BandBattery>>(emptyMap())
     /** Chi indossa la fascia cardio di ciascun lato (per le calorie). */
-    override val heartProfiles = MutableStateFlow(Side.entries.mapNotNull { side -> storage.heartProfile(side == Side.P1)?.let { side to it } }.toMap())
+    override val heartProfiles = MutableStateFlow(com.tennis.scoremanager.data.Wearer.entries.mapNotNull { w -> storage.heartProfile(w)?.let { w to it } }.toMap())
     private val batterySamples = mutableMapOf<Side, MutableList<Pair<Long, Int>>>()
     /** Primo stato della finestra di campioni: serve per sapere quanto è rimasto acceso il display nel frattempo. */
     private val statusStart = mutableMapOf<Side, BandStatus>()
@@ -331,7 +338,7 @@ class MatchController(
     /** Colpi dei braccialetti dall'ultimo punto: diventano la lunghezza dello scambio del prossimo punto. */
     private var rallyStrokes = 0
     /** Misure delle fasce arrivate negli ultimi [HeartStats.STEP_S] secondi, per lato. */
-    private val heartBuckets = Side.entries.associateWith { HeartBucket() }
+    private val heartBuckets = com.tennis.scoremanager.data.Wearer.entries.associateWith { HeartBucket() }
     /**
      * Stacchi di ciascuna fascia (per indirizzo), con le misure di questo telefono e del satellite insieme: conta
      * quando il battito non è arrivato da nessuno dei due. Ripartono a ogni partita.
@@ -340,8 +347,8 @@ class MatchController(
     /** Batte ogni 2 secondi: uno stacco in corso si vede crescere anche senza misure nuove. */
     private val gapTick = MutableStateFlow(0L)
 
-    /** Misure arrivate in ritardo dal telefono satellite: (lato, secondo della partita, battito). */
-    private val lateHeart = mutableListOf<Triple<Side, Int, Int>>()
+    /** Misure arrivate in ritardo dal telefono satellite: (chi porta la fascia, secondo della partita, battito). */
+    private val lateHeart = mutableListOf<Triple<com.tennis.scoremanager.data.Wearer, Int, Int>>()
 
     /** Due telefoni per le fasce cardio: principale o satellite (vedi [PhoneRelay]). */
     val relay: PhoneRelay = PhoneRelay(
@@ -367,7 +374,7 @@ class MatchController(
      * Fasce come le mostrano le schermate: quelle di questo telefono e, se questo non le sente, il battito che
      * arriva dal satellite.
      */
-    val straps: StateFlow<Map<Side, StrapInfo>> = combine(heart.straps, relay.remote, gapTick) { local, remote, _ ->
+    val straps: StateFlow<Map<com.tennis.scoremanager.data.Wearer, StrapInfo>> = combine(heart.straps, relay.remote, gapTick) { local, remote, _ ->
         val now = SystemClock.elapsedRealtime()
         local.mapValues { (_, st) ->
             val r = remote[st.address]?.status
@@ -411,11 +418,11 @@ class MatchController(
         scope.launch { ble.status.collect { (side, st) -> if (!relay.isSatellite) onBandStatus(side, st) } }
         scope.launch { ble.strokes.collect { if (!relay.isSatellite) onBandStroke(it) } }
         scope.launch {
-            heart.readings.collect { (side, m) ->
-                heart.straps.value[side]?.address?.let { strapGap(it, SystemClock.elapsedRealtime()) }
-                workoutArea.workout.onReading(side, m)
-                onHeartReading(side, m)
-                relay.onLocalReading(side, m)
+            heart.readings.collect { (who, m) ->
+                heart.straps.value[who]?.address?.let { strapGap(it, SystemClock.elapsedRealtime()) }
+                workoutArea.workout.onReading(who, m)
+                onHeartReading(who, m)
+                relay.onLocalReading(who, m)
             }
         }
         scope.launch {
@@ -500,6 +507,14 @@ class MatchController(
             ).collect { publishTv() }
         }
         scope.launch {
+            // Diretta spenta: la pagina del link smette di mostrare la partita.
+            var wasOn = false
+            tv.map { it.liveOnline }.distinctUntilChanged().collect { on ->
+                if (!on && wasOn) liveShare.stop()
+                wasOn = on
+            }
+        }
+        scope.launch {
             // ...e comunque ogni 5 secondi: rimette in passo gli orologi e dice al tabellone che il telefono c'è.
             while (true) {
                 delay(5_000)
@@ -533,8 +548,15 @@ class MatchController(
         }
     }
 
+    /** La partita in diretta sul server del circolo (vedi [com.tennis.scoremanager.club.LiveShare]). */
+    val liveShare by lazy {
+        // All'avvio publishTv gira prima che l'area delle prenotazioni esista: fino ad allora nessun circolo.
+        com.tennis.scoremanager.club.LiveShare(scope, io) { runCatching { book.bookingAccount.value }.getOrNull() ?: com.tennis.scoremanager.data.BookingAccount() }
+    }
+
     override fun publishTv() {
-        if (!tvServer.running.value) return
+        val toLive = tv.value.liveOnline
+        if (!tvServer.running.value && !toLive) return
         val sc = screen.value
         val lm = live.value
         val match = lm ?: summary.value?.takeIf { sc == Screen.SUMMARY }
@@ -557,11 +579,16 @@ class MatchController(
                 photos = tvPhotos(match?.record?.setup ?: setup.value),
                 replay = tvReplay.value,
                 club = tvClubSnapshot(),
+                drill = tvDrill.value,
                 balls = ballsAnimation.value,
                 arena = arenaActive,
             ),
         )
-        tvServer.publish(tvJson.encodeToString(TvSnapshot.serializer(), snap))
+        if (tvServer.running.value) tvServer.publish(tvJson.encodeToString(TvSnapshot.serializer(), snap))
+        // Per la diretta niente foto, moviola, disegni e Arena: sono indirizzi del telefono, da internet non si aprono.
+        if (toLive) liveShare.offer(tvJson.encodeToString(TvSnapshot.serializer(), snap.copy(
+            players = snap.players.map { it.copy(photos = emptyList()) }, replay = null, drill = null, arena = false, balls = null,
+        )))
     }
 
     /** Il tabellone può mostrare la moviola: il suo server è acceso (tabellone TV o secondo telefono). */
@@ -572,6 +599,14 @@ class MatchController(
         tvServer.replayFiles = files
         tvServer.replayId = id
         tvReplay.value = TvReplay(id, files.size, speed, strings.replayTitle.uppercase())
+    }
+
+    /** Manda al tabellone un esercizio coi suoi disegni già fatti in PNG ([images], uno per pagina); null lo toglie. */
+    fun showDrillOnTv(drill: com.tennis.scoremanager.tv.TvDrill?, images: List<ByteArray> = emptyList()) {
+        tvServer.drillImages = images
+        tvServer.drillId = drill?.id.orEmpty()
+        tvDrill.value = drill
+        publishTv()
     }
 
     override fun showClubOnTv(id: String?) {
@@ -713,6 +748,8 @@ class MatchController(
         // Il servizio in primo piano parte ora che l'app è visibile: avviarlo dopo, da un KEY1 a schermo
         // bloccato, Android lo vieterebbe e la partita resterebbe senza protezione in background.
         if (to == Screen.START && needsService()) MatchService.start(app)
+        // Il conteggio delle funzioni usate (Impostazioni › Informazioni): i passi dopo "Nuova partita" non contano.
+        if (to !in setOf(Screen.HOME, Screen.OPTIONS, Screen.TOSS, Screen.START, Screen.MATCH, Screen.SUMMARY)) storage.countUse(to.name)
         nav.push(to)
     }
 
@@ -983,6 +1020,15 @@ class MatchController(
      * Allenamento dei colpi aperto: i tasti del braccialetto vanno a lui, non alla partita, e il riconoscimento dei colpi
      * si accende da sé (serve l'istante del colpo per la clip e l'analisi; non serve la calibrazione).
      */
+    /**
+     * La pagina dell'allenamento di un colpo è aperta e pronta (con chi si allena): KEY1 del braccialetto o un clic del
+     * telecomando la avviano come il tasto Inizia ([trainStartRequests], raccolto dalla pagina).
+     */
+    @Volatile var trainStartReady = false
+    /** Arrivati da "Avvia esercizio" della raccolta: la pagina dell'allenamento scorre fino all'esercizio e a Inizia. */
+    val trainFocus = MutableStateFlow(false)
+    val trainStartRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     @Volatile var serveTraining = false
         set(v) {
             field = v
@@ -1198,12 +1244,6 @@ class MatchController(
     fun restoreCoachStudent() {
         if (trainStudent.value != null) return
         storage.coachStudent.takeIf { id -> students.value.any { it.id == id } }?.let { setTrainStudent(it) }
-    }
-
-    /** "Allena ora" dalla scheda di un allievo (ruolo Allenatore): lui scelto, pronto per Inizia. */
-    fun coachNow(id: String) {
-        setTrainStudent(id)
-        home(HomeTab.STUDENTS)
     }
 
     // ---------------------------------------------------------------- TSM Arena
@@ -1602,6 +1642,7 @@ class MatchController(
     private fun playerPoint(side: Side) {
         when (screen.value) {
             Screen.START -> startMatch()
+            Screen.HOME -> if (trainStartReady) trainStartRequests.tryEmit(Unit)
             // Finché la voce non ha detto "gioco" i KEY1 servono solo ad avviare: niente punti sullo 0-0.
             Screen.MATCH -> if (!endDialog.value && live.value?.record?.startedAt != null) awardPoint(side, fromBand = true)
             else -> Unit
@@ -1698,28 +1739,31 @@ class MatchController(
     // ---------------------------------------------------------------- fasce cardio
 
     private fun restoreStraps() {
-        storage.strapAddress(true)?.let { heart.assign(Side.P1, it, storage.strapName(true)) }
-        storage.strapAddress(false)?.let { heart.assign(Side.P2, it, storage.strapName(false)) }
+        for (w in com.tennis.scoremanager.data.Wearer.entries) storage.strapAddress(w)?.let { heart.assign(w, it, storage.strapName(w)) }
     }
 
-    fun assignStrap(side: Side, address: String?, name: String?) {
-        if (address != null && storage.strapAddress(side == Side.P2) == address) storage.setStrap(side == Side.P2, null, null)
-        storage.setStrap(side == Side.P1, address, name)
-        heart.assign(side, address, name)
+    /** La fascia di chi la porta (nel doppio anche i compagni); tolta a chi l'aveva prima. */
+    fun assignStrap(who: com.tennis.scoremanager.data.Wearer, address: String?, name: String?) {
+        if (address != null) for (o in com.tennis.scoremanager.data.Wearer.entries) if (o != who && storage.strapAddress(o) == address) storage.setStrap(o, null, null)
+        storage.setStrap(who, address, name)
+        heart.assign(who, address, name)
     }
 
     /** Ricerca delle fasce mentre la loro sezione è aperta (e l'app in primo piano). */
     fun setStrapScan(on: Boolean) = heart.setAutoScan(on && options.value.heartRate)
 
     fun swapStraps() {
-        val p1 = storage.strapAddress(true) to storage.strapName(true)
-        val p2 = storage.strapAddress(false) to storage.strapName(false)
-        storage.setStrap(true, p2.first, p2.second)
-        storage.setStrap(false, p1.first, p1.second)
+        // G1 con G2 e, nel doppio, i compagni tra loro.
+        for ((a, b) in listOf(com.tennis.scoremanager.data.Wearer.P1 to com.tennis.scoremanager.data.Wearer.P2, com.tennis.scoremanager.data.Wearer.P1B to com.tennis.scoremanager.data.Wearer.P2B)) {
+            val sa = storage.strapAddress(a) to storage.strapName(a)
+            val sb = storage.strapAddress(b) to storage.strapName(b)
+            storage.setStrap(a, sb.first, sb.second)
+            storage.setStrap(b, sa.first, sa.second)
+            val prof = heartProfiles.value
+            setHeartProfile(a, prof[b])
+            setHeartProfile(b, prof[a])
+        }
         heart.swapSides()
-        val prof = heartProfiles.value
-        setHeartProfile(Side.P1, prof[Side.P2])
-        setHeartProfile(Side.P2, prof[Side.P1])
     }
 
     /** I dati per le calorie dalla scheda del giocatore (età, peso, sesso); null se ne manca uno. */
@@ -1730,18 +1774,18 @@ class MatchController(
         return HeartProfile(age, kg, female = p.sex == "F")
     }
 
-    override fun setHeartProfile(side: Side, p: HeartProfile?) {
-        storage.setHeartProfile(side == Side.P1, p)
-        heartProfiles.value = if (p == null) heartProfiles.value - side else heartProfiles.value + (side to p)
+    override fun setHeartProfile(who: com.tennis.scoremanager.data.Wearer, p: HeartProfile?) {
+        storage.setHeartProfile(who, p)
+        heartProfiles.value = if (p == null) heartProfiles.value - who else heartProfiles.value + (who to p)
     }
 
     /** Il battito conta come i colpi: a partita avviata e in corso, non nelle pause. */
     private fun recordingHeart(lm: LiveMatch): Boolean =
         screen.value == Screen.MATCH && lm.record.startedAt != null && !lm.record.suspended && !lm.state.isFinished
 
-    private fun onHeartReading(side: Side, m: HeartMeasurement) {
+    private fun onHeartReading(who: com.tennis.scoremanager.data.Wearer, m: HeartMeasurement) {
         val lm = live.value ?: return
-        if (m.valid && recordingHeart(lm)) heartBuckets.getValue(side).add(m.bpm)
+        if (m.valid && recordingHeart(lm)) heartBuckets.getValue(who).add(m.bpm)
     }
 
     /**
@@ -1749,20 +1793,20 @@ class MatchController(
      * ritardo (il Wi-Fi tra i telefoni era caduto) va a riempire i buchi della partita a cui appartiene.
      */
     private fun onRemoteHeart(addr: String, m: HeartMeasurement, at: Long, match: String) {
-        val side = heart.straps.value.entries.firstOrNull { it.value.address == addr }?.key ?: return
+        val who = heart.straps.value.entries.firstOrNull { it.value.address == addr }?.key ?: return
         val age = System.currentTimeMillis() - at
         // Per gli stacchi conta l'ora della misura, riportata sull'orologio di questo telefono.
         if (age <= PhoneRelay.LIVE_MS) {
             strapGap(addr, SystemClock.elapsedRealtime() - age.coerceAtLeast(0))
-            workoutArea.workout.onReading(side, m)
+            workoutArea.workout.onReading(who, m)
         }
         val lm = live.value ?: return
         if (match != lm.record.id || !m.valid) return
         if (System.currentTimeMillis() - at <= PhoneRelay.LIVE_MS) {
-            onHeartReading(side, m)
+            onHeartReading(who, m)
         } else {
             val start = lm.record.startedAt ?: return
-            if (at >= start && !lm.state.isFinished) lateHeart += Triple(side, ((at - start) / 1000).toInt(), m.bpm)
+            if (at >= start && !lm.state.isFinished) lateHeart += Triple(who, ((at - start) / 1000).toInt(), m.bpm)
         }
     }
 
@@ -1788,17 +1832,17 @@ class MatchController(
         val now = values.takeIf { recordingHeart(lm) }.orEmpty()
         if (now.isEmpty() && late.isEmpty()) return
         val sec = ((System.currentTimeMillis() - start) / 1000).toInt()
-        var heartMap = lm.record.heart
-        for (side in Side.entries) {
-            val bpm = now[side]
-            val points = late[side].orEmpty()
+        var heartMap = lm.record.heartTracks()
+        for (w in com.tennis.scoremanager.data.Wearer.entries) {
+            val bpm = now[w]
+            val points = late[w].orEmpty()
             if (bpm == null && points.isEmpty()) continue
-            var track = heartMap[side] ?: HeartTrack()
+            var track = heartMap[w] ?: HeartTrack()
             if (bpm != null) track = track.add(sec, bpm)
             track = track.fill(points, HeartStats.STEP_S)
-            heartMap = heartMap + (side to track.copy(profile = track.profile ?: heartProfiles.value[side]))
+            heartMap = heartMap + (w to track.copy(profile = track.profile ?: heartProfiles.value[w]))
         }
-        setRecord(lm.record.copy(heart = heartMap))
+        setRecord(lm.record.withHeart(heartMap))
     }
 
     // ---------------------------------------------------------------- due telefoni
@@ -1870,8 +1914,13 @@ class MatchController(
         // Ogni nome scritto diventa un giocatore del database (quello che c'è già, o uno nuovo): la partita è di persone.
         val (withIds, created) = com.tennis.scoremanager.data.Players.assign(su, players.value, now)
         // Chi ha età e peso nella scheda: le calorie della fascia cardio li prendono da lì.
-        heartProfileOf(playerById(withIds.p1aId))?.let { setHeartProfile(Side.P1, it) }
-        heartProfileOf(playerById(withIds.p2aId))?.let { setHeartProfile(Side.P2, it) }
+        heartProfileOf(playerById(withIds.p1aId))?.let { setHeartProfile(com.tennis.scoremanager.data.Wearer.P1, it) }
+        heartProfileOf(playerById(withIds.p2aId))?.let { setHeartProfile(com.tennis.scoremanager.data.Wearer.P2, it) }
+        // Nel doppio anche i compagni, se portano la fascia.
+        if (su.doubles) {
+            heartProfileOf(playerById(withIds.p1bId))?.let { setHeartProfile(com.tennis.scoremanager.data.Wearer.P1B, it) }
+            heartProfileOf(playerById(withIds.p2bId))?.let { setHeartProfile(com.tennis.scoremanager.data.Wearer.P2B, it) }
+        }
         if (created.isNotEmpty()) {
             val list = players.value + created
             players.value = list.sortedBy { it.name.lowercase() }
@@ -2318,6 +2367,9 @@ class MatchController(
 
     fun toggleAudio() = updateOptions { it.copy(audio = !it.audio) }
 
+    /** "Al sole": la schermata partita più leggibile in pieno sole (vedi [MatchOptions.sun]). */
+    fun toggleSun() = updateOptions { it.copy(sun = !it.sun) }
+
     /** "Partita conclusa": solo dal telefono, mai dai braccialetti. */
     fun confirmEnd() {
         val lm = live.value ?: return
@@ -2326,11 +2378,11 @@ class MatchController(
             bandBattery.value.filterValues { !it.charging }.mapValues { it.value.percent }
         } else emptyMap()
         // Età e peso detti a partita iniziata valgono lo stesso per le calorie.
-        val heartMap = lm.record.heart.mapValues { (side, t) -> t.copy(profile = t.profile ?: heartProfiles.value[side]) }
+        val heartMap = lm.record.heartTracks().mapValues { (w, t) -> t.copy(profile = t.profile ?: heartProfiles.value[w]) }
         val rec = lm.record.copy(
             finished = true, suspended = false, clockMs = currentClock(), updatedAt = System.currentTimeMillis(),
-            batteryEnd = endBattery, heart = heartMap,
-        )
+            batteryEnd = endBattery,
+        ).withHeart(heartMap)
         runningSince = null
         competitions.clubMatchFinished(rec, lm.state)
         competitions.teamRubberFinished(rec, lm.state)
@@ -2444,14 +2496,49 @@ class MatchController(
             withContext(io) { storage.deleteMatch(rec.id) }
             refreshSaved()
         }
+        // Niente conferma prima: un avviso con "Annulla" la rimette tra le sospese.
+        offerUndo(strings.undoMatchDeleted, undo = {
+            scope.launch { withContext(io) { storage.saveMatch(rec) }; refreshSaved() }
+        })
     }
 
     /** Elimina più partite sospese insieme (dall'elenco delle sospese). */
     fun deleteSaved(ids: Set<String>) {
+        val recs = saved.value.filter { it.id in ids }
         scope.launch {
             withContext(io) { ids.forEach { storage.deleteMatch(it) } }
             refreshSaved()
         }
+        offerUndo(strings.undoMatchesDeleted(ids.size.toString()), undo = {
+            scope.launch { withContext(io) { recs.forEach { storage.saveMatch(it) } }; refreshSaved() }
+        })
+    }
+
+    /** L'avviso in basso con "Annulla" (null = nessuno): resta 6 secondi, poi l'eliminazione è definitiva. */
+    data class UndoOffer(val id: Long, val text: String, val undo: () -> Unit, val commit: () -> Unit)
+    val undoOffer = MutableStateFlow<UndoOffer?>(null)
+
+    /**
+     * Fatto subito, ma con 6 secondi per tornare indietro: [undo] rimette com'era; [commit] (per esempio cancellare le
+     * foto della partita) parte solo quando l'avviso sparisce senza "Annulla", o quando ne arriva un altro.
+     */
+    override fun offerUndo(text: String, undo: () -> Unit, commit: () -> Unit) {
+        undoOffer.value?.commit?.invoke()
+        val o = UndoOffer(System.nanoTime(), text, undo, commit)
+        undoOffer.value = o
+        scope.launch {
+            kotlinx.coroutines.delay(6_000)
+            if (undoOffer.value?.id == o.id) {
+                undoOffer.value = null
+                o.commit()
+            }
+        }
+    }
+
+    fun undoLast() {
+        val o = undoOffer.value ?: return
+        undoOffer.value = null
+        o.undo()
     }
 
     override fun refreshSaved() {
@@ -2509,9 +2596,11 @@ class MatchController(
      * Il report di [p] come file da condividere: PDF completo ([pdf]) o immagine; [days] = gli ultimi giorni (null =
      * tutto). L'allenatore è il tuo giocatore, il circolo quello di Circolo › Campi. null se non si è potuto fare.
      */
-    override fun studentReportFile(p: com.tennis.scoremanager.data.PlayerProfile, days: Int?, pdf: Boolean): File? {
+    override fun studentReportFile(p0: com.tennis.scoremanager.data.PlayerProfile, days: Int?, pdf: Boolean, notes: Boolean?): File? {
         val s = strings
         val now = System.currentTimeMillis()
+        // Senza le note dell'allenatore: né la nota generale né quelle dell'elenco.
+        val p = if (notes ?: storage.reportNotes) p0 else p0.copy(note = "", coachNotes = emptyList())
         val r = com.tennis.scoremanager.data.StudentReport.build(
             storage, s, p, storage.loadServeSessions(), studentMatches(p), studentRating(p)?.rating,
             coach = me()?.takeIf { it.id != p.id }?.name, club = storage.clubName.ifBlank { null },
@@ -2562,7 +2651,13 @@ class MatchController(
             listOf(d(it.at), it.event, it.opponent + (it.opponentRanking.ifBlank { null }?.let { r -> " ($r)" } ?: ""), it.score, if (it.won) s.studentWon else s.studentLost)
                 .filter { x -> x.isNotBlank() }.joinToString(" · ")
         }
-        return listOf(s.evTitle to evalLines, s.ftTitle to testLines, s.rkTitle to rankLines, s.evPresence to courseLines, s.mmTitle to manual)
+        // Le note dell'allenatore del periodo, divise per argomento.
+        val notes = com.tennis.scoremanager.data.CoachNotes.report(
+            p.coachNotes.filter { inPeriod(it.at) },
+            label = { t -> "${s.studentNotes} · ${com.tennis.scoremanager.ui.noteTagLabel(s, t)}" },
+            stamp = { at -> com.tennis.scoremanager.ui.screens.noteDay(at) },
+        )
+        return listOf(s.evTitle to evalLines, s.ftTitle to testLines, s.rkTitle to rankLines, s.evPresence to courseLines, s.mmTitle to manual) + notes
     }
 
     /** Condivide un file; [text] va con il file (la didascalia su WhatsApp, il testo del post). */
@@ -2605,15 +2700,23 @@ class MatchController(
     }
 
     fun deleteFromHistory(id: String) {
+        val rec = history.value.firstOrNull { it.record.id == id }?.record ?: summary.value?.record?.takeIf { it.id == id }
+        var wasLast = false
         scope.launch {
             withContext(io) {
                 storage.deleteFinished(id)
-                storage.deleteMatchPhotos(id)
                 // Altrimenti l'ultima partita finita rientrerebbe nello storico al prossimo caricamento.
-                if (storage.loadLastFinished()?.id == id) storage.clearLastFinished()
+                if (storage.loadLastFinished()?.id == id) { storage.clearLastFinished(); wasLast = true }
             }
             if (summary.value?.record?.id == id && screen.value == Screen.SUMMARY) closeSummary() else refreshHistory()
         }
+        // Le foto si cancellano solo se non si annulla; "Annulla" rimette la partita nello storico.
+        offerUndo(strings.undoMatchDeleted, undo = {
+            if (rec != null) scope.launch {
+                withContext(io) { storage.saveFinished(rec); if (wasLast) storage.saveLastFinished(rec) }
+                refreshHistory()
+            }
+        }, commit = { scope.launch(io) { storage.deleteMatchPhotos(id) } })
     }
 
     /**

@@ -92,7 +92,6 @@ fun StartScreen(c: MatchController) {
     val remotesOnline by c.remotes.connected.collectAsState()
     val names = remember(su, s) { Names(su, s) }
     var showSaved by remember { mutableStateOf(false) }
-    var toDelete by remember { mutableStateOf<MatchRecord?>(null) }
     BackHandler { c.back() }
 
     val pulse = rememberInfiniteTransition(label = "pulse")
@@ -202,7 +201,7 @@ fun StartScreen(c: MatchController) {
                             SavedRow(rec, o.lang, onOpen = {
                                 showSaved = false
                                 c.resumeSaved(rec)
-                            }, onDelete = { toDelete = rec })
+                            }, onDelete = { c.deleteSaved(rec) })
                         }
                     }
                 }
@@ -212,25 +211,11 @@ fun StartScreen(c: MatchController) {
     }
 
     // Il cestino sta nella stessa riga che riprende la partita: un tocco storto non deve cancellarla.
-    toDelete?.let { rec ->
-        val n = Names(rec.setup, s)
-        ConfirmDialog(
-            icon = Icons.Filled.Delete,
-            title = s.deleteSavedTitle,
-            text = s.deleteSavedText("${n.short(Side.P1)} ${s.vs} ${n.short(Side.P2)}"),
-            confirm = s.delete,
-            danger = true,
-            onConfirm = {
-                toDelete = null
-                c.deleteSaved(rec)
-            },
-            onDismiss = { toDelete = null },
-        )
-    }
+
 }
 
 @Composable
-private fun SavedRow(rec: MatchRecord, lang: Lang, onOpen: () -> Unit, onDelete: () -> Unit) {
+internal fun SavedRow(rec: MatchRecord, lang: Lang, onOpen: () -> Unit, onDelete: () -> Unit) {
     val s = LocalStrings.current
     val names = remember(rec.id) { Names(rec.setup, s) }
     val state = remember(rec.id, rec.events.size) { ScoreEngine.replay(rec.rules, rec.events) }

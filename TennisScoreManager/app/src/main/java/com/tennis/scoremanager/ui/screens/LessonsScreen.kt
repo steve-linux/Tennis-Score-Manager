@@ -63,6 +63,18 @@ fun LessonsScreen(c: MatchController) {
     ) {
         val tomorrow = tomorrowLessons(book, now)
         if (tomorrow.isNotEmpty()) BigButton(s.coRemindTomorrow(tomorrow.size), Icons.Filled.NotificationsActive, { c.coaching.noticeLessons(tomorrow) }, Modifier.fillMaxWidth())
+        // Le prossime lezioni nel calendario del telefono (file .ics: reimportato aggiorna, niente doppioni).
+        val context = androidx.compose.ui.platform.LocalContext.current
+        GhostButton(s.icsAdd, Icons.Filled.Event, {
+            val events = Coaching.upcoming(book.lessons, now).map { l ->
+                val who = l.group?.let { g -> book.groups.firstOrNull { it.id == g }?.name }
+                    ?: l.students.mapNotNull { c.playerById(it)?.name }.joinToString(", ")
+                com.tennis.scoremanager.data.IcsCalendar.Event(
+                    "lesson-" + l.id, l.start, l.start + l.minutes * 60_000L, s.icsLesson(who.ifBlank { s.coAgenda }), l.place, l.note,
+                )
+            }
+            com.tennis.scoremanager.ui.shareCalendar(context, c, s.icsLessonsName, events)
+        }, Modifier.fillMaxWidth())
         // Il mese (lezioni private, corsi, tornei, feste e impegni) o l'elenco delle prossime.
         var asList by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         com.tennis.scoremanager.ui.Segmented(listOf(com.tennis.scoremanager.ui.SegOption(s.agMonth), com.tennis.scoremanager.ui.SegOption(s.agList)), if (asList) 1 else 0, { asList = it == 1 })

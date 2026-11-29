@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -36,7 +37,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -113,6 +116,8 @@ fun DrillRow(c: MatchController, stroke: TrainedStroke) {
             Text(s.drillChoose, color = TsmColors.TextDim, fontSize = 12.sp)
             Text(cur?.name ?: s.drillFree, color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
             cur?.let { Text(drillSummary(s, it), color = TsmColors.TextDim, fontSize = 12.sp) }
+            // Qui si vede solo quello scelto: se ce ne sono altri di questo colpo, lo si dice (la lista è in Cambia).
+            if (mine.size > 1) Text(s.drillMineCount(mine.size), color = TsmColors.Ball, fontSize = 12.sp)
         }
         Text(s.trainChange, color = TsmColors.Ball, fontWeight = FontWeight.Bold)
     }
@@ -156,12 +161,25 @@ fun ServeTrainingCard(c: MatchController, coach: Boolean) {
     // Solo le sessioni del colpo scelto e di chi si allena (senza allievo: quelle senza allievo).
     val mine = sessions.filter { it.stroke == stroke && it.student == trainee }
     // Due funzioni diverse sullo stesso motore: il tuo allenamento (Tu) e quello di un allievo (Allenatore).
-    SectionCard(if (coach) s.coachTrainTitle else s.strokeTrainingTitle, Icons.Filled.SportsTennis) {
+    SectionCard(if (coach) s.coachTrainTitle else s.strokeTrainingTitle, TsmIcons.Strokes) {
         Text(s.strokeTrainingHint, color = TsmColors.TextDim, fontSize = 13.sp)
         if (coach) {
             TraineeRow(c)
             // Prima si sceglie chi si allena: il resto (colpo, esercizio, avvio, sessioni) è suo.
             if (trainee == null) return@SectionCard
+        }
+        // Prima cosa si vuole fare: un colpo (con dentro/fuori e progressi) o tutta la lezione (smistata da sola).
+        var lesson by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+        TrainModeChoice(lesson) { lesson = it }
+        if (lesson) {
+            Text(s.lessonRecordHint, color = TsmColors.TextDim, fontSize = 12.sp)
+            BigButton(s.lessonRecord, Icons.Filled.School, {
+                context.startActivity(
+                    Intent(context, CameraActivity::class.java).putExtra(CameraActivity.EXTRA_SERVE, true).putExtra(CameraActivity.EXTRA_LESSON, true),
+                )
+            }, Modifier.fillMaxWidth())
+            GhostButton(s.servePlaceShow, Icons.Filled.Videocam, { help = true }, Modifier.fillMaxWidth())
+            return@SectionCard
         }
         val strokes = TrainedStroke.entries
         // Ogni colpo col numero delle sue sessioni: l'elenco qui sotto mostra solo quelle del colpo scelto.
@@ -169,12 +187,32 @@ fun ServeTrainingCard(c: MatchController, coach: Boolean) {
             strokes.map { t -> SegOption(strokeLabel(s, t) + sessions.count { it.stroke == t && it.student == trainee }.takeIf { it > 0 }?.let { " · $it" }.orEmpty()) },
             strokes.indexOf(stroke), { c.trainStroke.value = strokes[it] }, columns = 2,
         )
-        DrillRow(c, stroke)
-        BigButton(s.serveStart, Icons.Filled.Videocam, {
+        // Da "Avvia esercizio" della raccolta: si scorre fin qui, esercizio e Inizia in vista.
+        val focus = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        val wantFocus by c.trainFocus.collectAsState()
+        LaunchedEffect(wantFocus) {
+            if (wantFocus) {
+                kotlinx.coroutines.delay(300)
+                focus.bringIntoView()
+                c.trainFocus.value = false
+            }
+        }
+        val start = {
             context.startActivity(
                 Intent(context, CameraActivity::class.java).putExtra(CameraActivity.EXTRA_SERVE, true).putExtra(CameraActivity.EXTRA_STROKE, stroke.name),
             )
-        }, Modifier.fillMaxWidth())
+        }
+        Column(Modifier.fillMaxWidth().bringIntoViewRequester(focus), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            DrillRow(c, stroke)
+            BigButton(s.serveStart, Icons.Filled.Videocam, start, Modifier.fillMaxWidth())
+            // Si avvia anche dal campo: KEY1 del braccialetto o un clic del telecomando, finché questa pagina è aperta.
+            Text(s.trainStartKeys, color = TsmColors.TextDim, fontSize = 12.sp)
+        }
+        DisposableEffect(Unit) {
+            c.trainStartReady = true
+            onDispose { c.trainStartReady = false }
+        }
+        LaunchedEffect(stroke) { c.trainStartRequests.collect { start() } }
         GhostButton(s.servePlaceShow, Icons.Filled.Videocam, { help = true }, Modifier.fillMaxWidth())
         // 60 fotogrammi al secondo: solo sui telefoni che ce la fanno (molti si fermano a 30).
         val can60 = remember { com.tennis.scoremanager.video.CameraLenses.supports60(context) }
@@ -182,13 +220,6 @@ fun ServeTrainingCard(c: MatchController, coach: Boolean) {
             var fps60 by remember { mutableStateOf(c.storage.trainFps60) }
             SwitchRow(Icons.Filled.Speed, s.fps60Title, s.fps60Hint, fps60) { fps60 = it; c.storage.trainFps60 = it }
         }
-        // Lezione registrata: tutti i colpi, ognuno nel suo tipo, senza tasti.
-        GhostButton(s.lessonRecord, Icons.Filled.School, {
-            context.startActivity(
-                Intent(context, CameraActivity::class.java).putExtra(CameraActivity.EXTRA_SERVE, true).putExtra(CameraActivity.EXTRA_LESSON, true),
-            )
-        }, Modifier.fillMaxWidth())
-        Text(s.lessonRecordHint, color = TsmColors.TextDim, fontSize = 12.sp)
         if (mine.isNotEmpty()) {
             Text(s.strokeSessionsTitle(strokeLabel(s, stroke)), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
             StrokeTrend(mine) { c.home(com.tennis.scoremanager.HomeTab.PROGRESS) }
@@ -201,6 +232,66 @@ fun ServeTrainingCard(c: MatchController, coach: Boolean) {
     }
     if (help) ServePlacementDialog(stroke) { help = false }
     open?.let { sess -> ServeSessionDialog(c, sess) { open = null } }
+}
+
+/** Le due cose che fa la telecamera dell'allenamento: un colpo con dentro/fuori, o tutta la lezione da sola. */
+@Composable
+fun TrainModeChoice(lesson: Boolean, onPick: (Boolean) -> Unit) {
+    val s = LocalStrings.current
+    Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        ChoiceTile(TsmIcons.Strokes, s.trModeStroke, s.trModeStrokeHint, !lesson, Modifier.weight(1f)) { onPick(false) }
+        ChoiceTile(Icons.Filled.School, s.trModeLesson, s.trModeLessonHint, lesson, Modifier.weight(1f)) { onPick(true) }
+    }
+}
+
+/**
+ * "Allena i colpi" dalla scheda dell'allievo: tutto qui, senza cambiare schermata (e in ogni ruolo). L'allievo è già
+ * scelto; si sceglie il colpo (col numero delle sue sessioni) e l'esercizio, e Inizia apre la telecamera. Anche dove
+ * mettere il telefono e la lezione registrata.
+ */
+@Composable
+fun TrainStrokeDialog(c: MatchController, student: com.tennis.scoremanager.data.PlayerProfile, onDone: () -> Unit) {
+    val s = LocalStrings.current
+    val context = LocalContext.current
+    val sessions by c.serveSessions.collectAsState()
+    val stroke by c.trainStroke.collectAsState()
+    var help by remember { mutableStateOf(false) }
+    // Le sessioni di questa volta vanno all'allievo della scheda.
+    LaunchedEffect(student.id) { c.setTrainStudent(student.id) }
+    fun camera(lesson: Boolean) {
+        c.setTrainStudent(student.id)
+        val i = Intent(context, CameraActivity::class.java).putExtra(CameraActivity.EXTRA_SERVE, true)
+        context.startActivity(if (lesson) i.putExtra(CameraActivity.EXTRA_LESSON, true) else i.putExtra(CameraActivity.EXTRA_STROKE, stroke.name))
+        onDone()
+    }
+    AlertDialog(
+        onDismissRequest = onDone,
+        icon = { Icon(Icons.Filled.Videocam, null, tint = LocalArea.current) },
+        title = { Text("${s.studentTrainNow} · ${student.name}") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                var lesson by rememberSaveable { mutableStateOf(false) }
+                TrainModeChoice(lesson) { lesson = it }
+                if (lesson) {
+                    Text(s.lessonRecordHint, color = TsmColors.TextDim, fontSize = 12.sp)
+                    BigButton(s.lessonRecord, Icons.Filled.School, { camera(lesson = true) }, Modifier.fillMaxWidth(), color = LocalArea.current, onColor = TsmColors.OnArea)
+                } else {
+                    Text(s.strokeTrainingHint, color = TsmColors.TextDim, fontSize = 13.sp)
+                    val strokes = TrainedStroke.entries
+                    Segmented(
+                        strokes.map { t -> SegOption(strokeLabel(s, t) + sessions.count { it.stroke == t && it.student == student.id }.takeIf { it > 0 }?.let { " · $it" }.orEmpty()) },
+                        strokes.indexOf(stroke), { c.trainStroke.value = strokes[it] }, columns = 2,
+                    )
+                    DrillRow(c, stroke)
+                    BigButton(s.serveStart, Icons.Filled.Videocam, { camera(lesson = false) }, Modifier.fillMaxWidth(), color = LocalArea.current, onColor = TsmColors.OnArea)
+                }
+                GhostButton(s.servePlaceShow, Icons.Filled.Videocam, { help = true }, Modifier.fillMaxWidth())
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDone) { Text(s.back) } },
+    )
+    if (help) ServePlacementDialog(stroke) { help = false }
 }
 
 /** Chi si allena con l'allenatore: uno dei suoi allievi (le sessioni, le cartelle e l'andamento sono suoi). */
@@ -380,7 +471,7 @@ fun PlayerEditDialog(
                     (choices.indexOfFirst { it.id == racket } + 1).coerceAtLeast(0), { i -> racket = if (i == 0) null else choices[i - 1].id }, columns = 1,
                 )
                 // Una racchetta che non c'è ancora si crea da qui, senza passare da Le mie racchette.
-                GhostButton(s.racketNew, androidx.compose.material.icons.Icons.Filled.SportsTennis, {
+                GhostButton(s.racketNew, TsmIcons.Racket, {
                     newRacket = com.tennis.scoremanager.data.Racket(c.racketArea.newRacketId(), owner = com.tennis.scoremanager.data.PlayerProfile.display(first, last, nick))
                 }, Modifier.fillMaxWidth())
             }

@@ -7,6 +7,8 @@ import android.content.Context
 import android.util.Log
 import com.tennis.scoremanager.tv.TvSettings
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import java.io.File
 import androidx.core.content.edit
@@ -27,6 +29,24 @@ class Storage(context: Context) {
 
     private val app = context.applicationContext
     private val prefs = app.getSharedPreferences("tsm", Context.MODE_PRIVATE)
+
+    /**
+     * Quante volte si è aperta ogni schermata (nome della schermata → volte). Resta solo su questo telefono: serve
+     * a vedere in Impostazioni cosa si usa davvero.
+     */
+    fun featureUses(): Map<String, Int> = runCatching {
+        JSON.decodeFromString(USES, prefs.getString("feature_uses", null) ?: return emptyMap())
+    }.getOrDefault(emptyMap())
+
+    fun countUse(key: String) {
+        val m = featureUses().toMutableMap()
+        m[key] = (m[key] ?: 0) + 1
+        prefs.edit { putString("feature_uses", JSON.encodeToString(USES, m)) }
+    }
+
+    fun resetUses() = prefs.edit { remove("feature_uses") }
+
+    private val USES = MapSerializer(String.serializer(), Int.serializer())
 
     val json = JSON
 
@@ -614,6 +634,15 @@ class Storage(context: Context) {
         get() = prefs.getStringSet("player_features", null)?.toSet()
         set(v) = prefs.edit { putStringSet("player_features", v) }
 
+    /** I primi passi di un ruolo (Role.name) nascosti con Nascondi nella prima schermata. */
+    fun firstStepsHidden(role: String): Boolean = prefs.getBoolean("first_steps_hidden_$role", false)
+    fun setFirstStepsHidden(role: String) = prefs.edit { putBoolean("first_steps_hidden_$role", true) }
+
+    /** Il report dell'allievo con le note dell'allenatore (l'ultima scelta nel dialogo del report). */
+    var reportNotes: Boolean
+        get() = prefs.getBoolean("report_notes", true)
+        set(v) = prefs.edit { putBoolean("report_notes", v) }
+
     var playerFeaturesSeen: Boolean
         get() = prefs.getBoolean("player_features_seen", false)
         set(v) = prefs.edit { putBoolean("player_features_seen", v) }
@@ -678,6 +707,10 @@ class Storage(context: Context) {
     var officeBackupAt: Long
         get() = prefs.getLong("office_backup_at", 0L)
         set(v) = prefs.edit { putLong("office_backup_at", v) }
+    /** L'ultima copia della segreteria arrivata sul server del circolo (0 = mai, o prima della 2.7.1). */
+    var officeBackupServerAt: Long
+        get() = prefs.getLong("office_backup_server_at", 0L)
+        set(v) = prefs.edit { putLong("office_backup_server_at", v) }
     /** L'ultimo invio della copia al server non riuscito (il codice), vuoto se è andato. */
     var officeBackupServerError: String
         get() = prefs.getString("office_backup_server_error", null) ?: ""
@@ -799,21 +832,23 @@ class Storage(context: Context) {
     }
 
     /** Consumo di base misurato sul campo per ogni braccialetto (mA), per stimare l'autonomia. */
-    fun strapAddress(p1: Boolean): String? = prefs.getString(if (p1) "strap_p1" else "strap_p2", null)
-    fun strapName(p1: Boolean): String? = prefs.getString(if (p1) "strap_p1_name" else "strap_p2_name", null)
-    fun setStrap(p1: Boolean, address: String?, name: String?) {
+    /** "p1", "p2" come prima; i compagni del doppio "p1b", "p2b". */
+    private fun wearerKey(w: Wearer) = when (w) { Wearer.P1 -> "p1"; Wearer.P2 -> "p2"; Wearer.P1B -> "p1b"; Wearer.P2B -> "p2b" }
+    fun strapAddress(w: Wearer): String? = prefs.getString("strap_${wearerKey(w)}", null)
+    fun strapName(w: Wearer): String? = prefs.getString("strap_${wearerKey(w)}_name", null)
+    fun setStrap(w: Wearer, address: String?, name: String?) {
         prefs.edit {
-            putString(if (p1) "strap_p1" else "strap_p2", address)
-                .putString(if (p1) "strap_p1_name" else "strap_p2_name", name)
+            putString("strap_${wearerKey(w)}", address)
+                .putString("strap_${wearerKey(w)}_name", name)
         }
     }
 
-    /** Chi indossa la fascia del lato (per le calorie); null = non detto. */
-    fun heartProfile(p1: Boolean): HeartProfile? =
-        prefs.getString(if (p1) "heart_p1" else "heart_p2", null)?.let { runCatching { json.decodeFromString(HeartProfile.serializer(), it) }.getOrNull() }
+    /** Chi indossa la fascia (per le calorie); null = non detto. */
+    fun heartProfile(w: Wearer): HeartProfile? =
+        prefs.getString("heart_${wearerKey(w)}", null)?.let { runCatching { json.decodeFromString(HeartProfile.serializer(), it) }.getOrNull() }
 
-    fun setHeartProfile(p1: Boolean, p: HeartProfile?) {
-        prefs.edit { putString(if (p1) "heart_p1" else "heart_p2", p?.let { json.encodeToString(HeartProfile.serializer(), it) }) }
+    fun setHeartProfile(w: Wearer, p: HeartProfile?) {
+        prefs.edit { putString("heart_${wearerKey(w)}", p?.let { json.encodeToString(HeartProfile.serializer(), it) }) }
     }
 
     fun bandBaseMa(address: String): Double? =

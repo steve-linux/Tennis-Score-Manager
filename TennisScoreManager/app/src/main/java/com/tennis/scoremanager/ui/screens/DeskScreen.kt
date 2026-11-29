@@ -104,7 +104,7 @@ fun DeskScreen(c: MatchController) {
             }
         }
         Text(s.deskFingerprint, color = TsmColors.TextDim, fontSize = 12.sp)
-        Text(ui.fingerprint, color = TsmColors.TextDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+        Text(ui.fingerprint, color = TsmColors.TextDim, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
         GhostButton(s.deskStop, Icons.Filled.PowerSettingsNew, { c.desk.stop() }, Modifier.fillMaxWidth())
     }
     ui.waitingIp?.let { ip ->

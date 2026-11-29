@@ -90,9 +90,9 @@ fun MoveLessonDialog(c: MatchController, co: Course, l: Lesson, courts: List<Str
                 }, Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(s.bkDuration, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { minutes = (minutes - 15).coerceAtLeast(15) }) { Icon(Icons.Filled.Remove, null) }
+                    IconButton(onClick = { minutes = (minutes - 15).coerceAtLeast(15) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                     Text(s.bkMinutes(minutes), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-                    IconButton(onClick = { minutes = (minutes + 15).coerceAtMost(300) }) { Icon(Icons.Filled.Add, null) }
+                    IconButton(onClick = { minutes = (minutes + 15).coerceAtMost(300) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                 }
                 val opts = (listOf("") + courts + listOf(l.court)).distinct()
                 if (opts.size > 1) Segmented(opts.map { SegOption(it.ifBlank { "—" }) }, opts.indexOf(court).coerceAtLeast(0), { court = opts[it] }, columns = minOf(3, opts.size))

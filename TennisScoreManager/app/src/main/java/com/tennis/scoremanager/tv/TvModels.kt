@@ -34,6 +34,10 @@ data class TvSettings(
     val showServe: Boolean = true,
     /** Segmenti spenti visibili, come un tabellone a LED vero. */
     val ghostSegments: Boolean = true,
+    /** "segments" = cifre a LED affiancate; "tv" = fasce orizzontali come nelle dirette televisive. */
+    val style: String = "segments",
+    /** La partita in diretta sul server del circolo (pagina /live/CODICE/ da mandare a chi vuole seguirla). */
+    val liveOnline: Boolean = false,
 )
 
 object TvColors {
@@ -77,6 +81,8 @@ data class TvSnapshot(
     val replay: TvReplay? = null,
     /** Torneo del circolo mandato al tabellone (null = niente): pagine che girano da sole sopra il punteggio. */
     val club: TvClub? = null,
+    /** Esercizio della raccolta mandato al tabellone (null = niente): i suoi disegni che girano da soli, sopra il punteggio. */
+    val drill: TvDrill? = null,
     /** Animazione del cambio palle: un numero nuovo = parte (null = niente). */
     val balls: Long? = null,
     /** TSM Arena aperta sul telefono: la pagina del tabellone passa da sola al gioco (/arena), che torna qui alla chiusura. */
@@ -121,6 +127,26 @@ data class TvOrderRow(val time: String, val court: String, val a: String, val b:
 data class TvClubLabels(val won: String, val sets: String, val games: String, val noMatches: String)
 
 /**
+ * Un esercizio della raccolta sul tabellone: nome e riga sotto ([subtitle]: livello, argomento, giocatori, durata), i
+ * disegni ([pages], uno per passo, immagini /drill/[id]/0.png ...) che si alternano ogni [seconds] secondi e, accanto,
+ * come si fa ([howTitle] e [steps]). [id] cambia a ogni invio, così la pagina riparte dal primo disegno.
+ */
+@Serializable
+data class TvDrill(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val seconds: Int,
+    val pages: List<TvDrillPage>,
+    val howTitle: String,
+    val steps: List<String>,
+)
+
+/** Un disegno dell'esercizio: [title] ("Passo 1 di 2 · Colpi 1-2", vuoto se è uno solo) e l'indirizzo dell'immagine. */
+@Serializable
+data class TvDrillPage(val title: String, val image: String)
+
+/**
  * Moviola sul tabellone: i pezzi /replay/[id]/0.mp4 ... ([parts]), in loop, a [speed] (1, 0,5, 0,25), con la scritta
  * [label]. Segue i comandi dell'arbitro: a ogni [sync] nuovo il tabellone va al pezzo [part], a [posMs], e si ferma
  * ([paused]) o riparte.
@@ -153,7 +179,7 @@ data class TvSet(val g1: Int, val g2: Int, val tb1: Int? = null, val tb2: Int? =
 data class TvCountdown(val label: String, val leftMs: Long, val shot: Boolean)
 
 @Serializable
-data class TvShow(val clock: Boolean, val timers: Boolean, val sets: Boolean, val messages: Boolean, val serve: Boolean, val ghost: Boolean)
+data class TvShow(val clock: Boolean, val timers: Boolean, val sets: Boolean, val messages: Boolean, val serve: Boolean, val ghost: Boolean, val style: String = "segments")
 
 @Serializable
 data class TvLabels(
@@ -195,6 +221,7 @@ data class TvInput(
     val photos: Map<Side, List<String>> = emptyMap(),
     val replay: TvReplay? = null,
     val club: TvClub? = null,
+    val drill: TvDrill? = null,
     val balls: Long? = null,
     val arena: Boolean = false,
 )
@@ -270,10 +297,11 @@ object TvSnapshots {
             clockRunning = phase == "play" && i.clockRunning,
             countdown = countdown,
             message = i.message?.takeIf { phase == "play" && i.tv.showMessages },
-            show = TvShow(i.tv.showClock, i.tv.showTimers, i.tv.showSets, i.tv.showMessages, i.tv.showServe, i.tv.ghostSegments),
+            show = TvShow(i.tv.showClock, i.tv.showTimers, i.tv.showSets, i.tv.showMessages, i.tv.showServe, i.tv.ghostSegments, i.tv.style),
             labels = labels(s),
             replay = i.replay,
             club = i.club,
+            drill = i.drill,
             balls = i.balls,
             arena = i.arena,
         )

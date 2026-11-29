@@ -13,7 +13,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MonitorHeart
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Videocam
@@ -44,7 +43,7 @@ fun playerFeatureInfo(s: Strings, f: PlayerFeature): Triple<String, String, Imag
     PlayerFeature.TRAINING -> Triple(s.pfTraining, s.pfTrainingHint, Icons.Filled.FitnessCenter)
     PlayerFeature.VIDEO -> Triple(s.pfVideo, s.pfVideoHint, Icons.Filled.Videocam)
     PlayerFeature.PROGRESS -> Triple(s.pfProgress, s.pfProgressHint, Icons.Filled.Timeline)
-    PlayerFeature.RACKETS -> Triple(s.pfRackets, s.pfRacketsHint, Icons.Filled.SportsTennis)
+    PlayerFeature.RACKETS -> Triple(s.pfRackets, s.pfRacketsHint, TsmIcons.Racket)
     PlayerFeature.PADEL -> Triple(s.sportPadel, s.pfPadelHint, Icons.Filled.SportsBaseball)
 }
 

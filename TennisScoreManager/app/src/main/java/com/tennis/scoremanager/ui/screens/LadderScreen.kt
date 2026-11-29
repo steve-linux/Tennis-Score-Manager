@@ -231,9 +231,9 @@ fun LadderScreen(c: MatchController) {
         var del by remember { mutableStateOf(false) }
         @Composable fun stepper(label: String, v: Int, min: Int, max: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, color = TsmColors.TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f))
-            IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, null) }
+            IconButton(onClick = { onChange((v - 1).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
             Text(v.toString(), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-            IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, null) }
+            IconButton(onClick = { onChange((v + 1).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
         }
         AlertDialog(
             onDismissRequest = { settings = false },

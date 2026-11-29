@@ -334,27 +334,35 @@ private fun CourseEditDialog(c: MatchController, co: Course?, onDone: (String?) 
     val plan by c.courtPlan.collectAsState()
     val isHoliday = { t: Long -> com.tennis.scoremanager.data.Holidays.on(t, country) != null || CourtPlans.closedOn(plan, t) != null }
     val skip = { t: Long -> skipHolidays && isHoliday(t) }
+    // Un corso nuovo a passi: il corso, i giorni e gli orari, i posti e la quota.
+    val wz = co == null
+    var step by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val titles = listOf(s.wzCourse, s.wzSchedule, s.wzSeats)
     AlertDialog(
         onDismissRequest = { onDone(null) },
         title = { Text(if (co == null) s.scNew else co.name) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (wz) com.tennis.scoremanager.ui.StepHeader(step, titles)
+                if (!wz || step == 0) {
                 OutlinedTextField(x.name, { x = x.copy(name = it.take(50)) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(s.scName) })
                 OutlinedTextField(x.level, { x = x.copy(level = it.take(40)) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(s.scLevel) })
                 // L'istruttore: dal database o scritto a mano.
                 val coach = x.coach?.let { c.playerById(it)?.name }
                 if (coach != null) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(s.scCoachLine(coach), color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { x = x.copy(coach = null) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                    IconButton(onClick = { x = x.copy(coach = null) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                 } else {
                     OutlinedTextField(x.coachName, { x = x.copy(coachName = it.take(40)) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(s.scCoach) })
                     GhostButton(s.scCoachPick, Icons.Filled.PersonAdd, { pickCoach = true }, Modifier.fillMaxWidth())
                 }
+                }
+                if (!wz || step == 1) {
                 DateButton(s.blkFrom, x.from, lang) { d -> x = x.copy(from = CourtPlans.dayStart(d), to = maxOf(x.to, CourtPlans.dayStart(d))) }
                 Text(s.scSchedule, color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
                 for (sl in x.slots) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(slotLine(s, sl, lang), color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { x = x.copy(slots = x.slots - sl) }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                    IconButton(onClick = { x = x.copy(slots = x.slots - sl) }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                 }
                 GhostButton(s.scAddSlot, Icons.Filled.Schedule, { newSlot = CourseSlot(1, 17 * 60, 60, courts.firstOrNull().orEmpty()) }, Modifier.fillMaxWidth())
                 Text(s.scScheduleHint, color = TsmColors.TextDim, fontSize = 12.sp)
@@ -365,19 +373,23 @@ private fun CourseEditDialog(c: MatchController, co: Course?, onDone: (String?) 
                 val autoEnd = lessonsText.toIntOrNull()?.let { Courses.endAfter(x.from, x.slots, it, skip) }
                 if (autoEnd != null) Text(s.ccEndAuto(com.tennis.scoremanager.data.Reports.date(autoEnd, lang)), color = TsmColors.Ok, fontWeight = FontWeight.Bold)
                 else DateButton(s.blkTo, x.to, lang) { d -> x = x.copy(to = maxOf(CourtPlans.dayStart(d), x.from)) }
+                }
+                if (!wz || step == 2) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(if (x.maxStudents == 0) s.scNoMax else s.scMax(x.maxStudents), color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { x = x.copy(maxStudents = (x.maxStudents - 1).coerceAtLeast(0)) }) { Icon(Icons.Filled.Remove, null) }
-                    IconButton(onClick = { x = x.copy(maxStudents = (x.maxStudents + 1).coerceAtMost(40)) }) { Icon(Icons.Filled.Add, null) }
+                    IconButton(onClick = { x = x.copy(maxStudents = (x.maxStudents - 1).coerceAtLeast(0)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
+                    IconButton(onClick = { x = x.copy(maxStudents = (x.maxStudents + 1).coerceAtMost(40)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                 }
                 MoneyField(fee, s.scFee) { fee = it }
                 Segmented(listOf(SegOption(s.scMonthly), SegOption(s.scSeasonFee)), if (x.feeKind == CourseFee.MONTHLY) 0 else 1, { x = x.copy(feeKind = if (it == 0) CourseFee.MONTHLY else CourseFee.SEASON) })
                 OutlinedTextField(x.note, { x = x.copy(note = it.take(200)) }, Modifier.fillMaxWidth(), label = { Text(s.bkNote) })
+                }
                 if (co != null) TextButton(onClick = { askDelete = true }) { Text(s.scDelete, color = TsmColors.Danger) }
             }
         },
         confirmButton = {
-            TextButton(enabled = x.name.isNotBlank() && (fee.isBlank() || Fees.parse(fee) != null), onClick = {
+            if (wz && step < titles.lastIndex) com.tennis.scoremanager.ui.WizardNext(enabled = step != 0 || x.name.isNotBlank()) { step++ }
+            else TextButton(enabled = x.name.isNotBlank() && (fee.isBlank() || Fees.parse(fee) != null), onClick = {
                 val end = lessonsText.toIntOrNull()?.let { Courses.endAfter(x.from, x.slots, it, skip) } ?: x.to
                 val y = x.copy(name = x.name.trim(), feeCents = Fees.parse(fee.ifBlank { "0" }) ?: 0, to = end)
                 // Le lezioni nei giorni di festa risultano annullate (si rimettono dall'appello).
@@ -386,7 +398,7 @@ private fun CourseEditDialog(c: MatchController, co: Course?, onDone: (String?) 
                 onDone(saved.id)
             }) { Text(s.ok) }
         },
-        dismissButton = { TextButton(onClick = { onDone(null) }) { Text(s.back) } },
+        dismissButton = { if (wz && step > 0) com.tennis.scoremanager.ui.WizardBack { step-- } else TextButton(onClick = { onDone(null) }) { Text(s.back) } },
     )
     if (pickCoach) PlayerPickDialog(c, emptySet()) { p -> pickCoach = false; p?.let { x = x.copy(coach = it.id, coachName = it.name) } }
     newSlot?.let { sl0 ->
@@ -409,9 +421,9 @@ private fun CourseEditDialog(c: MatchController, co: Course?, onDone: (String?) 
                     }, Modifier.fillMaxWidth())
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(s.bkDuration, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-                        IconButton(onClick = { sl = sl.copy(minutes = (sl.minutes - 30).coerceAtLeast(30)) }) { Icon(Icons.Filled.Remove, null) }
+                        IconButton(onClick = { sl = sl.copy(minutes = (sl.minutes - 30).coerceAtLeast(30)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
                         Text(s.bkMinutes(sl.minutes), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-                        IconButton(onClick = { sl = sl.copy(minutes = (sl.minutes + 30).coerceAtMost(300)) }) { Icon(Icons.Filled.Add, null) }
+                        IconButton(onClick = { sl = sl.copy(minutes = (sl.minutes + 30).coerceAtMost(300)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
                     }
                     val opts = listOf("") + courts
                     Segmented(opts.map { SegOption(it.ifBlank { "—" }) }, opts.indexOf(sl.court).coerceAtLeast(0), { sl = sl.copy(court = opts[it]) }, columns = minOf(3, opts.size))

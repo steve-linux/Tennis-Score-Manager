@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Mood
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -112,7 +111,7 @@ fun RacketsScreen(c: MatchController) {
         onHelp = { c.openHelp("7.4") },
         title = s.racketTitle,
         subtitle = s.racketHint,
-        icon = Icons.Filled.SportsTennis,
+        icon = com.tennis.scoremanager.ui.TsmIcons.Racket,
         bottomBar = { GhostButton(s.back, Icons.AutoMirrored.Filled.ArrowBack, { c.back() }, Modifier.weight(1f)) },
     ) {
         Segmented(listOf(SegOption(s.racketMine), SegOption(s.racketCompare)), selected = tab, onSelect = { tab = it })
@@ -185,7 +184,7 @@ private fun RacketCard(
     onStringing: (Stringing) -> Unit,
 ) {
     val s = LocalStrings.current
-    SectionCard(r.label.ifBlank { s.racketNew }, Icons.Filled.SportsTennis, accent = if (r.retired) TsmColors.TextDim else TsmColors.Ball) {
+    SectionCard(r.label.ifBlank { s.racketNew }, com.tennis.scoremanager.ui.TsmIcons.Racket, accent = if (r.retired) TsmColors.TextDim else TsmColors.Ball) {
         val specs = specsLine(r.weightG, r.balanceMm, r.headCm2, r.pattern)
         if (specs.isNotEmpty()) Text(specs, color = TsmColors.TextDim, fontSize = 13.sp)
         if (r.owner.isNotBlank()) Text(r.owner, color = TsmColors.TextDim, fontSize = 13.sp)
@@ -274,7 +273,6 @@ fun RacketEditor(c: MatchController, start: Racket, isNew: Boolean, onClose: () 
     var owner by remember { mutableStateOf(start.owner) }
     var check by remember { mutableStateOf(start.checkHours.toString()) }
     var retired by remember { mutableStateOf(start.retired) }
-    var confirmDelete by remember { mutableStateOf(false) }
     fun build() = start.copy(
         name = name.trim(), brand = brand.trim(), model = model.trim(),
         weightG = weight.toIntOrNullTrim(), balanceMm = balance.toIntOrNullTrim(), headCm2 = head.toIntOrNullTrim(),
@@ -285,7 +283,7 @@ fun RacketEditor(c: MatchController, start: Racket, isNew: Boolean, onClose: () 
         onHelp = { c.openHelp("7.4") },
         title = if (isNew) s.racketNew else s.racketEdit,
         subtitle = start.label.takeIf { !isNew && it.isNotBlank() },
-        icon = Icons.Filled.SportsTennis,
+        icon = com.tennis.scoremanager.ui.TsmIcons.Racket,
         bottomBar = {
             GhostButton(s.cancel, Icons.AutoMirrored.Filled.ArrowBack, onClose, Modifier.weight(1f))
             BigButton(s.save, Icons.Filled.Save, {
@@ -306,7 +304,7 @@ fun RacketEditor(c: MatchController, start: Racket, isNew: Boolean, onClose: () 
             }
             Text(s.racketCatalogHint, color = TsmColors.TextDim, fontSize = 12.sp)
         }
-        SectionCard(s.racketField, Icons.Filled.SportsTennis) {
+        SectionCard(s.racketField, com.tennis.scoremanager.ui.TsmIcons.Racket) {
             TextInput(name, s.racketName) { name = it }
             TextInput(brand, s.racketBrand) { brand = it }
             TextInput(model, s.racketModel) { model = it }
@@ -325,19 +323,8 @@ fun RacketEditor(c: MatchController, start: Racket, isNew: Boolean, onClose: () 
             Text(s.stringCheckNote, color = TsmColors.TextDim, fontSize = 12.sp)
             SwitchRow(Icons.Filled.Inventory2, s.racketRetired, s.racketRetiredHint, retired) { retired = it }
         }
-        if (!isNew) GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.fillMaxWidth())
-    }
-    if (confirmDelete) {
-        ConfirmDialog(
-            Icons.Filled.Delete, s.racketDeleteTitle, s.racketDeleteText, s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.racketArea.deleteRacket(start.id)
-                onClose()
-            },
-            onDismiss = { confirmDelete = false },
-            danger = true,
-        )
+        // Niente conferma: l'avviso in basso ha "Annulla" per 6 secondi.
+        if (!isNew) GhostButton(s.delete, Icons.Filled.Delete, { c.racketArea.deleteRacket(start.id); onClose() }, Modifier.fillMaxWidth())
     }
 }
 
@@ -356,12 +343,11 @@ private fun StringingEditor(c: MatchController, racketId: String, start: Stringi
     var crosses by remember { mutableStateOf(start.crossesKg.field(lang)) }
     var date by remember { mutableLongStateOf(start.date) }
     var notes by remember { mutableStateOf(start.notes) }
-    var confirmDelete by remember { mutableStateOf(false) }
     ScreenScaffold(
         onHelp = { c.openHelp("7.4") },
         title = if (isNew) s.stringNew else s.stringTitle,
         subtitle = racket?.label,
-        icon = Icons.Filled.SportsTennis,
+        icon = com.tennis.scoremanager.ui.TsmIcons.Racket,
         bottomBar = {
             GhostButton(s.cancel, Icons.AutoMirrored.Filled.ArrowBack, onClose, Modifier.weight(1f))
             BigButton(s.save, Icons.Filled.Save, {
@@ -377,7 +363,7 @@ private fun StringingEditor(c: MatchController, racketId: String, start: Stringi
             }, Modifier.weight(1f))
         },
     ) {
-        SectionCard(s.stringTitle, Icons.Filled.SportsTennis) {
+        SectionCard(s.stringTitle, com.tennis.scoremanager.ui.TsmIcons.Racket) {
             Picker(s.stringCatalog, listOf(brand, model).filter { it.isNotBlank() }.joinToString(" ").ifBlank { "–" },
                 RacketCatalog.strings.map { it to it.label }) { m ->
                 brand = m.brand
@@ -410,19 +396,7 @@ private fun StringingEditor(c: MatchController, racketId: String, start: Stringi
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (!isNew) GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.fillMaxWidth())
-    }
-    if (confirmDelete) {
-        ConfirmDialog(
-            Icons.Filled.Delete, s.stringDeleteTitle, s.racketDeleteText, s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.racketArea.deleteStringing(racketId, start.id)
-                onClose()
-            },
-            onDismiss = { confirmDelete = false },
-            danger = true,
-        )
+        if (!isNew) GhostButton(s.delete, Icons.Filled.Delete, { c.racketArea.deleteStringing(racketId, start.id); onClose() }, Modifier.fillMaxWidth())
     }
 }
 
@@ -505,7 +479,7 @@ private fun CompareTab(sessions: List<RacketStats.Session>, lang: Lang) {
 private fun Legend(color: Color, tag: String, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(18.dp).clip(RoundedCornerShape(5.dp)).background(color), contentAlignment = Alignment.Center) {
-            Text(tag, color = TsmColors.Background, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(tag, color = TsmColors.Background, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
         Spacer8()
         Text(text, color = TsmColors.TextMain, fontSize = 13.sp)
@@ -572,7 +546,7 @@ internal fun RacketSessionCard(
     val s = LocalStrings.current
     val rackets by c.racketArea.rackets.collectAsState()
     if (rackets.isEmpty() && use == null) return
-    SectionCard(title, Icons.Filled.SportsTennis, accent = accent) {
+    SectionCard(title, com.tennis.scoremanager.ui.TsmIcons.Racket, accent = accent) {
         // Una racchetta tolta dall'elenco resta nella partita: la si mostra col suo nome.
         if (use != null && rackets.none { it.id == use.racketId }) {
             Text(use.label, color = TsmColors.TextMain, fontWeight = FontWeight.SemiBold)

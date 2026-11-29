@@ -18,6 +18,8 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.CallSplit
 import androidx.compose.material.icons.filled.MergeType
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -98,7 +100,8 @@ fun StudentsScreen(c: MatchController) {
             BigButton(s.studentNew, Icons.Filled.PersonAdd, { create = true }, Modifier.weight(1f))
         },
     ) {
-        if (students.isEmpty()) Text(s.studentNone, color = TsmColors.TextDim)
+        // Nessun allievo: cosa fare, passo per passo.
+        if (students.isEmpty()) com.tennis.scoremanager.ui.EmptyGuide(Icons.Filled.PersonAdd, s.egStudentsTitle, listOf(s.egStudents1, s.egStudents2, s.egStudents3), s.studentNew) { create = true }
         // Un allievo nuovo che porta il suo profilo (QR dal suo telefono; il file si apre con Condividi › TSM).
         com.tennis.scoremanager.ui.ReceiveProfileButton(c)
         // Con tanti allievi: cerca, ordina (nome o ultima volta), un gruppo o "da rivedere" (non visti da 2 settimane).
@@ -189,6 +192,8 @@ fun StudentScreen(c: MatchController) {
     var report by remember { mutableStateOf(false) }
     var split by remember { mutableStateOf(false) }
     var sendProfile by remember { mutableStateOf(false) }
+    var trainStrokes by remember { mutableStateOf(false) }
+    if (trainStrokes) com.tennis.scoremanager.ui.TrainStrokeDialog(c, st) { trainStrokes = false }
     if (sendProfile) com.tennis.scoremanager.ui.SendProfileDialog(c, st) { sendProfile = false }
     ScreenScaffold(
         onHelp = { c.openHelp("7.6") },
@@ -197,11 +202,26 @@ fun StudentScreen(c: MatchController) {
             st.fullName.takeIf { it.isNotBlank() && it != st.name }, st.hand?.let { if (it == Hand.RIGHT) s.handRight else s.handLeft }, s.studentSessions(mine.size),
         ).joinToString(" · "),
         icon = Icons.Filled.Groups,
-        action = { TextButton(onClick = { edit = true }) { Text(s.studentEdit, color = TsmColors.Ball) } },
+        // Modifica a vista; unire, togliere dagli allievi e cancellare nel menu ⋮, lontano dai tasti di tutti i giorni.
+        action = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { edit = true }) { Text(s.studentEdit, color = com.tennis.scoremanager.ui.LocalArea.current) }
+                var menu by remember { mutableStateOf(false) }
+                Box {
+                    androidx.compose.material3.IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, s.moreActions, tint = TsmColors.TextMain) }
+                    androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        androidx.compose.material3.DropdownMenuItem(text = { Text(s.playerMerge) }, leadingIcon = { Icon(Icons.Filled.MergeType, null) }, onClick = { menu = false; merge = true })
+                        if (st.student) androidx.compose.material3.DropdownMenuItem(text = { Text(s.studentDelete, color = TsmColors.Danger) }, leadingIcon = { Icon(Icons.Filled.PersonRemove, null, tint = TsmColors.Danger) }, onClick = { menu = false; delete = true })
+                        androidx.compose.material3.DropdownMenuItem(text = { Text(s.studentPurge, color = TsmColors.Danger) }, leadingIcon = { Icon(Icons.Filled.DeleteForever, null, tint = TsmColors.Danger) }, onClick = { menu = false; purge = true })
+                    }
+                }
+            }
+        },
         bottomBar = {
             GhostButton(s.back, Icons.AutoMirrored.Filled.ArrowBack, { c.back() }, Modifier.weight(1f))
-            // Si sceglie lui in Allenati e si torna lì, pronti per Inizia.
-            if (st.student) BigButton(s.studentTrainNow, Icons.Filled.Videocam, { c.coachNow(st.id) }, Modifier.weight(1f))
+            // L'allenamento dei colpi di questo allievo, qui sopra la scheda: colpo, esercizio e Inizia.
+            if (st.student) BigButton(s.studentTrainNow, Icons.Filled.Videocam, { trainStrokes = true }, Modifier.weight(1f),
+                color = com.tennis.scoremanager.ui.LocalArea.current, onColor = com.tennis.scoremanager.ui.TsmColors.OnArea)
         },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -223,6 +243,19 @@ fun StudentScreen(c: MatchController) {
         else GhostButton(s.meThisIsMe, Icons.Filled.Person, { c.setMe(st) }, Modifier.fillMaxWidth())
         // Nato dallo storico con un nome solo: nome e cognome da aggiungere.
         if (!st.complete) GhostButton(s.playerComplete, Icons.Filled.EditNote, { edit = true }, Modifier.fillMaxWidth())
+        // Le parti della scheda in sotto-schede, invece di una pagina lunghissima: la scheda (socio, quote, squadre,
+        // racchetta, note), le lezioni dell'allenatore, l'allenamento (colpi, movimento, valutazioni) e le partite.
+        val tabs = buildList {
+            add(StudentTab.CARD)
+            if (st.student) add(StudentTab.LESSONS)
+            add(StudentTab.NOTES)
+            if (st.student || mine.isNotEmpty()) add(StudentTab.TRAINING)
+            add(StudentTab.MATCHES)
+        }
+        var tabPick by androidx.compose.runtime.saveable.rememberSaveable(st.id) { mutableStateOf(StudentTab.CARD) }
+        val tab = tabPick.takeIf { it in tabs } ?: StudentTab.CARD
+        com.tennis.scoremanager.ui.SubTabs(tabs.map { studentTabName(s, it) }, tabs.indexOf(tab)) { tabPick = tabs[it] }
+        if (tab == StudentTab.CARD) {
         // Socio del circolo: tessere, certificato e consensi (o il tasto per iscriverlo, col ruolo Circolo).
         val features by c.clubFeatures.collectAsState()
         if (com.tennis.scoremanager.ClubFeature.MEMBERS in features) MemberSection(c, st)
@@ -271,8 +304,10 @@ fun StudentScreen(c: MatchController) {
             Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = TsmColors.TextDim)
         }
 
+        }
+        if (tab == StudentTab.TRAINING) {
         // Colpi: per ciascuno sessioni, colpi e la linea dei colpi dentro; toccando, le sue sessioni.
-        SectionCard(s.studentStrokes, Icons.Filled.SportsTennis) {
+        SectionCard(s.studentStrokes, com.tennis.scoremanager.ui.TsmIcons.Strokes) {
             val lines = Students.strokeLines(mine)
             if (lines.isEmpty()) Text(s.studentStrokesNone, color = TsmColors.TextDim, fontSize = 13.sp)
             for (l in lines) {
@@ -314,7 +349,9 @@ fun StudentScreen(c: MatchController) {
             }
         }
 
+        }
         // Partite dallo storico con lo stesso nome, e il rating.
+        if (tab == StudentTab.MATCHES) {
         SectionCard(s.studentMatches, Icons.Filled.EmojiEvents) {
             val lines = remember(st, history) { c.studentMatches(st) }
             if (lines.isEmpty()) {
@@ -336,30 +373,19 @@ fun StudentScreen(c: MatchController) {
             }
         }
 
-        // Note dell'allenatore: si salvano da sole mentre si scrive.
-        SectionCard(s.studentNotes, Icons.Filled.EditNote) {
-            var note by remember(st.id) { mutableStateOf(st.note) }
-            LaunchedEffect(note) {
-                if (note == st.note) return@LaunchedEffect
-                delay(800)
-                c.savePlayer(st.copy(note = note))
-            }
-            OutlinedTextField(note, { note = it.take(4000) }, Modifier.fillMaxWidth(), minLines = 4, placeholder = { Text(s.studentNotesHint) },
-                trailingIcon = { com.tennis.scoremanager.ui.DictateIcon(c) { said -> note = com.tennis.scoremanager.ui.appendDictated(note, said).take(4000) } })
         }
+        // Le note dell'allenatore, una per una, nella loro sotto-scheda (nota generale, elenco, resoconto, riassunto).
+        if (tab == StudentTab.NOTES) com.tennis.scoremanager.ui.CoachNotesSection(c, st)
         // Diario, obiettivi, lezioni e pacchetti, contatti: la parte dell'allenatore.
-        if (st.student) {
-            com.tennis.scoremanager.ui.StudentCoachSections(c, st)
-            com.tennis.scoremanager.ui.StudentProgressSections(c, st)
+        if (st.student && tab == StudentTab.LESSONS) com.tennis.scoremanager.ui.StudentCoachSections(c, st)
+        if (st.student && tab == StudentTab.TRAINING) com.tennis.scoremanager.ui.StudentProgressSections(c, st)
+        if (tab == StudentTab.CARD) {
+            // Il report da dare all'allievo (PDF o immagine per WhatsApp).
+            if (st.student) BigButton(s.reportTitle, Icons.Filled.Share, { report = true }, Modifier.fillMaxWidth())
+            // I suoi dati principali a un nuovo circolo o allenatore (file o QR).
+            GhostButton(s.pfSend, Icons.Filled.SwapHoriz, { sendProfile = true }, Modifier.fillMaxWidth())
         }
-        // Il report da dare all'allievo (PDF o immagine per WhatsApp).
-        if (st.student) BigButton(s.reportTitle, Icons.Filled.Share, { report = true }, Modifier.fillMaxWidth())
-        // I suoi dati principali a un nuovo circolo o allenatore (file o QR).
-        GhostButton(s.pfSend, Icons.Filled.SwapHoriz, { sendProfile = true }, Modifier.fillMaxWidth())
-        GhostButton(s.playerMerge, Icons.Filled.MergeType, { merge = true }, Modifier.fillMaxWidth())
-        if (st.student) GhostButton(s.studentDelete, Icons.Filled.PersonRemove, { delete = true }, Modifier.fillMaxWidth())
-        // Tutto quello che il telefono ha di suo, per chi smette o chiede di cancellare i propri dati.
-        GhostButton(s.studentPurge, Icons.Filled.DeleteForever, { purge = true }, Modifier.fillMaxWidth())
+        // Unire, togliere dagli allievi e cancellare (tutto quello che il telefono ha di suo) stanno nel menu ⋮.
     }
     if (purge) {
         AlertDialog(
@@ -397,10 +423,12 @@ private fun ReportDialog(c: MatchController, st: PlayerProfile, onDone: () -> Un
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var all by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
+    // Le note dell'allenatore nel report: si ricorda l'ultima scelta (vale anche per il report dal PC).
+    var withNotes by remember { mutableStateOf(c.storage.reportNotes) }
     fun make(pdf: Boolean) {
         busy = true
         scope.launch {
-            val f = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.studentReportFile(st, if (all) null else 30, pdf) }
+            val f = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.studentReportFile(st, if (all) null else 30, pdf, withNotes) }
             busy = false
             if (f == null) android.widget.Toast.makeText(context, s.reportFailed, android.widget.Toast.LENGTH_LONG).show()
             else { context.startActivity(c.shareFileIntent(f, if (pdf) "application/pdf" else "image/png")); onDone() }
@@ -415,6 +443,10 @@ private fun ReportDialog(c: MatchController, st: PlayerProfile, onDone: () -> Un
                 com.tennis.scoremanager.ui.Segmented(
                     listOf(com.tennis.scoremanager.ui.SegOption(s.report30), com.tennis.scoremanager.ui.SegOption(s.reportAll)), if (all) 1 else 0, { all = it == 1 },
                 )
+                if (st.note.isNotBlank() || st.coachNotes.isNotEmpty()) com.tennis.scoremanager.ui.SwitchRow(Icons.Filled.EditNote, s.reportWithNotes, s.reportWithNotesHint, withNotes) {
+                    withNotes = it
+                    c.storage.reportNotes = it
+                }
                 if (busy) Text(s.dataBusy, color = TsmColors.TextDim)
                 GhostButton(s.reportPdf, Icons.Filled.PictureAsPdf, { if (!busy) make(true) }, Modifier.fillMaxWidth())
                 GhostButton(s.reportImage, Icons.Filled.Image, { if (!busy) make(false) }, Modifier.fillMaxWidth())
@@ -493,3 +525,19 @@ private fun SplitDialog(c: MatchController, st: PlayerProfile, onDone: () -> Uni
         dismissButton = { TextButton(onClick = onDone) { Text(s.back) } },
     )
 }
+
+/** Le sotto-schede della scheda del giocatore. */
+private enum class StudentTab { CARD, LESSONS, NOTES, TRAINING, MATCHES }
+
+private fun studentTabName(s: com.tennis.scoremanager.ui.Strings, t: StudentTab): String = when (t) {
+    StudentTab.CARD -> s.stTabCard
+    StudentTab.LESSONS -> s.stTabLessons
+    StudentTab.NOTES -> s.cnTabNotes
+    StudentTab.TRAINING -> s.stTabTraining
+    StudentTab.MATCHES -> s.studentMatches
+}
+
+/** Giorno e ora di una nota dettata, uguali in ogni lingua: "26.11.26", "18:30". */
+internal fun noteDay(at: Long): String = java.text.SimpleDateFormat("dd.MM.yy", java.util.Locale.ROOT).format(java.util.Date(at))
+internal fun noteTime(at: Long): String = java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).format(java.util.Date(at))
+

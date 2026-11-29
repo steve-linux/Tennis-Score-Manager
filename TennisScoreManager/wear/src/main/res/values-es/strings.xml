@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+
+    <string name="point">Punto</string>
+    <string name="undo">Deshacer</string>
+    <string name="waiting">Esperando el teléfono…</string>
+    <string name="linked">Conectado al teléfono</string>
+    <string name="needs_bluetooth">Hace falta el permiso Bluetooth</string>
+    <string name="no_bluetooth">Bluetooth apagado o no compatible</string>
+</resources>

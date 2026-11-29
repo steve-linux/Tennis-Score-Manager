@@ -43,9 +43,9 @@ import com.tennis.scoremanager.model.Side
 @Composable
 private fun Counter(value: Int, max: Int, color: androidx.compose.ui.graphics.Color, onChange: (Int) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { onChange((value - 1).coerceAtLeast(0)) }, enabled = value > 0) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = { onChange((value - 1).coerceAtLeast(0)) }, enabled = value > 0) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text(value.toString(), color = color, fontSize = 22.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, modifier = Modifier.width(36.dp))
-        IconButton(onClick = { onChange((value + 1).coerceAtMost(max)) }, enabled = value < max) { Icon(Icons.Filled.Add, null) }
+        IconButton(onClick = { onChange((value + 1).coerceAtMost(max)) }, enabled = value < max) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
 }
 
@@ -86,7 +86,7 @@ fun ScoreSetDialog(state: MatchState, names: Names, onSet: (List<SetScore>, Int,
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Counter(set.g1, maxGames, TsmColors.player(Side.P1)) { v -> sets = sets.mapIndexed { k, x -> if (k == i) x.copy(g1 = v) else x } }
                         Counter(set.g2, maxGames, TsmColors.player(Side.P2)) { v -> sets = sets.mapIndexed { k, x -> if (k == i) x.copy(g2 = v) else x } }
-                        IconButton(onClick = { sets = sets.filterIndexed { k, _ -> k != i } }) { Icon(Icons.Filled.Close, null, tint = TsmColors.TextDim) }
+                        IconButton(onClick = { sets = sets.filterIndexed { k, _ -> k != i } }) { Icon(Icons.Filled.Close, com.tennis.scoremanager.ui.LocalStrings.current.a11yRemove, tint = TsmColors.TextDim) }
                     }
                 }
                 if (sets.size < rules.setsToWin * 2 - 2) TextButton(onClick = { sets = sets + SetScore(rules.gamesPerSet, 0) }) { Text(s.scoreSetAdd) }

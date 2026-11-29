@@ -45,6 +45,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Assistente inquadratura: una vibrazione quando il telefono è in posizione. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Health Connect: solo scrivere gli allenamenti con la fascia, quando lo si chiede dal dettaglio -->
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
+    <uses-permission android:name="android.permission.health.WRITE_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.WRITE_TOTAL_CALORIES_BURNED" />
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="tiramisu" />
@@ -132,6 +136,25 @@
 
         <!-- Sulla TV (Android TV): l'app compare tra le altre e si apre come tabellone, che trova da solo il telefono in
              rete (annuncio _tsm._tcp) e passa a TSM Arena quando il telefono la apre. Niente indirizzi da scrivere. -->
+        <!-- Health Connect chiede all'app perché vuole quei permessi: si apre l'app (i dati restano sul telefono) -->
+        <activity-alias
+            android:name=".HealthRationale"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".HealthPermissionUsage"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
         <activity-alias
             android:name=".tv.TvLauncher"
             android:exported="true"
@@ -219,5 +242,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <!-- Il widget della schermata Home: prossimo impegno e Nuova partita -->
+        <receiver android:name=".widget.TsmWidget" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_tsm_info" />
+        </receiver>
     </application>
 </manifest>

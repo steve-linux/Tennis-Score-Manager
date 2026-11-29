@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.Surface
@@ -53,6 +52,7 @@ import com.tennis.scoremanager.ui.SectionCard
 import com.tennis.scoremanager.ui.TsmColors
 import com.tennis.scoremanager.ui.WorkoutStrapCard
 import com.tennis.scoremanager.workout.WorkoutPhase
+import kotlinx.coroutines.launch
 
 /**
  * Allenamento con la fascia cardio, senza partita: Avvia / Pausa / Giro / Fine, poi un minuto di recupero e il
@@ -82,7 +82,7 @@ fun WorkoutScreen(c: MatchController) {
         bottomBar = { GhostButton(s.back, Icons.AutoMirrored.Filled.ArrowBack, { c.back() }, Modifier.weight(1f)) },
     ) {
         SectionCard(s.workoutTitle, Icons.Filled.MonitorHeart, accent = TsmColors.Danger) {
-            val strap = Side.entries.firstNotNullOfOrNull { straps[it] }
+            val strap = com.tennis.scoremanager.data.Wearer.entries.firstNotNullOfOrNull { straps[it] }
             if (ui.phase == WorkoutPhase.IDLE && strap == null) {
                 Text(s.workoutPickStrap, color = TsmColors.Orange)
                 return@SectionCard
@@ -129,7 +129,7 @@ fun WorkoutScreen(c: MatchController) {
         if (ui.phase == WorkoutPhase.IDLE) WorkoutStrapCard(c)
         // Racchetta dell'allenamento: l'allenamento ne tiene una copia con corde e tensione.
         if (ui.phase == WorkoutPhase.IDLE && rackets.isNotEmpty()) {
-            SectionCard(s.racketField, Icons.Filled.SportsTennis) {
+            SectionCard(s.racketField, com.tennis.scoremanager.ui.TsmIcons.Racket) {
                 RacketPicker(c, workoutRacket) { c.racketArea.setWorkoutRacket(it) }
             }
         }
@@ -165,7 +165,6 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
     val s = LocalStrings.current
     val context = LocalContext.current
     val o by c.options.collectAsState()
-    var confirmDelete by remember { mutableStateOf(false) }
     ScreenScaffold(
         onHelp = { c.openHelp("7.1") },
         title = s.workoutTitle,
@@ -183,8 +182,8 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
             if (WorkoutStats.rmssd(w.rr) != null) Text(s.workoutHrvHint, color = TsmColors.TextDim, fontSize = 12.sp)
             Text(s.workoutRecoveryHint, color = TsmColors.TextDim, fontSize = 12.sp)
         }
-        if (w.heart.size > 1) StatCard(s.workoutChart) { HeartChart(mapOf(Side.P1 to w.heart)) }
-        StatCard(s.heartZones) { HeartZones(mapOf(Side.P1 to w.heart)) { w.strapName ?: s.workoutTitle } }
+        if (w.heart.size > 1) StatCard(s.workoutChart) { HeartChart(mapOf(com.tennis.scoremanager.data.Wearer.P1 to w.heart)) }
+        StatCard(s.heartZones) { HeartZones(mapOf(com.tennis.scoremanager.data.Wearer.P1 to w.heart)) { w.strapName ?: s.workoutTitle } }
         val laps = WorkoutStats.laps(w)
         if (laps.size > 1) {
             StatCard(s.workoutLaps) {
@@ -200,17 +199,32 @@ private fun WorkoutDetail(c: MatchController, w: WorkoutRecord) {
                 c.workoutArea.workoutShareIntent(w, pdf = true)?.let { context.startActivity(it) }
             }, Modifier.weight(1f))
         }
-        GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.fillMaxWidth())
+        HealthConnectButton(w)
+        // Niente conferma: l'avviso in basso ha "Annulla" per 6 secondi.
+        GhostButton(s.delete, Icons.Filled.Delete, { c.workoutArea.deleteWorkout(w.id) }, Modifier.fillMaxWidth())
     }
-    if (confirmDelete) {
-        ConfirmDialog(
-            Icons.Filled.Delete, s.workoutDeleteTitle, s.workoutDeleteText, s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.workoutArea.deleteWorkout(w.id)
-            },
-            onDismiss = { confirmDelete = false },
-            danger = true,
-        )
-    }
+}
+
+/**
+ * Salva l'allenamento in Health Connect (Samsung Health, Google Fit...): la prima volta chiede i permessi di scrittura.
+ * Salvato di nuovo si aggiorna, non si raddoppia.
+ */
+@Composable
+private fun HealthConnectButton(w: com.tennis.scoremanager.data.WorkoutRecord) {
+    val s = LocalStrings.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val hc = com.tennis.scoremanager.workout.HealthExport
+    fun toast(text: String) = android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show()
+    fun save() = scope.launch { toast(if (hc.export(context, w, s.workoutTitle)) s.hcSaved else s.hcFailed) }
+    val ask = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.health.connect.client.PermissionController.createRequestPermissionResultContract(),
+    ) { granted -> if (granted.containsAll(hc.PERMISSIONS)) save() }
+    GhostButton(s.hcSave, androidx.compose.material.icons.Icons.Filled.MonitorHeart, {
+        when (hc.status(context)) {
+            com.tennis.scoremanager.workout.HealthExport.Status.UNAVAILABLE -> toast(s.hcMissing)
+            com.tennis.scoremanager.workout.HealthExport.Status.NEEDS_INSTALL -> toast(s.hcInstall)
+            com.tennis.scoremanager.workout.HealthExport.Status.READY -> scope.launch { if (hc.hasPermissions(context)) save() else ask.launch(hc.PERMISSIONS) }
+        }
+    }, Modifier.fillMaxWidth())
 }

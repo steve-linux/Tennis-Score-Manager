@@ -49,6 +49,8 @@ import com.tennis.scoremanager.data.SrvPushSub
 import com.tennis.scoremanager.data.SrvToken
 import com.tennis.scoremanager.data.SrvTunnel
 import com.tennis.scoremanager.data.SrvTunnelIn
+import com.tennis.scoremanager.data.SrvLive
+import com.tennis.scoremanager.data.SrvLiveIn
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -66,6 +68,9 @@ const val CHAT_MAX = 500
 const val CHAT_BURST = 30
 const val PIN_TRIES = 5
 const val PIN_MAX = 20
+/** La diretta: stato al massimo di 64 kB, dimenticata dopo 3 ore senza aggiornamenti. */
+const val LIVE_MAX = 64 * 1024
+const val LIVE_KEEP_MS = 3 * 3_600_000L
 
 /** Una risposta: codice HTTP e corpo JSON. */
 data class Resp(val status: Int, val body: String)
@@ -170,8 +175,42 @@ class Api(
             r.method == "GET" && p == listOf("push", "key") -> { player(r); ok(SrvPushKey.serializer(), SrvPushKey(vapid().publicKey)) }
             r.method == "POST" && p == listOf("push", "subscribe") -> subscribe(player(r), r)
             r.method == "POST" && p == listOf("push", "unsubscribe") -> unsubscribe(player(r), r)
+            // La partita in diretta: chi segna manda lo stato, chiunque abbia il codice lo legge (senza chiave).
+            r.method == "POST" && p == listOf("live") -> liveSend(player(r), r)
+            r.method == "DELETE" && p == listOf("live") -> liveStop(player(r))
+            r.method == "GET" && p.size == 2 && p[0] == "live" -> liveRead(p[1])
             else -> throw ApiError(404, "NOT_FOUND")
         }
+    }
+
+    // --- Partita in diretta ---
+
+    /** Una diretta: di chi è, l'ultimo stato del tabellone e quando è arrivato. Solo in memoria: dura finché gira il server. */
+    private class Live(val player: String, val code: String, @Volatile var state: String, @Volatile var at: Long)
+    private val lives = java.util.concurrent.ConcurrentHashMap<String, Live>()
+
+    private fun liveSend(pl: Player, r: Req): Resp {
+        val state = read(SrvLiveIn.serializer(), r).state
+        // Un oggetto JSON non troppo grande: è lo stato della pagina del tabellone, pochi kB.
+        if (state.length > LIVE_MAX || !state.trimStart().startsWith("{")) throw ApiError(400, "BAD_REQUEST")
+        val now = store.now()
+        val l = lives.values.firstOrNull { it.player == pl.id }?.also { it.state = state; it.at = now }
+            ?: Live(pl.id, Secrets.code(8).lowercase(), state, now).also { lives[it.code] = it }
+        // Le dirette ferme da ore spariscono.
+        lives.values.removeIf { now - it.at > LIVE_KEEP_MS }
+        return ok(SrvLive.serializer(), SrvLive(l.code))
+    }
+
+    private fun liveStop(pl: Player): Resp {
+        lives.values.removeIf { it.player == pl.id }
+        return ok(SrvLive.serializer(), SrvLive(""))
+    }
+
+    /** Lo stato per la pagina, con quanti millisecondi ha ([ageMs]): la pagina rimette in passo orologio e cronometri. */
+    private fun liveRead(code: String): Resp {
+        val l = lives[code.lowercase()]?.takeIf { store.now() - it.at <= LIVE_KEEP_MS } ?: throw ApiError(404, "NOT_FOUND")
+        val body = l.state.trimStart().removePrefix("{")
+        return Resp(200, "{\"ageMs\":${store.now() - l.at}" + (if (body.trimStart().startsWith("}")) "" else ",") + body)
     }
 
     private fun setTunnel(r: Req): Resp {

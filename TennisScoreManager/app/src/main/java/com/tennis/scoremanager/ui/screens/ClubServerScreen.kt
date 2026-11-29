@@ -245,9 +245,9 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
     @Composable fun stepper(label: String, v: Int, min: Int, max: Int, step: Int = 1, fmt: (Int) -> String = { it.toString() }, onChange: (Int) -> Unit) =
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, color = TsmColors.TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f))
-            IconButton(onClick = { onChange((v - step).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, null) }
+            IconButton(onClick = { onChange((v - step).coerceAtLeast(min)) }) { Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
             Text(fmt(v), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-            IconButton(onClick = { onChange((v + step).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, null) }
+            IconButton(onClick = { onChange((v + step).coerceAtMost(max)) }) { Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
         }
 
     fun save() { if (conf.paired) c.serverArea.saveServerRules(rules, pay, publicUrl) }
@@ -260,9 +260,9 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
                 if (!conf.paired) {
                     Text(s.srvIntro, color = TsmColors.TextDim, fontSize = 13.sp)
                     OutlinedTextField(url, { url = it }, label = { Text(s.srvAddress) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), supportingText = { Text(s.srvAddressHint, fontSize = 11.sp) })
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), supportingText = { Text(s.srvAddressHint, fontSize = 12.sp) })
                     OutlinedTextField(code, { code = it }, label = { Text(s.srvSetupCode) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters), supportingText = { Text(s.srvSetupHint, fontSize = 11.sp) })
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters), supportingText = { Text(s.srvSetupHint, fontSize = 12.sp) })
                     GhostButton(s.srvPair, Icons.Filled.Link, {
                         busy = true; msg = null
                         scope.launch { msg = c.serverArea.pairServer(url, code)?.let { srvErrorText(s, it) }; busy = false }
@@ -281,7 +281,7 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
                         scope.launch { c.serverArea.saveServerRules(rules, pay, publicUrl); msg = c.serverArea.syncServerNow()?.let { srvErrorText(s, it) } ?: s.srvSynced; busy = false }
                     }, Modifier.fillMaxWidth(), enabled = !busy)
                     OutlinedTextField(publicUrl, { publicUrl = it }, label = { Text(s.srvPublicUrl) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), supportingText = { Text(s.srvPublicUrlHint, fontSize = 11.sp) })
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), supportingText = { Text(s.srvPublicUrlHint, fontSize = 12.sp) })
                     TunnelSection(c, publicUrl) { publicUrl = it; c.serverArea.saveServerRules(rules, pay, it) }
                     SwitchRow(Icons.Filled.NotificationsActive, s.srvAlerts, s.srvAlertsHint, conf.alerts) { on ->
                         c.serverArea.setServerAlerts(on)
@@ -307,13 +307,13 @@ fun ClubServerDialog(c: MatchController, onDone: () -> Unit) {
                     if (courts.size > 1) {
                         Text(s.srvCourts, color = TsmColors.TextDim, fontSize = 13.sp)
                         val on = rules.courts.ifEmpty { courts }
-                        for (ct in courts) SwitchRow(Icons.Filled.SportsTennis, ct, null, ct in on) { yes ->
+                        for (ct in courts) SwitchRow(com.tennis.scoremanager.ui.TsmIcons.Court, ct, null, ct in on) { yes ->
                             val list = (if (yes) on + ct else on - ct).distinct().ifEmpty { listOf(ct) }
                             // Tutti i campi = lista vuota, così un campo nuovo è subito prenotabile.
                             rules = rules.copy(courts = if (courts.all { it in list }) emptyList() else courts.filter { it in list })
                         }
                     }
-                    OutlinedTextField(pay, { pay = it }, label = { Text(s.srvPayInfo) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(pay, { pay = it }, label = { Text(s.srvPayInfo) }, supportingText = { Text(s.srvPayLinkHint, fontSize = 12.sp) }, modifier = Modifier.fillMaxWidth())
                     GhostButton(s.srvUnpair, Icons.Filled.LinkOff, { unpair = true }, Modifier.fillMaxWidth(), enabled = !busy)
                 }
                 msg?.let { Text(it, color = if (it == s.srvSynced) TsmColors.Ok else TsmColors.Orange, fontSize = 13.sp) }

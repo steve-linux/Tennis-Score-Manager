@@ -33,3 +33,5 @@ include(":app")
 include(":courtcore")
 // Il server del circolo per le prenotazioni dei giocatori: facoltativo, gira su un Raspberry Pi o su un PC.
 include(":server")
+// TSM sull'orologio (Wear OS): fa da braccialetto, senza Google Play Services.
+include(":wear")

@@ -34,6 +34,8 @@ import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.WatchLater
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -101,6 +103,11 @@ fun TvSection(c: MatchController) {
             Icon(if (lookOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = TsmColors.TextDim)
         }
         if (lookOpen) {
+            // Due stili: le cifre a LED affiancate o le fasce come in televisione.
+            Segmented(
+                listOf(SegOption(s.tvStyleSegments), SegOption(s.tvStyleTv)), if (tv.style == "tv") 1 else 0,
+                { i -> c.updateTv { it.copy(style = if (i == 1) "tv" else "segments") } },
+            )
             val names = c.names(su)
             ColorRow(s.tvColorOf(names.short(Side.P1)), tv.color1) { hex -> c.updateTv { it.copy(color1 = hex) } }
             ColorRow(s.tvColorOf(names.short(Side.P2)), tv.color2) { hex -> c.updateTv { it.copy(color2 = hex) } }
@@ -109,7 +116,7 @@ fun TvSection(c: MatchController) {
             SwitchRow(Icons.Filled.FormatListNumbered, s.tvShowSets, null, tv.showSets) { v -> c.updateTv { it.copy(showSets = v) } }
             SwitchRow(Icons.Filled.Message, s.tvShowMessages, null, tv.showMessages) { v -> c.updateTv { it.copy(showMessages = v) } }
             SwitchRow(Icons.Filled.SportsTennis, s.tvShowServe, null, tv.showServe) { v -> c.updateTv { it.copy(showServe = v) } }
-            SwitchRow(Icons.Filled.Grid4x4, s.tvGhost, null, tv.ghostSegments) { v -> c.updateTv { it.copy(ghostSegments = v) } }
+            if (tv.style != "tv") SwitchRow(Icons.Filled.Grid4x4, s.tvGhost, null, tv.ghostSegments) { v -> c.updateTv { it.copy(ghostSegments = v) } }
             OutlinedTextField(
                 value = tv.title,
                 onValueChange = { v -> c.updateTv { it.copy(title = v.take(60)) } },
@@ -119,6 +126,38 @@ fun TvSection(c: MatchController) {
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
+        }
+    }
+    LiveOnlineCard(c)
+}
+
+/**
+ * La partita in diretta sul server del circolo: solo per chi è entrato in un circolo col server TSM. Accesa, il link
+ * /live/CODICE/ si manda a chi vuole seguire la partita (anche senza il tabellone TV acceso).
+ */
+@Composable
+private fun LiveOnlineCard(c: MatchController) {
+    val s = LocalStrings.current
+    val account by c.book.bookingAccount.collectAsState()
+    if (!account.joined) return
+    val tv by c.tv.collectAsState()
+    val code by c.liveShare.code.collectAsState()
+    val error by c.liveShare.error.collectAsState()
+    val context = LocalContext.current
+    SectionCard(s.liveTitle, Icons.Filled.Public) {
+        SwitchRow(Icons.Filled.Public, s.liveTitle, s.liveHint, tv.liveOnline) { v -> c.updateTv { it.copy(liveOnline = v) } }
+        if (!tv.liveOnline) return@SectionCard
+        val link = code?.let { c.liveShare.link() }
+        when {
+            error != null -> Text(s.pbOfflineShort, color = TsmColors.Orange, fontSize = 13.sp)
+            link == null -> Text(s.liveWaiting, color = TsmColors.TextDim, fontSize = 13.sp)
+            else -> {
+                Text(link, color = TsmColors.Ball, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                GhostButton(s.liveShareLink, Icons.Filled.Share, {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s.liveText(link))
+                    runCatching { context.startActivity(Intent.createChooser(send, s.liveShareLink)) }
+                }, Modifier.fillMaxWidth())
+            }
         }
     }
 }

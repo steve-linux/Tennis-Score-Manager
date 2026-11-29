@@ -61,8 +61,11 @@ import com.tennis.scoremanager.model.Lang
 /** Come si userà l'app: decide la modalità di serie e la scheda da cui si parte. */
 private enum class Use { REFEREE, BANDS, TRAIN, VIDEO }
 
-/** I passi della prima apertura; alcuni solo per certi ruoli. */
-private enum class Step { LANG, ROLES, YOU, USE, CLUB, PRIVACY }
+/**
+ * I passi della prima apertura; alcuni solo per certi ruoli. Il primo è "Cosa vuoi fare oggi?" (la lingua è quella
+ * del telefono e si cambia lì sopra, in piccolo).
+ */
+private enum class Step { ROLES, YOU, USE, CLUB, PRIVACY }
 
 /**
  * Prima accensione: lingua, come si userà l'app e il proprio nome, a tutto schermo. Si può saltare; alla fine
@@ -73,6 +76,13 @@ fun OnboardingFlow(c: MatchController, onDone: () -> Unit) {
     val s = LocalStrings.current
     val o by c.options.collectAsState()
     var step by remember { mutableIntStateOf(0) }
+    // La prima volta l'app parla la lingua del telefono (se è una delle sei): niente passo apposta.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (!c.storage.onboarded) {
+            val sys = java.util.Locale.getDefault().language
+            Lang.entries.firstOrNull { it.code == sys }?.let { l -> if (l != o.lang) c.updateOptions { it.copy(lang = l) } }
+        }
+    }
     var use by remember { mutableStateOf<Use?>(null) }
     // Il ruolo (Tu, Allenatore o Circolo), il circolo e il promemoria del backup.
     var role by remember { mutableStateOf(c.activeRole.value) }
@@ -148,17 +158,14 @@ fun OnboardingFlow(c: MatchController, onDone: () -> Unit) {
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when (current) {
-                    Step.LANG -> {
-                        Text(s.onbLang, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        // Ogni lingua è scritta in sé stessa: si ritrova anche se l'app parte in una lingua che non si legge.
-                        Segmented(Lang.entries.map { SegOption("${it.flag}  ${it.label}") }, o.lang.ordinal, { i -> c.updateOptions { it.copy(lang = Lang.entries[i]) } }, columns = 2)
+                    Step.ROLES -> {
+                        // La lingua in piccolo, in cima: ognuna scritta in sé stessa, si ritrova anche se non si legge quella di adesso.
+                        Segmented(Lang.entries.map { SegOption(it.flag) }, o.lang.ordinal, { i -> c.updateOptions { it.copy(lang = Lang.entries[i]) } })
+                        Text(s.onbToday, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                        RolePicker(role, tasks = true) { role = it }
+                        Text(s.onbTodayHint, color = TsmColors.TextDim, fontSize = 13.sp)
                         // Solo la prima volta: chi aveva già l'app (e l'ha reinstallata) riprende i suoi dati da una copia.
                         if (!c.storage.onboarded) FirstStartRestore(c)
-                    }
-                    Step.ROLES -> {
-                        Text(s.onbRolesTitle, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        Text(s.rolesHint, color = TsmColors.TextDim, fontSize = 13.sp)
-                        RolePicker(role) { role = it }
                     }
                     Step.CLUB -> {
                         Text(s.onbClubTitle, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 18.sp)

@@ -93,5 +93,16 @@ fun MyCoachSection(c: MatchController) {
         for (e in p.events.filter { it.at >= System.currentTimeMillis() - 86_400_000L }) Text("${shortDate(e.at, lang)} · ${e.name}" + (e.place.ifBlank { null }?.let { " · $it" } ?: ""), color = TsmColors.TextMain, fontSize = 14.sp)
         p.nextLessons.firstOrNull { it > System.currentTimeMillis() }?.let { Text(s.pcNext("${Reports.date(it, lang)} ${Reports.time(it, lang)}"), color = TsmColors.TextMain, fontSize = 14.sp) }
         p.lessonsLeft?.let { Text(s.pcLessonsLeft(it), color = if (it <= 1) TsmColors.Orange else TsmColors.TextDim, fontSize = 13.sp) }
+        // L'allenamento dei colpi con il maestro: le ultime percentuali di colpi dentro.
+        if (p.strokes.isNotEmpty()) {
+            Text(s.pcStrokes, color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            for (st in p.strokes) Text("${strokeLabel(s, st.stroke)} · ${st.sessions}" + (if (st.pcts.isNotEmpty()) "  " + st.pcts.joinToString(" → ") { "$it%" } else ""),
+                color = TsmColors.TextMain, fontSize = 14.sp)
+        }
+        // Le note che il maestro ha scelto di farti vedere.
+        if (p.notes.isNotEmpty()) {
+            Text(s.pcNotes, color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            for (n in p.notes) Text("${shortDate(n.at, lang)} · " + (n.tag?.let { noteTagLabel(s, it) + ": " } ?: "") + n.text, color = TsmColors.TextMain, fontSize = 14.sp)
+        }
     }
 }

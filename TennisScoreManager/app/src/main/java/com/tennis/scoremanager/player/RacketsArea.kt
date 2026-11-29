@@ -64,9 +64,20 @@ class RacketsArea(
 
     /** Toglie la racchetta dall'elenco; le partite giocate la conservano (ne hanno una copia). */
     fun deleteRacket(id: String) {
+        val index = rackets.value.indexOfFirst { it.id == id }
+        val racket = rackets.value.getOrNull(index) ?: return
+        val wasWorkout = workoutRacket.value == id
+        var p1 = false
+        var p2 = false
         storeRackets(rackets.value.filter { it.id != id })
-        updateSetup { it.copy(p1Racket = if (it.p1Racket == id) "" else it.p1Racket, p2Racket = if (it.p2Racket == id) "" else it.p2Racket) }
-        if (workoutRacket.value == id) setWorkoutRacket("")
+        updateSetup { p1 = it.p1Racket == id; p2 = it.p2Racket == id; it.copy(p1Racket = if (p1) "" else it.p1Racket, p2Racket = if (p2) "" else it.p2Racket) }
+        if (wasWorkout) setWorkoutRacket("")
+        // "Annulla" rimette la racchetta, con le incordature, e dov'era scelta.
+        offerUndo(strings.undoRacketDeleted, undo = {
+            if (rackets.value.none { it.id == id }) storeRackets(rackets.value.toMutableList().apply { add(index.coerceAtMost(size), racket) })
+            updateSetup { it.copy(p1Racket = if (p1) id else it.p1Racket, p2Racket = if (p2) id else it.p2Racket) }
+            if (wasWorkout) setWorkoutRacket(id)
+        })
     }
 
     fun saveStringing(racketId: String, st: Stringing) {
@@ -77,7 +88,9 @@ class RacketsArea(
 
     fun deleteStringing(racketId: String, stringingId: String) {
         val r = racketById(racketId) ?: return
+        val st = r.stringings.firstOrNull { it.id == stringingId } ?: return
         saveRacket(r.copy(stringings = r.stringings.filter { it.id != stringingId }))
+        offerUndo(strings.undoStringDeleted, undo = { saveStringing(racketId, st) })
     }
 
     fun setWorkoutRacket(id: String) {

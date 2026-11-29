@@ -4,6 +4,7 @@
 package com.tennis.scoremanager.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -118,6 +119,9 @@ fun AppRoot(c: MatchController) {
         },
     ) {
         AnimatedContent(targetState = screen, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "screen") { s ->
+            // Il colore dell'area (giocare, circolo, progressi...): in alto in ogni schermata, così si sa dove si è.
+            val tab by c.homeTab.collectAsState()
+            androidx.compose.runtime.CompositionLocalProvider(LocalArea provides areaOf(s, tab)) {
             when (s) {
                 Screen.HOME -> com.tennis.scoremanager.ui.screens.HomeScreen(c)
                 Screen.SETUP -> SetupScreen(c)
@@ -161,6 +165,8 @@ fun AppRoot(c: MatchController) {
                 Screen.TEAMS -> com.tennis.scoremanager.ui.screens.TeamsScreen(c)
                 Screen.TEAM -> com.tennis.scoremanager.ui.screens.TeamScreen(c)
                 Screen.FIXTURE -> com.tennis.scoremanager.ui.screens.FixtureScreen(c)
+                Screen.DRILL_LIBRARY -> com.tennis.scoremanager.ui.screens.DrillLibraryScreen(c)
+            }
             }
         }
         // La scheda partita appena aperta (da WhatsApp o dai file), sopra qualunque schermata.
@@ -176,6 +182,29 @@ fun AppRoot(c: MatchController) {
         // Il cambio palle sopra qualunque schermata: in partita e quando lo si prova dalle regole.
         val balls by c.ballsAnimation.collectAsState()
         if (balls != null) androidx.compose.runtime.key(balls) { NewBallsOverlay(LocalStrings.current.newBallsCall) { c.stopBallsAnimation() } }
+        // "Eliminato · Annulla" per 6 secondi, sopra la barra in basso di qualunque schermata.
+        Box(Modifier.fillMaxSize().systemBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 92.dp), contentAlignment = Alignment.BottomCenter) {
+            UndoBar(c)
+        }
+    }
+}
+
+/** L'avviso con "Annulla" dopo un'eliminazione (vedi [MatchController.offerUndo]). */
+@Composable
+private fun UndoBar(c: MatchController) {
+    val offer by c.undoOffer.collectAsState()
+    var last by remember { mutableStateOf<MatchController.UndoOffer?>(null) }
+    offer?.let { last = it }
+    androidx.compose.animation.AnimatedVisibility(offer != null, enter = fadeIn(), exit = fadeOut()) {
+        val o = last ?: return@AnimatedVisibility
+        Surface(shape = RoundedCornerShape(14.dp), color = TsmColors.TextMain, shadowElevation = 6.dp, modifier = Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(o.text, color = TsmColors.Background, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(vertical = 14.dp))
+                TextButton(onClick = { c.undoLast() }) {
+                    Text(LocalStrings.current.undoAction, color = TsmColors.Background, fontWeight = FontWeight.Black)
+                }
+            }
+        }
     }
 }
 
@@ -238,16 +267,32 @@ fun ScreenScaffold(
     onHelp: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // Scorrendo, l'intestazione si restringe: via il sottotitolo, icona e spazi più piccoli, il titolo su una riga.
+    // Con un margine (si chiude oltre 48 px, si riapre sotto 4) e solo se c'è molto da scorrere: altrimenti, ingrandendosi
+    // lo spazio del contenuto, la pagina tornerebbe in cima e l'intestazione si aprirebbe e chiuderebbe di continuo.
+    val scroll = rememberScrollState()
+    var collapsed by remember { mutableStateOf(false) }
+    LaunchedEffect(scroll) {
+        // Letto fuori dalla composizione: la schermata non si ridisegna a ogni pixel di scorrimento.
+        androidx.compose.runtime.snapshotFlow { scroll.value to scroll.maxValue }.collect { (v, max) ->
+            if (v > 48 && max > 400) collapsed = true else if (v < 4) collapsed = false
+        }
+    }
+    val box by androidx.compose.animation.core.animateDpAsState(if (collapsed) 36.dp else 44.dp, label = "headerIcon")
+    val pad by androidx.compose.animation.core.animateDpAsState(if (collapsed) 6.dp else 12.dp, label = "headerPad")
     Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = pad), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(TsmColors.Ball),
+                Modifier.size(box).clip(RoundedCornerShape(14.dp)).background(LocalArea.current),
                 contentAlignment = Alignment.Center,
-            ) { Icon(icon, null, tint = TsmColors.OnBall) }
+            ) { Icon(icon, null, tint = TsmColors.OnArea) }
             Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.headlineMedium, color = TsmColors.TextMain)
-                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = TsmColors.TextDim)
+            Column(Modifier.weight(1f).animateContentSize()) {
+                Text(
+                    title, style = MaterialTheme.typography.headlineMedium, color = TsmColors.TextMain,
+                    maxLines = if (collapsed) 1 else 3, overflow = TextOverflow.Ellipsis,
+                )
+                if (subtitle != null && !collapsed) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = TsmColors.TextDim)
             }
             if (onHelp != null) IconButton(onClick = onHelp) {
                 Icon(Icons.AutoMirrored.Filled.HelpOutline, LocalStrings.current.moreHelp, tint = TsmColors.TextDim)
@@ -258,7 +303,7 @@ fun ScreenScaffold(
             }
         }
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             content()

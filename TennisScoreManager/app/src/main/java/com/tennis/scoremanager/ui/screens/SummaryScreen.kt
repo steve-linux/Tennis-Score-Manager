@@ -51,13 +51,13 @@ import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Timer
@@ -112,6 +112,7 @@ import com.tennis.scoremanager.ui.SegOption
 import com.tennis.scoremanager.ui.Segmented
 import com.tennis.scoremanager.ui.TsmColors
 import kotlinx.coroutines.delay
+import androidx.core.net.toUri
 
 /** Ultima schermata: tutti i dati della partita, salvataggio, condivisione, nuova partita, uscita. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -130,7 +131,6 @@ fun SummaryScreen(c: MatchController) {
     /** 0 = riassunto, 1 = statistiche, 2 = cronologia punto per punto. */
     var tab by remember(rec.id) { mutableIntStateOf(0) }
     val fromHistory by c.summaryFromHistory.collectAsState()
-    var confirmDelete by remember { mutableStateOf(false) }
     /** "Condividi": immagine e testo per i social, oppure il PDF completo. */
     var shareChoice by remember { mutableStateOf(false) }
     // Indietro come "Fatto": si torna da dove era partita la partita (un torneo, la prima schermata) o allo storico.
@@ -254,7 +254,7 @@ fun SummaryScreen(c: MatchController) {
                 // La partita finita è già nello storico: uscire non fa perdere niente.
                 if (fromHistory) {
                     GhostButton(s.back, Icons.AutoMirrored.Filled.ArrowBack, { c.closeSummary() }, Modifier.weight(1f))
-                    GhostButton(s.delete, Icons.Filled.Delete, { confirmDelete = true }, Modifier.weight(1f))
+                    GhostButton(s.delete, Icons.Filled.Delete, { c.deleteFromHistory(rec.id) }, Modifier.weight(1f))
                 } else {
                     GhostButton(s.newMatch, Icons.Filled.Replay, { c.newMatch() }, Modifier.weight(1f))
                     GhostButton(s.done, Icons.Filled.Check, { c.closeSummary() }, Modifier.weight(1f))
@@ -293,19 +293,7 @@ fun SummaryScreen(c: MatchController) {
             },
         )
     }
-    if (confirmDelete) {
-        ConfirmDialog(
-            icon = Icons.Filled.Delete,
-            title = s.historyDeleteTitle,
-            text = s.historyDeleteText,
-            confirm = s.delete,
-            onConfirm = {
-                confirmDelete = false
-                c.deleteFromHistory(rec.id)
-            },
-            onDismiss = { confirmDelete = false },
-        )
-    }
+
 }
 
 /** Scheda "Riassunto": durata, orari, luogo, formato, punti e game, batteria e colpi dei braccialetti. */
@@ -324,7 +312,14 @@ private fun SummaryInfo(rec: MatchRecord, state: MatchState, names: Names) {
         Reports.eventLine(rec.setup)?.let { InfoRow(Icons.Filled.EmojiEvents, s.eventSection, it) }
         if (rec.setup.club.isNotBlank()) InfoRow(Icons.Filled.Business, s.club, rec.setup.club)
         if (rec.setup.court.isNotBlank()) InfoRow(Icons.Filled.Tag, s.court, rec.setup.court)
-        InfoRow(Icons.Filled.Place, s.place, Reports.place(rec, s))
+        // Solo l'indirizzo; toccandolo si apre la mappa del telefono.
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        InfoRow(Icons.Filled.Place, s.place, Reports.placeShort(rec, s), onClick = rec.location?.let { loc ->
+            {
+                val q = String.format(java.util.Locale.ROOT, "%.6f,%.6f", loc.lat, loc.lon)
+                runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, "geo:$q?q=$q".toUri())) }
+            }
+        })
         InfoRow(Icons.AutoMirrored.Filled.Rule, s.format, Reports.formatLabel(rec, s))
         InfoRow(Icons.Filled.BarChart, s.pointsWon, "${Reports.pointsWon(rec, Side.P1)} - ${Reports.pointsWon(rec, Side.P2)}")
         InfoRow(Icons.Filled.BarChart, s.gamesWon, "${Reports.gamesWon(state, Side.P1)} - ${Reports.gamesWon(state, Side.P2)}")
@@ -332,25 +327,32 @@ private fun SummaryInfo(rec: MatchRecord, state: MatchState, names: Names) {
             InfoRow(Icons.Filled.BatteryStd, s.bandsBattery, Reports.batteryLine(rec, s))
         }
         for (side in Side.entries) {
-            Reports.strokesLine(rec, side, s)?.let { InfoRow(Icons.Filled.SportsTennis, "${s.strokes} ${names.short(side)}", it) }
+            Reports.strokesLine(rec, side, s)?.let { InfoRow(com.tennis.scoremanager.ui.TsmIcons.Strokes, "${s.strokes} ${names.short(side)}", it) }
         }
         for (side in Side.entries) {
             Reports.wristSpeedLine(rec, side, s)?.let { InfoRow(Icons.Filled.Speed, "${s.wristSpeed} ${names.short(side)}", it) }
         }
         Reports.rallyStats(rec)?.let { InfoRow(Icons.Filled.SwapHoriz, s.strokesPerPoint, Reports.rallyLine(it, s, lang)) }
-        for (side in Side.entries) {
-            Reports.heartLine(rec, side, s)?.let { InfoRow(Icons.Filled.Favorite, "${s.heartStat} ${names.short(side)}", it) }
+        // Nel doppio con le fasce dei compagni, una riga per giocatore.
+        val split = rec.heartPartner.isNotEmpty()
+        for (w in listOf(com.tennis.scoremanager.data.Wearer.P1, com.tennis.scoremanager.data.Wearer.P1B, com.tennis.scoremanager.data.Wearer.P2, com.tennis.scoremanager.data.Wearer.P2B)) {
+            Reports.heartLine(rec, w, s)?.let { InfoRow(Icons.Filled.Favorite, "${s.heartStat} ${com.tennis.scoremanager.ui.wearerName(names, w, split)}", it) }
         }
     }
 }
 
 @Composable
-private fun InfoRow(icon: ImageVector, label: String, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun InfoRow(icon: ImageVector, label: String, value: String, onClick: (() -> Unit)? = null) {
+    val s = LocalStrings.current
+    Row(
+        (if (onClick != null) Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick) else Modifier),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Icon(icon, null, tint = TsmColors.Ball, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Text(label, color = TsmColors.TextDim, modifier = Modifier.width(110.dp))
         Text(value, color = TsmColors.TextMain, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        if (onClick != null) Icon(Icons.Filled.Map, s.openMap, tint = TsmColors.TextDim, modifier = Modifier.size(20.dp))
     }
 }
 

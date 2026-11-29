@@ -25,6 +25,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Login
 import androidx.compose.material.icons.filled.Remove
@@ -32,7 +33,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
@@ -91,6 +91,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Password
 import com.tennis.scoremanager.ui.SectionCard
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.core.net.toUri
 
 private const val B_TIME_W = 52
 private const val B_CELL_W = 104
@@ -403,6 +404,15 @@ private fun BookingView(c: MatchController, onAddClub: () -> Unit) {
             1 -> {
                 Text(s.pbMine, color = TsmColors.TextDim, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 if (m.bookings.isEmpty()) Text(s.pbNone, color = TsmColors.TextDim)
+                // Le prenotazioni nel calendario del telefono (file .ics: reimportato aggiorna, niente doppioni).
+                else GhostButton(s.icsAdd, Icons.Filled.Event, {
+                    val events = m.bookings.map { b ->
+                        com.tennis.scoremanager.data.IcsCalendar.Event(
+                            "booking-" + b.id, b.start, b.start + b.minutes * 60_000L, s.icsBooking(b.court), m.club,
+                        )
+                    }
+                    com.tennis.scoremanager.ui.shareCalendar(context, c, s.icsBookingsName, events)
+                }, Modifier.fillMaxWidth())
                 for (b in m.bookings) Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(TsmColors.Surface).padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -411,6 +421,15 @@ private fun BookingView(c: MatchController, onAddClub: () -> Unit) {
                         Text("${b.court} · ${ct.whenText(b.start)}–${ct.time(b.start + b.minutes * 60_000L)}", color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
                         Text(listOfNotNull(if (b.cents > 0) Fees.money(b.cents, locale) else s.pbFreePrice, s.pbLights.takeIf { b.lights }, s.pbHeating.takeIf { b.heating }).joinToString(" · "),
                             color = TsmColors.TextDim, fontSize = 13.sp)
+                        // Il link per pagare scritto dalla segreteria (PayPal.me con l'importo già messo): sotto il prezzo.
+                        com.tennis.scoremanager.data.PayLink.find(m.payInfo)?.takeIf { b.cents > 0 }?.let { link ->
+                            Text(
+                                "💳 " + s.pbPayNow, color = TsmColors.Ball, fontWeight = FontWeight.Bold, fontSize = 14.sp,
+                                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable {
+                                    runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, com.tennis.scoremanager.data.PayLink.withAmount(link, b.cents).toUri())) }
+                                }.padding(vertical = 6.dp),
+                            )
+                        }
                     }
                     // L'invito a chi gioca: su WhatsApp (o dove si vuole) col campo, il giorno e l'ora già scritti.
                     TextButton(onClick = {
@@ -585,7 +604,7 @@ private fun BookingView(c: MatchController, onAddClub: () -> Unit) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(ct.whenText(start), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
                         Text(s.pbWaitText, color = TsmColors.TextDim, fontSize = 13.sp)
-                        SwitchRow(Icons.Filled.SportsTennis, s.pbWaitAny, null, any) { any = it }
+                        SwitchRow(com.tennis.scoremanager.ui.TsmIcons.Court, s.pbWaitAny, null, any) { any = it }
                         err?.let { Text(it, color = TsmColors.Orange, fontSize = 13.sp) }
                     }
                 },
@@ -652,7 +671,7 @@ private fun DayGrid(s: Strings, d: SrvDay, ct: ClubTime, onBusy: (CourtInfo, Lon
             Box(Modifier.width(B_TIME_W.dp))
             for (court in d.courts) Column(Modifier.width(B_CELL_W.dp).padding(horizontal = 4.dp, vertical = 6.dp)) {
                 Text(court.name, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(courtTraits(s, court), color = TsmColors.TextDim, fontSize = 11.sp, maxLines = 2, lineHeight = 13.sp)
+                Text(courtTraits(s, court), color = TsmColors.TextDim, fontSize = 12.sp, maxLines = 2, lineHeight = 15.sp)
             }
         }
         for (start in starts) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -753,9 +772,9 @@ private fun SeekDialog(c: MatchController, me: SrvMe, day: SrvDay?, date: String
     var busy by remember { mutableStateOf(false) }
     @Composable fun stepper(label: String, v: Int, onChange: (Int) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TsmColors.TextMain, modifier = Modifier.weight(1f))
-        androidx.compose.material3.IconButton(onClick = { onChange(v - step) }) { androidx.compose.material3.Icon(Icons.Filled.Remove, null) }
+        androidx.compose.material3.IconButton(onClick = { onChange(v - step) }) { androidx.compose.material3.Icon(Icons.Filled.Remove, com.tennis.scoremanager.ui.LocalStrings.current.a11yLess) }
         Text(ct.hhmm(v), color = TsmColors.TextMain, fontWeight = FontWeight.Bold)
-        androidx.compose.material3.IconButton(onClick = { onChange(v + step) }) { androidx.compose.material3.Icon(Icons.Filled.Add, null) }
+        androidx.compose.material3.IconButton(onClick = { onChange(v + step) }) { androidx.compose.material3.Icon(Icons.Filled.Add, com.tennis.scoremanager.ui.LocalStrings.current.a11yMore) }
     }
     AlertDialog(
         onDismissRequest = { onDone(false) },

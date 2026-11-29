@@ -38,7 +38,7 @@ import org.robolectric.annotation.ConscryptMode
 @RunWith(RobolectricTestRunner::class)
 // Senza Conscrypt: Robolectric lo metterebbe come provider TLS di tutta la JVM e cambierebbe l'HTTPS dei test che girano dopo (DeskTest).
 @ConscryptMode(ConscryptMode.Mode.OFF)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-xxhdpi", application = Application::class)
+@Config(sdk = [35], qualifiers = "it-w411dp-h914dp-xxhdpi", application = Application::class)
 class StartupTest {
     @get:Rule val rule = createComposeRule()
 
@@ -102,7 +102,7 @@ class StartupTest {
         rule.onAllNodes(hasText(s.roleCoach))[0].performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
         assertEquals(Role.COACH, c.activeRole.value)
-        assertEquals(HomeTab.STUDENTS, c.homeTab.value)
+        assertEquals(HomeTab.COACH_TODAY, c.homeTab.value)
         rule.onNode(hasContentDescription("${s.roleSwitch}: ${s.roleCoach}")).assertExists()
     }
 
@@ -115,16 +115,16 @@ class StartupTest {
         }
         rule.waitForIdle()
         val s = stringsFor(c.options.value.lang)
-        // Tu: lingua, ruolo, nome, uso, dati = 5 passi; sul primo non c'è Indietro.
-        rule.onNode(hasText("1 / 5")).assertExists()
+        // Tu: cosa vuoi fare (con la lingua), nome, uso, dati = 4 passi; sul primo non c'è Indietro.
+        rule.onNode(hasText("1 / 4")).assertExists()
         rule.onAllNodes(hasText(s.back)).assertCountEquals(0)
-        repeat(4) {
+        repeat(3) {
             rule.onAllNodes(hasText(s.next))[0].performSemanticsAction(SemanticsActions.OnClick)
             rule.waitForIdle()
         }
-        rule.onNode(hasText("5 / 5")).assertExists()
+        rule.onNode(hasText("4 / 4")).assertExists()
         rule.onAllNodes(hasText(s.back))[0].performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
-        rule.onNode(hasText("4 / 5")).assertExists()
+        rule.onNode(hasText("3 / 4")).assertExists()
     }
 }

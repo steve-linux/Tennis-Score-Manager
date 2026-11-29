@@ -36,6 +36,9 @@ class MainActivity : ComponentActivity() {
             when {
                 target == "inbox" -> controller.mailbox.openInbox()
                 target == "lessons" -> controller.coaching.openLessons()
+                // Dal widget della schermata Home.
+                target == "new_match" -> { controller.home(); controller.go(Screen.SETUP) }
+                target == "book" -> controller.go(Screen.BOOK_COURT)
                 target.startsWith("course:") -> controller.coaching.openCoachCourse(target.removePrefix("course:"))
             }
             return
@@ -144,5 +147,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         controller.onBackground()
+        // Lasciando l'app il widget mostra subito lezioni e prenotazioni aggiornate.
+        runCatching { com.tennis.scoremanager.widget.TsmWidget.update(this) }
     }
 }

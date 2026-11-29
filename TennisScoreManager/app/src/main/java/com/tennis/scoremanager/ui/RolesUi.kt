@@ -43,12 +43,13 @@ import com.tennis.scoremanager.Role
 
 /** I tre ruoli, se ne sceglie uno: alla prima apertura e in Impostazioni › Ruolo. */
 @Composable
-fun RolePicker(selected: Role, onChange: (Role) -> Unit) {
+fun RolePicker(selected: Role, tasks: Boolean = false, onChange: (Role) -> Unit) {
     val s = LocalStrings.current
+    // [tasks]: alla prima apertura i ruoli si scelgono per quello che si vuole fare ("Segnare una partita"...).
     for ((r, title, hint) in listOf(
-        Triple(Role.PLAYER, s.moreProfile, s.roleYouHint),
-        Triple(Role.COACH, s.roleCoach, s.roleCoachHint),
-        Triple(Role.CLUB, s.roleClub, s.roleClubHint),
+        Triple(Role.PLAYER, if (tasks) s.onbTaskPlay else s.moreProfile, s.roleYouHint),
+        Triple(Role.COACH, if (tasks) s.onbTaskCoach else s.roleCoach, s.roleCoachHint),
+        Triple(Role.CLUB, if (tasks) s.onbTaskClub else s.roleClub, s.roleClubHint),
     )) {
         val icon = when (r) { Role.PLAYER -> Icons.Filled.Person; Role.COACH -> Icons.Filled.School; Role.CLUB -> Icons.Filled.Business }
         val on = r == selected

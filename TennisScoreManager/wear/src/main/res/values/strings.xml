@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="app_name" translatable="false">TSM</string>
+    <string name="point">Punto</string>
+    <string name="undo">Annulla</string>
+    <string name="waiting">In attesa del telefono…</string>
+    <string name="linked">Collegato al telefono</string>
+    <string name="needs_bluetooth">Serve il permesso Bluetooth</string>
+    <string name="no_bluetooth">Bluetooth spento o non adatto</string>
+</resources>

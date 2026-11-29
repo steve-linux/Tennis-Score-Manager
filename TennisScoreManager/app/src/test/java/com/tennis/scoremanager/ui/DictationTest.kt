@@ -14,4 +14,10 @@ class DictationTest {
         assertEquals("Riga\nNuova", appendDictated("Riga\n", "nuova"))
         assertEquals("Testo", appendDictated("Testo", "  "))
     }
+
+    @Test fun noteDayAndTimeAreShort() {
+        val at = java.util.Calendar.getInstance().apply { set(2026, 10, 26, 18, 30) }.timeInMillis
+        assertEquals("26.11.26", com.tennis.scoremanager.ui.screens.noteDay(at))
+        assertEquals("18:30", com.tennis.scoremanager.ui.screens.noteTime(at))
+    }
 }

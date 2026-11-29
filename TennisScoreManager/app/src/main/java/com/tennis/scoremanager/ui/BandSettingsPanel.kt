@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Sensors
-import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.Button
@@ -139,7 +138,7 @@ fun BandSettingsPanel(c: MatchController, side: Side) {
         val other = bands[side.other]
         PanelButton(s.copyToOther, Icons.Filled.ContentCopy, Modifier.fillMaxWidth(),
             enabled = other?.state == LinkState.READY && other.settings != null) { c.copyBandSettings(side) }
-        if (settings.firmware.isNotEmpty()) Text(s.bandFirmware(settings.firmware), color = TsmColors.TextDim, fontSize = 11.sp)
+        if (settings.firmware.isNotEmpty()) Text(s.bandFirmware(settings.firmware), color = TsmColors.TextDim, fontSize = 12.sp)
     }
     if (confirmOff) {
         ConfirmDialog(
@@ -165,7 +164,7 @@ fun BandSettingsPanel(c: MatchController, side: Side) {
 @Composable
 private fun StrokesSection(c: MatchController, side: Side, settings: BandSettings, draft: BandSettings, commit: (BandSettings) -> Unit) {
     val s = LocalStrings.current
-    Label(Icons.Filled.SportsTennis, s.strokes)
+    Label(TsmIcons.Strokes, s.strokes)
     val examples = settings.strokeExamples
     if (examples == null) {
         Text(s.strokesFirmwareOld, color = TsmColors.TextDim, fontSize = 13.sp)

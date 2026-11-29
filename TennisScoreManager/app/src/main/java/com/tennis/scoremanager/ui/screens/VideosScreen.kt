@@ -117,7 +117,7 @@ fun VideosScreen(c: MatchController) {
                                 color = TsmColors.TextDim, fontSize = 12.sp,
                             )
                         }
-                        IconButton(onClick = { toDelete = e }) { Icon(Icons.Filled.Delete, null, tint = TsmColors.TextDim) }
+                        IconButton(onClick = { toDelete = e }) { Icon(Icons.Filled.Delete, com.tennis.scoremanager.ui.LocalStrings.current.delete, tint = TsmColors.TextDim) }
                     }
                 }
             }

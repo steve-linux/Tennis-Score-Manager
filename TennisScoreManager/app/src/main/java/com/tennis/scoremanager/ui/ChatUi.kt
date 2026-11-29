@@ -195,7 +195,7 @@ fun ChatDialog(
                     Text(title, color = TsmColors.TextMain, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (extra != null) Box {
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, null, tint = TsmColors.TextMain) }
+                    IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, com.tennis.scoremanager.ui.LocalStrings.current.a11yMenu, tint = TsmColors.TextMain) }
                     DropdownMenu(menu, { menu = false }) {
                         DropdownMenuItem(text = { Text(extra.first, color = TsmColors.Danger) }, leadingIcon = { Icon(Icons.Filled.Block, null, tint = TsmColors.Danger) },
                             onClick = { menu = false; extra.second() })
@@ -246,7 +246,7 @@ fun ChatDialog(
                                     fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
                                 else Text(m.text, color = fg, fontSize = 15.sp)
                                 Text((if (m.edited && !m.deleted) s.pbMsgEdited + " · " else "") + time.format(java.util.Date(m.at)),
-                                    color = if (m.mine) TsmColors.OnBall.copy(alpha = 0.6f) else TsmColors.TextDim, fontSize = 11.sp, modifier = Modifier.align(Alignment.End))
+                                    color = if (m.mine) TsmColors.OnBall.copy(alpha = 0.6f) else TsmColors.TextDim, fontSize = 12.sp, modifier = Modifier.align(Alignment.End))
                             }
                         }
                     }
