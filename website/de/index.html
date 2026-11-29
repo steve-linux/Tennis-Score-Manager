@@ -145,6 +145,7 @@ h3{font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
 
 /* Galleria */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+.gallery.tall .shot img{aspect-ratio:540/1201}
 @media (max-width:960px){.gallery{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}}
 .shot{all:unset;cursor:zoom-in;display:block;width:100%}
@@ -298,6 +299,27 @@ dialog::backdrop{background:rgba(3,6,14,.78);backdrop-filter:blur(4px)}
       </ul>
     </div>
     <div class="phone"><img src="../img/partita.jpg" width="720" height="1537" alt="Spielbildschirm: Matchuhr, Satz- und Spielstand und die gelben und roten Felder zur Punktvergabe"></div>
+  </div>
+</section>
+
+<section id="novita" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Neu in 2.8</div>
+      <h2>Neu in Version 2.8</h2>
+      <p>Eine Rolle nach Wahl, die illustrierte Übungssammlung, TSM Arena am Fernseher, Trainer und Verein. Namen und Daten sind Beispiele. Tippe auf ein Bild, um es zu vergrößern.</p>
+    </div>
+    <ul class="gallery tall">
+      <li><button class="shot"><img src="../img/novita/gioca-de.jpg" width="540" height="1201" loading="lazy" alt="Bildschirm Spielen mit Erste Schritte, Neues Match und Vereinsmatches"><span>Spielen</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allenati-de.jpg" width="540" height="1201" loading="lazy" alt="Trainieren: Auswahl zwischen Ein Schlag und Die ganze Stunde, Schlag und Übung"><span>Schlagtraining</span></button></li>
+      <li><button class="shot"><img src="../img/novita/raccolta-de.jpg" width="540" height="1201" loading="lazy" alt="Sammlung von 60 illustrierten Übungen mit Filtern nach Schlag, Niveau und Spielerzahl"><span>Übungssammlung</span></button></li>
+      <li><button class="shot"><img src="../img/novita/esercizio-de.jpg" width="540" height="1201" loading="lazy" alt="Übung Vorhand cross in der Diagonale mit perspektivischer Zeichnung des Platzes"><span>Illustrierte Übung</span></button></li>
+      <li><button class="shot"><img src="../img/novita/arena-de.jpg" width="540" height="1201" loading="lazy" alt="TSM Arena: Pause, neues Spiel, Lautstärke und QR-Code, um das Spiel am Fernseher zu öffnen"><span>TSM Arena</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allenatore-de.jpg" width="540" height="1201" loading="lazy" alt="Trainer, Tab Heute: Stundenplan, Kurse und Monatsübersicht"><span>Trainer: Heute</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allievo-de.jpg" width="540" height="1201" loading="lazy" alt="Karte einer Schülerin mit Mitgliedsdaten und der Taste Schläge trainieren"><span>Schülerkarte</span></button></li>
+      <li><button class="shot"><img src="../img/novita/circolo-de.jpg" width="540" height="1201" loading="lazy" alt="Verein, Tab Heute: belegte Plätze, offene Beiträge und Mitglieder mit offenen Punkten"><span>Verein: Heute</span></button></li>
+      <li><button class="shot"><img src="../img/novita/planning-de.jpg" width="540" height="1201" loading="lazy" alt="Platzbelegung mit den Buchungen des Tages"><span>Platzbelegung</span></button></li>
+    </ul>
   </div>
 </section>
 

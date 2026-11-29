@@ -145,6 +145,7 @@ h3{font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
 
 /* Galleria */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+.gallery.tall .shot img{aspect-ratio:540/1201}
 @media (max-width:960px){.gallery{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}}
 .shot{all:unset;cursor:zoom-in;display:block;width:100%}
@@ -298,6 +299,27 @@ dialog::backdrop{background:rgba(3,6,14,.78);backdrop-filter:blur(4px)}
       </ul>
     </div>
     <div class="phone"><img src="../img/partita.jpg" width="720" height="1537" alt="Écran de jeu : chronomètre, score des sets et des jeux, et les cases jaune et rouge pour attribuer le point"></div>
+  </div>
+</section>
+
+<section id="novita" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Nouveautés 2.8</div>
+      <h2>Les nouveautés de la 2.8</h2>
+      <p>Un rôle au choix, le recueil d'exercices illustrés, TSM Arena sur la télé, l'entraîneur et le club. Les noms et les données sont des exemples. Touchez une image pour l'agrandir.</p>
+    </div>
+    <ul class="gallery tall">
+      <li><button class="shot"><img src="../img/novita/gioca-fr.jpg" width="540" height="1201" loading="lazy" alt="Écran Jouer avec Premiers pas, Nouveau match et les matchs du club"><span>Jouer</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allenati-fr.jpg" width="540" height="1201" loading="lazy" alt="S&#x27;entraîner : choix entre Un seul coup et Toute la leçon, le coup et l&#x27;exercice"><span>Entraînement des coups</span></button></li>
+      <li><button class="shot"><img src="../img/novita/raccolta-fr.jpg" width="540" height="1201" loading="lazy" alt="Recueil de 60 exercices illustrés, avec filtres par coup, niveau et nombre de joueurs"><span>Recueil d'exercices</span></button></li>
+      <li><button class="shot"><img src="../img/novita/esercizio-fr.jpg" width="540" height="1201" loading="lazy" alt="Exercice de coup droit croisé en diagonale avec le dessin du terrain en perspective"><span>Exercice illustré</span></button></li>
+      <li><button class="shot"><img src="../img/novita/arena-fr.jpg" width="540" height="1201" loading="lazy" alt="TSM Arena : pause, nouvelle partie, volume et QR code pour ouvrir le jeu sur la télé"><span>TSM Arena</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allenatore-fr.jpg" width="540" height="1201" loading="lazy" alt="Entraîneur, onglet Aujourd&#x27;hui : agenda des leçons, cours et récapitulatif du mois"><span>Entraîneur : Aujourd'hui</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allievo-fr.jpg" width="540" height="1201" loading="lazy" alt="Fiche d&#x27;une élève avec les données de membre et le bouton Travailler les coups"><span>Fiche de l'élève</span></button></li>
+      <li><button class="shot"><img src="../img/novita/circolo-fr.jpg" width="540" height="1201" loading="lazy" alt="Club, onglet Aujourd&#x27;hui : terrains occupés, cotisations à encaisser et membres à régulariser"><span>Club : Aujourd'hui</span></button></li>
+      <li><button class="shot"><img src="../img/novita/planning-fr.jpg" width="540" height="1201" loading="lazy" alt="Planning des terrains avec les réservations du jour"><span>Planning des terrains</span></button></li>
+    </ul>
   </div>
 </section>
 

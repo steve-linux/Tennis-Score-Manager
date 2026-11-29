@@ -158,6 +158,7 @@ h3{font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
 
 /* Galleria */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+.gallery.tall .shot img{aspect-ratio:540/1201}
 @media (max-width:960px){.gallery{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}}
 .shot{all:unset;cursor:zoom-in;display:block;width:100%}
@@ -311,6 +312,27 @@ dialog::backdrop{background:rgba(3,6,14,.78);backdrop-filter:blur(4px)}
       </ul>
     </div>
     <div class="phone"><img src="img/partita.jpg" width="720" height="1537" alt="Schermata di gioco: cronometro, punteggio di set e game e i due riquadri giallo e rosso per assegnare il punto"></div>
+  </div>
+</section>
+
+<section id="novita" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Novità 2.8</div>
+      <h2>Le novità della 2.8</h2>
+      <p>Un ruolo a scelta, la raccolta di esercizi illustrati, TSM Arena sulla TV, l'allenatore e il circolo. Nomi e dati sono di esempio. Tocca un'immagine per ingrandirla.</p>
+    </div>
+    <ul class="gallery tall">
+      <li><button class="shot"><img src="img/novita/gioca-it.jpg" width="540" height="1201" loading="lazy" alt="Schermata Gioca con Primi passi, Nuova partita e le partite del circolo"><span>Gioca</span></button></li>
+      <li><button class="shot"><img src="img/novita/allenati-it.jpg" width="540" height="1201" loading="lazy" alt="Allenati: scelta tra Un colpo e Tutta la lezione, il colpo e l&#x27;esercizio"><span>Allenamento dei colpi</span></button></li>
+      <li><button class="shot"><img src="img/novita/raccolta-it.jpg" width="540" height="1201" loading="lazy" alt="Raccolta di 60 esercizi illustrati, con filtri per colpo, livello e numero di giocatori"><span>Raccolta di esercizi</span></button></li>
+      <li><button class="shot"><img src="img/novita/esercizio-it.jpg" width="540" height="1201" loading="lazy" alt="Esercizio Dritto incrociato in diagonale con il disegno del campo in prospettiva"><span>Esercizio illustrato</span></button></li>
+      <li><button class="shot"><img src="img/novita/arena-it.jpg" width="540" height="1201" loading="lazy" alt="TSM Arena: pausa, nuova partita, volume e QR per aprire il gioco sulla TV"><span>TSM Arena</span></button></li>
+      <li><button class="shot"><img src="img/novita/allenatore-it.jpg" width="540" height="1201" loading="lazy" alt="Allenatore, scheda Oggi: agenda delle lezioni, corsi e riepilogo del mese"><span>Allenatore: Oggi</span></button></li>
+      <li><button class="shot"><img src="img/novita/allievo-it.jpg" width="540" height="1201" loading="lazy" alt="Scheda di un&#x27;allieva con i dati del socio e il pulsante Allena i colpi"><span>Scheda dell'allievo</span></button></li>
+      <li><button class="shot"><img src="img/novita/circolo-it.jpg" width="540" height="1201" loading="lazy" alt="Circolo, scheda Oggi: campi occupati, quote da incassare e soci da sistemare"><span>Circolo: Oggi</span></button></li>
+      <li><button class="shot"><img src="img/novita/planning-it.jpg" width="540" height="1201" loading="lazy" alt="Planning dei campi con le prenotazioni della giornata"><span>Planning dei campi</span></button></li>
+    </ul>
   </div>
 </section>
 
