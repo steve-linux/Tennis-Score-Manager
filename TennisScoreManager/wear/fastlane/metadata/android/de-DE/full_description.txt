@@ -9,6 +9,6 @@ Die Wear-OS-App von Tennis Score Manager: Die Uhr wird zur Fernbedienung für da
 * Training mit dem Brustgurt: Zeit, Runde und Zone am Handgelenk, Tasten Runde und Pause.
 * TSM Arena: Die Uhr ist der Schläger für Tennis auf dem Fernseher, wie die Armbänder.
 * Zusammenfassung am Matchende: Ergebnis, Dauer, Durchschnitts- und Maximalpuls.
-* Ruhebildschirm, der in der App bleibt, und eine Kachel (Tile) mit dem Stand.
+* Ruhebildschirm, der in der App bleibt, eine Kachel (Tile) mit dem Stand und der Stand im Zifferblatt (Komplikation).
 
 Sie verbindet sich per Bluetooth mit dem Telefon wie die TSM-Armbänder: ohne Google Play Services, ohne Konto, ohne Internet. Wear OS 3 oder neuer.

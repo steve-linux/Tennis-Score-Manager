@@ -9,6 +9,6 @@ The Wear OS watch app for Tennis Score Manager: your watch becomes the match rem
 * Heart rate workout: time, lap and zone on your wrist, with Lap and Pause keys.
 * TSM Arena: the watch is your racket for tennis on the TV, like the wristbands.
 * End-of-match summary: result, duration, average and max heart rate.
-* Resting screen that stays in the app, and a tile with the score.
+* Resting screen that stays in the app, a tile with the score and the score inside the watch face (complication).
 
 It connects to the phone over Bluetooth like the TSM wristbands: no Google Play Services, no account, no internet. Wear OS 3 or later.

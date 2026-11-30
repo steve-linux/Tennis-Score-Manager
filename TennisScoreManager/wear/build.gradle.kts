@@ -53,5 +53,7 @@ dependencies {
     implementation(libs.wear.tiles)
     implementation(libs.wear.protolayout)
     implementation(libs.concurrent.futures)
+    // Il punteggio dentro il quadrante (complicazione).
+    implementation(libs.wear.complications)
     testImplementation(libs.junit)
 }

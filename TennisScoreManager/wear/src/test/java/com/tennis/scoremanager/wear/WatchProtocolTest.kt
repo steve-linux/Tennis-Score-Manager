@@ -149,4 +149,10 @@ class WatchProtocolTest {
         assertEquals(0.15f, SwingDetector.strength(300), 0.001f)
         assertEquals(1f, SwingDetector.strength(2000), 0.001f)
     }
+
+    @Test fun watchFaceText() {
+        assertEquals("30-15", ScoreComplication.shortText("30  15"))
+        assertEquals("6-4 3-6", ScoreComplication.shortText("6-4 3-6"))
+        assertEquals("12/20", ScoreComplication.shortText(" 12/20 "))
+    }
 }

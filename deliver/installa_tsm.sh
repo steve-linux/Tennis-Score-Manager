@@ -24241,7 +24241,7 @@ Die günstigste Lösung, damit die Spieler selbst zählen: zwei **Bluetooth-Self
 - **Der Bildschirm muss mit der App im Vordergrund an bleiben** (während des Matches hält die App ihn selbst an). Anders als bei den Armbändern kommen die Tasten einer Bluetooth-Tastatur nur bei der sichtbaren App an: Bei gesperrtem Bildschirm oder einer anderen geöffneten App zählen sie nicht. Bei langen Matches das Telefon laden lassen.
 - Trennt sich eine Fernbedienung während des Matches (aus, leer, zu weit weg), zeigt der orange Kasten *FERNBEDIENUNG 1 GETRENNT* und *VERBUNDEN*, wenn sie zurück ist. Viele Fernbedienungen schlafen nach einigen Minuten ohne Klick ein: Der erste Klick weckt sie und geht manchmal verloren. Sagt die Stimme den Punkt nicht an, noch einmal drücken.
 - Reichweite: etwa zehn Meter, wie Bluetooth-Kopfhörer; mit dem Telefon am Netz, in Platzmitte, sind beide Seiten abgedeckt. Batterie: meist eine Knopfzelle CR2032, die monatelang hält.
-- **Wear-OS-Uhr als Fernbedienung**: Die **TSM**-App für die Uhr (Modul `wear`, ohne Google Play Services) erscheint am Telefon als Armband: Man verbindet sie unter **Geräte** wie die anderen. Sie hat zwei große Tasten mit den Namen: Die grüne gibt dem Träger der Uhr den Punkt, die blaue dem Gegner, so reicht eine Uhr für das ganze Match. Ein **Wischen** nach rechts oder links nimmt den letzten Punkt zurück (zum Verlassen die Taste der Uhr benutzen). Am Handgelenk sieht man den Stand, einen Punkt beim Aufschläger, Spiele und Sätze; am Ende eines Spiels wird der Bildschirm grün und vibriert. Bei gesenktem Handgelenk wechselt sie in den Ruhebildschirm, schwarz mit nur dem Stand, ohne die App zu verlassen. Vom Zifferblatt aus wischend gibt es auch die Kachel **TSM-Spielstand** mit dem Stand und einer Taste zum Öffnen. Einmal Vibrieren = angekommen, zweimal = das Telefon hört nicht zu. Die blaue Taste braucht TSM 2.9 oder neuer auf dem Telefon. **Pausen**: Beim Seitenwechsel, in der Satzpause, beim Einspielen und in medizinischen oder Toilettenpausen ersetzt der Countdown des Telefons den Spielstand; 15 Sekunden vor Ende vibriert die Uhr zweimal, am Ende lang. **Puls**: Hat die Uhr den Sensor (und erlaubt man ihn), erscheint der Puls unten und geht wie von einem Brustgurt ans Telefon: Unter **Brustgurte** erscheint die Uhr bei den gefundenen Gurten und wird dem Träger zugeordnet. **Zusammenfassung**: Am Matchende bleiben Ergebnis, Dauer sowie Durchschnitts- und Maximalpuls am Handgelenk, bis man den Bildschirm berührt. **Training und Unterricht**: Während das Telefon ein Schlagtraining oder eine Unterrichtsstunde filmt, werden die Tasten zu **Drin** und **Aus** (wie KEY1 und KEY2 des Armbands) und statt des Spielstands steht die Zählung da (12/20, 60 %); ein Wischen entfernt den letzten Schlag, in der Pause bleibt nur **Weiter**. Nach dem Training kommen die Match-Tasten zurück. **Training mit dem Brustgurt**: Ist die Uhr auch als Armband verbunden (unter **Geräte**), zeigt sie beim **Training mit dem Brustgurt** Zeit, Runde und Pulszone; **Runde** markiert eine Runde und **Pause** hält die Zeit an (in der Pause bleibt **Weiter**); nach **Ende** zählt sie die Erholungsminute. Nur als Gurt verbunden, sendet die Uhr den Puls, zeigt das Training aber nicht. **TSM Arena**: Die Uhr dient als Schläger wie ein Armband mit Firmware 2.5: Ihr Gyroskop spürt den Beginn jedes Schlags und schickt ihn an das Spiel auf dem Fernseher (eine kurze Vibration bei jedem Schlag, am Handgelenk die Zahl der Schläge und die Stärke des letzten); **Spielen** startet das Match oder die Revanche, **Pause** hält es an, wie KEY1 und KEY2. Der Bildschirm bleibt an, solange Arena offen ist.
+- **Wear-OS-Uhr als Fernbedienung**: Die **TSM**-App für die Uhr (Modul `wear`, ohne Google Play Services) erscheint am Telefon als Armband: Man verbindet sie unter **Geräte** wie die anderen. Sie hat zwei große Tasten mit den Namen: Die grüne gibt dem Träger der Uhr den Punkt, die blaue dem Gegner, so reicht eine Uhr für das ganze Match. Ein **Wischen** nach rechts oder links nimmt den letzten Punkt zurück (zum Verlassen die Taste der Uhr benutzen). Am Handgelenk sieht man den Stand, einen Punkt beim Aufschläger, Spiele und Sätze; am Ende eines Spiels wird der Bildschirm grün und vibriert. Bei gesenktem Handgelenk wechselt sie in den Ruhebildschirm, schwarz mit nur dem Stand, ohne die App zu verlassen. Vom Zifferblatt aus wischend gibt es auch die Kachel **TSM-Spielstand** mit dem Stand und einer Taste zum Öffnen. Man kann den Stand auch **ins Zifferblatt** setzen: Zifferblatt lange gedrückt halten, **Bearbeiten** (oder das Stift-Symbol), einen Platz wählen und dann **TSM-Spielstand**: im kleinen Platz die Punkte des Spiels mit den Spielen darüber (4-3 · 30-15), im langen auch die Namen; ohne Match steht dort der Ball mit TSM, und ein Tippen öffnet die App. Er wird bei jedem Punkt aktualisiert, auch in Pausen, im Training und bei der Zusammenfassung. Einmal Vibrieren = angekommen, zweimal = das Telefon hört nicht zu. Die blaue Taste braucht TSM 2.9 oder neuer auf dem Telefon. **Pausen**: Beim Seitenwechsel, in der Satzpause, beim Einspielen und in medizinischen oder Toilettenpausen ersetzt der Countdown des Telefons den Spielstand; 15 Sekunden vor Ende vibriert die Uhr zweimal, am Ende lang. **Puls**: Hat die Uhr den Sensor (und erlaubt man ihn), erscheint der Puls unten und geht wie von einem Brustgurt ans Telefon: Unter **Brustgurte** erscheint die Uhr bei den gefundenen Gurten und wird dem Träger zugeordnet. **Zusammenfassung**: Am Matchende bleiben Ergebnis, Dauer sowie Durchschnitts- und Maximalpuls am Handgelenk, bis man den Bildschirm berührt. **Training und Unterricht**: Während das Telefon ein Schlagtraining oder eine Unterrichtsstunde filmt, werden die Tasten zu **Drin** und **Aus** (wie KEY1 und KEY2 des Armbands) und statt des Spielstands steht die Zählung da (12/20, 60 %); ein Wischen entfernt den letzten Schlag, in der Pause bleibt nur **Weiter**. Nach dem Training kommen die Match-Tasten zurück. **Training mit dem Brustgurt**: Ist die Uhr auch als Armband verbunden (unter **Geräte**), zeigt sie beim **Training mit dem Brustgurt** Zeit, Runde und Pulszone; **Runde** markiert eine Runde und **Pause** hält die Zeit an (in der Pause bleibt **Weiter**); nach **Ende** zählt sie die Erholungsminute. Nur als Gurt verbunden, sendet die Uhr den Puls, zeigt das Training aber nicht. **TSM Arena**: Die Uhr dient als Schläger wie ein Armband mit Firmware 2.5: Ihr Gyroskop spürt den Beginn jedes Schlags und schickt ihn an das Spiel auf dem Fernseher (eine kurze Vibration bei jedem Schlag, am Handgelenk die Zahl der Schläge und die Stärke des letzten); **Spielen** startet das Match oder die Revanche, **Pause** hält es an, wie KEY1 und KEY2. Der Bildschirm bleibt an, solange Arena offen ist.
 
 ### 6.4 Schlagerkennung
 
@@ -24904,7 +24904,7 @@ The cheapest way to let the players score: two **Bluetooth selfie remotes** (the
 - **The screen must stay on with the app in front** (during the match the app keeps it on by itself). Unlike the wristbands, the keys of a Bluetooth keyboard only reach the visible app: with the screen locked or another app open they don't count. For long matches keep the phone charging.
 - If a remote disconnects during the match (switched off, flat, too far) the orange box shows *REMOTE 1 DISCONNECTED*, and *CONNECTED* when it is back. Many remotes go to sleep after a few minutes without clicks: the first click wakes them up and is sometimes lost. If the voice doesn't call the point, press again.
 - Range: about ten metres, like Bluetooth headphones; with the phone near the net, at mid-court, both ends are covered. Battery: usually a CR2032 coin cell that lasts for months.
-- **Wear OS watch as a remote**: the **TSM** watch app (module `wear`, no Google Play Services) shows up on the phone as a wristband: connect it from **Devices** like the others. It has two big keys with the names: the green one gives the point to whoever wears the watch, the blue one to the opponent, so one watch is enough to score the whole match. A **swipe** left or right undoes the last point (use the watch button to leave). Your wrist shows the score, a dot for the server, games and sets; at the end of a game the screen turns green and vibrates. With your wrist down it switches to the resting screen, black with just the score, without leaving the app. Swiping from the watch face there's also the **TSM score** tile with the score and a key to open the app. One vibration = received, two = the phone isn't listening. The blue key needs TSM 2.9 or later on the phone. **Breaks**: at changeovers, set breaks, warm-up and medical or toilet breaks the phone's countdown takes the place of the score; 15 seconds before the end the watch vibrates twice, and long at the end. **Heart rate**: if the watch has the sensor (and you allow it) the heart rate shows at the bottom and goes to the phone like a chest strap's: in **Heart rate straps** the watch appears among the straps found and you assign it to whoever wears it. **Summary**: at the end of the match the result, duration and average and max heart rate stay on your wrist until you touch the screen. **Practice and lessons**: while the phone films a stroke practice or a lesson, the keys become **In** and **Out** (like the wristband's KEY1 and KEY2) and the count replaces the score (12/20, 60%); a swipe removes the last shot, and while paused only **Resume** remains. When the practice ends the match keys come back. **Heart rate workout**: if the watch is also connected as a wristband (in **Devices**), during a **Heart rate workout** it shows the time, lap and heart rate zone; **Lap** marks a lap and **Pause** stops the clock (while paused, **Resume** remains); after **End** it counts the recovery minute. Connected only as a strap, the watch sends the heart rate but doesn't show the workout. **TSM Arena**: the watch works as a racket like a wristband with firmware 2.5: its gyroscope feels the start of each swing and sends it to the game on the TV (a short vibration for each swing, the swing count and the strength of the last one on your wrist); **Play** starts the match or the rematch and **Pause** stops it, like KEY1 and KEY2. The screen stays on while Arena is open.
+- **Wear OS watch as a remote**: the **TSM** watch app (module `wear`, no Google Play Services) shows up on the phone as a wristband: connect it from **Devices** like the others. It has two big keys with the names: the green one gives the point to whoever wears the watch, the blue one to the opponent, so one watch is enough to score the whole match. A **swipe** left or right undoes the last point (use the watch button to leave). Your wrist shows the score, a dot for the server, games and sets; at the end of a game the screen turns green and vibrates. With your wrist down it switches to the resting screen, black with just the score, without leaving the app. Swiping from the watch face there's also the **TSM score** tile with the score and a key to open the app. You can also put the score **inside the watch face**: long-press the watch face, **Edit** (or the pencil icon), pick a slot and then **TSM score**: the small slot shows the game points with the games above (4-3 · 30-15), the long one the names too; with no match there's the ball and TSM, and a tap opens the app. It updates at every point, and also during breaks, practice and the summary. One vibration = received, two = the phone isn't listening. The blue key needs TSM 2.9 or later on the phone. **Breaks**: at changeovers, set breaks, warm-up and medical or toilet breaks the phone's countdown takes the place of the score; 15 seconds before the end the watch vibrates twice, and long at the end. **Heart rate**: if the watch has the sensor (and you allow it) the heart rate shows at the bottom and goes to the phone like a chest strap's: in **Heart rate straps** the watch appears among the straps found and you assign it to whoever wears it. **Summary**: at the end of the match the result, duration and average and max heart rate stay on your wrist until you touch the screen. **Practice and lessons**: while the phone films a stroke practice or a lesson, the keys become **In** and **Out** (like the wristband's KEY1 and KEY2) and the count replaces the score (12/20, 60%); a swipe removes the last shot, and while paused only **Resume** remains. When the practice ends the match keys come back. **Heart rate workout**: if the watch is also connected as a wristband (in **Devices**), during a **Heart rate workout** it shows the time, lap and heart rate zone; **Lap** marks a lap and **Pause** stops the clock (while paused, **Resume** remains); after **End** it counts the recovery minute. Connected only as a strap, the watch sends the heart rate but doesn't show the workout. **TSM Arena**: the watch works as a racket like a wristband with firmware 2.5: its gyroscope feels the start of each swing and sends it to the game on the TV (a short vibration for each swing, the swing count and the strength of the last one on your wrist); **Play** starts the match or the rematch and **Pause** stops it, like KEY1 and KEY2. The screen stays on while Arena is open.
 
 ### 6.4 Stroke recognition
 
@@ -25566,7 +25566,7 @@ El sistema más económico para que los jugadores se anoten los puntos: dos **ma
 - **La pantalla debe seguir encendida con la app delante** (durante el partido la app la mantiene encendida sola). A diferencia de las pulseras, las teclas de un teclado Bluetooth solo llegan a la app visible: con la pantalla bloqueada u otra app abierta no cuentan. En partidos largos, deja el teléfono cargando.
 - Si un mando se desconecta durante el partido (apagado, sin pila, demasiado lejos) el recuadro naranja muestra *MANDO 1 DESCONECTADO*, y *CONECTADO* cuando vuelve. Muchos mandos se duermen tras unos minutos sin clics: el primer clic los despierta y a veces se pierde. Si la voz no canta el punto, pulsa otra vez.
 - Alcance: unos diez metros, como unos auriculares Bluetooth; con el teléfono junto a la red, en el centro de la pista, se cubren los dos lados. Pila: normalmente una CR2032, que dura meses.
-- **Reloj Wear OS como mando**: la app **TSM** para el reloj (módulo `wear`, sin Google Play Services) aparece en el teléfono como una pulsera: se conecta desde **Dispositivos** como las demás. Tiene dos teclas grandes con los nombres: la verde da el punto a quien lleva el reloj, la azul al rival, así basta un reloj para marcar todo el partido. **Deslizar** a la derecha o a la izquierda deshace el último punto (para salir se usa el botón del reloj). En la muñeca se ven el marcador, un punto junto a quien saca, los juegos y los sets; al final de cada juego la pantalla se pone verde y vibra. Con la muñeca abajo pasa a la pantalla en reposo, negra y solo con el marcador, sin salir de la app. Deslizando desde la esfera está también la tarjeta **Marcador TSM** con el marcador y una tecla para abrirla. Una vibración = recibido, dos = el teléfono no escucha. La tecla azul necesita TSM 2.9 o posterior en el teléfono. **Pausas**: en los cambios de lado, al final de cada set, en el calentamiento y en las pausas médicas o para el baño, la cuenta atrás del teléfono ocupa el lugar del marcador; 15 segundos antes del final el reloj vibra dos veces, y largo al terminar. **Pulso**: si el reloj tiene el sensor (y le das permiso), el pulso se ve abajo y llega al teléfono como el de una banda: en **Bandas de pecho** el reloj aparece entre las bandas encontradas y se asigna a quien lo lleva. **Resumen**: al final del partido quedan en la muñeca el resultado, la duración y el pulso medio y máximo, hasta que tocas la pantalla. **Entrenamiento y clases**: mientras el teléfono graba un entrenamiento de un golpe o una clase, las teclas pasan a ser **Dentro** y **Fuera** (como KEY1 y KEY2 de la pulsera) y en lugar del marcador aparece el recuento (12/20, 60 %); deslizar quita el último golpe y en pausa solo queda **Reanudar**. Al terminar el entrenamiento vuelven las teclas del partido. **Entrenamiento con la banda**: si el reloj está conectado también como pulsera (en **Dispositivos**), durante el **entrenamiento con la banda** muestra el tiempo, la vuelta y la zona de pulso; **Vuelta** marca una vuelta y **Pausa** detiene el tiempo (en pausa queda **Reanudar**); después de **Fin** cuenta el minuto de recuperación. Conectado solo como banda, el reloj envía el pulso pero no muestra el entrenamiento. **TSM Arena**: el reloj hace de raqueta como una pulsera con el firmware 2.5: con el giroscopio nota el inicio de cada golpe y lo envía al juego en la TV (una vibración corta en cada golpe, en la muñeca el número de golpes y la fuerza del último); **Jugar** empieza el partido o la revancha y **Pausa** lo detiene, como KEY1 y KEY2. La pantalla queda encendida mientras Arena está abierta.
+- **Reloj Wear OS como mando**: la app **TSM** para el reloj (módulo `wear`, sin Google Play Services) aparece en el teléfono como una pulsera: se conecta desde **Dispositivos** como las demás. Tiene dos teclas grandes con los nombres: la verde da el punto a quien lleva el reloj, la azul al rival, así basta un reloj para marcar todo el partido. **Deslizar** a la derecha o a la izquierda deshace el último punto (para salir se usa el botón del reloj). En la muñeca se ven el marcador, un punto junto a quien saca, los juegos y los sets; al final de cada juego la pantalla se pone verde y vibra. Con la muñeca abajo pasa a la pantalla en reposo, negra y solo con el marcador, sin salir de la app. Deslizando desde la esfera está también la tarjeta **Marcador TSM** con el marcador y una tecla para abrirla. También se puede poner el marcador **dentro de la esfera**: mantén pulsada la esfera, **Editar** (o el icono del lápiz), elige un hueco y luego **Marcador TSM**: en el hueco pequeño los puntos del juego con los juegos encima (4-3 · 30-15), en el largo también los nombres; sin partido aparece la pelota con TSM, y un toque abre la app. Se actualiza en cada punto, también en las pausas, los entrenamientos y el resumen. Una vibración = recibido, dos = el teléfono no escucha. La tecla azul necesita TSM 2.9 o posterior en el teléfono. **Pausas**: en los cambios de lado, al final de cada set, en el calentamiento y en las pausas médicas o para el baño, la cuenta atrás del teléfono ocupa el lugar del marcador; 15 segundos antes del final el reloj vibra dos veces, y largo al terminar. **Pulso**: si el reloj tiene el sensor (y le das permiso), el pulso se ve abajo y llega al teléfono como el de una banda: en **Bandas de pecho** el reloj aparece entre las bandas encontradas y se asigna a quien lo lleva. **Resumen**: al final del partido quedan en la muñeca el resultado, la duración y el pulso medio y máximo, hasta que tocas la pantalla. **Entrenamiento y clases**: mientras el teléfono graba un entrenamiento de un golpe o una clase, las teclas pasan a ser **Dentro** y **Fuera** (como KEY1 y KEY2 de la pulsera) y en lugar del marcador aparece el recuento (12/20, 60 %); deslizar quita el último golpe y en pausa solo queda **Reanudar**. Al terminar el entrenamiento vuelven las teclas del partido. **Entrenamiento con la banda**: si el reloj está conectado también como pulsera (en **Dispositivos**), durante el **entrenamiento con la banda** muestra el tiempo, la vuelta y la zona de pulso; **Vuelta** marca una vuelta y **Pausa** detiene el tiempo (en pausa queda **Reanudar**); después de **Fin** cuenta el minuto de recuperación. Conectado solo como banda, el reloj envía el pulso pero no muestra el entrenamiento. **TSM Arena**: el reloj hace de raqueta como una pulsera con el firmware 2.5: con el giroscopio nota el inicio de cada golpe y lo envía al juego en la TV (una vibración corta en cada golpe, en la muñeca el número de golpes y la fuerza del último); **Jugar** empieza el partido o la revancha y **Pausa** lo detiene, como KEY1 y KEY2. La pantalla queda encendida mientras Arena está abierta.
 
 ### 6.4 Reconocimiento de golpes
 
@@ -26228,7 +26228,7 @@ La solution la plus économique pour laisser les joueurs marquer : deux **télé
 - **L'écran doit rester allumé avec l'application au premier plan** (pendant le match, l'application le garde allumé toute seule). Contrairement aux bracelets, les touches d'un clavier Bluetooth n'arrivent qu'à l'application visible : écran verrouillé ou autre application ouverte, elles ne comptent pas. Pour les longs matchs, laissez le téléphone en charge.
 - Si une télécommande se déconnecte pendant le match (éteinte, pile vide, trop loin), l'encadré orange affiche *TÉLÉCOMMANDE 1 DÉCONNECTÉE*, puis *CONNECTÉE* à son retour. Beaucoup de télécommandes se mettent en veille après quelques minutes sans clic : le premier clic les réveille et se perd parfois. Si la voix n'annonce pas le point, appuyez de nouveau.
 - Portée : une dizaine de mètres, comme un casque Bluetooth ; avec le téléphone près du filet, au milieu du court, les deux côtés sont couverts. Pile : en général une CR2032, qui dure des mois.
-- **Montre Wear OS comme télécommande** : l'appli **TSM** pour la montre (module `wear`, sans Google Play Services) apparaît sur le téléphone comme un bracelet : on la connecte depuis **Appareils** comme les autres. Elle a deux grandes touches avec les noms : la verte donne le point à celui qui porte la montre, la bleue à l'adversaire, donc une seule montre suffit pour tout le match. Un **glissement** à droite ou à gauche annule le dernier point (pour sortir, utilisez le bouton de la montre). Au poignet on voit le score, un point pour le serveur, les jeux et les sets ; en fin de jeu l'écran devient vert et vibre. Poignet baissé, elle passe à l'écran de repos, noir avec seulement le score, sans quitter l'appli. En glissant depuis le cadran, il y a aussi la vignette **Score TSM** avec le score et une touche pour l'ouvrir. Une vibration = reçu, deux = le téléphone n'écoute pas. La touche bleue demande TSM 2.9 ou plus récent sur le téléphone. **Pauses** : aux changements de côté, en fin de set, à l'échauffement et pendant les pauses médicales ou toilettes, le compte à rebours du téléphone prend la place du score ; 15 secondes avant la fin la montre vibre deux fois, et longuement à la fin. **Fréquence cardiaque** : si la montre a le capteur (et que vous l'autorisez), le pouls s'affiche en bas et part vers le téléphone comme celui d'une ceinture : dans **Ceintures cardio** la montre apparaît parmi les ceintures trouvées et s'attribue à celui qui la porte. **Résumé** : en fin de match, le résultat, la durée et le pouls moyen et maximal restent au poignet jusqu'à ce qu'on touche l'écran. **Entraînement et leçons** : pendant que le téléphone filme un entraînement à un coup ou une leçon, les touches deviennent **Dedans** et **Dehors** (comme KEY1 et KEY2 du bracelet) et le décompte remplace le score (12/20, 60 %) ; un glissement enlève le dernier coup, et en pause il ne reste que **Reprendre**. À la fin de l'entraînement les touches du match reviennent. **Entraînement avec la ceinture** : si la montre est aussi connectée comme bracelet (dans **Appareils**), pendant l'**entraînement avec la ceinture** elle affiche le temps, le tour et la zone cardiaque ; **Tour** marque un tour et **Pause** arrête le temps (en pause il reste **Reprendre**) ; après **Fin** elle compte la minute de récupération. Connectée seulement comme ceinture, la montre envoie le pouls mais n'affiche pas l'entraînement. **TSM Arena** : la montre sert de raquette comme un bracelet avec le firmware 2.5 : son gyroscope sent le début de chaque coup et l'envoie au jeu sur la TV (une courte vibration à chaque coup, au poignet le nombre de coups et la force du dernier) ; **Jouer** lance la partie ou la revanche et **Pause** l'arrête, comme KEY1 et KEY2. L'écran reste allumé tant qu'Arena est ouverte.
+- **Montre Wear OS comme télécommande** : l'appli **TSM** pour la montre (module `wear`, sans Google Play Services) apparaît sur le téléphone comme un bracelet : on la connecte depuis **Appareils** comme les autres. Elle a deux grandes touches avec les noms : la verte donne le point à celui qui porte la montre, la bleue à l'adversaire, donc une seule montre suffit pour tout le match. Un **glissement** à droite ou à gauche annule le dernier point (pour sortir, utilisez le bouton de la montre). Au poignet on voit le score, un point pour le serveur, les jeux et les sets ; en fin de jeu l'écran devient vert et vibre. Poignet baissé, elle passe à l'écran de repos, noir avec seulement le score, sans quitter l'appli. En glissant depuis le cadran, il y a aussi la vignette **Score TSM** avec le score et une touche pour l'ouvrir. On peut aussi mettre le score **dans le cadran** : appui long sur le cadran, **Modifier** (ou l'icône du crayon), choisissez un emplacement puis **Score TSM** : le petit emplacement montre les points du jeu avec les jeux au-dessus (4-3 · 30-15), le long aussi les noms ; sans match il y a la balle et TSM, et un toucher ouvre l'appli. Il se met à jour à chaque point, aussi pendant les pauses, les entraînements et le résumé. Une vibration = reçu, deux = le téléphone n'écoute pas. La touche bleue demande TSM 2.9 ou plus récent sur le téléphone. **Pauses** : aux changements de côté, en fin de set, à l'échauffement et pendant les pauses médicales ou toilettes, le compte à rebours du téléphone prend la place du score ; 15 secondes avant la fin la montre vibre deux fois, et longuement à la fin. **Fréquence cardiaque** : si la montre a le capteur (et que vous l'autorisez), le pouls s'affiche en bas et part vers le téléphone comme celui d'une ceinture : dans **Ceintures cardio** la montre apparaît parmi les ceintures trouvées et s'attribue à celui qui la porte. **Résumé** : en fin de match, le résultat, la durée et le pouls moyen et maximal restent au poignet jusqu'à ce qu'on touche l'écran. **Entraînement et leçons** : pendant que le téléphone filme un entraînement à un coup ou une leçon, les touches deviennent **Dedans** et **Dehors** (comme KEY1 et KEY2 du bracelet) et le décompte remplace le score (12/20, 60 %) ; un glissement enlève le dernier coup, et en pause il ne reste que **Reprendre**. À la fin de l'entraînement les touches du match reviennent. **Entraînement avec la ceinture** : si la montre est aussi connectée comme bracelet (dans **Appareils**), pendant l'**entraînement avec la ceinture** elle affiche le temps, le tour et la zone cardiaque ; **Tour** marque un tour et **Pause** arrête le temps (en pause il reste **Reprendre**) ; après **Fin** elle compte la minute de récupération. Connectée seulement comme ceinture, la montre envoie le pouls mais n'affiche pas l'entraînement. **TSM Arena** : la montre sert de raquette comme un bracelet avec le firmware 2.5 : son gyroscope sent le début de chaque coup et l'envoie au jeu sur la TV (une courte vibration à chaque coup, au poignet le nombre de coups et la force du dernier) ; **Jouer** lance la partie ou la revanche et **Pause** l'arrête, comme KEY1 et KEY2. L'écran reste allumé tant qu'Arena est ouverte.
 
 ### 6.4 Reconnaissance des coups
 
@@ -26890,7 +26890,7 @@ Il sistema più economico per far segnare i punti ai giocatori: due **telecomand
 - **Lo schermo deve restare acceso con l'app davanti** (in partita l'app lo tiene acceso da sola). A differenza dei braccialetti, i tasti di una tastiera Bluetooth arrivano solo all'app visibile: a schermo bloccato o con un'altra app aperta non contano. Per partite lunghe tieni il telefono in carica.
 - Se un telecomando si scollega in partita (spento, scarico, troppo lontano) il riquadro arancione mostra *TELECOMANDO 1 SCOLLEGATO*, e *COLLEGATO* quando torna. Molti telecomandi si addormentano dopo qualche minuto senza clic: il primo clic li risveglia e a volte va perso. Se la voce non dice il punto, premi ancora.
 - Portata: una decina di metri, come le cuffie Bluetooth; col telefono vicino alla rete, a metà campo, si coprono entrambi i lati. Pila: di solito una CR2032, che dura mesi.
-- **Orologio Wear OS come telecomando**: l'app **TSM** per l'orologio (modulo `wear`, senza Google Play Services) si fa trovare dal telefono come un braccialetto: si collega da **Dispositivi** come gli altri. Ha due tasti grandi coi nomi: quello verde dà il punto a chi porta l'orologio, quello blu all'avversario, così basta un orologio per segnare tutta la partita. Uno **scorrimento** a destra o a sinistra annulla l'ultimo punto (per uscire si usa il tasto dell'orologio). Sul polso si vedono il punteggio, il pallino di chi serve, i game e i set; a fine game lo schermo diventa verde e vibra. Col polso giù passa allo schermo a riposo, nero col solo punteggio, senza uscire dall'app. Scorrendo dal quadrante c'è anche la scorciatoia **TSM punteggio** col punteggio e il tasto per aprirla. Una vibrazione = arrivato, due = il telefono non ascolta. Il tasto blu serve TSM 2.9 o successivo sul telefono. **Pause**: al cambio campo, a fine set, nel riscaldamento e nelle pause mediche o per il bagno il conto alla rovescia del telefono prende il posto del punteggio; a 15 secondi dalla fine l'orologio vibra due volte, alla fine a lungo. **Battito**: se l'orologio ha il sensore (e gli si dà il permesso) il battito si vede in basso e va al telefono come da una fascia: in **Fasce cardio** l'orologio compare tra le fasce trovate e si assegna a chi lo porta. **Riepilogo**: a fine partita restano sul polso il risultato, la durata e il battito medio e massimo, finché non si tocca lo schermo. **Allenamento e lezioni**: mentre il telefono filma l'allenamento a un colpo o una lezione, i tasti diventano **Dentro** e **Fuori** (come KEY1 e KEY2 del braccialetto) e al posto del punteggio c'è il conteggio (12/20, 60%); lo scorrimento toglie l'ultimo colpo, in pausa resta solo **Riprendi**. Chiuso l'allenamento tornano i tasti della partita. **Allenamento con la fascia**: se l'orologio è collegato anche come braccialetto (in **Dispositivi**), durante **Allenamento con la fascia** mostra il tempo, il giro e la zona del battito; **Giro** segna un giro e **Pausa** ferma il tempo (in pausa resta **Riprendi**); dopo **Fine** conta il minuto di recupero. Collegato solo come fascia, l'orologio manda il battito ma non mostra l'allenamento. **TSM Arena**: l'orologio fa da racchetta come un braccialetto col firmware 2.5: col giroscopio sente l'inizio di ogni colpo e lo manda al gioco sulla TV (una vibrazione corta a ogni colpo, sul polso il numero dei colpi e la forza dell'ultimo); **Gioca** avvia la partita o la rivincita e **Pausa** la ferma, come KEY1 e KEY2. Lo schermo resta acceso finché Arena è aperta.
+- **Orologio Wear OS come telecomando**: l'app **TSM** per l'orologio (modulo `wear`, senza Google Play Services) si fa trovare dal telefono come un braccialetto: si collega da **Dispositivi** come gli altri. Ha due tasti grandi coi nomi: quello verde dà il punto a chi porta l'orologio, quello blu all'avversario, così basta un orologio per segnare tutta la partita. Uno **scorrimento** a destra o a sinistra annulla l'ultimo punto (per uscire si usa il tasto dell'orologio). Sul polso si vedono il punteggio, il pallino di chi serve, i game e i set; a fine game lo schermo diventa verde e vibra. Col polso giù passa allo schermo a riposo, nero col solo punteggio, senza uscire dall'app. Scorrendo dal quadrante c'è anche la scorciatoia **TSM punteggio** col punteggio e il tasto per aprirla. Si può mettere il punteggio anche **dentro il quadrante**: tenendo premuto il quadrante, **Modifica** (o l'icona della matita), si sceglie uno spazio e poi **TSM punteggio**: nello spazio piccolo i punti del game coi game sopra (4-3 · 30-15), in quello lungo anche i nomi; senza partita c'è la pallina con TSM, e un tocco apre l'app. Si aggiorna a ogni punto, anche durante le pause, gli allenamenti e il riepilogo. Una vibrazione = arrivato, due = il telefono non ascolta. Il tasto blu serve TSM 2.9 o successivo sul telefono. **Pause**: al cambio campo, a fine set, nel riscaldamento e nelle pause mediche o per il bagno il conto alla rovescia del telefono prende il posto del punteggio; a 15 secondi dalla fine l'orologio vibra due volte, alla fine a lungo. **Battito**: se l'orologio ha il sensore (e gli si dà il permesso) il battito si vede in basso e va al telefono come da una fascia: in **Fasce cardio** l'orologio compare tra le fasce trovate e si assegna a chi lo porta. **Riepilogo**: a fine partita restano sul polso il risultato, la durata e il battito medio e massimo, finché non si tocca lo schermo. **Allenamento e lezioni**: mentre il telefono filma l'allenamento a un colpo o una lezione, i tasti diventano **Dentro** e **Fuori** (come KEY1 e KEY2 del braccialetto) e al posto del punteggio c'è il conteggio (12/20, 60%); lo scorrimento toglie l'ultimo colpo, in pausa resta solo **Riprendi**. Chiuso l'allenamento tornano i tasti della partita. **Allenamento con la fascia**: se l'orologio è collegato anche come braccialetto (in **Dispositivi**), durante **Allenamento con la fascia** mostra il tempo, il giro e la zona del battito; **Giro** segna un giro e **Pausa** ferma il tempo (in pausa resta **Riprendi**); dopo **Fine** conta il minuto di recupero. Collegato solo come fascia, l'orologio manda il battito ma non mostra l'allenamento. **TSM Arena**: l'orologio fa da racchetta come un braccialetto col firmware 2.5: col giroscopio sente l'inizio di ogni colpo e lo manda al gioco sulla TV (una vibrazione corta a ogni colpo, sul polso il numero dei colpi e la forza dell'ultimo); **Gioca** avvia la partita o la rivincita e **Pausa** la ferma, come KEY1 e KEY2. Lo schermo resta acceso finché Arena è aperta.
 
 ### 6.4 Riconoscimento dei colpi
 
@@ -27552,7 +27552,7 @@ O jeito mais barato de deixar os jogadores marcarem os pontos: dois **controles 
 - **A tela precisa ficar acesa com o app na frente** (durante a partida o app a mantém acesa sozinho). Diferente das pulseiras, as teclas de um teclado Bluetooth só chegam ao app visível: com a tela bloqueada ou outro app aberto elas não contam. Em partidas longas, deixe o telefone carregando.
 - Se um controle se desconecta durante a partida (desligado, sem bateria, longe demais) o quadro laranja mostra *CONTROLE 1 DESCONECTADO*, e *CONECTADO* quando volta. Muitos controles dormem depois de alguns minutos sem clique: o primeiro clique os desperta e às vezes se perde. Se a voz não anunciar o ponto, aperte de novo.
 - Alcance: uns dez metros, como um fone Bluetooth; com o telefone perto da rede, no meio da quadra, os dois lados ficam cobertos. Bateria: em geral uma CR2032, que dura meses.
-- **Relógio Wear OS como controle**: o app **TSM** para o relógio (módulo `wear`, sem Google Play Services) aparece no telefone como uma pulseira: conecta-se em **Dispositivos** como as outras. Tem duas teclas grandes com os nomes: a verde dá o ponto a quem usa o relógio, a azul ao adversário, então basta um relógio para marcar a partida toda. **Deslizar** para a direita ou para a esquerda desfaz o último ponto (para sair, use o botão do relógio). No pulso aparecem o placar, um ponto ao lado de quem saca, os games e os sets; no fim de cada game a tela fica verde e vibra. Com o pulso abaixado, passa para a tela em repouso, preta e só com o placar, sem sair do app. Deslizando a partir do mostrador há também o bloco **Placar TSM** com o placar e uma tecla para abri-lo. Uma vibração = recebido, duas = o telefone não está ouvindo. A tecla azul precisa do TSM 2.9 ou mais recente no telefone. **Pausas**: nas trocas de lado, no fim de cada set, no aquecimento e nas pausas médicas ou para o banheiro, a contagem regressiva do telefone ocupa o lugar do placar; 15 segundos antes do fim o relógio vibra duas vezes, e longamente no final. **Batimentos**: se o relógio tem o sensor (e você permite), os batimentos aparecem embaixo e vão para o telefone como os de uma cinta: em **Cintas cardíacas** o relógio aparece entre as cintas encontradas e é atribuído a quem o usa. **Resumo**: no fim da partida ficam no pulso o resultado, a duração e os batimentos médio e máximo, até você tocar a tela. **Treino e aulas**: enquanto o telefone filma um treino de golpe ou uma aula, as teclas viram **Dentro** e **Fora** (como KEY1 e KEY2 da pulseira) e no lugar do placar aparece a contagem (12/20, 60%); deslizar tira o último golpe e, em pausa, fica só **Retomar**. Ao terminar o treino voltam as teclas da partida. **Treino com a cinta**: se o relógio também estiver conectado como pulseira (em **Dispositivos**), durante o **treino com a cinta** ele mostra o tempo, a volta e a zona de batimentos; **Volta** marca uma volta e **Pausa** para o tempo (em pausa fica **Retomar**); depois de **Fim** conta o minuto de recuperação. Conectado só como cinta, o relógio envia os batimentos mas não mostra o treino. **TSM Arena**: o relógio funciona como raquete, como uma pulseira com o firmware 2.5: o giroscópio sente o início de cada golpe e o envia ao jogo na TV (uma vibração curta a cada golpe, no pulso o número de golpes e a força do último); **Jogar** começa a partida ou a revanche e **Pausa** a interrompe, como KEY1 e KEY2. A tela fica acesa enquanto o Arena estiver aberto.
+- **Relógio Wear OS como controle**: o app **TSM** para o relógio (módulo `wear`, sem Google Play Services) aparece no telefone como uma pulseira: conecta-se em **Dispositivos** como as outras. Tem duas teclas grandes com os nomes: a verde dá o ponto a quem usa o relógio, a azul ao adversário, então basta um relógio para marcar a partida toda. **Deslizar** para a direita ou para a esquerda desfaz o último ponto (para sair, use o botão do relógio). No pulso aparecem o placar, um ponto ao lado de quem saca, os games e os sets; no fim de cada game a tela fica verde e vibra. Com o pulso abaixado, passa para a tela em repouso, preta e só com o placar, sem sair do app. Deslizando a partir do mostrador há também o bloco **Placar TSM** com o placar e uma tecla para abri-lo. Também dá para colocar o placar **dentro do mostrador**: toque e segure o mostrador, **Editar** (ou o ícone do lápis), escolha um espaço e depois **Placar TSM**: no espaço pequeno os pontos do game com os games em cima (4-3 · 30-15), no longo também os nomes; sem partida aparece a bola com TSM, e um toque abre o app. Atualiza a cada ponto, também nas pausas, nos treinos e no resumo. Uma vibração = recebido, duas = o telefone não está ouvindo. A tecla azul precisa do TSM 2.9 ou mais recente no telefone. **Pausas**: nas trocas de lado, no fim de cada set, no aquecimento e nas pausas médicas ou para o banheiro, a contagem regressiva do telefone ocupa o lugar do placar; 15 segundos antes do fim o relógio vibra duas vezes, e longamente no final. **Batimentos**: se o relógio tem o sensor (e você permite), os batimentos aparecem embaixo e vão para o telefone como os de uma cinta: em **Cintas cardíacas** o relógio aparece entre as cintas encontradas e é atribuído a quem o usa. **Resumo**: no fim da partida ficam no pulso o resultado, a duração e os batimentos médio e máximo, até você tocar a tela. **Treino e aulas**: enquanto o telefone filma um treino de golpe ou uma aula, as teclas viram **Dentro** e **Fora** (como KEY1 e KEY2 da pulseira) e no lugar do placar aparece a contagem (12/20, 60%); deslizar tira o último golpe e, em pausa, fica só **Retomar**. Ao terminar o treino voltam as teclas da partida. **Treino com a cinta**: se o relógio também estiver conectado como pulseira (em **Dispositivos**), durante o **treino com a cinta** ele mostra o tempo, a volta e a zona de batimentos; **Volta** marca uma volta e **Pausa** para o tempo (em pausa fica **Retomar**); depois de **Fim** conta o minuto de recuperação. Conectado só como cinta, o relógio envia os batimentos mas não mostra o treino. **TSM Arena**: o relógio funciona como raquete, como uma pulseira com o firmware 2.5: o giroscópio sente o início de cada golpe e o envia ao jogo na TV (uma vibração curta a cada golpe, no pulso o número de golpes e a força do último); **Jogar** começa a partida ou a revanche e **Pausa** a interrompe, como KEY1 e KEY2. A tela fica acesa enquanto o Arena estiver aberto.
 
 ### 6.4 Reconhecimento de golpes
 
@@ -135899,6 +135899,7 @@ wear = "1.3.0"
 wearTiles = "1.5.0"
 wearProtolayout = "1.3.0"
 concurrentFutures = "1.2.0"
+wearComplications = "1.2.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -135931,6 +135932,7 @@ wear = { group = "androidx.wear", name = "wear", version.ref = "wear" }
 wear-tiles = { group = "androidx.wear.tiles", name = "tiles", version.ref = "wearTiles" }
 wear-protolayout = { group = "androidx.wear.protolayout", name = "protolayout", version.ref = "wearProtolayout" }
 concurrent-futures = { group = "androidx.concurrent", name = "concurrent-futures", version.ref = "concurrentFutures" }
+wear-complications = { group = "androidx.wear.watchface", name = "watchface-complications-data-source-ktx", version.ref = "wearComplications" }
 health-connect = { group = "androidx.health.connect", name = "connect-client", version.ref = "healthConnect" }
 
 [plugins]
@@ -142979,13 +142981,15 @@ dependencies {
     implementation(libs.wear.tiles)
     implementation(libs.wear.protolayout)
     implementation(libs.concurrent.futures)
+    // Il punteggio dentro il quadrante (complicazione).
+    implementation(libs.wear.complications)
     testImplementation(libs.junit)
 }
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/de-DE/changelogs/2.txt
 cat > "$DEST/wear/fastlane/metadata/android/de-DE/changelogs/2.txt" << 'TSM_EOF'
-Erste Version auf F-Droid. Zwei Tasten für den Punkt an den Träger oder den Gegner, Wischen zum Zurücknehmen, grüner Bildschirm am Spielende mit Vibration, Pausen mit Countdown, Puls ans Telefon wie von einem Brustgurt, Zusammenfassung am Matchende, Tasten Drin/Aus im Training, Runde und Pause beim Pulstraining, Schläger für TSM Arena, Ruhebildschirm und Kachel mit dem Stand. Benötigt Tennis Score Manager 2.9 auf dem Telefon.
+Erste Version auf F-Droid. Zwei Tasten für den Punkt an den Träger oder den Gegner, Wischen zum Zurücknehmen, grüner Bildschirm am Spielende mit Vibration, Pausen mit Countdown, Puls ans Telefon wie von einem Brustgurt, Zusammenfassung am Matchende, Tasten Drin/Aus im Training, Runde und Pause beim Pulstraining, Schläger für TSM Arena, Ruhebildschirm und Kachel und Zifferblatt mit dem Stand. Benötigt Tennis Score Manager 2.9 auf dem Telefon.
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/de-DE/full_description.txt
@@ -143001,7 +143005,7 @@ Die Wear-OS-App von Tennis Score Manager: Die Uhr wird zur Fernbedienung für da
 * Training mit dem Brustgurt: Zeit, Runde und Zone am Handgelenk, Tasten Runde und Pause.
 * TSM Arena: Die Uhr ist der Schläger für Tennis auf dem Fernseher, wie die Armbänder.
 * Zusammenfassung am Matchende: Ergebnis, Dauer, Durchschnitts- und Maximalpuls.
-* Ruhebildschirm, der in der App bleibt, und eine Kachel (Tile) mit dem Stand.
+* Ruhebildschirm, der in der App bleibt, eine Kachel (Tile) mit dem Stand und der Stand im Zifferblatt (Komplikation).
 
 Sie verbindet sich per Bluetooth mit dem Telefon wie die TSM-Armbänder: ohne Google Play Services, ohne Konto, ohne Internet. Wear OS 3 oder neuer.
 TSM_EOF
@@ -143018,7 +143022,7 @@ TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/changelogs/2.txt
 cat > "$DEST/wear/fastlane/metadata/android/en-US/changelogs/2.txt" << 'TSM_EOF'
-First release on F-Droid. Two keys to give the point to the wearer or the opponent, swipe to undo, green end-of-game screen with vibration, breaks with a countdown, heart rate to the phone like a chest strap, end-of-match summary, In/Out keys in practice, Lap and Pause in heart rate workouts, racket for TSM Arena, resting screen and a tile with the score. Needs Tennis Score Manager 2.9 on the phone.
+First release on F-Droid. Two keys to give the point to the wearer or the opponent, swipe to undo, green end-of-game screen with vibration, breaks with a countdown, heart rate to the phone like a chest strap, end-of-match summary, In/Out keys in practice, Lap and Pause in heart rate workouts, racket for TSM Arena, resting screen and a tile and watch face slot with the score. Needs Tennis Score Manager 2.9 on the phone.
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/full_description.txt
@@ -143034,7 +143038,7 @@ The Wear OS watch app for Tennis Score Manager: your watch becomes the match rem
 * Heart rate workout: time, lap and zone on your wrist, with Lap and Pause keys.
 * TSM Arena: the watch is your racket for tennis on the TV, like the wristbands.
 * End-of-match summary: result, duration, average and max heart rate.
-* Resting screen that stays in the app, and a tile with the score.
+* Resting screen that stays in the app, a tile with the score and the score inside the watch face (complication).
 
 It connects to the phone over Bluetooth like the TSM wristbands: no Google Play Services, no account, no internet. Wear OS 3 or later.
 TSM_EOF
@@ -145770,7 +145774,7 @@ TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/es-ES/changelogs/2.txt
 cat > "$DEST/wear/fastlane/metadata/android/es-ES/changelogs/2.txt" << 'TSM_EOF'
-Primera versión en F-Droid. Dos teclas para dar el punto a quien lleva el reloj o al rival, deslizar para deshacer, pantalla verde de fin de juego con vibración, pausas con cuenta atrás, pulso al teléfono como una banda de pecho, resumen al final del partido, teclas Dentro/Fuera en el entrenamiento, Vuelta y Pausa en el entrenamiento con la banda, raqueta para TSM Arena, pantalla en reposo y tarjeta con el marcador. Necesita Tennis Score Manager 2.9 en el teléfono.
+Primera versión en F-Droid. Dos teclas para dar el punto a quien lleva el reloj o al rival, deslizar para deshacer, pantalla verde de fin de juego con vibración, pausas con cuenta atrás, pulso al teléfono como una banda de pecho, resumen al final del partido, teclas Dentro/Fuera en el entrenamiento, Vuelta y Pausa en el entrenamiento con la banda, raqueta para TSM Arena, pantalla en reposo y tarjeta y esfera con el marcador. Necesita Tennis Score Manager 2.9 en el teléfono.
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/es-ES/full_description.txt
@@ -145786,7 +145790,7 @@ La app para relojes Wear OS de Tennis Score Manager: el reloj se convierte en el
 * Entrenamiento con la banda: tiempo, vuelta y zona en la muñeca, teclas Vuelta y Pausa.
 * TSM Arena: el reloj hace de raqueta para el tenis en la TV, como las pulseras.
 * Resumen al final del partido: resultado, duración, pulso medio y máximo.
-* Pantalla en reposo que se queda en la app y tarjeta (tile) con el marcador.
+* Pantalla en reposo que se queda en la app, tarjeta (tile) con el marcador y marcador dentro de la esfera (complicación).
 
 Se conecta al teléfono por Bluetooth como las pulseras TSM: sin Google Play Services, sin cuenta, sin internet. Wear OS 3 o posterior.
 TSM_EOF
@@ -145803,7 +145807,7 @@ TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/fr-FR/changelogs/2.txt
 cat > "$DEST/wear/fastlane/metadata/android/fr-FR/changelogs/2.txt" << 'TSM_EOF'
-Première version sur F-Droid. Deux touches pour donner le point au porteur ou à l'adversaire, glisser pour annuler, écran vert de fin de jeu avec vibration, pauses avec compte à rebours, pouls vers le téléphone comme une ceinture, résumé de fin de match, touches Dedans/Dehors à l'entraînement, Tour et Pause à l'entraînement cardio, raquette pour TSM Arena, écran de repos et vignette avec le score. Il faut Tennis Score Manager 2.9 sur le téléphone.
+Première version sur F-Droid. Deux touches pour donner le point au porteur ou à l'adversaire, glisser pour annuler, écran vert de fin de jeu avec vibration, pauses avec compte à rebours, pouls vers le téléphone comme une ceinture, résumé de fin de match, touches Dedans/Dehors à l'entraînement, Tour et Pause à l'entraînement cardio, raquette pour TSM Arena, écran de repos et vignette et cadran avec le score. Il faut Tennis Score Manager 2.9 sur le téléphone.
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/fr-FR/full_description.txt
@@ -145819,7 +145823,7 @@ L'appli pour montres Wear OS de Tennis Score Manager : la montre devient la tél
 * Entraînement avec la ceinture : temps, tour et zone au poignet, touches Tour et Pause.
 * TSM Arena : la montre sert de raquette pour le tennis sur la TV, comme les bracelets.
 * Résumé de fin de match : résultat, durée, pouls moyen et maximal.
-* Écran de repos qui reste dans l'appli et vignette (tile) avec le score.
+* Écran de repos qui reste dans l'appli, vignette (tile) avec le score et score dans le cadran (complication).
 
 Elle se connecte au téléphone en Bluetooth comme les bracelets TSM : sans Google Play Services, sans compte, sans internet. Wear OS 3 ou plus récent.
 TSM_EOF
@@ -145836,7 +145840,7 @@ TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/changelogs/2.txt
 cat > "$DEST/wear/fastlane/metadata/android/it-IT/changelogs/2.txt" << 'TSM_EOF'
-Prima versione su F-Droid. Due tasti per dare il punto a chi porta l'orologio o all'avversario, scorrimento per annullare, fine game verde con vibrazione, pause col conto alla rovescia, battito al telefono come da una fascia cardio, riepilogo di fine partita, tasti Dentro/Fuori in allenamento, Giro e Pausa nell'allenamento con la fascia, racchetta per TSM Arena, schermo a riposo e scorciatoia col punteggio. Serve Tennis Score Manager 2.9 sul telefono.
+Prima versione su F-Droid. Due tasti per dare il punto a chi porta l'orologio o all'avversario, scorrimento per annullare, fine game verde con vibrazione, pause col conto alla rovescia, battito al telefono come da una fascia cardio, riepilogo di fine partita, tasti Dentro/Fuori in allenamento, Giro e Pausa nell'allenamento con la fascia, racchetta per TSM Arena, schermo a riposo e scorciatoia e quadrante col punteggio. Serve Tennis Score Manager 2.9 sul telefono.
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/full_description.txt
@@ -145852,7 +145856,7 @@ L'app per orologi Wear OS di Tennis Score Manager: l'orologio diventa il telecom
 * Allenamento con la fascia: tempo, giro e zona sul polso, tasti Giro e Pausa.
 * TSM Arena: l'orologio fa da racchetta per il tennis sulla TV, come i braccialetti.
 * A fine partita il riepilogo: risultato, durata, battito medio e massimo.
-* Schermo a riposo che resta nell'app e scorciatoia (tile) col punteggio.
+* Schermo a riposo che resta nell'app, scorciatoia (tile) col punteggio e punteggio dentro il quadrante (complicazione).
 
 Si collega al telefono via Bluetooth come i braccialetti TSM: niente Google Play Services, niente account, niente internet. Wear OS 3 o successivo.
 TSM_EOF
@@ -147867,7 +147871,7 @@ TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/pt-BR/changelogs/2.txt
 cat > "$DEST/wear/fastlane/metadata/android/pt-BR/changelogs/2.txt" << 'TSM_EOF'
-Primeira versão no F-Droid. Duas teclas para dar o ponto a quem usa o relógio ou ao adversário, deslizar para desfazer, tela verde de fim de game com vibração, pausas com contagem regressiva, batimentos para o telefone como uma cinta cardíaca, resumo no fim da partida, teclas Dentro/Fora no treino, Volta e Pausa no treino com a cinta, raquete para o TSM Arena, tela em repouso e bloco com o placar. Precisa do Tennis Score Manager 2.9 no telefone.
+Primeira versão no F-Droid. Duas teclas para dar o ponto a quem usa o relógio ou ao adversário, deslizar para desfazer, tela verde de fim de game com vibração, pausas com contagem regressiva, batimentos para o telefone como uma cinta cardíaca, resumo no fim da partida, teclas Dentro/Fora no treino, Volta e Pausa no treino com a cinta, raquete para o TSM Arena, tela em repouso e bloco e mostrador com o placar. Precisa do Tennis Score Manager 2.9 no telefone.
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/fastlane/metadata/android/pt-BR/full_description.txt
@@ -147883,7 +147887,7 @@ O app para relógios Wear OS do Tennis Score Manager: o relógio vira o controle
 * Treino com a cinta: tempo, volta e zona no pulso, teclas Volta e Pausa.
 * TSM Arena: o relógio é a raquete para o tênis na TV, como as pulseiras.
 * Resumo no fim da partida: resultado, duração, batimentos médio e máximo.
-* Tela em repouso que fica no app e bloco (tile) com o placar.
+* Tela em repouso que fica no app, bloco (tile) com o placar e placar dentro do mostrador (complicação).
 
 Conecta-se ao telefone por Bluetooth como as pulseiras TSM: sem Google Play Services, sem conta, sem internet. Wear OS 3 ou mais recente.
 TSM_EOF
@@ -147946,8 +147950,98 @@ cat > "$DEST/wear/src/main/AndroidManifest.xml" << 'TSM_EOF'
             </intent-filter>
             <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/ic_watch" />
         </service>
+        <!-- Il punteggio dentro il quadrante: si sceglie modificando il quadrante (complicazione) -->
+        <service
+            android:name=".ScoreComplication"
+            android:exported="true"
+            android:icon="@drawable/ic_complication"
+            android:label="@string/tile_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT,LONG_TEXT" />
+            <!-- Niente aggiornamenti a orario: li chiede l'app quando cambia il punteggio -->
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0" />
+        </service>
     </application>
 </manifest>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/ScoreComplication.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/ScoreComplication.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import android.app.PendingIntent
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Icon
+import androidx.wear.watchface.complications.data.ComplicationData
+import androidx.wear.watchface.complications.data.ComplicationType
+import androidx.wear.watchface.complications.data.LongTextComplicationData
+import androidx.wear.watchface.complications.data.MonochromaticImage
+import androidx.wear.watchface.complications.data.PlainComplicationText
+import androidx.wear.watchface.complications.data.ShortTextComplicationData
+import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
+import androidx.wear.watchface.complications.datasource.ComplicationRequest
+import androidx.wear.watchface.complications.datasource.SuspendingComplicationDataSourceService
+
+/**
+ * Il punteggio dentro il quadrante (complicazione): nel riquadro piccolo i punti del game ("30-15") coi game sopra
+ * ("4-3"), in quello lungo anche i nomi. Senza partita la pallina e «TSM». Un tocco apre il telecomando. Legge quello
+ * che salva [ScoreTile] (anche allenamento, pause e riepilogo): niente Bluetooth qui, solo le preferenze.
+ */
+class ScoreComplication : SuspendingComplicationDataSourceService() {
+
+    override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? =
+        build(request.complicationType, ScoreTile.saved(this))
+
+    override fun getPreviewData(type: ComplicationType): ComplicationData? =
+        build(type, ScoreTile.Saved("ROSSI – BIANCHI", "30-15", "4-3", "30  15", "4-3"))
+
+    private fun build(type: ComplicationType, s: ScoreTile.Saved?): ComplicationData? {
+        val icon = MonochromaticImage.Builder(Icon.createWithResource(this, R.drawable.ic_complication)).build()
+        val open = PendingIntent.getActivity(
+            this, 0,
+            Intent(this, WatchActivity::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val label = getString(R.string.tile_label)
+        val short: String = s?.short ?: "TSM"
+        val title: String? = s?.shortTitle?.takeIf { it.isNotBlank() }
+        val longText: String = if (s == null) getString(R.string.tile_hint) else listOf(s.short, s.bottom).filter { it.isNotBlank() }.joinToString(" · ")
+        val longTitle: String = s?.top?.takeIf { it.isNotBlank() } ?: "TSM"
+        return when (type) {
+            ComplicationType.SHORT_TEXT -> {
+                val b = ShortTextComplicationData.Builder(plain(short), plain(label)).setMonochromaticImage(icon).setTapAction(open)
+                if (title != null) b.setTitle(plain(title))
+                b.build()
+            }
+            ComplicationType.LONG_TEXT ->
+                LongTextComplicationData.Builder(plain(longText), plain(label)).setMonochromaticImage(icon).setTapAction(open)
+                    .setTitle(plain(longTitle)).build()
+            else -> null
+        }
+    }
+
+    private fun plain(t: String): PlainComplicationText = PlainComplicationText.Builder(t).build()
+
+    companion object {
+        /** Il testo grande dello schermo in poche lettere: "30  15" diventa "30-15". */
+        fun shortText(score: String): String = score.trim().replace(Regex("\\s{2,}"), "-")
+
+        /** Chiede ai quadranti che lo mostrano di ridisegnarlo. */
+        fun update(context: Context) {
+            runCatching {
+                ComplicationDataSourceUpdateRequester.create(context, ComponentName(context, ScoreComplication::class.java)).requestUpdateAll()
+            }.onFailure { android.util.Log.w("ScoreComplication", "aggiornamento non chiesto", it) }
+        }
+    }
+}
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/ScoreTile.kt
@@ -147976,7 +148070,8 @@ import com.google.common.util.concurrent.ListenableFuture
 
 /**
  * La scorciatoia (tile) di TSM: scorrendo dal quadrante si vede il punteggio della partita in corso e un tocco
- * apre il telecomando. Senza partita invita ad aprirlo. Il punteggio lo salva [WatchActivity] a ogni messaggio.
+ * apre il telecomando. Senza partita invita ad aprirlo. Il punteggio lo salva [WatchActivity] a ogni messaggio; lo
+ * stesso punteggio va anche nel quadrante ([ScoreComplication]).
  */
 class ScoreTile : TileService() {
 
@@ -148043,40 +148138,75 @@ class ScoreTile : TileService() {
         return CallbackToFutureAdapter.getFuture { it.set(res) }
     }
 
+    /** Quello che il quadrante mostra (vedi [saved]). */
+    data class Saved(val top: String, val short: String, val shortTitle: String?, val score: String, val bottom: String)
+
     companion object {
         private const val PREFS = "tile"
         private const val KEY_SCORE = "score"
         private const val KEY_NAMES = "names"
         private const val KEY_GAMES = "games"
+        private const val KEY_SHORT = "short"
+        private const val KEY_SHORT_TITLE = "shortTitle"
+        private const val LIVE_MS = 15_000L
         private const val RESOURCES_VERSION = "1"
         private const val WHITE = 0xFFFFFFFF.toInt()
         private const val GREY = 0xFF9AA8BD.toInt()
         private const val LIME = 0xFFC6F432.toInt()
         private const val INK = 0xFF0B1220.toInt()
 
-        /** Salva il punteggio per la scorciatoia e le chiede di ridisegnarsi (solo se è cambiato). */
+        /** Salva il punteggio per la scorciatoia e il quadrante e chiede di ridisegnarli (solo se è cambiato). */
         fun save(context: Context, b: WatchScore.Board, games: String) {
             if (!b.hasScore) return
             val names = if (b.me.isNotBlank() && b.them.isNotBlank()) "${b.me} – ${b.them}" else ""
-            saveText(context, names, "${b.myPoints}  ${b.theirPoints}", games)
+            saveText(
+                context, names, "${b.myPoints}  ${b.theirPoints}", games,
+                short = "${b.myPoints}-${b.theirPoints}", shortTitle = b.games?.let { "${it.first}-${it.second}" },
+            )
         }
 
-        /** Tre righe libere: in alto [top], grande [score], sotto [bottom] (anche il riepilogo di fine partita). */
-        fun saveText(context: Context, top: String, score: String, bottom: String) {
+        /**
+         * Tre righe libere: in alto [top], grande [score], sotto [bottom] (anche il riepilogo di fine partita). Per il
+         * quadrante [short] (poche lettere) e [shortTitle]. [live] = testo che cambia ogni secondo (il tempo
+         * dell'allenamento): il quadrante lo riceve ogni [LIVE_MS], non a ogni secondo.
+         */
+        fun saveText(
+            context: Context, top: String, score: String, bottom: String,
+            short: String = ScoreComplication.shortText(score), shortTitle: String? = null, live: Boolean = false,
+        ) {
             val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             if (p.getString(KEY_SCORE, null) == score && p.getString(KEY_NAMES, null) == top && p.getString(KEY_GAMES, null) == bottom) return
-            p.edit { putString(KEY_SCORE, score).putString(KEY_NAMES, top).putString(KEY_GAMES, bottom) }
-            update(context)
+            p.edit {
+                putString(KEY_SCORE, score).putString(KEY_NAMES, top).putString(KEY_GAMES, bottom)
+                putString(KEY_SHORT, short).putString(KEY_SHORT_TITLE, shortTitle)
+            }
+            update(context, live)
         }
 
         /** Partita finita o telecomando chiuso: la scorciatoia torna all'invito. */
         fun clear(context: Context) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { clear() }
-            update(context)
+            update(context, live = false)
         }
 
-        private fun update(context: Context) {
+        /** null = nessuna partita: il quadrante mostra solo TSM. */
+        fun saved(context: Context): Saved? {
+            val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val score = p.getString(KEY_SCORE, null) ?: return null
+            return Saved(
+                p.getString(KEY_NAMES, null).orEmpty(), p.getString(KEY_SHORT, null) ?: ScoreComplication.shortText(score),
+                p.getString(KEY_SHORT_TITLE, null), score, p.getString(KEY_GAMES, null).orEmpty(),
+            )
+        }
+
+        private var lastLive = 0L
+
+        private fun update(context: Context, live: Boolean) {
             runCatching { getUpdater(context).requestUpdate(ScoreTile::class.java) }.onFailure { android.util.Log.w("ScoreTile", "aggiornamento non chiesto", it) }
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (live && now - lastLive < LIVE_MS) return
+            lastLive = now
+            ScoreComplication.update(context)
         }
     }
 }
@@ -148416,7 +148546,7 @@ class WatchActivity : ComponentActivity() {
         override fun run() {
             val w = workout ?: return
             render()
-            ScoreTile.saveText(this@WatchActivity, status.text.toString(), big.text.toString(), line.text.toString())
+            ScoreTile.saveText(this@WatchActivity, status.text.toString(), big.text.toString(), line.text.toString(), live = true)
             if (w.phase != 'P') ui.postDelayed(this, 1000L - (android.os.SystemClock.elapsedRealtime() - workoutAt).mod(1000L))
         }
     }
@@ -149280,6 +149410,18 @@ class WatchSwingSensor(context: Context, private val onSwing: (SwingDetector.Swi
 }
 TSM_EOF
 
+# ---------------------------------------------------------------- wear/src/main/res/drawable/ic_complication.xml
+cat > "$DEST/wear/src/main/res/drawable/ic_complication.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Pallina in un colore solo: il quadrante la colora come vuole -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:pathData="M12,3a9,9 0,1 0,0.01 0z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:pathData="M6.5,5.5c3,3 3,10 0,13M17.5,5.5c-3,3 -3,10 0,13" />
+</vector>
+TSM_EOF
+
 # ---------------------------------------------------------------- wear/src/main/res/drawable/ic_watch.xml
 cat > "$DEST/wear/src/main/res/drawable/ic_watch.xml" << 'TSM_EOF'
 <?xml version="1.0" encoding="utf-8"?>
@@ -149801,6 +149943,12 @@ class WatchProtocolTest {
         assertEquals(1500, d.sample(640, 1000f, 1f)!!.peakGyroDps)
         assertEquals(0.15f, SwingDetector.strength(300), 0.001f)
         assertEquals(1f, SwingDetector.strength(2000), 0.001f)
+    }
+
+    @Test fun watchFaceText() {
+        assertEquals("30-15", ScoreComplication.shortText("30  15"))
+        assertEquals("6-4 3-6", ScoreComplication.shortText("6-4 3-6"))
+        assertEquals("12/20", ScoreComplication.shortText(" 12/20 "))
     }
 }
 TSM_EOF
@@ -152742,6 +152890,6 @@ class SwingDetector {
 }  // namespace swing
 TSM_EOF
 
-echo ">> Fatto / done: 542 file del progetto / project files in $DEST"
+echo ">> Fatto / done: 544 file del progetto / project files in $DEST"
 echo ">> Sketch del braccialetto / wristband sketch: $FWDIR/TSM_Band.ino"
 echo ">> Ora apri la cartella del progetto con Android Studio / now open the project folder in Android Studio (File > Open)."

@@ -9,6 +9,6 @@ L'appli pour montres Wear OS de Tennis Score Manager : la montre devient la tél
 * Entraînement avec la ceinture : temps, tour et zone au poignet, touches Tour et Pause.
 * TSM Arena : la montre sert de raquette pour le tennis sur la TV, comme les bracelets.
 * Résumé de fin de match : résultat, durée, pouls moyen et maximal.
-* Écran de repos qui reste dans l'appli et vignette (tile) avec le score.
+* Écran de repos qui reste dans l'appli, vignette (tile) avec le score et score dans le cadran (complication).
 
 Elle se connecte au téléphone en Bluetooth comme les bracelets TSM : sans Google Play Services, sans compte, sans internet. Wear OS 3 ou plus récent.

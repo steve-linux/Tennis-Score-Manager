@@ -22,7 +22,8 @@ import com.google.common.util.concurrent.ListenableFuture
 
 /**
  * La scorciatoia (tile) di TSM: scorrendo dal quadrante si vede il punteggio della partita in corso e un tocco
- * apre il telecomando. Senza partita invita ad aprirlo. Il punteggio lo salva [WatchActivity] a ogni messaggio.
+ * apre il telecomando. Senza partita invita ad aprirlo. Il punteggio lo salva [WatchActivity] a ogni messaggio; lo
+ * stesso punteggio va anche nel quadrante ([ScoreComplication]).
  */
 class ScoreTile : TileService() {
 
@@ -89,40 +90,75 @@ class ScoreTile : TileService() {
         return CallbackToFutureAdapter.getFuture { it.set(res) }
     }
 
+    /** Quello che il quadrante mostra (vedi [saved]). */
+    data class Saved(val top: String, val short: String, val shortTitle: String?, val score: String, val bottom: String)
+
     companion object {
         private const val PREFS = "tile"
         private const val KEY_SCORE = "score"
         private const val KEY_NAMES = "names"
         private const val KEY_GAMES = "games"
+        private const val KEY_SHORT = "short"
+        private const val KEY_SHORT_TITLE = "shortTitle"
+        private const val LIVE_MS = 15_000L
         private const val RESOURCES_VERSION = "1"
         private const val WHITE = 0xFFFFFFFF.toInt()
         private const val GREY = 0xFF9AA8BD.toInt()
         private const val LIME = 0xFFC6F432.toInt()
         private const val INK = 0xFF0B1220.toInt()
 
-        /** Salva il punteggio per la scorciatoia e le chiede di ridisegnarsi (solo se è cambiato). */
+        /** Salva il punteggio per la scorciatoia e il quadrante e chiede di ridisegnarli (solo se è cambiato). */
         fun save(context: Context, b: WatchScore.Board, games: String) {
             if (!b.hasScore) return
             val names = if (b.me.isNotBlank() && b.them.isNotBlank()) "${b.me} – ${b.them}" else ""
-            saveText(context, names, "${b.myPoints}  ${b.theirPoints}", games)
+            saveText(
+                context, names, "${b.myPoints}  ${b.theirPoints}", games,
+                short = "${b.myPoints}-${b.theirPoints}", shortTitle = b.games?.let { "${it.first}-${it.second}" },
+            )
         }
 
-        /** Tre righe libere: in alto [top], grande [score], sotto [bottom] (anche il riepilogo di fine partita). */
-        fun saveText(context: Context, top: String, score: String, bottom: String) {
+        /**
+         * Tre righe libere: in alto [top], grande [score], sotto [bottom] (anche il riepilogo di fine partita). Per il
+         * quadrante [short] (poche lettere) e [shortTitle]. [live] = testo che cambia ogni secondo (il tempo
+         * dell'allenamento): il quadrante lo riceve ogni [LIVE_MS], non a ogni secondo.
+         */
+        fun saveText(
+            context: Context, top: String, score: String, bottom: String,
+            short: String = ScoreComplication.shortText(score), shortTitle: String? = null, live: Boolean = false,
+        ) {
             val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             if (p.getString(KEY_SCORE, null) == score && p.getString(KEY_NAMES, null) == top && p.getString(KEY_GAMES, null) == bottom) return
-            p.edit { putString(KEY_SCORE, score).putString(KEY_NAMES, top).putString(KEY_GAMES, bottom) }
-            update(context)
+            p.edit {
+                putString(KEY_SCORE, score).putString(KEY_NAMES, top).putString(KEY_GAMES, bottom)
+                putString(KEY_SHORT, short).putString(KEY_SHORT_TITLE, shortTitle)
+            }
+            update(context, live)
         }
 
         /** Partita finita o telecomando chiuso: la scorciatoia torna all'invito. */
         fun clear(context: Context) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { clear() }
-            update(context)
+            update(context, live = false)
         }
 
-        private fun update(context: Context) {
+        /** null = nessuna partita: il quadrante mostra solo TSM. */
+        fun saved(context: Context): Saved? {
+            val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val score = p.getString(KEY_SCORE, null) ?: return null
+            return Saved(
+                p.getString(KEY_NAMES, null).orEmpty(), p.getString(KEY_SHORT, null) ?: ScoreComplication.shortText(score),
+                p.getString(KEY_SHORT_TITLE, null), score, p.getString(KEY_GAMES, null).orEmpty(),
+            )
+        }
+
+        private var lastLive = 0L
+
+        private fun update(context: Context, live: Boolean) {
             runCatching { getUpdater(context).requestUpdate(ScoreTile::class.java) }.onFailure { android.util.Log.w("ScoreTile", "aggiornamento non chiesto", it) }
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (live && now - lastLive < LIVE_MS) return
+            lastLive = now
+            ScoreComplication.update(context)
         }
     }
 }

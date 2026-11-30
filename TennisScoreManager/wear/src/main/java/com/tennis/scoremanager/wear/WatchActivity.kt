@@ -330,7 +330,7 @@ class WatchActivity : ComponentActivity() {
         override fun run() {
             val w = workout ?: return
             render()
-            ScoreTile.saveText(this@WatchActivity, status.text.toString(), big.text.toString(), line.text.toString())
+            ScoreTile.saveText(this@WatchActivity, status.text.toString(), big.text.toString(), line.text.toString(), live = true)
             if (w.phase != 'P') ui.postDelayed(this, 1000L - (android.os.SystemClock.elapsedRealtime() - workoutAt).mod(1000L))
         }
     }

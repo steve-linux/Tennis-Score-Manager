@@ -9,6 +9,6 @@ La app para relojes Wear OS de Tennis Score Manager: el reloj se convierte en el
 * Entrenamiento con la banda: tiempo, vuelta y zona en la muñeca, teclas Vuelta y Pausa.
 * TSM Arena: el reloj hace de raqueta para el tenis en la TV, como las pulseras.
 * Resumen al final del partido: resultado, duración, pulso medio y máximo.
-* Pantalla en reposo que se queda en la app y tarjeta (tile) con el marcador.
+* Pantalla en reposo que se queda en la app, tarjeta (tile) con el marcador y marcador dentro de la esfera (complicación).
 
 Se conecta al teléfono por Bluetooth como las pulseras TSM: sin Google Play Services, sin cuenta, sin internet. Wear OS 3 o posterior.
