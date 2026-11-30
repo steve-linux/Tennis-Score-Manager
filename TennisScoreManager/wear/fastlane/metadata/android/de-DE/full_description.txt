@@ -1,0 +1,11 @@
+Die Wear-OS-App von Tennis Score Manager: Die Uhr wird zur Fernbedienung für das Match. Benötigt Tennis Score Manager auf dem Telefon (2.9 oder neuer).
+
+* Zwei große Tasten mit den Namen der Spieler: Die eine gibt dem Träger der Uhr den Punkt, die andere dem Gegner. Eine Uhr reicht für das ganze Match.
+* Ein Wischen nimmt den letzten Punkt zurück.
+* Am Handgelenk: der Stand, ein Punkt beim Aufschläger, Spiele und Sätze; am Ende eines Spiels wird der Bildschirm grün und vibriert.
+* Pausen mit Countdown: Seitenwechsel, Satzpause, Einspielen, Medical Time-out. Die Uhr vibriert vor dem Ende.
+* Puls: Mit dem Sensor der Uhr erhält ihn das Telefon wie von einem Brustgurt (Grafik, Kalorien, TV-Anzeigetafel).
+* Zusammenfassung am Matchende: Ergebnis, Dauer, Durchschnitts- und Maximalpuls.
+* Ruhebildschirm, der in der App bleibt, und eine Kachel (Tile) mit dem Stand.
+
+Sie verbindet sich per Bluetooth mit dem Telefon wie die TSM-Armbänder: ohne Google Play Services, ohne Konto, ohne Internet. Wear OS 3 oder neuer.

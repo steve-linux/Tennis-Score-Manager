@@ -1,0 +1,11 @@
+The Wear OS watch app for Tennis Score Manager: your watch becomes the match remote. Needs Tennis Score Manager on the phone (2.9 or later).
+
+* Two big keys with the players' names: one gives the point to whoever wears the watch, the other to the opponent. One watch is enough to score the whole match.
+* A swipe undoes the last point.
+* On your wrist: the score, a dot for the server, games and sets; at the end of a game the screen turns green and vibrates.
+* Breaks with a countdown: changeover, set break, warm-up, medical time-out. The watch vibrates before the end.
+* Heart rate: with the watch's sensor the phone receives it like a chest strap's (chart, calories, TV scoreboard).
+* End-of-match summary: result, duration, average and max heart rate.
+* Resting screen that stays in the app, and a tile with the score.
+
+It connects to the phone over Bluetooth like the TSM wristbands: no Google Play Services, no account, no internet. Wear OS 3 or later.

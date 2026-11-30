@@ -1,0 +1,11 @@
+L'app per orologi Wear OS di Tennis Score Manager: l'orologio diventa il telecomando della partita. Serve Tennis Score Manager sul telefono (2.9 o successivo).
+
+* Due tasti grandi coi nomi dei giocatori: uno dà il punto a chi porta l'orologio, l'altro all'avversario. Basta un orologio per segnare tutta la partita.
+* Uno scorrimento annulla l'ultimo punto.
+* Sul polso il punteggio, il pallino di chi serve, i game e i set; a fine game lo schermo diventa verde e vibra.
+* Pause col conto alla rovescia: cambio campo, fine set, riscaldamento, medical time-out. L'orologio vibra prima della fine.
+* Battito: col sensore dell'orologio il telefono lo riceve come da una fascia cardio (grafico, calorie, tabellone TV).
+* A fine partita il riepilogo: risultato, durata, battito medio e massimo.
+* Schermo a riposo che resta nell'app e scorciatoia (tile) col punteggio.
+
+Si collega al telefono via Bluetooth come i braccialetti TSM: niente Google Play Services, niente account, niente internet. Wear OS 3 o successivo.

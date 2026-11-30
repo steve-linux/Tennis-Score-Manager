@@ -1,0 +1,11 @@
+L'appli pour montres Wear OS de Tennis Score Manager : la montre devient la télécommande du match. Il faut Tennis Score Manager sur le téléphone (2.9 ou plus récent).
+
+* Deux grandes touches avec les noms des joueurs : l'une donne le point à celui qui porte la montre, l'autre à l'adversaire. Une seule montre suffit pour tout le match.
+* Un glissement annule le dernier point.
+* Au poignet : le score, un point pour le serveur, les jeux et les sets ; en fin de jeu l'écran devient vert et vibre.
+* Pauses avec compte à rebours : changement de côté, fin de set, échauffement, temps médical. La montre vibre avant la fin.
+* Fréquence cardiaque : avec le capteur de la montre, le téléphone la reçoit comme d'une ceinture (graphique, calories, tableau sur la TV).
+* Résumé de fin de match : résultat, durée, pouls moyen et maximal.
+* Écran de repos qui reste dans l'appli et vignette (tile) avec le score.
+
+Elle se connecte au téléphone en Bluetooth comme les bracelets TSM : sans Google Play Services, sans compte, sans internet. Wear OS 3 ou plus récent.
