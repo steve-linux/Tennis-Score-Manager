@@ -57,13 +57,26 @@ class SwingDetector(
     }
 }
 
-/** Giroscopio e accelerometro dell'orologio a 100 Hz, solo mentre TSM Arena è aperta. */
-class WatchSwingSensor(context: Context, private val onSwing: (SwingDetector.Swing) -> Unit) : SensorEventListener {
+/**
+ * Giroscopio e accelerometro dell'orologio a 100 Hz, solo quando servono (TSM Arena, riconoscimento dei colpi o
+ * calibrazione): [onSwing] all'inizio di ogni colpo (Arena), [onStroke] a colpo finito, con le feature per il
+ * riconoscimento (come il firmware 2.4).
+ */
+class WatchSwingSensor(
+    context: Context,
+    private val onSwing: (SwingDetector.Swing) -> Unit,
+    private val onStroke: (StrokeSwing) -> Unit = {},
+) : SensorEventListener {
     private val sensors = context.getSystemService(SensorManager::class.java)
     private val gyro: Sensor? = sensors?.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
     private val accel: Sensor? = sensors?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
     private val detector = SwingDetector()
+    private val strokes = StrokeDetector()
     private var accelG = 1f
+    /** Ultima accelerazione in g sui tre assi: ogni campione del giroscopio la porta con sé. */
+    private var ax = 0f
+    private var ay = 0f
+    private var az = 1f
     private var on = false
 
     val available: Boolean get() = gyro != null
@@ -72,6 +85,7 @@ class WatchSwingSensor(context: Context, private val onSwing: (SwingDetector.Swi
         if (on || gyro == null) return
         on = true
         detector.reset()
+        strokes.reset()
         // 100 Hz come il braccialetto: oltre i 200 Hz Android 12 chiede un permesso in più (HIGH_SAMPLING_RATE_SENSORS).
         runCatching {
             sensors?.registerListener(this, gyro, SAMPLE_US)
@@ -89,10 +103,16 @@ class WatchSwingSensor(context: Context, private val onSwing: (SwingDetector.Swi
         val v = event.values
         val mag = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
         when (event.sensor.type) {
-            Sensor.TYPE_ACCELEROMETER -> accelG = mag / SensorManager.GRAVITY_EARTH
+            Sensor.TYPE_ACCELEROMETER -> {
+                accelG = mag / SensorManager.GRAVITY_EARTH
+                ax = v[0] / SensorManager.GRAVITY_EARTH
+                ay = v[1] / SensorManager.GRAVITY_EARTH
+                az = v[2] / SensorManager.GRAVITY_EARTH
+            }
             Sensor.TYPE_GYROSCOPE -> {
                 // rad/s → °/s, come il braccialetto
-                detector.sample(event.timestamp / 1_000_000, mag * 57.29578f, accelG)?.let(onSwing)
+                detector.sample(event.timestamp / 1_000_000, mag * DEG, accelG)?.let(onSwing)
+                strokes.push(ImuSample(ax, ay, az, v[0] * DEG, v[1] * DEG, v[2] * DEG))?.let(onStroke)
             }
         }
     }
@@ -101,5 +121,6 @@ class WatchSwingSensor(context: Context, private val onSwing: (SwingDetector.Swi
 
     private companion object {
         const val SAMPLE_US = 10_000
+        const val DEG = 57.29578f
     }
 }

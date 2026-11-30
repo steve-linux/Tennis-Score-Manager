@@ -8,6 +8,7 @@ L'app per orologi Wear OS di Tennis Score Manager: l'orologio diventa il telecom
 * Allenamento al servizio e lezioni filmate dal telefono: i tasti diventano Dentro e Fuori, col conteggio sul polso.
 * Allenamento con la fascia: tempo, giro e zona sul polso, tasti Giro e Pausa.
 * TSM Arena: l'orologio fa da racchetta per il tennis sulla TV, come i braccialetti.
+* Colpi: riconosce dritto, rovescio, servizio e volée di chi lo porta, dopo una breve calibrazione dal telefono.
 * A fine partita il riepilogo: risultato, durata, battito medio e massimo.
 * Schermo a riposo che resta nell'app, scorciatoia (tile) col punteggio e punteggio dentro il quadrante (complicazione).
 

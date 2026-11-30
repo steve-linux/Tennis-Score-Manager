@@ -29,6 +29,10 @@ class WatchBand(
     private val context: Context,
     private val onUpdate: (WatchProtocol.Update) -> Unit,
     private val onLink: (Boolean) -> Unit,
+    /** Impostazioni da far leggere al telefono (CONFIG, come il braccialetto). */
+    private val configText: () -> String = { "" },
+    /** Il telefono ha scritto le impostazioni. */
+    private val onConfig: (String) -> Unit = {},
 ) {
     private val manager = context.getSystemService(BluetoothManager::class.java)
     private var server: BluetoothGattServer? = null
@@ -39,6 +43,13 @@ class WatchBand(
     private val swingSubscribers = mutableSetOf<BluetoothDevice>()
     private var swingChar: BluetoothGattCharacteristic? = null
     private var swingSeq = 0
+    /** Telefoni che ascoltano i colpi riconosciuti e le impostazioni. */
+    private val strokeSubscribers = mutableSetOf<BluetoothDevice>()
+    private val configSubscribers = mutableSetOf<BluetoothDevice>()
+    private var strokeChar: BluetoothGattCharacteristic? = null
+    private var configChar: BluetoothGattCharacteristic? = null
+    /** MTU per telefono: una notifica più lunga si tronca e il telefono la rilegge intera. */
+    private val mtus = mutableMapOf<BluetoothDevice, Int>()
     /** Come l'id di accensione del braccialetto: cambia a ogni avvio dell'app. */
     private val boot = java.security.SecureRandom().nextInt()
     private var seq = 0
@@ -53,6 +64,9 @@ class WatchBand(
                 subscribers.remove(device)
                 heartSubscribers.remove(device)
                 swingSubscribers.remove(device)
+                strokeSubscribers.remove(device)
+                configSubscribers.remove(device)
+                mtus.remove(device)
             }
             onLink(subscribers.isNotEmpty() || newState == android.bluetooth.BluetoothProfile.STATE_CONNECTED)
         }
@@ -60,6 +74,7 @@ class WatchBand(
         override fun onCharacteristicReadRequest(device: BluetoothDevice, requestId: Int, offset: Int, c: BluetoothGattCharacteristic) {
             val value = when (c.uuid) {
                 WatchProtocol.BATTERY_LEVEL -> byteArrayOf(battery().toByte())
+                WatchProtocol.CONFIG -> configText().toByteArray(Charsets.US_ASCII)
                 else -> ByteArray(0)
             }
             server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, offset, value.drop(offset).toByteArray())
@@ -69,6 +84,7 @@ class WatchBand(
             device: BluetoothDevice, requestId: Int, c: BluetoothGattCharacteristic, preparedWrite: Boolean, responseNeeded: Boolean, offset: Int, value: ByteArray,
         ) {
             if (c.uuid == WatchProtocol.DISPLAY) WatchProtocol.parse(String(value, Charsets.US_ASCII))?.let(onUpdate)
+            if (c.uuid == WatchProtocol.CONFIG) onConfig(String(value, Charsets.US_ASCII))
             if (responseNeeded) server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
         }
 
@@ -83,6 +99,12 @@ class WatchBand(
             if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.SWING) {
                 if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) swingSubscribers += device else swingSubscribers -= device
             }
+            if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.STROKE) {
+                if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) strokeSubscribers += device else strokeSubscribers -= device
+            }
+            if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.CONFIG) {
+                if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) configSubscribers += device else configSubscribers -= device
+            }
             if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.HEART_MEASUREMENT) {
                 if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) heartSubscribers += device else heartSubscribers -= device
             }
@@ -92,9 +114,15 @@ class WatchBand(
         override fun onDescriptorReadRequest(device: BluetoothDevice, requestId: Int, offset: Int, d: BluetoothGattDescriptor) {
             val on = (device in subscribers && d.characteristic.uuid == WatchProtocol.EVENT) ||
                 (device in heartSubscribers && d.characteristic.uuid == WatchProtocol.HEART_MEASUREMENT) ||
-                (device in swingSubscribers && d.characteristic.uuid == WatchProtocol.SWING)
+                (device in swingSubscribers && d.characteristic.uuid == WatchProtocol.SWING) ||
+                (device in strokeSubscribers && d.characteristic.uuid == WatchProtocol.STROKE) ||
+                (device in configSubscribers && d.characteristic.uuid == WatchProtocol.CONFIG)
             server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0,
                 if (on) BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE)
+        }
+
+        override fun onMtuChanged(device: BluetoothDevice, mtu: Int) {
+            mtus[device] = mtu
         }
     }
 
@@ -121,10 +149,22 @@ class WatchBand(
             addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE))
         } else null
         swingChar = sw
+        // Colpi e impostazioni come il firmware 2.4 (anche questi solo col giroscopio): il telefono mostra la
+        // calibrazione dell'orologio come quella di un braccialetto.
+        val st = if (swings) notifyChar(WatchProtocol.STROKE) else null
+        val cfg = if (swings) BluetoothGattCharacteristic(
+            WatchProtocol.CONFIG,
+            BluetoothGattCharacteristic.PROPERTY_READ or BluetoothGattCharacteristic.PROPERTY_WRITE or BluetoothGattCharacteristic.PROPERTY_NOTIFY,
+            BluetoothGattCharacteristic.PERMISSION_READ or BluetoothGattCharacteristic.PERMISSION_WRITE,
+        ).apply { addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE)) } else null
+        strokeChar = st
+        configChar = cfg
         s.addService(BluetoothGattService(WatchProtocol.SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply {
             addCharacteristic(event)
             addCharacteristic(display)
             sw?.let { addCharacteristic(it) }
+            cfg?.let { addCharacteristic(it) }
+            st?.let { addCharacteristic(it) }
         })
         val level = BluetoothGattCharacteristic(WatchProtocol.BATTERY_LEVEL, BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ)
         s.addService(BluetoothGattService(WatchProtocol.BATTERY_SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply { addCharacteristic(level) })
@@ -173,6 +213,34 @@ class WatchBand(
         }
     }
 
+    private fun notifyChar(uuid: java.util.UUID) = BluetoothGattCharacteristic(uuid, BluetoothGattCharacteristic.PROPERTY_NOTIFY, 0).apply {
+        addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE))
+    }
+
+    private fun notifyAll(devices: Set<BluetoothDevice>, c: BluetoothGattCharacteristic, value: ByteArray) {
+        val s = server ?: return
+        for (d in devices.toList()) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) s.notifyCharacteristicChanged(d, c, false, value)
+            else @Suppress("DEPRECATION") { c.value = value; s.notifyCharacteristicChanged(d, c, false) }
+        }
+    }
+
+    /** Colpo riconosciuto ai telefoni che lo ascoltano (come il firmware 2.4). */
+    fun sendStroke(index: Int, r: StrokeClassifier.Result, sw: StrokeSwing) {
+        val c = strokeChar ?: return
+        notifyAll(strokeSubscribers, c, WatchProtocol.stroke(index, r, sw, boot))
+    }
+
+    /** Impostazioni cambiate (esempi, calibrazione): il telefono le riceve; se non stanno nell'MTU le rilegge. */
+    fun publishConfig() {
+        val c = configChar ?: return
+        val full = configText().toByteArray(Charsets.US_ASCII)
+        for (d in configSubscribers.toList()) {
+            val max = (mtus[d] ?: 23) - 3
+            notifyAll(setOf(d), c, if (full.size > max) full.copyOf(max) else full)
+        }
+    }
+
     /** Battito ai telefoni che lo ascoltano (come una fascia toracica). */
     fun sendHeart(bpm: Int, contact: Boolean) {
         val s = server ?: return
@@ -191,5 +259,7 @@ class WatchBand(
         subscribers.clear()
         heartSubscribers.clear()
         swingSubscribers.clear()
+        strokeSubscribers.clear()
+        configSubscribers.clear()
     }
 }

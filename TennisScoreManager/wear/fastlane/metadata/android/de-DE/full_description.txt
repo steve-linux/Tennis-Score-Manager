@@ -8,6 +8,7 @@ Die Wear-OS-App von Tennis Score Manager: Die Uhr wird zur Fernbedienung für da
 * Aufschlagtraining und Unterricht, vom Telefon gefilmt: Die Tasten werden zu Drin und Aus, mit der Zählung am Handgelenk.
 * Training mit dem Brustgurt: Zeit, Runde und Zone am Handgelenk, Tasten Runde und Pause.
 * TSM Arena: Die Uhr ist der Schläger für Tennis auf dem Fernseher, wie die Armbänder.
+* Schläge: Sie erkennt Vorhand, Rückhand, Aufschlag und Volley des Trägers, nach einer kurzen Kalibrierung vom Telefon aus.
 * Zusammenfassung am Matchende: Ergebnis, Dauer, Durchschnitts- und Maximalpuls.
 * Ruhebildschirm, der in der App bleibt, eine Kachel (Tile) mit dem Stand und der Stand im Zifferblatt (Komplikation).
 

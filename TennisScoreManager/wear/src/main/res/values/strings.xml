@@ -51,4 +51,10 @@
     <string name="arena_last">ultimo colpo %1$d%%</string>
     <string name="arena_play">Gioca</string>
     <string name="arena_no_gyro">Senza giroscopio: solo i tasti</string>
+    <string name="stroke_forehand">Dritto</string>
+    <string name="stroke_backhand">Rovescio</string>
+    <string name="stroke_serve">Servizio</string>
+    <string name="stroke_volley">Volée</string>
+    <string name="calibration">Calibrazione</string>
+    <string name="calibration_ok">Calibrazione OK</string>
 </resources>

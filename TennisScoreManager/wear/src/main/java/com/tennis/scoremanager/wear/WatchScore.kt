@@ -63,7 +63,8 @@ class WatchScore {
         is Update.Message -> Flash(u.line1, u.line2, "", u.seconds, game = false)
         is Update.Off -> Flash(u.line1, u.line2, "", 5, game = false)
         // Le pause e il riepilogo li mostra l'attività (contano il tempo e il battito dell'orologio).
-        is Update.Timer, is Update.Result, is Update.Training, Update.TrainingOff, is Update.Workout, Update.WorkoutOff, is Update.Arena -> null
+        is Update.Timer, is Update.Result, is Update.Training, Update.TrainingOff, is Update.Workout, Update.WorkoutOff, is Update.Arena,
+        is Update.Calibrate, Update.UndoExample, is Update.ClearExamples -> null
     }
 
     var lastGameEnd = GameEnd(Winner.UNKNOWN, false)

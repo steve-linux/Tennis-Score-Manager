@@ -50,4 +50,10 @@
     <string name="arena_last">last swing %1$d%%</string>
     <string name="arena_play">Play</string>
     <string name="arena_no_gyro">No gyroscope: keys only</string>
+    <string name="stroke_forehand">Forehand</string>
+    <string name="stroke_backhand">Backhand</string>
+    <string name="stroke_serve">Serve</string>
+    <string name="stroke_volley">Volley</string>
+    <string name="calibration">Calibration</string>
+    <string name="calibration_ok">Calibration OK</string>
 </resources>

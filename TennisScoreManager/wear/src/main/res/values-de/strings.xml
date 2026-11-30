@@ -50,4 +50,10 @@
     <string name="arena_last">letzter Schlag %1$d %%</string>
     <string name="arena_play">Spielen</string>
     <string name="arena_no_gyro">Kein Gyroskop: nur Tasten</string>
+    <string name="stroke_forehand">Vorhand</string>
+    <string name="stroke_backhand">Rückhand</string>
+    <string name="stroke_serve">Aufschlag</string>
+    <string name="stroke_volley">Volley</string>
+    <string name="calibration">Kalibrierung</string>
+    <string name="calibration_ok">Kalibrierung OK</string>
 </resources>

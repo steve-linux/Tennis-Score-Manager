@@ -13,13 +13,18 @@ import java.util.UUID
  * "R|risultato|1 vinta, 2 persa|minuti" per il riepilogo, "W|S o L|colpo|dentro|segnati|colpi|pausa" per l'allenamento
  * col telefono che filma (tasti Dentro/Fuori) e "W|" quando finisce, "F|fase|secondi|giro|secondi del giro|recupero|battito
  * massimo" per l'allenamento con la fascia e "F|" quando finisce, "A|1"/"A|0" per TSM Arena: lì l'orologio è la racchetta
- * e manda l'inizio dei colpi su SWING come il firmware 2.5.
+ * e manda l'inizio dei colpi su SWING come il firmware 2.5. Come il firmware 2.4 riconosce anche i colpi (STROKE) e ha le
+ * impostazioni su CONFIG ("dev=wear" dice al telefono che è un orologio); "C|colpo", "U|", "X|colpo" per la calibrazione.
  * In più l'orologio offre il servizio cardio standard (come le fasce): il telefono lo collega da «Fasce cardio».
  */
 object WatchProtocol {
     val SERVICE: UUID = UUID.fromString("7a1e0001-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val EVENT: UUID = UUID.fromString("7a1e0002-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val DISPLAY: UUID = UUID.fromString("7a1e0003-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    /** Impostazioni come il braccialetto (lettura, scrittura, notifiche): vedi [config]. */
+    val CONFIG: UUID = UUID.fromString("7a1e0005-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    /** Colpo riconosciuto: vedi [stroke]. */
+    val STROKE: UUID = UUID.fromString("7a1e0006-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     /** Inizio di un colpo in TSM Arena (come il firmware 2.5): vedi [swing]. */
     val SWING: UUID = UUID.fromString("7a1e0007-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val BATTERY_SERVICE: UUID = UUID.fromString("0000180f-0000-1000-8000-00805f9b34fb")
@@ -53,6 +58,35 @@ object WatchProtocol {
         )
     }
 
+    /**
+     * STROKE come il firmware 2.4: [indice (2 byte), colpo, confidenza %, picco °/s (2 byte), picco in centesimi di g
+     * (2 byte), id di accensione (4 byte)], little endian.
+     */
+    fun stroke(index: Int, r: StrokeClassifier.Result, sw: StrokeSwing, boot: Int): ByteArray {
+        val g = Math.round(sw.peakGyro).coerceIn(0, 65535)
+        val a = Math.round(sw.peakAccel * 100).coerceIn(0, 65535)
+        return byteArrayOf(
+            index.toByte(), (index shr 8).toByte(), r.stroke.toByte(), Math.round(r.confidence * 100).toByte(),
+            g.toByte(), (g shr 8).toByte(), a.toByte(), (a shr 8).toByte(),
+            boot.toByte(), (boot shr 8).toByte(), (boot shr 16).toByte(), (boot shr 24).toByte(),
+        )
+    }
+
+    /**
+     * CONFIG come lo legge il telefono (BandSettings.parse): firmware 2.5 (colpi e Arena), "dev=wear" perché il
+     * telefono nasconda luminosità, volume e spegnimento (li decide l'orologio), riconoscimento acceso, colpo a
+     * schermo, esempi per colpo e colpo in calibrazione (-1 = nessuno).
+     */
+    fun config(strokes: Boolean, display: Boolean, examples: List<Int>, calibrating: Int): String =
+        "fw=2.5;dev=wear;bri=100;pt=3;vol=0;flip=0;pair=30;lost=180;idle=30" +
+            ";sw=${if (strokes) 1 else 0};swd=${if (display) 1 else 0};swc=${examples.joinToString(",")};cal=$calibrating"
+
+    /** Dalle impostazioni scritte dal telefono servono solo riconoscimento e colpo a schermo (null = non c'è). */
+    fun parseConfig(text: String): Pair<Boolean?, Boolean?> {
+        val map = text.split(';').mapNotNull { p -> p.split('=', limit = 2).takeIf { it.size == 2 }?.let { it[0].trim() to it[1].trim() } }.toMap()
+        return map["sw"]?.let { it == "1" } to map["swd"]?.let { it == "1" }
+    }
+
     fun event(type: Int, seq: Int, extra: Int? = null): ByteArray =
         if (extra == null) byteArrayOf(type.toByte(), seq.toByte()) else byteArrayOf(type.toByte(), seq.toByte(), extra.toByte())
 
@@ -80,6 +114,12 @@ object WatchProtocol {
          */
         data class Workout(val phase: Char, val elapsedS: Int, val lap: Int, val lapS: Int, val cooldownLeft: Int, val maxBpm: Int) : Update
         data object WorkoutOff : Update
+        /** Calibrazione di un colpo dal telefono: ogni colpo eseguito diventa un esempio; null = fine. */
+        data class Calibrate(val stroke: Int?) : Update
+        /** Togli l'ultimo esempio (un colpo venuto male). */
+        data object UndoExample : Update
+        /** Cancella gli esempi di quel colpo. */
+        data class ClearExamples(val stroke: Int) : Update
         /** TSM Arena aperta o chiusa sul telefono. */
         data class Arena(val on: Boolean) : Update
     }
@@ -106,7 +146,10 @@ object WatchProtocol {
                 Update.Workout(f[1][0], n[0], n[1], n[2], n[3], n[4])
             } else Update.WorkoutOff
             "A" -> Update.Arena(f.getOrNull(1) == "1")
-            else -> null  // H, K, C, U, X: per i braccialetti veri, qui non servono
+            "C" -> Update.Calibrate(f.getOrNull(1)?.toIntOrNull()?.takeIf { it in 0 until STROKE_COUNT })
+            "U" -> Update.UndoExample
+            "X" -> f.getOrNull(1)?.toIntOrNull()?.takeIf { it in 0 until STROKE_COUNT }?.let { Update.ClearExamples(it) }
+            else -> null  // H, K: per i braccialetti veri, qui non servono
         }
     }
 }

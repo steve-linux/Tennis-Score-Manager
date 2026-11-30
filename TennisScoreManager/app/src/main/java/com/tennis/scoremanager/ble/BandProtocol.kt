@@ -31,6 +31,7 @@ import java.util.UUID
  *                                                                Dentro/Fuori al posto dei nomi; "W|" = finito
  *   F|<R corre, P pausa, C recupero>|<secondi>|<giro>|<secondi del giro>|<recupero che manca>|<battito massimo>
  *                                                                allenamento con la fascia, per l'orologio; "F|" = finito
+ * L'orologio (Wear OS) ha anche CONFIG e STROKE come il firmware 2.5, con "dev=wear" nelle impostazioni.
  * "mio" è sempre il giocatore che indossa il braccialetto; servizio 1 = serve lui, 2 = serve l'avversario.
  * I firmware vecchi ignorano i tipi che non conoscono.
  *
@@ -276,6 +277,11 @@ data class BandSettings(
     val strokeExamples: List<Int>? = null,
     /** Colpo in calibrazione adesso, -1 = nessuno. */
     val calibrating: Int = -1,
+    /**
+     * È un orologio Wear OS ("dev=wear"): luminosità, volume, spegnimento e nome li decide l'orologio, dal telefono
+     * si regolano solo i colpi.
+     */
+    val watch: Boolean = false,
 ) {
     val supportsStrokes: Boolean get() = strokeExamples != null
 
@@ -361,6 +367,7 @@ data class BandSettings(
                 strokeExamples = map["swc"]?.split(',')?.map { it.trim().toIntOrNull() ?: 0 }
                     ?.takeIf { it.size == BandProtocol.STROKE_COUNT },
                 calibrating = map["cal"]?.toIntOrNull()?.takeIf { it in 0 until BandProtocol.STROKE_COUNT } ?: -1,
+                watch = map["dev"] == "wear",
             )
         }
     }

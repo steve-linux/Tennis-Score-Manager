@@ -23,6 +23,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
+import androidx.core.content.edit
 import androidx.wear.ambient.AmbientLifecycleObserver
 import kotlin.math.abs
 
@@ -60,6 +61,14 @@ class WatchActivity : ComponentActivity() {
     private var arenaSwings = 0
     private var arenaLast = 0
     private lateinit var swingSensor: WatchSwingSensor
+    /** Riconoscimento dei colpi come il firmware 2.4: esempi salvati nell'orologio, impostazioni dal telefono. */
+    private val classifier = StrokeClassifier()
+    private var strokesOn = false
+    private var strokeDisplay = true
+    /** Colpo in calibrazione (0-3), -1 = nessuno. */
+    private var calibrating = -1
+    private var strokeIndex = 0
+    private val strokePrefs by lazy { getSharedPreferences("strokes", MODE_PRIVATE) }
 
     private lateinit var root: FrameLayout
     private lateinit var status: TextView
@@ -94,10 +103,17 @@ class WatchActivity : ComponentActivity() {
         lifecycle.addObserver(AmbientLifecycleObserver(this, ambientCallback))
         setContentView(buildUi())
         render()
-        band = WatchBand(this, onUpdate = { u -> runOnUiThread { onUpdate(u) } }, onLink = { on -> runOnUiThread { linked = on; if (!on && arena) setArena(false) else render() } })
+        loadStrokes()
+        band = WatchBand(
+            this,
+            onUpdate = { u -> runOnUiThread { onUpdate(u) } },
+            onLink = { on -> runOnUiThread { onLink(on) } },
+            configText = { WatchProtocol.config(strokesOn, strokeDisplay, classifier.counts(), calibrating) },
+            onConfig = { t -> runOnUiThread { applyConfig(t) } },
+        )
         heart = WatchHeart(this) { b, contact -> runOnUiThread { onBeat(b, contact) } }
         // I campioni arrivano sul thread principale: il colpo parte subito, lo schermo dopo.
-        swingSensor = WatchSwingSensor(this) { sw -> band.sendSwing(sw); onSwing(sw) }
+        swingSensor = WatchSwingSensor(this, onSwing = { sw -> if (arena) band.sendSwing(sw); onSwing(sw) }, onStroke = ::onStroke)
         val missing = (btPerms + if (heart.available) arrayOf(heartPerm) else emptyArray()).filterNot(::granted)
         if (missing.isEmpty()) begin() else requestPermissions(missing.toTypedArray(), 1)
         demo(intent)
@@ -111,11 +127,13 @@ class WatchActivity : ComponentActivity() {
     /**
      * Solo nelle build di prova: messaggi del telefono finti da adb, per l'emulatore e le schermate. Es.
      * adb shell am start -f 0x20000000 -n <pacchetto>/<attività> --ez linked true --es tsm "N|ROSSI|BIANCHI"
+     * (--es config "sw=1" come se il telefono accendesse il riconoscimento dei colpi)
      */
     private fun demo(intent: Intent?) {
         if (intent == null || applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
         if (intent.getBooleanExtra("linked", false)) { linked = true; render() }
         intent.getStringExtra("tsm")?.split(';')?.forEach { m -> WatchProtocol.parse(m)?.let(::onUpdate) }
+        intent.getStringExtra("config")?.let(::applyConfig)
         intent.getIntExtra("swing", 0).takeIf { it > 0 }?.let { onSwing(SwingDetector.Swing(it, 2f, 30)) }
         intent.getIntExtra("bpm", 0).takeIf { it > 0 }?.let { onBeat(it, true) }
         if (intent.getBooleanExtra("ambient", false)) setAmbient(true)
@@ -192,6 +210,14 @@ class WatchActivity : ComponentActivity() {
     private fun begin() {
         val withHeart = heart.available && granted(heartPerm) && heart.start()
         if (!band.start(heart = withHeart, swings = swingSensor.available)) note(getString(R.string.no_bluetooth), 0) else render()
+        updateSensor()
+    }
+
+    private fun onLink(on: Boolean) {
+        linked = on
+        // Come il firmware: senza telefono Arena e calibrazione finiscono (il riconoscimento resta come impostato).
+        if (!on && calibrating >= 0) { calibrating = -1; hideFlash(); updateSensor() }
+        if (!on && arena) setArena(false) else render()
     }
 
     private fun onBeat(b: Int, contact: Boolean) {
@@ -268,15 +294,93 @@ class WatchActivity : ComponentActivity() {
             arenaSwings = 0
             arenaLast = 0
             hideFlash()
-            swingSensor.start()
+            updateSensor()
             window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             if (!swingSensor.available) note(getString(R.string.arena_no_gyro), 0)
         } else {
-            swingSensor.stop()
+            updateSensor()
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             if (statusNote == getString(R.string.arena_no_gyro)) statusNote = null
         }
         render()
+    }
+
+    // ------------------------------------------------------------------ colpi (come il firmware 2.4)
+
+    /** I sensori girano solo se servono: Arena, riconoscimento acceso o calibrazione. */
+    private fun updateSensor() {
+        if (arena || strokesOn || calibrating >= 0) swingSensor.start() else swingSensor.stop()
+    }
+
+    private fun loadStrokes() {
+        strokesOn = strokePrefs.getBoolean("sw", false)
+        strokeDisplay = strokePrefs.getBoolean("swd", true)
+        strokePrefs.getString("knn", null)?.let { runCatching { classifier.deserialize(android.util.Base64.decode(it, android.util.Base64.NO_WRAP)) } }
+    }
+
+    private fun saveStrokes() {
+        strokePrefs.edit {
+            putBoolean("sw", strokesOn).putBoolean("swd", strokeDisplay)
+            putString("knn", android.util.Base64.encodeToString(classifier.serialize(), android.util.Base64.NO_WRAP))
+        }
+    }
+
+    /** Il telefono ha cambiato le impostazioni (pannello del braccialetto, o l'allenamento che accende i colpi). */
+    private fun applyConfig(text: String) {
+        val (sw, swd) = WatchProtocol.parseConfig(text)
+        strokesOn = sw ?: strokesOn
+        strokeDisplay = swd ?: strokeDisplay
+        saveStrokes()
+        updateSensor()
+        band.publishConfig()
+    }
+
+    private fun strokeName(stroke: Int): String = getString(
+        when (stroke) {
+            STROKE_FOREHAND -> R.string.stroke_forehand
+            STROKE_BACKHAND -> R.string.stroke_backhand
+            STROKE_SERVE -> R.string.stroke_serve
+            else -> R.string.stroke_volley
+        },
+    )
+
+    private fun showCalibration() {
+        showFlash(strokeName(calibrating), "${classifier.count(calibrating)}/${StrokeClassifier.MAX_PER_CLASS}", getString(R.string.calibration), 60, game = false)
+    }
+
+    private fun onCalibration(u: WatchProtocol.Update) {
+        when (u) {
+            is WatchProtocol.Update.Calibrate -> {
+                val was = calibrating
+                calibrating = u.stroke ?: -1
+                if (calibrating >= 0) showCalibration()
+                else if (was >= 0) { hideFlash(); note(getString(R.string.calibration_ok), 1_500) }
+            }
+            WatchProtocol.Update.UndoExample -> if (classifier.removeLast()) { saveStrokes(); if (calibrating >= 0) showCalibration() }
+            is WatchProtocol.Update.ClearExamples -> { classifier.clear(u.stroke); saveStrokes(); if (calibrating >= 0) showCalibration() }
+            else -> return
+        }
+        updateSensor()
+        band.publishConfig()
+    }
+
+    private fun onStroke(sw: StrokeSwing) {
+        if (calibrating >= 0) {
+            classifier.add(calibrating, sw.features)
+            saveStrokes()
+            vibrate(longArrayOf(0, 30))
+            showCalibration()
+            band.publishConfig()
+            return
+        }
+        // In Arena senza calibrazione il colpo resterebbe sempre "?": il gioco usa già SWING.
+        if (!strokesOn && (!arena || !classifier.ready)) return
+        val r = classifier.classify(sw.features)
+        strokeIndex = (strokeIndex + 1) and 0xFFFF
+        band.sendStroke(strokeIndex, r, sw)
+        if (strokeDisplay && linked && r.stroke != STROKE_UNKNOWN && !arena) {
+            note("${strokeName(r.stroke)} ${Math.round(r.confidence * 100)}%", 1_200)
+        }
     }
 
     private fun onSwing(sw: SwingDetector.Swing) {
@@ -420,6 +524,7 @@ class WatchActivity : ComponentActivity() {
             is WatchProtocol.Update.Workout -> { showWorkout(u); return }
             WatchProtocol.Update.WorkoutOff -> { stopWorkout(); return }
             is WatchProtocol.Update.Arena -> { setArena(u.on); return }
+            is WatchProtocol.Update.Calibrate, WatchProtocol.Update.UndoExample, is WatchProtocol.Update.ClearExamples -> { onCalibration(u); return }
             // Un punto nuovo: la pausa è finita e il lampo di fine game (se c'è ancora) ha già detto quello che doveva.
             is WatchProtocol.Update.Point -> {
                 // Un punto vuol dire partita: l'allenamento (se il telefono non l'ha chiuso) è finito.

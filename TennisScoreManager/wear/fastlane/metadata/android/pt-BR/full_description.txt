@@ -8,6 +8,7 @@ O app para relógios Wear OS do Tennis Score Manager: o relógio vira o controle
 * Treino de saque e aulas filmados pelo telefone: as teclas viram Dentro e Fora, com a contagem no pulso.
 * Treino com a cinta: tempo, volta e zona no pulso, teclas Volta e Pausa.
 * TSM Arena: o relógio é a raquete para o tênis na TV, como as pulseiras.
+* Golpes: reconhece forehand, backhand, saque e voleio de quem o usa, depois de uma breve calibração pelo telefone.
 * Resumo no fim da partida: resultado, duração, batimentos médio e máximo.
 * Tela em repouso que fica no app, bloco (tile) com o placar e placar dentro do mostrador (complicação).
 
