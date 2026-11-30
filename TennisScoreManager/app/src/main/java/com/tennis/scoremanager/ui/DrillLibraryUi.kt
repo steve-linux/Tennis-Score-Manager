@@ -89,7 +89,10 @@ private class Projection(val perspective: Boolean, val w: Float, minY: Float, ma
 @Composable
 fun CourtDiagram(d: DrillLibrary.Diagram, modifier: Modifier = Modifier, perspective: Boolean = false) {
     val area = LocalArea.current
-    Canvas(modifier.fillMaxWidth().aspectRatio(drillAspect(d, perspective))) { drawDrill(d, perspective, area) }
+    // In prospettiva: il campo e le persone realistici (se le immagini ci sono).
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val art = if (perspective) androidx.compose.runtime.remember { DrillArt.load(context) } else null
+    Canvas(modifier.fillMaxWidth().aspectRatio(drillAspect(d, perspective))) { drawDrill(d, perspective, area, art = art) }
 }
 
 /** Fin dove arriva il disegno, in metri: in prospettiva più spazio dietro la linea di fondo lontana (gli omini sporgono). */
@@ -105,21 +108,24 @@ fun drillAspect(d: DrillLibrary.Diagram, perspective: Boolean): Float {
 
 /**
  * Il disegno in un'immagine PNG larga [width] pixel, per il tabellone sulla TV (lo stesso disegno della scheda, in
- * prospettiva); [area] è il colore delle parti di campo.
+ * prospettiva); [area] è il colore delle parti di campo; con [art] il campo e le persone realistici. Con [court] false niente campo, linee e rete (sfondo
+ * trasparente), con [figures] false niente persone: per provare sotto uno sfondo e sopra figure fatti a parte.
  */
-fun drillPng(d: DrillLibrary.Diagram, width: Int, area: Color): ByteArray {
+fun drillPng(d: DrillLibrary.Diagram, width: Int, area: Color, court: Boolean = true, figures: Boolean = true, art: DrillArt.Art? = null): ByteArray {
     val height = (width / drillAspect(d, true)).toInt()
     val bmp = androidx.compose.ui.graphics.ImageBitmap(width, height)
     androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(
         androidx.compose.ui.unit.Density(1f), androidx.compose.ui.unit.LayoutDirection.Ltr,
         androidx.compose.ui.graphics.Canvas(bmp), Size(width.toFloat(), height.toFloat()),
-    ) { drawDrill(d, true, area) }
+    ) { drawDrill(d, true, area, court, figures, art) }
     return java.io.ByteArrayOutputStream().also {
         bmp.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
     }.toByteArray()
 }
 
-private fun DrawScope.drawDrill(d: DrillLibrary.Diagram, perspective: Boolean, area: Color) {
+private fun DrawScope.drawDrill(d: DrillLibrary.Diagram, perspective: Boolean, area: Color, court: Boolean = true, figures: Boolean = true, art: DrillArt.Art? = null) {
+    // Le immagini realistiche solo in prospettiva: la vista dall'alto resta disegnata.
+    val photo = art.takeIf { perspective }
     val (minY, maxY) = drillRange(d, perspective)
     run {
         val pr = Projection(perspective, size.width, minY, maxY)
@@ -127,25 +133,31 @@ private fun DrawScope.drawDrill(d: DrillLibrary.Diagram, perspective: Boolean, a
         fun o(p: DrillLibrary.Pt) = pr.at(p.x, p.y)
         fun poly(pts: List<Offset>) = Path().apply { moveTo(pts[0].x, pts[0].y); for (p in pts.drop(1)) lineTo(p.x, p.y); close() }
         val top = if (d.half) 0f else -BASE
-        // Il fondo (fuori dal campo) e il campo.
-        drawRect(TsmColors.Court.copy(alpha = if (perspective) 0.55f else 1f), size = size)
-        drawPath(poly(listOf(o(-HALF_W - 1f, top - 0.8f), o(HALF_W + 1f, top - 0.8f), o(HALF_W + 1f, BASE + 1.2f), o(-HALF_W - 1f, BASE + 1.2f))), TsmColors.Court)
-        val line = TsmColors.CourtLine
-        fun ln(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(line, o(x1, y1), o(x2, y2), (pr.px(0.07f, (y1 + y2) / 2)).coerceAtLeast(1.4f))
-        ln(-HALF_W, top, HALF_W, top); ln(-HALF_W, BASE, HALF_W, BASE)
-        for (x in listOf(-HALF_W, -SINGLES, SINGLES, HALF_W)) ln(x, top, x, BASE)
-        for (y in listOfNotNull(SERVICE, (-SERVICE).takeIf { !d.half })) ln(-SINGLES, y, SINGLES, y)
-        ln(0f, if (d.half) 0f else -SERVICE, 0f, SERVICE)
-        ln(0f, BASE, 0f, BASE - 0.3f)
-        if (!d.half) ln(0f, -BASE, 0f, -BASE + 0.3f)
-        // La rete: in prospettiva con la sua altezza.
-        if (perspective) {
-            val h = 0.95f
-            drawPath(poly(listOf(o(-HALF_W - 0.9f, 0f), o(HALF_W + 0.9f, 0f), o(HALF_W + 0.9f, 0f, h), o(-HALF_W - 0.9f, 0f, h))), Color.White.copy(alpha = 0.22f))
-            drawLine(Color.White, o(-HALF_W - 0.9f, 0f, h), o(HALF_W + 0.9f, 0f, h), pr.px(0.12f, 0f).coerceAtLeast(2f))
-            for (x in listOf(-HALF_W - 0.9f, HALF_W + 0.9f)) drawLine(Color.White, o(x, 0f), o(x, 0f, h), pr.px(0.12f, 0f).coerceAtLeast(2f))
-        } else {
-            drawLine(Color.White, o(-HALF_W - 0.5f, 0f), o(HALF_W + 0.5f, 0f), (pr.px(0.16f, 0f)).coerceAtLeast(2.5f))
+        if (court && photo != null) {
+            // La foto del campo con linee e rete, già nella prospettiva del disegno.
+            val img = if (d.half) photo.half else photo.full
+            drawImage(img, dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), filterQuality = androidx.compose.ui.graphics.FilterQuality.High)
+        } else if (court) {
+            // Il fondo (fuori dal campo) e il campo.
+            drawRect(TsmColors.Court.copy(alpha = if (perspective) 0.55f else 1f), size = size)
+            drawPath(poly(listOf(o(-HALF_W - 1f, top - 0.8f), o(HALF_W + 1f, top - 0.8f), o(HALF_W + 1f, BASE + 1.2f), o(-HALF_W - 1f, BASE + 1.2f))), TsmColors.Court)
+            val line = TsmColors.CourtLine
+            fun ln(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(line, o(x1, y1), o(x2, y2), (pr.px(0.07f, (y1 + y2) / 2)).coerceAtLeast(1.4f))
+            ln(-HALF_W, top, HALF_W, top); ln(-HALF_W, BASE, HALF_W, BASE)
+            for (x in listOf(-HALF_W, -SINGLES, SINGLES, HALF_W)) ln(x, top, x, BASE)
+            for (y in listOfNotNull(SERVICE, (-SERVICE).takeIf { !d.half })) ln(-SINGLES, y, SINGLES, y)
+            ln(0f, if (d.half) 0f else -SERVICE, 0f, SERVICE)
+            ln(0f, BASE, 0f, BASE - 0.3f)
+            if (!d.half) ln(0f, -BASE, 0f, -BASE + 0.3f)
+            // La rete: in prospettiva con la sua altezza.
+            if (perspective) {
+                val h = 0.95f
+                drawPath(poly(listOf(o(-HALF_W - 0.9f, 0f), o(HALF_W + 0.9f, 0f), o(HALF_W + 0.9f, 0f, h), o(-HALF_W - 0.9f, 0f, h))), Color.White.copy(alpha = 0.22f))
+                drawLine(Color.White, o(-HALF_W - 0.9f, 0f, h), o(HALF_W + 0.9f, 0f, h), pr.px(0.12f, 0f).coerceAtLeast(2f))
+                for (x in listOf(-HALF_W - 0.9f, HALF_W + 0.9f)) drawLine(Color.White, o(x, 0f), o(x, 0f, h), pr.px(0.12f, 0f).coerceAtLeast(2f))
+            } else {
+                drawLine(Color.White, o(-HALF_W - 0.5f, 0f), o(HALF_W + 0.5f, 0f), (pr.px(0.16f, 0f)).coerceAtLeast(2.5f))
+            }
         }
         // Le zone: le parti di campo (rettangoli) e i bersagli (ovali col numero del colpo).
         for (z in d.zones) {
@@ -181,8 +193,10 @@ private fun DrawScope.drawDrill(d: DrillLibrary.Diagram, perspective: Boolean, a
         }
         // Gli spostamenti, poi le persone, poi la palla sopra a tutto.
         for (path in d.paths.filter { it.move }) drawMove(path.points.map { o(it) }, pr.px(0.1f, path.points.last().y))
-        for (who in d.players.sortedBy { it.at.y }) {
-            if (perspective) drawFigure(who, pr, ::o, racketSide(d, who)) else drawDot(who, o(who.at), pr.px(0.6f, who.at.y))
+        if (figures) for (who in d.players.sortedBy { it.at.y }) {
+            val fig = photo?.figure(who.at.y > 0, racketSide(d, who) > 0, who.feeder, who.label)
+            if (fig != null) drawPhotoFigure(who, fig, pr, ::o, racketSide(d, who))
+            else if (perspective) drawFigure(who, pr, ::o, racketSide(d, who)) else drawDot(who, o(who.at), pr.px(0.6f, who.at.y))
         }
         d.paths.filter { !it.move }.forEachIndexed { idx, path ->
             val pts = path.points
@@ -195,8 +209,8 @@ private fun DrawScope.drawDrill(d: DrillLibrary.Diagram, perspective: Boolean, a
             // (all'altezza dell'impatto), non a terra dietro di lui; sui bersagli arriva a terra.
             var za = 0f; var zb = 0f
             if (perspective) {
-                hitPoint(d, a)?.let { (p, z) -> a = p; za = z }
-                hitPoint(d, b)?.let { (p, z) -> b = p; zb = z }
+                hitPoint(d, a, photo)?.let { (p, z) -> a = p; za = z }
+                hitPoint(d, b, photo)?.let { (p, z) -> b = p; zb = z }
             }
             val len = kotlin.math.hypot(b.x - a.x, b.y - a.y)
             val hMax = path.arc ?: (len * 0.07f).coerceIn(0.5f, 1.8f)
@@ -240,10 +254,12 @@ private fun racketSide(d: DrillLibrary.Diagram, who: DrillLibrary.Who): Float {
  * Dove colpisce chi sta in [at] (entro un metro e mezzo): la testa della racchetta, dalla parte dove la tiene, e la sua
  * altezza; per chi lancia le palle, la mano. null se lì non c'è nessuno (la palla arriva a terra, su un bersaglio).
  */
-private fun hitPoint(d: DrillLibrary.Diagram, at: DrillLibrary.Pt): Pair<DrillLibrary.Pt, Float>? {
+private fun hitPoint(d: DrillLibrary.Diagram, at: DrillLibrary.Pt, art: DrillArt.Art? = null): Pair<DrillLibrary.Pt, Float>? {
     val who = d.players.minByOrNull { kotlin.math.hypot(it.at.x - at.x, it.at.y - at.y) }
         ?.takeIf { kotlin.math.hypot(it.at.x - at.x, it.at.y - at.y) < 1.5f } ?: return null
     val side = racketSide(d, who)
+    // Con le persone realistiche: dove sta la racchetta (o la palla) nella loro immagine.
+    art?.figure(who.at.y > 0, side > 0, who.feeder, who.label)?.let { f -> return DrillLibrary.Pt(who.at.x + f.info.hitDx, who.at.y) to f.info.hitZ }
     return if (who.feeder) DrillLibrary.Pt(who.at.x + side * 0.6f, who.at.y) to 1.16f
     else DrillLibrary.Pt(who.at.x + side * 0.93f, who.at.y) to 1.52f
 }
@@ -339,6 +355,33 @@ private fun DrawScope.drawFigure(who: DrillLibrary.Who, pr: Projection, o: (Floa
         drawCircle(shirt, r, lc)
         drawCircle(outline, r, lc, style = Stroke(px(0.025f).coerceAtLeast(1f)))
         text(who.label, lc, r * if (who.label.length > 1) 1.0f else 1.3f, if (shirt == TsmColors.Player1 || who.feeder) Color.Black else Color.White)
+    }
+}
+
+/**
+ * Una persona realistica: ombra a terra, l'immagine coi piedi nel punto del campo (alta quanto la persona, con la stessa
+ * altezza esagerata delle figure disegnate) e la lettera in un cerchietto dalla parte senza racchetta.
+ */
+private fun DrawScope.drawPhotoFigure(who: DrillLibrary.Who, f: DrillArt.Figure, pr: Projection, o: (Float, Float, Float) -> Offset, side: Float) {
+    val x = who.at.x; val y = who.at.y
+    fun px(m: Float) = pr.px(m, y)
+    val foot = o(x, y, 0f)
+    drawOval(Color.Black.copy(alpha = 0.3f), topLeft = Offset(foot.x - px(0.55f), foot.y - px(0.12f)), size = Size(px(1.1f), px(0.24f)))
+    val h = f.info.height * px(1f) * 1.5f
+    val w = h * f.image.width / f.image.height
+    drawImage(
+        f.image,
+        dstOffset = androidx.compose.ui.unit.IntOffset((foot.x - f.info.anchor * w).toInt(), (foot.y - h).toInt()),
+        dstSize = androidx.compose.ui.unit.IntSize(w.toInt().coerceAtLeast(1), h.toInt().coerceAtLeast(1)),
+        filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
+    )
+    if (who.label.isNotEmpty()) {
+        val shirt = if (who.label.startsWith("A")) TsmColors.Player1 else TsmColors.Player2
+        val r = px(0.36f).coerceAtLeast(7f)
+        val lc = o(x - side * 0.75f, y, 1.2f)
+        drawCircle(shirt, r, lc)
+        drawCircle(Color(0xFF0B0F18).copy(alpha = 0.55f), r, lc, style = Stroke(px(0.025f).coerceAtLeast(1f)))
+        text(who.label, lc, r * if (who.label.length > 1) 1.0f else 1.3f, if (shirt == TsmColors.Player1) Color.Black else Color.White)
     }
 }
 
