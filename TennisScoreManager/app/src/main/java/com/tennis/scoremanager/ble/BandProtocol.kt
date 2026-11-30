@@ -27,6 +27,8 @@ import java.util.UUID
  *   T|<pausa>|<secondi>                                          pausa col conto alla rovescia (solo orologio): C cambio campo, S fine set,
  *                                                                B tie-break o primo game, W riscaldamento, M medical, T bagno
  *   R|<risultato>|<1 vinta, 2 persa, 0 non si sa>|<minuti>       fine partita, per il riepilogo sull'orologio
+ *   W|<S o L>|<colpo>|<dentro>|<segnati>|<colpi>|<pausa 0/1>      allenamento (S) o lezione (L) in corso: l'orologio mostra
+ *                                                                Dentro/Fuori al posto dei nomi; "W|" = finito
  * "mio" è sempre il giocatore che indossa il braccialetto; servizio 1 = serve lui, 2 = serve l'avversario.
  * I firmware vecchi ignorano i tipi che non conoscono.
  *
@@ -84,6 +86,16 @@ object BandProtocol {
 
     /** Conto alla rovescia di una pausa sull'orologio ([kind] = una lettera di [TIMER_KINDS]). */
     fun timer(kind: Char, seconds: Int) = "T|$kind|$seconds"
+
+    /**
+     * Allenamento col telefono che filma, per l'orologio: [lesson] = lezione registrata, [label] il colpo allenato,
+     * [inPlay] dentro su [marked] segnati, [shots] colpi in tutto, [paused] telecamera in pausa.
+     */
+    fun training(lesson: Boolean, label: String, inPlay: Int, marked: Int, shots: Int, paused: Boolean) =
+        "W|${if (lesson) 'L' else 'S'}|${clean(label, 14)}|$inPlay|$marked|$shots|${if (paused) 1 else 0}"
+
+    /** Allenamento finito: l'orologio torna ai tasti della partita. */
+    const val TRAINING_OFF = "W|"
 
     /** Lettere delle pause per [timer]. */
     const val TIMER_KINDS = "CSBWMT"

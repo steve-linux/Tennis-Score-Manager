@@ -5,6 +5,7 @@ Die Wear-OS-App von Tennis Score Manager: Die Uhr wird zur Fernbedienung für da
 * Am Handgelenk: der Stand, ein Punkt beim Aufschläger, Spiele und Sätze; am Ende eines Spiels wird der Bildschirm grün und vibriert.
 * Pausen mit Countdown: Seitenwechsel, Satzpause, Einspielen, Medical Time-out. Die Uhr vibriert vor dem Ende.
 * Puls: Mit dem Sensor der Uhr erhält ihn das Telefon wie von einem Brustgurt (Grafik, Kalorien, TV-Anzeigetafel).
+* Aufschlagtraining und Unterricht, vom Telefon gefilmt: Die Tasten werden zu Drin und Aus, mit der Zählung am Handgelenk.
 * Zusammenfassung am Matchende: Ergebnis, Dauer, Durchschnitts- und Maximalpuls.
 * Ruhebildschirm, der in der App bleibt, und eine Kachel (Tile) mit dem Stand.
 

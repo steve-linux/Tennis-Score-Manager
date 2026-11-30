@@ -50,6 +50,8 @@ class WatchActivity : ComponentActivity() {
     private var timerKind: Char? = null
     private var timerEnd = 0L
     private var timerWarned = false
+    /** Allenamento col telefono che filma: tasti Dentro/Fuori al posto dei nomi; null = partita. */
+    private var training: WatchProtocol.Update.Training? = null
 
     private lateinit var root: FrameLayout
     private lateinit var status: TextView
@@ -132,6 +134,8 @@ class WatchActivity : ComponentActivity() {
         }
         meKey = key(LIME, r, s, WatchProtocol.EVT_POINT)
         themKey = key(BLUE, s, r, WatchProtocol.EVT_POINT_OTHER)
+        // Il tasto destro: punto all'avversario in partita, Fuori in allenamento (KEY2 del braccialetto).
+        themKey.setOnClickListener { tap(if (training != null) WatchProtocol.EVT_UNDO else WatchProtocol.EVT_POINT_OTHER) }
         keys = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             addView(meKey, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = (2 * dp).toInt() })
@@ -242,6 +246,32 @@ class WatchActivity : ComponentActivity() {
         },
     )
 
+    // ------------------------------------------------------------------ allenamento
+
+    private fun showTraining(t: WatchProtocol.Update.Training) {
+        val before = training
+        training = t
+        stopTimer()
+        if (before?.paused != t.paused && before != null) vibrate(longArrayOf(0, 120))
+        render()
+        val (top, bigText, lineText) = trainingTexts(t)
+        ScoreTile.saveText(this, top, bigText, lineText)
+    }
+
+    /** In alto il colpo (o Lezione, o In pausa), grande il conteggio, sotto la percentuale o i colpi segnati. */
+    private fun trainingTexts(t: WatchProtocol.Update.Training): Triple<String, String, String> {
+        val top = when {
+            t.paused -> getString(R.string.training_paused)
+            t.lesson -> getString(R.string.training_lesson)
+            else -> t.label.ifBlank { getString(R.string.training) }
+        }
+        return if (t.lesson) {
+            Triple(top, getString(R.string.training_shots, t.shots), if (t.marked > 0) getString(R.string.training_in, t.inPlay, t.marked) else "")
+        } else {
+            Triple(top, "${t.inPlay}/${t.marked}", if (t.marked > 0) "${Math.round(t.inPlay * 100.0 / t.marked)}%" else "")
+        }
+    }
+
     // ------------------------------------------------------------------ riepilogo
 
     private fun showResult(r: WatchProtocol.Update.Result) {
@@ -268,8 +298,12 @@ class WatchActivity : ComponentActivity() {
         when (u) {
             is WatchProtocol.Update.Timer -> { startTimer(u.kind, u.seconds); return }
             is WatchProtocol.Update.Result -> { showResult(u); return }
+            is WatchProtocol.Update.Training -> { showTraining(u); return }
+            WatchProtocol.Update.TrainingOff -> { training = null; render(); return }
             // Un punto nuovo: la pausa è finita e il lampo di fine game (se c'è ancora) ha già detto quello che doveva.
             is WatchProtocol.Update.Point -> {
+                // Un punto vuol dire partita: l'allenamento (se il telefono non l'ha chiuso) è finito.
+                training = null
                 stopTimer()
                 hideFlash()
                 // Un punto dopo il riepilogo: partita nuova (o fine annullata), il battito riparte da zero.
@@ -326,6 +360,22 @@ class WatchActivity : ComponentActivity() {
 
     private fun render() {
         val b = score.board
+        training?.let { t ->
+            val (top, bigText, lineText) = trainingTexts(t)
+            status.text = statusNote ?: top
+            big.text = bigText
+            line.text = lineText
+            meKey.text = getString(if (t.paused) R.string.training_resume else R.string.training_in_key)
+            themKey.text = getString(R.string.training_out_key)
+            themKey.background = pill(RED, 10 * dp, 60 * dp)
+            // In pausa conta solo Riprendi (il telefono ignora gli altri tasti).
+            themKey.visibility = if (t.paused) View.GONE else View.VISIBLE
+            meKey.background = pill(LIME, 60 * dp, if (t.paused) 60 * dp else 10 * dp)
+            return
+        }
+        themKey.visibility = View.VISIBLE
+        themKey.background = pill(BLUE, 10 * dp, 60 * dp)
+        meKey.background = pill(LIME, 60 * dp, 10 * dp)
         val tk = timerKind
         status.text = statusNote ?: when {
             tk != null -> timerLabel(tk)
@@ -380,7 +430,8 @@ class WatchActivity : ComponentActivity() {
                     ev.action = MotionEvent.ACTION_CANCEL
                     super.dispatchTouchEvent(ev)
                     hideFlash()
-                    tap(WatchProtocol.EVT_UNDO)
+                    // In allenamento KEY2 vuol dire «fuori»: l'ultimo colpo si toglie col tasto lungo del braccialetto.
+                    tap(if (training != null) WatchProtocol.EVT_LONG else WatchProtocol.EVT_UNDO, undo = true)
                     return true
                 }
             }
@@ -388,18 +439,18 @@ class WatchActivity : ComponentActivity() {
         return super.dispatchTouchEvent(ev)
     }
 
-    private fun tap(type: Int) {
+    private fun tap(type: Int, undo: Boolean = false) {
         val ok = band.send(type)
         // Una vibrazione corta se il telefono c'è (due per annulla), una lunga doppia se nessuno ascolta.
         vibrate(
             when {
                 !ok -> longArrayOf(0, 60, 80, 60)
-                type == WatchProtocol.EVT_UNDO -> longArrayOf(0, 30, 60, 30)
+                undo -> longArrayOf(0, 30, 60, 30)
                 else -> longArrayOf(0, 40)
             },
         )
         if (!ok) note(getString(R.string.no_phone), 2_000)
-        else if (type == WatchProtocol.EVT_UNDO) note(getString(R.string.undone), 1_500)
+        else if (undo) note(getString(R.string.undone), 1_500)
     }
 
     private fun vibrate(pattern: LongArray) {
@@ -426,5 +477,6 @@ class WatchActivity : ComponentActivity() {
         val GREY = 0xFF9AA8BD.toInt()
         val GREY_AMBIENT = 0xFFB0B0B0.toInt()
         val HEART = 0xFFF08A8A.toInt()
+        val RED = 0xFFF0866E.toInt()
     }
 }

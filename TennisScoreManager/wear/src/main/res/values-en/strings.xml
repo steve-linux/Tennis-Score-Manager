@@ -31,4 +31,12 @@
     <string name="result_lost">Match over</string>
     <string name="result_over">Match over</string>
     <string name="heart_summary">♥︎ avg %1$d · max %2$d</string>
+    <string name="training">Practice</string>
+    <string name="training_lesson">Lesson</string>
+    <string name="training_paused">Paused</string>
+    <string name="training_shots">%1$d shots</string>
+    <string name="training_in">%1$d/%2$d in</string>
+    <string name="training_in_key">In</string>
+    <string name="training_out_key">Out</string>
+    <string name="training_resume">Resume</string>
 </resources>

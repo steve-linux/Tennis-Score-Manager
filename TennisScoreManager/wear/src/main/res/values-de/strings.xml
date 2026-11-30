@@ -31,4 +31,12 @@
     <string name="result_lost">Match beendet</string>
     <string name="result_over">Match beendet</string>
     <string name="heart_summary">♥︎ Ø %1$d · max. %2$d</string>
+    <string name="training">Training</string>
+    <string name="training_lesson">Unterricht</string>
+    <string name="training_paused">Pausiert</string>
+    <string name="training_shots">%1$d Schläge</string>
+    <string name="training_in">%1$d/%2$d drin</string>
+    <string name="training_in_key">Drin</string>
+    <string name="training_out_key">Aus</string>
+    <string name="training_resume">Weiter</string>
 </resources>

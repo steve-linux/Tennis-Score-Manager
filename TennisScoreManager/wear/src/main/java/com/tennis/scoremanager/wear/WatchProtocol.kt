@@ -10,7 +10,8 @@ import java.util.UUID
  * braccialetto. Eventi all'app su EVENT come [tipo, sequenza] (senza id di accensione: l'app non chiede conferme);
  * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", "O|..." e, solo per
  * l'orologio, "N|mio nome|nome avversario" per i due tasti, "T|pausa|secondi" per il conto alla rovescia e
- * "R|risultato|1 vinta, 2 persa|minuti" per il riepilogo.
+ * "R|risultato|1 vinta, 2 persa|minuti" per il riepilogo, "W|S o L|colpo|dentro|segnati|colpi|pausa" per l'allenamento
+ * col telefono che filma (tasti Dentro/Fuori) e "W|" quando finisce.
  * In più l'orologio offre il servizio cardio standard (come le fasce): il telefono lo collega da «Fasce cardio».
  */
 object WatchProtocol {
@@ -26,6 +27,8 @@ object WatchProtocol {
     const val EVT_POINT = 1
     const val EVT_UNDO = 2
     const val EVT_POWER_OFF = 3
+    /** KEY1 lungo sul braccialetto: in allenamento il telefono lo usa per togliere l'ultimo colpo. */
+    const val EVT_LONG = 4
     /** Punto all'avversario di chi porta l'orologio (le app prima di questo telecomando lo ignorano). */
     const val EVT_POINT_OTHER = 5
     const val OFF_KEY = 0
@@ -50,6 +53,10 @@ object WatchProtocol {
         data class Timer(val kind: Char, val seconds: Int) : Update
         /** Fine partita: risultato visto da chi porta l'orologio, [won] null = non si sa, durata in minuti. */
         data class Result(val result: String, val won: Boolean?, val minutes: Int) : Update
+        /** Allenamento al servizio/colpo ([lesson] false) o lezione registrata: conteggi e pausa della telecamera. */
+        data class Training(val lesson: Boolean, val label: String, val inPlay: Int, val marked: Int, val shots: Int, val paused: Boolean) : Update
+        /** Allenamento finito: tornano i tasti della partita. */
+        data object TrainingOff : Update
     }
 
     fun parse(text: String): Update? {
@@ -65,6 +72,10 @@ object WatchProtocol {
             "N" -> if (f.size >= 3) Update.Names(f[1], f[2]) else null
             "T" -> if (f.size >= 3 && f[1].length == 1) f[2].toIntOrNull()?.let { Update.Timer(f[1][0], it.coerceIn(0, 3600)) } else null
             "R" -> if (f.size >= 4) Update.Result(f[1], when (f[2]) { "1" -> true; "2" -> false; else -> null }, f[3].toIntOrNull() ?: 0) else null
+            "W" -> if (f.size >= 7 && (f[1] == "S" || f[1] == "L")) {
+                val n = f.subList(3, 6).map { it.toIntOrNull() ?: return null }
+                Update.Training(f[1] == "L", f[2], n[0], n[1], n[2], f[6] == "1")
+            } else Update.TrainingOff
             else -> null  // H, K, C, U, X, A: per i braccialetti veri, qui non servono
         }
     }

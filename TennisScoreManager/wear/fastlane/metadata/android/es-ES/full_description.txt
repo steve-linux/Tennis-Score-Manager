@@ -5,6 +5,7 @@ La app para relojes Wear OS de Tennis Score Manager: el reloj se convierte en el
 * En la muñeca: el marcador, un punto junto a quien saca, los juegos y los sets; al final de cada juego la pantalla se pone verde y vibra.
 * Pausas con cuenta atrás: cambio de lado, descanso de fin de set, calentamiento, tiempo médico. El reloj vibra antes del final.
 * Pulso: con el sensor del reloj el teléfono lo recibe como de una banda de pecho (gráfico, calorías, marcador en la TV).
+* Entrenamiento de saque y clases grabados por el teléfono: las teclas pasan a ser Dentro y Fuera, con el recuento en la muñeca.
 * Resumen al final del partido: resultado, duración, pulso medio y máximo.
 * Pantalla en reposo que se queda en la app y tarjeta (tile) con el marcador.
 

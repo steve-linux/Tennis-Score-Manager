@@ -31,4 +31,12 @@
     <string name="result_lost">Partita finita</string>
     <string name="result_over">Partita finita</string>
     <string name="heart_summary">♥︎ media %1$d · max %2$d</string>
+    <string name="training">Allenamento</string>
+    <string name="training_lesson">Lezione</string>
+    <string name="training_paused">In pausa</string>
+    <string name="training_shots">%1$d colpi</string>
+    <string name="training_in">%1$d/%2$d dentro</string>
+    <string name="training_in_key">Dentro</string>
+    <string name="training_out_key">Fuori</string>
+    <string name="training_resume">Riprendi</string>
 </resources>

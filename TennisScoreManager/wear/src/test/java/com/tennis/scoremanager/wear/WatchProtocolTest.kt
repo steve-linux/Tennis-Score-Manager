@@ -97,4 +97,12 @@ class WatchProtocolTest {
         assertEquals("1:30", countdownText(90))
         assertEquals("0:09", countdownText(9))
     }
+
+    @Test fun trainingFromThePhone() {
+        assertEquals(Update.Training(false, "SERVIZIO", 12, 20, 20, false), WatchProtocol.parse("W|S|SERVIZIO|12|20|20|0"))
+        assertEquals(Update.Training(true, "", 3, 5, 14, true), WatchProtocol.parse("W|L||3|5|14|1"))
+        assertEquals(Update.TrainingOff, WatchProtocol.parse("W|"))
+        assertEquals(Update.TrainingOff, WatchProtocol.parse("W|S|X|1"))
+        assertNull(WatchProtocol.parse("W|S|SERVIZIO|a|20|20|0"))
+    }
 }

@@ -5,6 +5,7 @@ L'app per orologi Wear OS di Tennis Score Manager: l'orologio diventa il telecom
 * Sul polso il punteggio, il pallino di chi serve, i game e i set; a fine game lo schermo diventa verde e vibra.
 * Pause col conto alla rovescia: cambio campo, fine set, riscaldamento, medical time-out. L'orologio vibra prima della fine.
 * Battito: col sensore dell'orologio il telefono lo riceve come da una fascia cardio (grafico, calorie, tabellone TV).
+* Allenamento al servizio e lezioni filmate dal telefono: i tasti diventano Dentro e Fuori, col conteggio sul polso.
 * A fine partita il riepilogo: risultato, durata, battito medio e massimo.
 * Schermo a riposo che resta nell'app e scorciatoia (tile) col punteggio.
 

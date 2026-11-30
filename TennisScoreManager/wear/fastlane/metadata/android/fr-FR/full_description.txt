@@ -5,6 +5,7 @@ L'appli pour montres Wear OS de Tennis Score Manager : la montre devient la tél
 * Au poignet : le score, un point pour le serveur, les jeux et les sets ; en fin de jeu l'écran devient vert et vibre.
 * Pauses avec compte à rebours : changement de côté, fin de set, échauffement, temps médical. La montre vibre avant la fin.
 * Fréquence cardiaque : avec le capteur de la montre, le téléphone la reçoit comme d'une ceinture (graphique, calories, tableau sur la TV).
+* Entraînement au service et leçons filmés par le téléphone : les touches deviennent Dedans et Dehors, avec le décompte au poignet.
 * Résumé de fin de match : résultat, durée, pouls moyen et maximal.
 * Écran de repos qui reste dans l'appli et vignette (tile) avec le score.
 
