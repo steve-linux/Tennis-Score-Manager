@@ -23,6 +23,7 @@ import java.util.UUID
  *   U|                                                           annulla l'ultimo esempio di calibrazione (firmware 2.4)
  *   X|<colpo>                                                    cancella gli esempi di quel colpo (firmware 2.4)
  *   A|1 oppure A|0                                               TSM Arena accesa/spenta: SWING e connessione veloce (firmware 2.5)
+ *   N|<mio nome>|<nome avversario>                               nomi per i tasti dell'orologio (Wear OS); i braccialetti lo ignorano
  * "mio" è sempre il giocatore che indossa il braccialetto; servizio 1 = serve lui, 2 = serve l'avversario.
  * I firmware vecchi ignorano i tipi che non conoscono.
  *
@@ -52,6 +53,7 @@ object BandProtocol {
     const val EVT_UNDO = 2       // KEY2 pressione corta: annulla l'ultimo punto
     const val EVT_POWER_OFF = 3  // il braccialetto si spegne (terzo byte: OFF_*)
     const val EVT_BATTERY = 4    // KEY1 pressione lunga: mostra la batteria (solo informativo)
+    const val EVT_POINT_OTHER = 5 // solo l'orologio (Wear OS): punto all'avversario di chi lo porta
 
     // Motivo dello spegnimento (terzo byte di EVT_POWER_OFF)
     const val OFF_KEY = 0        // KEY2 tenuto premuto
@@ -76,6 +78,9 @@ object BandProtocol {
 
     fun point(mine: String, theirs: String, serve: Int, header: String) =
         "P|${clean(mine, 3)}|${clean(theirs, 3)}|$serve|${clean(header)}"
+
+    /** Nomi per i due tasti dell'orologio: chi lo porta e l'avversario. */
+    fun names(mine: String, theirs: String) = "N|${clean(mine, 14)}|${clean(theirs, 14)}"
 
     fun games(myGames: Int, theirGames: Int, mySets: Int, theirSets: Int, header: String) =
         "G|$myGames|$theirGames|$mySets|$theirSets|${clean(header)}"

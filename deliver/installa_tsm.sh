@@ -24226,7 +24226,7 @@ Die günstigste Lösung, damit die Spieler selbst zählen: zwei **Bluetooth-Self
 - **Der Bildschirm muss mit der App im Vordergrund an bleiben** (während des Matches hält die App ihn selbst an). Anders als bei den Armbändern kommen die Tasten einer Bluetooth-Tastatur nur bei der sichtbaren App an: Bei gesperrtem Bildschirm oder einer anderen geöffneten App zählen sie nicht. Bei langen Matches das Telefon laden lassen.
 - Trennt sich eine Fernbedienung während des Matches (aus, leer, zu weit weg), zeigt der orange Kasten *FERNBEDIENUNG 1 GETRENNT* und *VERBUNDEN*, wenn sie zurück ist. Viele Fernbedienungen schlafen nach einigen Minuten ohne Klick ein: Der erste Klick weckt sie und geht manchmal verloren. Sagt die Stimme den Punkt nicht an, noch einmal drücken.
 - Reichweite: etwa zehn Meter, wie Bluetooth-Kopfhörer; mit dem Telefon am Netz, in Platzmitte, sind beide Seiten abgedeckt. Batterie: meist eine Knopfzelle CR2032, die monatelang hält.
-- **Wear-OS-Uhr als Armband**: Die **TSM**-App für die Uhr (Modul `wear`, ohne Google Play Services) erscheint am Telefon als Armband: Man verbindet sie unter **Geräte** wie die anderen, ein Tipp auf **Punkt** gibt dem Träger den Punkt, **Zurück** nimmt den letzten zurück, und der Stand erscheint am Handgelenk. Einmal Vibrieren = angekommen, zweimal = das Telefon hört nicht zu.
+- **Wear-OS-Uhr als Fernbedienung**: Die **TSM**-App für die Uhr (Modul `wear`, ohne Google Play Services) erscheint am Telefon als Armband: Man verbindet sie unter **Geräte** wie die anderen. Sie hat zwei große Tasten mit den Namen: Die grüne gibt dem Träger der Uhr den Punkt, die blaue dem Gegner, so reicht eine Uhr für das ganze Match. Ein **Wischen** nach rechts oder links nimmt den letzten Punkt zurück (zum Verlassen die Taste der Uhr benutzen). Am Handgelenk sieht man den Stand, einen Punkt beim Aufschläger, Spiele und Sätze; am Ende eines Spiels wird der Bildschirm grün und vibriert. Bei gesenktem Handgelenk wechselt sie in den Ruhebildschirm, schwarz mit nur dem Stand, ohne die App zu verlassen. Vom Zifferblatt aus wischend gibt es auch die Kachel **TSM-Spielstand** mit dem Stand und einer Taste zum Öffnen. Einmal Vibrieren = angekommen, zweimal = das Telefon hört nicht zu. Die blaue Taste braucht TSM 2.9 oder neuer auf dem Telefon.
 
 ### 6.4 Schlagerkennung
 
@@ -24889,7 +24889,7 @@ The cheapest way to let the players score: two **Bluetooth selfie remotes** (the
 - **The screen must stay on with the app in front** (during the match the app keeps it on by itself). Unlike the wristbands, the keys of a Bluetooth keyboard only reach the visible app: with the screen locked or another app open they don't count. For long matches keep the phone charging.
 - If a remote disconnects during the match (switched off, flat, too far) the orange box shows *REMOTE 1 DISCONNECTED*, and *CONNECTED* when it is back. Many remotes go to sleep after a few minutes without clicks: the first click wakes them up and is sometimes lost. If the voice doesn't call the point, press again.
 - Range: about ten metres, like Bluetooth headphones; with the phone near the net, at mid-court, both ends are covered. Battery: usually a CR2032 coin cell that lasts for months.
-- **Wear OS watch as a wristband**: the **TSM** watch app (module `wear`, no Google Play Services) shows up on the phone as a wristband: connect it from **Devices** like the others, a tap on **Point** gives the point to whoever wears it, **Undo** removes the last one, and the score shows on your wrist. One vibration = received, two = the phone isn't listening.
+- **Wear OS watch as a remote**: the **TSM** watch app (module `wear`, no Google Play Services) shows up on the phone as a wristband: connect it from **Devices** like the others. It has two big keys with the names: the green one gives the point to whoever wears the watch, the blue one to the opponent, so one watch is enough to score the whole match. A **swipe** left or right undoes the last point (use the watch button to leave). Your wrist shows the score, a dot for the server, games and sets; at the end of a game the screen turns green and vibrates. With your wrist down it switches to the resting screen, black with just the score, without leaving the app. Swiping from the watch face there's also the **TSM score** tile with the score and a key to open the app. One vibration = received, two = the phone isn't listening. The blue key needs TSM 2.9 or later on the phone.
 
 ### 6.4 Stroke recognition
 
@@ -25551,7 +25551,7 @@ El sistema más económico para que los jugadores se anoten los puntos: dos **ma
 - **La pantalla debe seguir encendida con la app delante** (durante el partido la app la mantiene encendida sola). A diferencia de las pulseras, las teclas de un teclado Bluetooth solo llegan a la app visible: con la pantalla bloqueada u otra app abierta no cuentan. En partidos largos, deja el teléfono cargando.
 - Si un mando se desconecta durante el partido (apagado, sin pila, demasiado lejos) el recuadro naranja muestra *MANDO 1 DESCONECTADO*, y *CONECTADO* cuando vuelve. Muchos mandos se duermen tras unos minutos sin clics: el primer clic los despierta y a veces se pierde. Si la voz no canta el punto, pulsa otra vez.
 - Alcance: unos diez metros, como unos auriculares Bluetooth; con el teléfono junto a la red, en el centro de la pista, se cubren los dos lados. Pila: normalmente una CR2032, que dura meses.
-- **Reloj Wear OS como pulsera**: la app **TSM** para el reloj (módulo `wear`, sin Google Play Services) aparece en el teléfono como una pulsera: se conecta desde **Dispositivos** como las demás, un toque en **Punto** da el punto a quien lo lleva, **Deshacer** quita el último, y el marcador se ve en la muñeca. Una vibración = recibido, dos = el teléfono no escucha.
+- **Reloj Wear OS como mando**: la app **TSM** para el reloj (módulo `wear`, sin Google Play Services) aparece en el teléfono como una pulsera: se conecta desde **Dispositivos** como las demás. Tiene dos teclas grandes con los nombres: la verde da el punto a quien lleva el reloj, la azul al rival, así basta un reloj para marcar todo el partido. **Deslizar** a la derecha o a la izquierda deshace el último punto (para salir se usa el botón del reloj). En la muñeca se ven el marcador, un punto junto a quien saca, los juegos y los sets; al final de cada juego la pantalla se pone verde y vibra. Con la muñeca abajo pasa a la pantalla en reposo, negra y solo con el marcador, sin salir de la app. Deslizando desde la esfera está también la tarjeta **Marcador TSM** con el marcador y una tecla para abrirla. Una vibración = recibido, dos = el teléfono no escucha. La tecla azul necesita TSM 2.9 o posterior en el teléfono.
 
 ### 6.4 Reconocimiento de golpes
 
@@ -26213,7 +26213,7 @@ La solution la plus économique pour laisser les joueurs marquer : deux **télé
 - **L'écran doit rester allumé avec l'application au premier plan** (pendant le match, l'application le garde allumé toute seule). Contrairement aux bracelets, les touches d'un clavier Bluetooth n'arrivent qu'à l'application visible : écran verrouillé ou autre application ouverte, elles ne comptent pas. Pour les longs matchs, laissez le téléphone en charge.
 - Si une télécommande se déconnecte pendant le match (éteinte, pile vide, trop loin), l'encadré orange affiche *TÉLÉCOMMANDE 1 DÉCONNECTÉE*, puis *CONNECTÉE* à son retour. Beaucoup de télécommandes se mettent en veille après quelques minutes sans clic : le premier clic les réveille et se perd parfois. Si la voix n'annonce pas le point, appuyez de nouveau.
 - Portée : une dizaine de mètres, comme un casque Bluetooth ; avec le téléphone près du filet, au milieu du court, les deux côtés sont couverts. Pile : en général une CR2032, qui dure des mois.
-- **Montre Wear OS comme bracelet** : l'appli **TSM** pour la montre (module `wear`, sans Google Play Services) apparaît sur le téléphone comme un bracelet : on la connecte depuis **Appareils** comme les autres, une touche sur **Point** donne le point à celui qui la porte, **Annuler** enlève le dernier, et le score s'affiche au poignet. Une vibration = reçu, deux = le téléphone n'écoute pas.
+- **Montre Wear OS comme télécommande** : l'appli **TSM** pour la montre (module `wear`, sans Google Play Services) apparaît sur le téléphone comme un bracelet : on la connecte depuis **Appareils** comme les autres. Elle a deux grandes touches avec les noms : la verte donne le point à celui qui porte la montre, la bleue à l'adversaire, donc une seule montre suffit pour tout le match. Un **glissement** à droite ou à gauche annule le dernier point (pour sortir, utilisez le bouton de la montre). Au poignet on voit le score, un point pour le serveur, les jeux et les sets ; en fin de jeu l'écran devient vert et vibre. Poignet baissé, elle passe à l'écran de repos, noir avec seulement le score, sans quitter l'appli. En glissant depuis le cadran, il y a aussi la vignette **Score TSM** avec le score et une touche pour l'ouvrir. Une vibration = reçu, deux = le téléphone n'écoute pas. La touche bleue demande TSM 2.9 ou plus récent sur le téléphone.
 
 ### 6.4 Reconnaissance des coups
 
@@ -26875,7 +26875,7 @@ Il sistema più economico per far segnare i punti ai giocatori: due **telecomand
 - **Lo schermo deve restare acceso con l'app davanti** (in partita l'app lo tiene acceso da sola). A differenza dei braccialetti, i tasti di una tastiera Bluetooth arrivano solo all'app visibile: a schermo bloccato o con un'altra app aperta non contano. Per partite lunghe tieni il telefono in carica.
 - Se un telecomando si scollega in partita (spento, scarico, troppo lontano) il riquadro arancione mostra *TELECOMANDO 1 SCOLLEGATO*, e *COLLEGATO* quando torna. Molti telecomandi si addormentano dopo qualche minuto senza clic: il primo clic li risveglia e a volte va perso. Se la voce non dice il punto, premi ancora.
 - Portata: una decina di metri, come le cuffie Bluetooth; col telefono vicino alla rete, a metà campo, si coprono entrambi i lati. Pila: di solito una CR2032, che dura mesi.
-- **Orologio Wear OS come braccialetto**: l'app **TSM** per l'orologio (modulo `wear`, senza Google Play Services) si fa trovare dal telefono come un braccialetto: si collega da **Dispositivi** come gli altri, un tocco su **Punto** dà il punto a chi lo porta, **Annulla** toglie l'ultimo, e sul polso si vede il punteggio. Una vibrazione = arrivato, due = il telefono non ascolta.
+- **Orologio Wear OS come telecomando**: l'app **TSM** per l'orologio (modulo `wear`, senza Google Play Services) si fa trovare dal telefono come un braccialetto: si collega da **Dispositivi** come gli altri. Ha due tasti grandi coi nomi: quello verde dà il punto a chi porta l'orologio, quello blu all'avversario, così basta un orologio per segnare tutta la partita. Uno **scorrimento** a destra o a sinistra annulla l'ultimo punto (per uscire si usa il tasto dell'orologio). Sul polso si vedono il punteggio, il pallino di chi serve, i game e i set; a fine game lo schermo diventa verde e vibra. Col polso giù passa allo schermo a riposo, nero col solo punteggio, senza uscire dall'app. Scorrendo dal quadrante c'è anche la scorciatoia **TSM punteggio** col punteggio e il tasto per aprirla. Una vibrazione = arrivato, due = il telefono non ascolta. Il tasto blu serve TSM 2.9 o successivo sul telefono.
 
 ### 6.4 Riconoscimento dei colpi
 
@@ -27537,7 +27537,7 @@ O jeito mais barato de deixar os jogadores marcarem os pontos: dois **controles 
 - **A tela precisa ficar acesa com o app na frente** (durante a partida o app a mantém acesa sozinho). Diferente das pulseiras, as teclas de um teclado Bluetooth só chegam ao app visível: com a tela bloqueada ou outro app aberto elas não contam. Em partidas longas, deixe o telefone carregando.
 - Se um controle se desconecta durante a partida (desligado, sem bateria, longe demais) o quadro laranja mostra *CONTROLE 1 DESCONECTADO*, e *CONECTADO* quando volta. Muitos controles dormem depois de alguns minutos sem clique: o primeiro clique os desperta e às vezes se perde. Se a voz não anunciar o ponto, aperte de novo.
 - Alcance: uns dez metros, como um fone Bluetooth; com o telefone perto da rede, no meio da quadra, os dois lados ficam cobertos. Bateria: em geral uma CR2032, que dura meses.
-- **Relógio Wear OS como pulseira**: o app **TSM** para o relógio (módulo `wear`, sem Google Play Services) aparece no telefone como uma pulseira: conecta-se em **Dispositivos** como as outras, um toque em **Ponto** dá o ponto a quem o usa, **Desfazer** tira o último, e o placar aparece no pulso. Uma vibração = recebido, duas = o telefone não está ouvindo.
+- **Relógio Wear OS como controle**: o app **TSM** para o relógio (módulo `wear`, sem Google Play Services) aparece no telefone como uma pulseira: conecta-se em **Dispositivos** como as outras. Tem duas teclas grandes com os nomes: a verde dá o ponto a quem usa o relógio, a azul ao adversário, então basta um relógio para marcar a partida toda. **Deslizar** para a direita ou para a esquerda desfaz o último ponto (para sair, use o botão do relógio). No pulso aparecem o placar, um ponto ao lado de quem saca, os games e os sets; no fim de cada game a tela fica verde e vibra. Com o pulso abaixado, passa para a tela em repouso, preta e só com o placar, sem sair do app. Deslizando a partir do mostrador há também o bloco **Placar TSM** com o placar e uma tecla para abri-lo. Uma vibração = recebido, duas = o telefone não está ouvindo. A tecla azul precisa do TSM 2.9 ou mais recente no telefone.
 
 ### 6.4 Reconhecimento de golpes
 
@@ -29998,6 +29998,7 @@ class MatchController(
         storage.setBand(true, p2.first, p2.second)
         storage.setBand(false, p1.first, p1.second)
         ble.swapSides()
+        bandNamesSent.clear()
         Side.entries.forEach { ble.send(it, BandProtocol.message(strings.bandPaired, names().short(it), 3)) }
     }
 
@@ -30170,6 +30171,7 @@ class MatchController(
     }
 
     private fun onBandReady(side: Side) {
+        bandNamesSent.remove(side)
         scope.launch {
             // Il braccialetto mostra 3 secondi "PAIRING OK", poi a chi è associato, poi il punteggio.
             delay(3_200)
@@ -30800,6 +30802,8 @@ class MatchController(
                 showMessage(strings.msgBandOff(bandLabel(e.side), e.reason))
             }
             BandProtocol.EVT_POINT -> playerPoint(e.side)
+            // L'orologio usato come telecomando: il punto all'altro giocatore.
+            BandProtocol.EVT_POINT_OTHER -> playerPoint(e.side.other)
             BandProtocol.EVT_UNDO -> playerUndo()
         }
     }
@@ -30862,6 +30866,9 @@ class MatchController(
         rallyStrokes++
     }
 
+    /** Nomi già mandati a ogni braccialetto (per l'orologio): si rimandano solo se cambiano o dopo un ricollegamento. */
+    private val bandNamesSent = java.util.concurrent.ConcurrentHashMap<Side, String>()
+
     /** Invia ai braccialetti il punteggio visto da chi li indossa. */
     private fun pushScore(state: MatchState, t: Transition?, only: Side? = null) {
         if (options.value.mode != PlayMode.BANDS) return
@@ -30869,6 +30876,9 @@ class MatchController(
         for (side in listOf(Side.P1, Side.P2)) {
             if (only != null && side != only) continue
             val o = side.other
+            val n = BandProtocol.names(names().short(side), names().short(o))
+            // A parte dal punteggio: send() tiene solo l'ultimo messaggio e i nomi andrebbero persi.
+            if (bandNamesSent.put(side, n) != n) scope.launch { if (!ble.command(side, n)) bandNamesSent.remove(side, n) }
             val payload = when {
                 state.isFinished -> BandProtocol.message(s.bandGameSetMatch, Reports.resultLine(state, side, s), 15)
                 t?.setWinner != null -> {
@@ -32600,6 +32610,7 @@ import java.util.UUID
  *   U|                                                           annulla l'ultimo esempio di calibrazione (firmware 2.4)
  *   X|<colpo>                                                    cancella gli esempi di quel colpo (firmware 2.4)
  *   A|1 oppure A|0                                               TSM Arena accesa/spenta: SWING e connessione veloce (firmware 2.5)
+ *   N|<mio nome>|<nome avversario>                               nomi per i tasti dell'orologio (Wear OS); i braccialetti lo ignorano
  * "mio" è sempre il giocatore che indossa il braccialetto; servizio 1 = serve lui, 2 = serve l'avversario.
  * I firmware vecchi ignorano i tipi che non conoscono.
  *
@@ -32629,6 +32640,7 @@ object BandProtocol {
     const val EVT_UNDO = 2       // KEY2 pressione corta: annulla l'ultimo punto
     const val EVT_POWER_OFF = 3  // il braccialetto si spegne (terzo byte: OFF_*)
     const val EVT_BATTERY = 4    // KEY1 pressione lunga: mostra la batteria (solo informativo)
+    const val EVT_POINT_OTHER = 5 // solo l'orologio (Wear OS): punto all'avversario di chi lo porta
 
     // Motivo dello spegnimento (terzo byte di EVT_POWER_OFF)
     const val OFF_KEY = 0        // KEY2 tenuto premuto
@@ -32653,6 +32665,9 @@ object BandProtocol {
 
     fun point(mine: String, theirs: String, serve: Int, header: String) =
         "P|${clean(mine, 3)}|${clean(theirs, 3)}|$serve|${clean(header)}"
+
+    /** Nomi per i due tasti dell'orologio: chi lo porta e l'avversario. */
+    fun names(mine: String, theirs: String) = "N|${clean(mine, 14)}|${clean(theirs, 14)}"
 
     fun games(myGames: Int, theirGames: Int, mySets: Int, theirSets: Int, header: String) =
         "G|$myGames|$theirGames|$mySets|$theirSets|${clean(header)}"
@@ -122308,6 +122323,15 @@ class BandEventTest {
     }
 
     @Test
+    fun watchNamesAndPointToTheOther() {
+        assertEquals("N|ROSSI|BIANCHI / NERI", BandProtocol.names("Rossi", "Bianchi / Neri"))
+        // niente '|' che spezzerebbe i campi, accenti tolti, nomi corti per lo schermo tondo
+        assertEquals("N|DELL'ARCO/L|NICOLO", BandProtocol.names("Dell'Arco|L", "Nicolò"))
+        assertEquals("N|ABCDEFGHIJKLMN|X", BandProtocol.names("abcdefghijklmnopq", "x"))
+        assertEquals(5, BandProtocol.EVT_POINT_OTHER)
+    }
+
+    @Test
     fun helloAndAckMessages() {
         assertEquals("H|1", BandProtocol.HELLO)
         assertEquals("K|0", BandProtocol.ack(0))
@@ -135726,6 +135750,10 @@ litertFdroid = "1.4.1-fdroid"
 litertApi = "1.4.1"
 media3 = "1.11.1"
 healthConnect = "1.1.0"
+wear = "1.3.0"
+wearTiles = "1.5.0"
+wearProtolayout = "1.3.0"
+concurrentFutures = "1.2.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -135753,6 +135781,11 @@ media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", versi
 media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3" }
 media3-transformer = { group = "androidx.media3", name = "media3-transformer", version.ref = "media3" }
 media3-effect = { group = "androidx.media3", name = "media3-effect", version.ref = "media3" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activityCompose" }
+wear = { group = "androidx.wear", name = "wear", version.ref = "wear" }
+wear-tiles = { group = "androidx.wear.tiles", name = "tiles", version.ref = "wearTiles" }
+wear-protolayout = { group = "androidx.wear.protolayout", name = "protolayout", version.ref = "wearProtolayout" }
+concurrent-futures = { group = "androidx.concurrent", name = "concurrent-futures", version.ref = "concurrentFutures" }
 health-connect = { group = "androidx.health.connect", name = "connect-client", version.ref = "healthConnect" }
 
 [plugins]
@@ -142749,9 +142782,10 @@ cat > "$DEST/wear/build.gradle.kts" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// TSM sull'orologio (Wear OS): l'orologio fa da braccialetto. Annuncia via Bluetooth lo stesso servizio dei
-// braccialetti TSM, così il telefono lo collega come gli altri: un tocco dà il punto, il punteggio arriva sul polso.
-// Niente Google Play Services (per F-Droid): solo il Bluetooth di Android.
+// TSM sull'orologio (Wear OS): l'orologio fa da braccialetto e da telecomando. Annuncia via Bluetooth lo stesso
+// servizio dei braccialetti TSM, così il telefono lo collega come gli altri: due tasti danno il punto all'uno o
+// all'altro, uno scorrimento annulla, il punteggio arriva sul polso. Niente Google Play Services (per F-Droid): solo il
+// Bluetooth di Android e le librerie AndroidX per lo schermo a riposo e la scorciatoia (tile).
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -142768,8 +142802,8 @@ android {
         // Wear OS 3 (Android 11) e successivi.
         minSdk = 30
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     buildTypes {
         release {
@@ -142793,6 +142827,13 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.androidx.activity)
+    // Schermo a riposo (AmbientLifecycleObserver): resta nell'app col polso giù.
+    implementation(libs.wear)
+    // La scorciatoia scorrendo dal quadrante.
+    implementation(libs.wear.tiles)
+    implementation(libs.wear.protolayout)
+    implementation(libs.concurrent.futures)
     testImplementation(libs.junit)
 }
 TSM_EOF
@@ -142813,21 +142854,164 @@ cat > "$DEST/wear/src/main/AndroidManifest.xml" << 'TSM_EOF'
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Schermo a riposo senza uscire dall'app -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:icon="@drawable/ic_watch"
         android:label="@string/app_name"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:theme="@style/WatchTheme">
         <!-- Funziona da sola: non serve un'app compagna sul telefono oltre a TSM -->
         <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <!-- Libreria di sistema dell'orologio per lo schermo a riposo (non è Google Play Services) -->
+        <uses-library android:name="com.google.android.wearable" android:required="false" />
         <activity android:name=".WatchActivity" android:exported="true" android:taskAffinity="">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service
+            android:name=".ScoreTile"
+            android:exported="true"
+            android:icon="@drawable/ic_watch"
+            android:label="@string/tile_label"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/ic_watch" />
+        </service>
     </application>
 </manifest>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/ScoreTile.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/ScoreTile.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import android.content.Context
+import androidx.core.content.edit
+import androidx.concurrent.futures.CallbackToFutureAdapter
+import androidx.wear.protolayout.ActionBuilders
+import androidx.wear.protolayout.ColorBuilders.argb
+import androidx.wear.protolayout.DimensionBuilders.dp
+import androidx.wear.protolayout.DimensionBuilders.expand
+import androidx.wear.protolayout.DimensionBuilders.sp
+import androidx.wear.protolayout.LayoutElementBuilders
+import androidx.wear.protolayout.ModifiersBuilders
+import androidx.wear.protolayout.ResourceBuilders
+import androidx.wear.protolayout.TimelineBuilders
+import androidx.wear.tiles.RequestBuilders
+import androidx.wear.tiles.TileBuilders
+import androidx.wear.tiles.TileService
+import com.google.common.util.concurrent.ListenableFuture
+
+/**
+ * La scorciatoia (tile) di TSM: scorrendo dal quadrante si vede il punteggio della partita in corso e un tocco
+ * apre il telecomando. Senza partita invita ad aprirlo. Il punteggio lo salva [WatchActivity] a ogni messaggio.
+ */
+class ScoreTile : TileService() {
+
+    override fun onTileRequest(requestParams: RequestBuilders.TileRequest): ListenableFuture<TileBuilders.Tile> {
+        val p = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val score = p.getString(KEY_SCORE, null)
+        val open = ModifiersBuilders.Clickable.Builder()
+            .setId("open")
+            .setOnClick(
+                ActionBuilders.LaunchAction.Builder().setAndroidActivity(
+                    ActionBuilders.AndroidActivity.Builder().setPackageName(packageName).setClassName(WatchActivity::class.java.name).build(),
+                ).build(),
+            ).build()
+
+        fun text(t: String, size: Float, color: Int, bold: Boolean = false) = LayoutElementBuilders.Text.Builder()
+            .setText(t)
+            .setMaxLines(1)
+            .setFontStyle(
+                LayoutElementBuilders.FontStyle.Builder().setSize(sp(size)).setColor(argb(color))
+                    .setWeight(if (bold) LayoutElementBuilders.FONT_WEIGHT_BOLD else LayoutElementBuilders.FONT_WEIGHT_NORMAL).build(),
+            ).build()
+
+        fun gap(h: Float) = LayoutElementBuilders.Spacer.Builder().setHeight(dp(h)).build()
+
+        val button = LayoutElementBuilders.Box.Builder()
+            .setWidth(dp(110f)).setHeight(dp(44f))
+            .setModifiers(
+                ModifiersBuilders.Modifiers.Builder().setClickable(open).setBackground(
+                    ModifiersBuilders.Background.Builder().setColor(argb(LIME))
+                        .setCorner(ModifiersBuilders.Corner.Builder().setRadius(dp(22f)).build()).build(),
+                ).build(),
+            )
+            .addContent(text(getString(if (score == null) R.string.tile_open else R.string.tile_continue), 15f, INK, bold = true))
+            .build()
+
+        val column = LayoutElementBuilders.Column.Builder()
+            .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
+        if (score == null) {
+            column.addContent(text("TSM", 22f, WHITE, bold = true))
+                .addContent(gap(4f))
+                .addContent(text(getString(R.string.tile_hint), 13f, GREY))
+        } else {
+            p.getString(KEY_NAMES, null)?.takeIf { it.isNotBlank() }?.let { column.addContent(text(it, 13f, GREY)) }
+            column.addContent(text(score, 34f, WHITE, bold = true))
+            p.getString(KEY_GAMES, null)?.takeIf { it.isNotBlank() }?.let { column.addContent(text(it, 13f, LIME)) }
+        }
+        column.addContent(gap(10f)).addContent(button)
+
+        val root = LayoutElementBuilders.Box.Builder()
+            .setWidth(expand()).setHeight(expand())
+            .setModifiers(ModifiersBuilders.Modifiers.Builder().setClickable(open).build())
+            .addContent(column.build())
+            .build()
+
+        val tile = TileBuilders.Tile.Builder()
+            .setResourcesVersion(RESOURCES_VERSION)
+            .setTileTimeline(TimelineBuilders.Timeline.fromLayoutElement(root))
+            .build()
+        return CallbackToFutureAdapter.getFuture { it.set(tile) }
+    }
+
+    override fun onTileResourcesRequest(requestParams: RequestBuilders.ResourcesRequest): ListenableFuture<ResourceBuilders.Resources> {
+        val res = ResourceBuilders.Resources.Builder().setVersion(RESOURCES_VERSION).build()
+        return CallbackToFutureAdapter.getFuture { it.set(res) }
+    }
+
+    companion object {
+        private const val PREFS = "tile"
+        private const val KEY_SCORE = "score"
+        private const val KEY_NAMES = "names"
+        private const val KEY_GAMES = "games"
+        private const val RESOURCES_VERSION = "1"
+        private const val WHITE = 0xFFFFFFFF.toInt()
+        private const val GREY = 0xFF9AA8BD.toInt()
+        private const val LIME = 0xFFC6F432.toInt()
+        private const val INK = 0xFF0B1220.toInt()
+
+        /** Salva il punteggio per la scorciatoia e le chiede di ridisegnarsi (solo se è cambiato). */
+        fun save(context: Context, b: WatchScore.Board, games: String) {
+            if (!b.hasScore) return
+            val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val score = "${b.myPoints}  ${b.theirPoints}"
+            val names = if (b.me.isNotBlank() && b.them.isNotBlank()) "${b.me} – ${b.them}" else ""
+            if (p.getString(KEY_SCORE, null) == score && p.getString(KEY_NAMES, null) == names && p.getString(KEY_GAMES, null) == games) return
+            p.edit { putString(KEY_SCORE, score).putString(KEY_NAMES, names).putString(KEY_GAMES, games) }
+            update(context)
+        }
+
+        /** Partita finita o telecomando chiuso: la scorciatoia torna all'invito. */
+        fun clear(context: Context) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { clear() }
+            update(context)
+        }
+
+        private fun update(context: Context) {
+            runCatching { getUpdater(context).requestUpdate(ScoreTile::class.java) }.onFailure { android.util.Log.w("ScoreTile", "aggiornamento non chiesto", it) }
+        }
+    }
+}
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchActivity.kt
@@ -142838,89 +143022,300 @@ cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchActivity.kt" <
 package com.tennis.scoremanager.wear
 
 import android.Manifest
-import android.app.Activity
+import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.text.TextUtils
 import android.view.Gravity
-import android.view.WindowManager
+import android.view.MotionEvent
+import android.view.View
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.wear.ambient.AmbientLifecycleObserver
+import kotlin.math.abs
 
 /**
- * Lo schermo dell'orologio: il punteggio che manda il telefono, un tasto grande PUNTO e uno piccolo ANNULLA.
- * Resta acceso finché è aperta (come il telefono in partita); chiudendola il telefono vede il braccialetto spento.
+ * L'orologio come telecomando: il punteggio che manda il telefono, due tasti grandi (punto a chi porta l'orologio,
+ * punto all'avversario) e uno scorrimento orizzontale per annullare. A fine game lo schermo diventa verde e vibra.
+ * Quando il polso si abbassa passa allo schermo a riposo (nero, solo il punteggio) e resta nell'app.
+ * Chiudendola il telefono vede il braccialetto spento.
  */
-class WatchActivity : Activity() {
+class WatchActivity : ComponentActivity() {
     private lateinit var band: WatchBand
+    private val score = WatchScore()
+    private val ui = Handler(Looper.getMainLooper())
+    private var linked = false
+    private var ambient = false
+
+    private lateinit var root: FrameLayout
+    private lateinit var status: TextView
     private lateinit var big: TextView
     private lateinit var line: TextView
-    private lateinit var status: TextView
+    private lateinit var keys: LinearLayout
+    private lateinit var meKey: TextView
+    private lateinit var themKey: TextView
+    private lateinit var hint: TextView
+    private lateinit var flash: LinearLayout
+    private lateinit var flashTitle: TextView
+    private lateinit var flashBig: TextView
+    private lateinit var flashLine: TextView
+    private var statusNote: String? = null
+
     // Su Android 11 (Wear OS 3 dei primi orologi) il Bluetooth non chiede permessi a parte.
     private val perms = if (android.os.Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT) else emptyArray()
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        fun round(color: Int) = GradientDrawable().apply { setColor(color); cornerRadius = 200f }
-        status = TextView(this).apply { setTextColor(Color.parseColor("#9AA8BD")); textSize = 12f; gravity = Gravity.CENTER }
-        big = TextView(this).apply { setTextColor(Color.WHITE); textSize = 34f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; text = "–" }
-        line = TextView(this).apply { setTextColor(Color.parseColor("#C6F432")); textSize = 12f; gravity = Gravity.CENTER; maxLines = 2 }
-        val point = TextView(this).apply {
-            text = getString(R.string.point); textSize = 20f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER
-            setTextColor(Color.parseColor("#15210A")); background = round(Color.parseColor("#C6F432"))
-            setOnClickListener { tap(WatchProtocol.EVT_POINT) }
-        }
-        val undo = TextView(this).apply {
-            text = getString(R.string.undo); textSize = 13f; gravity = Gravity.CENTER
-            setTextColor(Color.WHITE); background = round(Color.parseColor("#1E2940"))
-            setOnClickListener { tap(WatchProtocol.EVT_UNDO) }
-        }
-        val dp = resources.displayMetrics.density
-        setContentView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setBackgroundColor(Color.parseColor("#0B1220"))
-            setPadding((22 * dp).toInt(), (18 * dp).toInt(), (22 * dp).toInt(), (14 * dp).toInt())
-            addView(status)
-            addView(big)
-            addView(line)
-            addView(point, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (64 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
-            addView(undo, LinearLayout.LayoutParams((110 * dp).toInt(), (34 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
-        })
-        band = WatchBand(this, onScreen = { sc -> runOnUiThread { show(sc) } }, onLink = { on -> runOnUiThread { status.text = getString(if (on) R.string.linked else R.string.waiting) } })
-        if (perms.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) begin() else requestPermissions(perms, 1)
+    private val dp get() = resources.displayMetrics.density
+
+    private val ambientCallback = object : AmbientLifecycleObserver.AmbientLifecycleCallback {
+        override fun onEnterAmbient(ambientDetails: AmbientLifecycleObserver.AmbientDetails) = setAmbient(true)
+        override fun onExitAmbient() = setAmbient(false)
+        override fun onUpdateAmbient() {}
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        lifecycle.addObserver(AmbientLifecycleObserver(this, ambientCallback))
+        setContentView(buildUi())
+        render()
+        band = WatchBand(this, onUpdate = { u -> runOnUiThread { onUpdate(u) } }, onLink = { on -> runOnUiThread { linked = on; render() } })
+        if (perms.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) begin() else requestPermissions(perms, 1)
+        demo(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        demo(intent)
+    }
+
+    /**
+     * Solo nelle build di prova: messaggi del telefono finti da adb, per l'emulatore e le schermate. Es.
+     * adb shell am start -f 0x20000000 -n <pacchetto>/<attività> --ez linked true --es tsm "N|ROSSI|BIANCHI"
+     */
+    private fun demo(intent: Intent?) {
+        if (intent == null || applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
+        if (intent.getBooleanExtra("linked", false)) { linked = true; render() }
+        intent.getStringExtra("tsm")?.split(';')?.forEach { m -> WatchProtocol.parse(m)?.let(::onUpdate) }
+        if (intent.getBooleanExtra("ambient", false)) setAmbient(true)
+    }
+
+    private fun pill(color: Int, left: Float, right: Float) = GradientDrawable().apply {
+        setColor(color)
+        cornerRadii = floatArrayOf(left, left, right, right, right, right, left, left)
+    }
+
+    private fun text(size: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
+        textSize = size; setTextColor(color); gravity = Gravity.CENTER
+        if (bold) typeface = Typeface.DEFAULT_BOLD
+    }
+
+    private fun buildUi(): View {
+        val r = 60 * dp
+        val s = 10 * dp
+        status = text(12f, GREY).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
+        big = text(34f, Color.WHITE, bold = true).apply { maxLines = 1 }
+        line = text(12f, LIME).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
+        fun key(color: Int, left: Float, right: Float, type: Int) = text(14f, INK, bold = true).apply {
+            background = pill(color, left, right)
+            maxLines = 2; ellipsize = TextUtils.TruncateAt.END
+            setPadding((6 * dp).toInt(), 0, (6 * dp).toInt(), 0)
+            setOnClickListener { tap(type) }
+        }
+        meKey = key(LIME, r, s, WatchProtocol.EVT_POINT)
+        themKey = key(BLUE, s, r, WatchProtocol.EVT_POINT_OTHER)
+        keys = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(meKey, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = (2 * dp).toInt() })
+            addView(themKey, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { marginStart = (2 * dp).toInt() })
+        }
+        hint = text(11f, GREY).apply { text = getString(R.string.swipe_to_undo) }
+        val column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+            // Sullo schermo tondo i bordi in alto e in basso sono stretti: margini più larghi lì.
+            setPadding((22 * dp).toInt(), (20 * dp).toInt(), (22 * dp).toInt(), (14 * dp).toInt())
+            addView(status, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = (14 * dp).toInt(); marginEnd = (14 * dp).toInt() })
+            addView(big)
+            addView(line, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+            addView(keys, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (60 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
+            addView(hint, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = (5 * dp).toInt() })
+        }
+        flashTitle = text(14f, INK)
+        flashBig = text(38f, INK, bold = true).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END }
+        flashLine = text(12f, INK).apply { maxLines = 2 }
+        flash = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; visibility = View.GONE
+            setPadding((24 * dp).toInt(), 0, (24 * dp).toInt(), 0)
+            addView(flashTitle); addView(flashBig); addView(flashLine)
+            // Un tocco lo chiude subito, per segnare il punto dopo senza aspettare.
+            setOnClickListener { hideFlash() }
+        }
+        root = FrameLayout(this).apply {
+            setBackgroundColor(BG)
+            addView(column, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+            addView(flash, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        }
+        return root
+    }
+
+    @Deprecated("Basta questo: l'app non ha frammenti")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        @Suppress("DEPRECATION")
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) begin() else status.text = getString(R.string.needs_bluetooth)
+        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) begin() else note(getString(R.string.needs_bluetooth), 0)
     }
 
     private fun begin() {
-        status.text = getString(if (band.start()) R.string.waiting else R.string.no_bluetooth)
+        if (!band.start()) note(getString(R.string.no_bluetooth), 0) else render()
     }
 
-    private fun show(sc: WatchProtocol.Screen) {
-        big.text = sc.big
-        line.text = listOfNotNull(sc.line.ifBlank { null }, if (sc.serving == true) "●" else null).joinToString("  ")
+    private fun onUpdate(u: WatchProtocol.Update) {
+        val f = score.apply(u)
+        // Un punto nuovo: il lampo di fine game (se c'è ancora) ha già detto quello che doveva.
+        if (u is WatchProtocol.Update.Point) hideFlash()
+        render()
+        ScoreTile.save(this, score.board, score.gamesLine(getString(R.string.set_word)))
+        if (f == null) return
+        val end = score.lastGameEnd
+        val title = when {
+            !f.game -> f.title
+            end.winner == WatchScore.Winner.UNKNOWN -> getString(if (end.setEnded) R.string.set_title else R.string.game_title)
+            else -> getString(
+                if (end.setEnded) R.string.set_won else R.string.game_won,
+                (if (end.winner == WatchScore.Winner.ME) score.board.me else score.board.them).ifBlank {
+                    getString(if (end.winner == WatchScore.Winner.ME) R.string.me else R.string.them)
+                },
+            )
+        }
+        showFlash(title, f.big, f.line, f.seconds, f.game)
+    }
+
+    private fun showFlash(title: String, bigText: String, lineText: String, seconds: Int, game: Boolean) {
+        ui.removeCallbacks(hideFlashRunnable)
+        flashTitle.text = title; flashTitle.visibility = if (title.isBlank()) View.GONE else View.VISIBLE
+        flashBig.text = bigText
+        flashLine.text = lineText; flashLine.visibility = if (lineText.isBlank()) View.GONE else View.VISIBLE
+        val fg = if (game) INK else Color.WHITE
+        listOf(flashTitle, flashBig, flashLine).forEach { it.setTextColor(if (ambient) GREY else fg) }
+        flash.setBackgroundColor(if (ambient) Color.BLACK else if (game) LIME else BG_FLASH)
+        flash.visibility = View.VISIBLE
+        if (game) vibrate(longArrayOf(0, 250))
+        ui.postDelayed(hideFlashRunnable, seconds * 1000L)
+    }
+
+    private val hideFlashRunnable = Runnable { hideFlash() }
+
+    private fun hideFlash() {
+        ui.removeCallbacks(hideFlashRunnable)
+        flash.visibility = View.GONE
+    }
+
+    /** Una nota al posto dei nomi in alto: per [ms] millisecondi, o finché non cambia qualcosa se 0. */
+    private fun note(text: String, ms: Long) {
+        statusNote = text
+        render()
+        if (ms > 0) ui.postDelayed({ if (statusNote == text) { statusNote = null; render() } }, ms)
+    }
+
+    private fun render() {
+        val b = score.board
+        status.text = statusNote ?: when {
+            !linked -> getString(R.string.waiting)
+            b.me.isNotBlank() && b.them.isNotBlank() -> "${b.me} – ${b.them}"
+            else -> getString(R.string.linked)
+        }
+        big.text = if (!b.hasScore) "–" else when (b.serving) {
+            // Il pallino sta dalla parte di chi serve.
+            true -> "●${b.myPoints}  ${b.theirPoints}"
+            false -> "${b.myPoints}  ${b.theirPoints}●"
+            null -> "${b.myPoints}  ${b.theirPoints}"
+        }
+        line.text = score.gamesLine(getString(R.string.set_word))
+        meKey.text = b.me.ifBlank { getString(R.string.me) }
+        themKey.text = b.them.ifBlank { getString(R.string.them) }
+    }
+
+    /** Schermo a riposo: nero, testi grigi e sottili, niente tasti (pochi pixel accesi, niente tocchi per sbaglio). */
+    private fun setAmbient(on: Boolean) {
+        ambient = on
+        root.setBackgroundColor(if (on) Color.BLACK else BG)
+        big.setTextColor(if (on) GREY_AMBIENT else Color.WHITE)
+        big.typeface = if (on) Typeface.DEFAULT else Typeface.DEFAULT_BOLD
+        line.setTextColor(if (on) GREY_AMBIENT else LIME)
+        status.setTextColor(if (on) GREY_AMBIENT else GREY)
+        keys.visibility = if (on) View.INVISIBLE else View.VISIBLE
+        hint.visibility = if (on) View.INVISIBLE else View.VISIBLE
+        if (on) hideFlash()
+    }
+
+    // Scorrimento orizzontale = annulla. Lo scorrimento a destra non chiude l'app (windowSwipeToDismiss spento nel tema):
+    // a metà partita sarebbe facile farlo per sbaglio.
+    private var downX = 0f
+    private var downY = 0f
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> { downX = ev.x; downY = ev.y }
+            MotionEvent.ACTION_UP -> {
+                val dx = ev.x - downX
+                val dy = ev.y - downY
+                if (!ambient && abs(dx) > 48 * dp && abs(dx) > 1.5f * abs(dy)) {
+                    // Il tasto sotto il dito non deve contare il punto.
+                    ev.action = MotionEvent.ACTION_CANCEL
+                    super.dispatchTouchEvent(ev)
+                    hideFlash()
+                    tap(WatchProtocol.EVT_UNDO)
+                    return true
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
     }
 
     private fun tap(type: Int) {
         val ok = band.send(type)
-        // Una vibrazione corta se il telefono c'è, due se nessuno ascolta.
-        getSystemService(Vibrator::class.java)?.vibrate(
-            if (ok) VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE) else VibrationEffect.createWaveform(longArrayOf(0, 60, 80, 60), -1),
+        // Una vibrazione corta se il telefono c'è (due per annulla), una lunga doppia se nessuno ascolta.
+        vibrate(
+            when {
+                !ok -> longArrayOf(0, 60, 80, 60)
+                type == WatchProtocol.EVT_UNDO -> longArrayOf(0, 30, 60, 30)
+                else -> longArrayOf(0, 40)
+            },
         )
+        if (!ok) note(getString(R.string.no_phone), 2_000)
+        else if (type == WatchProtocol.EVT_UNDO) note(getString(R.string.undone), 1_500)
+    }
+
+    private fun vibrate(pattern: LongArray) {
+        @Suppress("DEPRECATION")
+        getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createWaveform(pattern, -1))
     }
 
     override fun onDestroy() {
+        ui.removeCallbacksAndMessages(null)
         // Il telefono vede il braccialetto spento (come quando lo si spegne col tasto).
         runCatching { band.send(WatchProtocol.EVT_POWER_OFF, WatchProtocol.OFF_KEY) }
         band.stop()
+        ScoreTile.clear(this)
         super.onDestroy()
+    }
+
+    private companion object {
+        val BG = 0xFF0B1220.toInt()
+        val BG_FLASH = 0xFF1E2940.toInt()
+        val LIME = 0xFFC6F432.toInt()
+        val BLUE = 0xFF5B8DEF.toInt()
+        val INK = 0xFF0B1220.toInt()
+        val GREY = 0xFF9AA8BD.toInt()
+        val GREY_AMBIENT = 0xFFB0B0B0.toInt()
     }
 }
 TSM_EOF
@@ -142950,13 +143345,13 @@ import android.os.ParcelUuid
 
 /**
  * L'orologio come braccialetto TSM: un server GATT col servizio dei braccialetti e la pubblicità Bluetooth che
- * l'app cerca. [onScreen] riceve quello che il telefono vuole mostrare; [onLink] dice se il telefono è collegato.
+ * l'app cerca. [onUpdate] riceve quello che il telefono vuole mostrare; [onLink] dice se il telefono è collegato.
  * I permessi Bluetooth li chiede l'attività prima di [start].
  */
 @SuppressLint("MissingPermission")
 class WatchBand(
     private val context: Context,
-    private val onScreen: (WatchProtocol.Screen) -> Unit,
+    private val onUpdate: (WatchProtocol.Update) -> Unit,
     private val onLink: (Boolean) -> Unit,
 ) {
     private val manager = context.getSystemService(BluetoothManager::class.java)
@@ -142984,7 +143379,7 @@ class WatchBand(
         override fun onCharacteristicWriteRequest(
             device: BluetoothDevice, requestId: Int, c: BluetoothGattCharacteristic, preparedWrite: Boolean, responseNeeded: Boolean, offset: Int, value: ByteArray,
         ) {
-            if (c.uuid == WatchProtocol.DISPLAY) WatchProtocol.parse(String(value, Charsets.US_ASCII))?.let(onScreen)
+            if (c.uuid == WatchProtocol.DISPLAY) WatchProtocol.parse(String(value, Charsets.US_ASCII))?.let(onUpdate)
             if (responseNeeded) server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
         }
 
@@ -143071,7 +143466,8 @@ import java.util.UUID
 /**
  * Lo stesso protocollo dei braccialetti TSM (vedi ble/BandProtocol.kt nell'app e TSM_Band.ino): l'orologio è un
  * braccialetto. Eventi all'app su EVENT come [tipo, sequenza] (senza id di accensione: l'app non chiede conferme);
- * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", che qui si mostra.
+ * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", "O|..." e, solo per
+ * l'orologio, "N|mio nome|nome avversario" per i due tasti.
  */
 object WatchProtocol {
     val SERVICE: UUID = UUID.fromString("7a1e0001-5c3b-4f6e-9d2a-3e7b1c9a0f10")
@@ -143084,23 +143480,121 @@ object WatchProtocol {
     const val EVT_POINT = 1
     const val EVT_UNDO = 2
     const val EVT_POWER_OFF = 3
+    /** Punto all'avversario di chi porta l'orologio (le app prima di questo telecomando lo ignorano). */
+    const val EVT_POINT_OTHER = 5
     const val OFF_KEY = 0
 
     fun event(type: Int, seq: Int, extra: Int? = null): ByteArray =
         if (extra == null) byteArrayOf(type.toByte(), seq.toByte()) else byteArrayOf(type.toByte(), seq.toByte(), extra.toByte())
 
-    /** Cosa mostrare: [big] il punteggio grande, [line] la riga sotto, [serving] = serve chi ha l'orologio. */
-    data class Screen(val big: String, val line: String, val serving: Boolean? = null, val seconds: Int = 0)
+    /** Quello che manda il telefono. "Mio" è sempre chi porta l'orologio. */
+    sealed interface Update {
+        /** Punteggio del game; [serving]: true = serve chi ha l'orologio, false = l'avversario, null = non si sa. */
+        data class Point(val mine: String, val theirs: String, val serving: Boolean?, val header: String) : Update
+        /** Fine game (o fine set): game e set dopo quel game. */
+        data class Games(val mine: Int, val theirs: Int, val setsMine: Int, val setsTheirs: Int, val header: String) : Update
+        data class Message(val line1: String, val line2: String, val seconds: Int) : Update
+        /** Il telefono chiude il collegamento (braccialetto spento). */
+        data class Off(val line1: String, val line2: String) : Update
+        data class Names(val mine: String, val theirs: String) : Update
+    }
 
-    fun parse(text: String): Screen? {
+    fun parse(text: String): Update? {
         val f = text.split('|')
         return when (f.firstOrNull()) {
-            "P" -> if (f.size >= 5) Screen("${f[1]}  ${f[2]}", f[4], serving = when (f[3]) { "1" -> true; "2" -> false; else -> null }) else null
-            "G" -> if (f.size >= 6) Screen("${f[1]}-${f[2]}", "SET ${f[3]}-${f[4]} · ${f[5]}".trim(' ', '·')) else null
-            "M", "I" -> if (f.size >= 3) Screen(f[1], f[2], seconds = f.getOrNull(3)?.toIntOrNull() ?: 3) else null
-            "O" -> Screen(f.getOrElse(1) { "" }, f.getOrElse(2) { "" })
+            "P" -> if (f.size >= 5) Update.Point(f[1], f[2], when (f[3]) { "1" -> true; "2" -> false; else -> null }, f[4]) else null
+            "G" -> if (f.size >= 6) {
+                val n = f.subList(1, 5).map { it.toIntOrNull() ?: return null }
+                Update.Games(n[0], n[1], n[2], n[3], f[5])
+            } else null
+            "M", "I" -> if (f.size >= 3) Update.Message(f[1], f[2], (f.getOrNull(3)?.toIntOrNull() ?: 3).coerceIn(1, 30)) else null
+            "O" -> Update.Off(f.getOrElse(1) { "" }, f.getOrElse(2) { "" })
+            "N" -> if (f.size >= 3) Update.Names(f[1], f[2]) else null
             else -> null  // H, K, C, U, X, A: per i braccialetti veri, qui non servono
         }
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchScore.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchScore.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import com.tennis.scoremanager.wear.WatchProtocol.Update
+
+/**
+ * Il punteggio sul polso, messo insieme dai messaggi del telefono (che manda solo il pezzo cambiato: punti, oppure
+ * game e set a fine game). Kotlin puro, per i test.
+ */
+class WatchScore {
+    /** Quello che resta sullo schermo. [games] null = nessun game ancora finito da quando l'orologio è collegato. */
+    data class Board(
+        val me: String = "",
+        val them: String = "",
+        val myPoints: String = "",
+        val theirPoints: String = "",
+        val serving: Boolean? = null,
+        val games: Pair<Int, Int>? = null,
+        val sets: Pair<Int, Int> = 0 to 0,
+        val header: String = "",
+    ) {
+        val hasScore: Boolean get() = myPoints.isNotEmpty() || games != null
+    }
+
+    /** Schermo pieno per qualche secondo: fine game ([game] = true, in verde) o messaggio del telefono. */
+    data class Flash(val title: String, val big: String, val line: String, val seconds: Int, val game: Boolean)
+
+    /** Chi ha vinto il game appena finito: chi porta l'orologio, l'avversario, o non si sa (primo game visto). */
+    enum class Winner { ME, THEM, UNKNOWN }
+
+    data class GameEnd(val winner: Winner, val setEnded: Boolean)
+
+    var board = Board()
+        private set
+
+    /** Applica un messaggio; non null = mostrare quel lampo. [lastGameEnd] dice com'è finito l'ultimo game. */
+    fun apply(u: Update): Flash? = when (u) {
+        is Update.Names -> { board = board.copy(me = u.mine, them = u.theirs); null }
+        is Update.Point -> { board = board.copy(myPoints = u.mine, theirPoints = u.theirs, serving = u.serving, header = u.header); null }
+        is Update.Games -> {
+            val before = board
+            // Collegato a partita iniziata: il primo riepilogo porta i set già giocati, non un set appena finito.
+            val setEnded = before.games != null && u.setsMine + u.setsTheirs > before.sets.first + before.sets.second
+            val winner = when {
+                setEnded && u.setsMine > before.sets.first -> Winner.ME
+                setEnded -> Winner.THEM
+                before.games == null -> Winner.UNKNOWN
+                u.mine > before.games.first -> Winner.ME
+                u.theirs > before.games.second -> Winner.THEM
+                else -> Winner.UNKNOWN
+            }
+            lastGameEnd = GameEnd(winner, setEnded)
+            // Game nuovo: i punti ripartono; il servizio cambia, ma lo dirà il prossimo punto.
+            board = board.copy(
+                myPoints = "0", theirPoints = "0", serving = null,
+                games = if (setEnded) 0 to 0 else u.mine to u.theirs,
+                sets = u.setsMine to u.setsTheirs, header = u.header,
+            )
+            Flash("", "${u.mine}-${u.theirs}", u.header, 3, game = true)
+        }
+        is Update.Message -> Flash(u.line1, u.line2, "", u.seconds, game = false)
+        is Update.Off -> Flash(u.line1, u.line2, "", 5, game = false)
+    }
+
+    var lastGameEnd = GameEnd(Winner.UNKNOWN, false)
+        private set
+
+    /** Riga sotto il punteggio: game del set e set vinti ("4-3 · set 1-0"), più l'intestazione (tie-break, cambio campo). */
+    fun gamesLine(setWord: String): String {
+        val b = board
+        val parts = mutableListOf<String>()
+        b.games?.let { parts += "${it.first}-${it.second}" }
+        if (b.sets.first + b.sets.second > 0) parts += "$setWord ${b.sets.first}-${b.sets.second}"
+        if (b.header.isNotBlank()) parts += b.header
+        return parts.joinToString(" · ")
     }
 }
 TSM_EOF
@@ -143124,12 +143618,24 @@ cat > "$DEST/wear/src/main/res/values-de/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Punkt</string>
-    <string name="undo">Zurück</string>
     <string name="waiting">Warte auf das Telefon…</string>
     <string name="linked">Mit dem Telefon verbunden</string>
     <string name="needs_bluetooth">Bluetooth-Berechtigung nötig</string>
     <string name="no_bluetooth">Bluetooth aus oder nicht geeignet</string>
+    <string name="me">Ich</string>
+    <string name="them">Gegner</string>
+    <string name="swipe_to_undo">‹ wischen = rückgängig ›</string>
+    <string name="undone">Rückgängig</string>
+    <string name="no_phone">Das Telefon antwortet nicht</string>
+    <string name="set_word">Satz</string>
+    <string name="game_title">Spiel</string>
+    <string name="set_title">Satz</string>
+    <string name="game_won">Spiel %1$s</string>
+    <string name="set_won">Satz %1$s</string>
+    <string name="tile_label">TSM-Spielstand</string>
+    <string name="tile_hint">Punkte am Handgelenk zählen</string>
+    <string name="tile_open">Öffnen</string>
+    <string name="tile_continue">Zählen</string>
 </resources>
 TSM_EOF
 
@@ -143140,12 +143646,24 @@ cat > "$DEST/wear/src/main/res/values-en/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Point</string>
-    <string name="undo">Undo</string>
     <string name="waiting">Waiting for the phone…</string>
     <string name="linked">Linked to the phone</string>
     <string name="needs_bluetooth">Bluetooth permission needed</string>
     <string name="no_bluetooth">Bluetooth off or not supported</string>
+    <string name="me">Me</string>
+    <string name="them">Opponent</string>
+    <string name="swipe_to_undo">‹ swipe to undo ›</string>
+    <string name="undone">Undone</string>
+    <string name="no_phone">The phone isn\'t answering</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Game</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Game %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">TSM score</string>
+    <string name="tile_hint">Score points from your wrist</string>
+    <string name="tile_open">Open</string>
+    <string name="tile_continue">Score</string>
 </resources>
 TSM_EOF
 
@@ -143156,12 +143674,24 @@ cat > "$DEST/wear/src/main/res/values-es/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Punto</string>
-    <string name="undo">Deshacer</string>
     <string name="waiting">Esperando el teléfono…</string>
     <string name="linked">Conectado al teléfono</string>
     <string name="needs_bluetooth">Hace falta el permiso Bluetooth</string>
     <string name="no_bluetooth">Bluetooth apagado o no compatible</string>
+    <string name="me">Yo</string>
+    <string name="them">Rival</string>
+    <string name="swipe_to_undo">‹ desliza para deshacer ›</string>
+    <string name="undone">Deshecho</string>
+    <string name="no_phone">El teléfono no responde</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Juego</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Juego %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">Marcador TSM</string>
+    <string name="tile_hint">Marca los puntos desde la muñeca</string>
+    <string name="tile_open">Abrir</string>
+    <string name="tile_continue">Marcar</string>
 </resources>
 TSM_EOF
 
@@ -143172,12 +143702,24 @@ cat > "$DEST/wear/src/main/res/values-fr/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Point</string>
-    <string name="undo">Annuler</string>
     <string name="waiting">En attente du téléphone…</string>
     <string name="linked">Relié au téléphone</string>
     <string name="needs_bluetooth">Autorisation Bluetooth nécessaire</string>
     <string name="no_bluetooth">Bluetooth éteint ou non compatible</string>
+    <string name="me">Moi</string>
+    <string name="them">Adversaire</string>
+    <string name="swipe_to_undo">‹ glisser pour annuler ›</string>
+    <string name="undone">Annulé</string>
+    <string name="no_phone">Le téléphone ne répond pas</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Jeu</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Jeu %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">Score TSM</string>
+    <string name="tile_hint">Marquez les points au poignet</string>
+    <string name="tile_open">Ouvrir</string>
+    <string name="tile_continue">Marquer</string>
 </resources>
 TSM_EOF
 
@@ -143188,12 +143730,24 @@ cat > "$DEST/wear/src/main/res/values-pt/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Ponto</string>
-    <string name="undo">Desfazer</string>
     <string name="waiting">Aguardando o telefone…</string>
     <string name="linked">Conectado ao telefone</string>
     <string name="needs_bluetooth">É preciso a permissão Bluetooth</string>
     <string name="no_bluetooth">Bluetooth desligado ou incompatível</string>
+    <string name="me">Eu</string>
+    <string name="them">Adversário</string>
+    <string name="swipe_to_undo">‹ deslize para desfazer ›</string>
+    <string name="undone">Desfeito</string>
+    <string name="no_phone">O telefone não responde</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Game</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Game %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">Placar TSM</string>
+    <string name="tile_hint">Marque os pontos no pulso</string>
+    <string name="tile_open">Abrir</string>
+    <string name="tile_continue">Marcar</string>
 </resources>
 TSM_EOF
 
@@ -143204,12 +143758,38 @@ cat > "$DEST/wear/src/main/res/values/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <string name="app_name" translatable="false">TSM</string>
-    <string name="point">Punto</string>
-    <string name="undo">Annulla</string>
     <string name="waiting">In attesa del telefono…</string>
     <string name="linked">Collegato al telefono</string>
     <string name="needs_bluetooth">Serve il permesso Bluetooth</string>
     <string name="no_bluetooth">Bluetooth spento o non adatto</string>
+    <string name="me">Io</string>
+    <string name="them">Avversario</string>
+    <string name="swipe_to_undo">‹ scorri per annullare ›</string>
+    <string name="undone">Annullato</string>
+    <string name="no_phone">Il telefono non risponde</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Game</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Game %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">TSM punteggio</string>
+    <string name="tile_hint">Segna i punti dal polso</string>
+    <string name="tile_open">Apri</string>
+    <string name="tile_continue">Segna</string>
+</resources>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/values/styles.xml
+cat > "$DEST/wear/src/main/res/values/styles.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Lo scorrimento verso destra annulla il punto invece di chiudere l'app (a metà partita sarebbe facile farlo per sbaglio). -->
+    <style name="WatchTheme" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowSwipeToDismiss" tools:ignore="WearBackNavigation">false</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
 </resources>
 TSM_EOF
 
@@ -143220,23 +143800,74 @@ cat > "$DEST/wear/src/test/java/com/tennis/scoremanager/wear/WatchProtocolTest.k
 
 package com.tennis.scoremanager.wear
 
+import com.tennis.scoremanager.wear.WatchProtocol.Update
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WatchProtocolTest {
-    @Test fun screensFromThePhone() {
-        assertEquals(WatchProtocol.Screen("30  15", "ROSSI-BIANCHI", serving = true), WatchProtocol.parse("P|30|15|1|ROSSI-BIANCHI"))
-        assertEquals(WatchProtocol.Screen("4-3", "SET 1-0 · CAMBIO CAMPO"), WatchProtocol.parse("G|4|3|1|0|CAMBIO CAMPO"))
-        assertEquals("PALLA BREAK", WatchProtocol.parse("M|PALLA BREAK||3")!!.big)
+    @Test fun messagesFromThePhone() {
+        assertEquals(Update.Point("30", "15", true, "TIE-BREAK"), WatchProtocol.parse("P|30|15|1|TIE-BREAK"))
+        assertEquals(Update.Point("AD", "40", false, ""), WatchProtocol.parse("P|AD|40|2|"))
+        assertEquals(Update.Games(4, 3, 1, 0, "CAMBIO CAMPO"), WatchProtocol.parse("G|4|3|1|0|CAMBIO CAMPO"))
+        assertEquals(Update.Message("PALLA BREAK", "", 3), WatchProtocol.parse("M|PALLA BREAK||3"))
+        assertEquals(Update.Names("ROSSI", "BIANCHI / NERI"), WatchProtocol.parse("N|ROSSI|BIANCHI / NERI"))
         assertNull(WatchProtocol.parse("H|1"))
         assertNull(WatchProtocol.parse("P|30"))
+        assertNull(WatchProtocol.parse("G|4|x|1|0|"))
     }
 
     @Test fun eventsLikeABand() {
         assertArrayEquals(byteArrayOf(1, 7), WatchProtocol.event(WatchProtocol.EVT_POINT, 7))
+        assertArrayEquals(byteArrayOf(5, 9), WatchProtocol.event(WatchProtocol.EVT_POINT_OTHER, 9))
         assertArrayEquals(byteArrayOf(3, 8, 0), WatchProtocol.event(WatchProtocol.EVT_POWER_OFF, 8, WatchProtocol.OFF_KEY))
+    }
+
+    @Test fun scoreBuiltFromPieces() {
+        val s = WatchScore()
+        assertFalse(s.board.hasScore)
+        s.apply(Update.Names("ROSSI", "BIANCHI"))
+        assertNull(s.apply(Update.Point("40", "15", true, "")))
+        assertEquals("40", s.board.myPoints)
+        assertEquals(true, s.board.serving)
+
+        // Primo game visto: non si sa chi l'ha vinto, ma lo schermo diventa verde col punteggio dei game.
+        val f1 = s.apply(Update.Games(1, 0, 0, 0, ""))!!
+        assertTrue(f1.game)
+        assertEquals("1-0", f1.big)
+        assertEquals(WatchScore.Winner.UNKNOWN, s.lastGameEnd.winner)
+        assertEquals("0", s.board.myPoints)
+        assertNull(s.board.serving)
+        assertEquals("1-0", s.gamesLine("set"))
+
+        s.apply(Update.Games(1, 1, 0, 0, "CAMBIO CAMPO"))
+        assertEquals(WatchScore.Winner.THEM, s.lastGameEnd.winner)
+        assertEquals("1-1 · CAMBIO CAMPO", s.gamesLine("set"))
+        s.apply(Update.Point("15", "0", false, ""))
+        assertEquals("1-1", s.gamesLine("set"))
+
+        // Fine set: vince chi porta l'orologio, i game del set nuovo ripartono da 0-0.
+        s.apply(Update.Games(6, 4, 1, 0, "SET 2"))
+        assertEquals(WatchScore.GameEnd(WatchScore.Winner.ME, setEnded = true), s.lastGameEnd)
+        assertEquals("0-0 · set 1-0 · SET 2", s.gamesLine("set"))
+    }
+
+    @Test fun linkedInTheMiddleOfTheMatch() {
+        val s = WatchScore()
+        s.apply(Update.Games(4, 3, 1, 0, ""))
+        assertEquals(WatchScore.GameEnd(WatchScore.Winner.UNKNOWN, setEnded = false), s.lastGameEnd)
+        assertEquals("4-3 · set 1-0", s.gamesLine("set"))
+    }
+
+    @Test fun messagesBecomeFlashes() {
+        val s = WatchScore()
+        val f = s.apply(Update.Message("GAME SET MATCH", "6-4 6-3", 15))!!
+        assertFalse(f.game)
+        assertEquals(15, f.seconds)
+        assertEquals("GAME SET MATCH", f.title)
     }
 }
 TSM_EOF
@@ -146178,6 +146809,6 @@ class SwingDetector {
 }  // namespace swing
 TSM_EOF
 
-echo ">> Fatto / done: 504 file del progetto / project files in $DEST"
+echo ">> Fatto / done: 507 file del progetto / project files in $DEST"
 echo ">> Sketch del braccialetto / wristband sketch: $FWDIR/TSM_Band.ino"
 echo ">> Ora apri la cartella del progetto con Android Studio / now open the project folder in Android Studio (File > Open)."

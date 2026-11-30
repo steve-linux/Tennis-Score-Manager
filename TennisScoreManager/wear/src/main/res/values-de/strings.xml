@@ -3,10 +3,22 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Punkt</string>
-    <string name="undo">Zurück</string>
     <string name="waiting">Warte auf das Telefon…</string>
     <string name="linked">Mit dem Telefon verbunden</string>
     <string name="needs_bluetooth">Bluetooth-Berechtigung nötig</string>
     <string name="no_bluetooth">Bluetooth aus oder nicht geeignet</string>
+    <string name="me">Ich</string>
+    <string name="them">Gegner</string>
+    <string name="swipe_to_undo">‹ wischen = rückgängig ›</string>
+    <string name="undone">Rückgängig</string>
+    <string name="no_phone">Das Telefon antwortet nicht</string>
+    <string name="set_word">Satz</string>
+    <string name="game_title">Spiel</string>
+    <string name="set_title">Satz</string>
+    <string name="game_won">Spiel %1$s</string>
+    <string name="set_won">Satz %1$s</string>
+    <string name="tile_label">TSM-Spielstand</string>
+    <string name="tile_hint">Punkte am Handgelenk zählen</string>
+    <string name="tile_open">Öffnen</string>
+    <string name="tile_continue">Zählen</string>
 </resources>

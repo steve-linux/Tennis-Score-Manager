@@ -21,13 +21,13 @@ import android.os.ParcelUuid
 
 /**
  * L'orologio come braccialetto TSM: un server GATT col servizio dei braccialetti e la pubblicità Bluetooth che
- * l'app cerca. [onScreen] riceve quello che il telefono vuole mostrare; [onLink] dice se il telefono è collegato.
+ * l'app cerca. [onUpdate] riceve quello che il telefono vuole mostrare; [onLink] dice se il telefono è collegato.
  * I permessi Bluetooth li chiede l'attività prima di [start].
  */
 @SuppressLint("MissingPermission")
 class WatchBand(
     private val context: Context,
-    private val onScreen: (WatchProtocol.Screen) -> Unit,
+    private val onUpdate: (WatchProtocol.Update) -> Unit,
     private val onLink: (Boolean) -> Unit,
 ) {
     private val manager = context.getSystemService(BluetoothManager::class.java)
@@ -55,7 +55,7 @@ class WatchBand(
         override fun onCharacteristicWriteRequest(
             device: BluetoothDevice, requestId: Int, c: BluetoothGattCharacteristic, preparedWrite: Boolean, responseNeeded: Boolean, offset: Int, value: ByteArray,
         ) {
-            if (c.uuid == WatchProtocol.DISPLAY) WatchProtocol.parse(String(value, Charsets.US_ASCII))?.let(onScreen)
+            if (c.uuid == WatchProtocol.DISPLAY) WatchProtocol.parse(String(value, Charsets.US_ASCII))?.let(onUpdate)
             if (responseNeeded) server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
         }
 

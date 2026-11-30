@@ -3,10 +3,22 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <string name="app_name" translatable="false">TSM</string>
-    <string name="point">Punto</string>
-    <string name="undo">Annulla</string>
     <string name="waiting">In attesa del telefono…</string>
     <string name="linked">Collegato al telefono</string>
     <string name="needs_bluetooth">Serve il permesso Bluetooth</string>
     <string name="no_bluetooth">Bluetooth spento o non adatto</string>
+    <string name="me">Io</string>
+    <string name="them">Avversario</string>
+    <string name="swipe_to_undo">‹ scorri per annullare ›</string>
+    <string name="undone">Annullato</string>
+    <string name="no_phone">Il telefono non risponde</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Game</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Game %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">TSM punteggio</string>
+    <string name="tile_hint">Segna i punti dal polso</string>
+    <string name="tile_open">Apri</string>
+    <string name="tile_continue">Segna</string>
 </resources>

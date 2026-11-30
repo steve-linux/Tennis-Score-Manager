@@ -3,10 +3,22 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Punto</string>
-    <string name="undo">Deshacer</string>
     <string name="waiting">Esperando el teléfono…</string>
     <string name="linked">Conectado al teléfono</string>
     <string name="needs_bluetooth">Hace falta el permiso Bluetooth</string>
     <string name="no_bluetooth">Bluetooth apagado o no compatible</string>
+    <string name="me">Yo</string>
+    <string name="them">Rival</string>
+    <string name="swipe_to_undo">‹ desliza para deshacer ›</string>
+    <string name="undone">Deshecho</string>
+    <string name="no_phone">El teléfono no responde</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Juego</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Juego %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">Marcador TSM</string>
+    <string name="tile_hint">Marca los puntos desde la muñeca</string>
+    <string name="tile_open">Abrir</string>
+    <string name="tile_continue">Marcar</string>
 </resources>

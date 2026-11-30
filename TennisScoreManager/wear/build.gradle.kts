@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// TSM sull'orologio (Wear OS): l'orologio fa da braccialetto. Annuncia via Bluetooth lo stesso servizio dei
-// braccialetti TSM, così il telefono lo collega come gli altri: un tocco dà il punto, il punteggio arriva sul polso.
-// Niente Google Play Services (per F-Droid): solo il Bluetooth di Android.
+// TSM sull'orologio (Wear OS): l'orologio fa da braccialetto e da telecomando. Annuncia via Bluetooth lo stesso
+// servizio dei braccialetti TSM, così il telefono lo collega come gli altri: due tasti danno il punto all'uno o
+// all'altro, uno scorrimento annulla, il punteggio arriva sul polso. Niente Google Play Services (per F-Droid): solo il
+// Bluetooth di Android e le librerie AndroidX per lo schermo a riposo e la scorciatoia (tile).
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -20,8 +21,8 @@ android {
         // Wear OS 3 (Android 11) e successivi.
         minSdk = 30
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     buildTypes {
         release {
@@ -45,5 +46,12 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.androidx.activity)
+    // Schermo a riposo (AmbientLifecycleObserver): resta nell'app col polso giù.
+    implementation(libs.wear)
+    // La scorciatoia scorrendo dal quadrante.
+    implementation(libs.wear.tiles)
+    implementation(libs.wear.protolayout)
+    implementation(libs.concurrent.futures)
     testImplementation(libs.junit)
 }

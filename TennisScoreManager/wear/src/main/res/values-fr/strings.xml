@@ -3,10 +3,22 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Point</string>
-    <string name="undo">Annuler</string>
     <string name="waiting">En attente du téléphone…</string>
     <string name="linked">Relié au téléphone</string>
     <string name="needs_bluetooth">Autorisation Bluetooth nécessaire</string>
     <string name="no_bluetooth">Bluetooth éteint ou non compatible</string>
+    <string name="me">Moi</string>
+    <string name="them">Adversaire</string>
+    <string name="swipe_to_undo">‹ glisser pour annuler ›</string>
+    <string name="undone">Annulé</string>
+    <string name="no_phone">Le téléphone ne répond pas</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Jeu</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Jeu %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">Score TSM</string>
+    <string name="tile_hint">Marquez les points au poignet</string>
+    <string name="tile_open">Ouvrir</string>
+    <string name="tile_continue">Marquer</string>
 </resources>

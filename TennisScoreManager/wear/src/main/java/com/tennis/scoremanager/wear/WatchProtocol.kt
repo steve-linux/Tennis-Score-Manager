@@ -8,7 +8,8 @@ import java.util.UUID
 /**
  * Lo stesso protocollo dei braccialetti TSM (vedi ble/BandProtocol.kt nell'app e TSM_Band.ino): l'orologio è un
  * braccialetto. Eventi all'app su EVENT come [tipo, sequenza] (senza id di accensione: l'app non chiede conferme);
- * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", che qui si mostra.
+ * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", "O|..." e, solo per
+ * l'orologio, "N|mio nome|nome avversario" per i due tasti.
  */
 object WatchProtocol {
     val SERVICE: UUID = UUID.fromString("7a1e0001-5c3b-4f6e-9d2a-3e7b1c9a0f10")
@@ -21,21 +22,36 @@ object WatchProtocol {
     const val EVT_POINT = 1
     const val EVT_UNDO = 2
     const val EVT_POWER_OFF = 3
+    /** Punto all'avversario di chi porta l'orologio (le app prima di questo telecomando lo ignorano). */
+    const val EVT_POINT_OTHER = 5
     const val OFF_KEY = 0
 
     fun event(type: Int, seq: Int, extra: Int? = null): ByteArray =
         if (extra == null) byteArrayOf(type.toByte(), seq.toByte()) else byteArrayOf(type.toByte(), seq.toByte(), extra.toByte())
 
-    /** Cosa mostrare: [big] il punteggio grande, [line] la riga sotto, [serving] = serve chi ha l'orologio. */
-    data class Screen(val big: String, val line: String, val serving: Boolean? = null, val seconds: Int = 0)
+    /** Quello che manda il telefono. "Mio" è sempre chi porta l'orologio. */
+    sealed interface Update {
+        /** Punteggio del game; [serving]: true = serve chi ha l'orologio, false = l'avversario, null = non si sa. */
+        data class Point(val mine: String, val theirs: String, val serving: Boolean?, val header: String) : Update
+        /** Fine game (o fine set): game e set dopo quel game. */
+        data class Games(val mine: Int, val theirs: Int, val setsMine: Int, val setsTheirs: Int, val header: String) : Update
+        data class Message(val line1: String, val line2: String, val seconds: Int) : Update
+        /** Il telefono chiude il collegamento (braccialetto spento). */
+        data class Off(val line1: String, val line2: String) : Update
+        data class Names(val mine: String, val theirs: String) : Update
+    }
 
-    fun parse(text: String): Screen? {
+    fun parse(text: String): Update? {
         val f = text.split('|')
         return when (f.firstOrNull()) {
-            "P" -> if (f.size >= 5) Screen("${f[1]}  ${f[2]}", f[4], serving = when (f[3]) { "1" -> true; "2" -> false; else -> null }) else null
-            "G" -> if (f.size >= 6) Screen("${f[1]}-${f[2]}", "SET ${f[3]}-${f[4]} · ${f[5]}".trim(' ', '·')) else null
-            "M", "I" -> if (f.size >= 3) Screen(f[1], f[2], seconds = f.getOrNull(3)?.toIntOrNull() ?: 3) else null
-            "O" -> Screen(f.getOrElse(1) { "" }, f.getOrElse(2) { "" })
+            "P" -> if (f.size >= 5) Update.Point(f[1], f[2], when (f[3]) { "1" -> true; "2" -> false; else -> null }, f[4]) else null
+            "G" -> if (f.size >= 6) {
+                val n = f.subList(1, 5).map { it.toIntOrNull() ?: return null }
+                Update.Games(n[0], n[1], n[2], n[3], f[5])
+            } else null
+            "M", "I" -> if (f.size >= 3) Update.Message(f[1], f[2], (f.getOrNull(3)?.toIntOrNull() ?: 3).coerceIn(1, 30)) else null
+            "O" -> Update.Off(f.getOrElse(1) { "" }, f.getOrElse(2) { "" })
+            "N" -> if (f.size >= 3) Update.Names(f[1], f[2]) else null
             else -> null  // H, K, C, U, X, A: per i braccialetti veri, qui non servono
         }
     }

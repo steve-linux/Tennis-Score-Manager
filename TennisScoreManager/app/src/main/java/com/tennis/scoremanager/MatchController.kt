@@ -832,6 +832,7 @@ class MatchController(
         storage.setBand(true, p2.first, p2.second)
         storage.setBand(false, p1.first, p1.second)
         ble.swapSides()
+        bandNamesSent.clear()
         Side.entries.forEach { ble.send(it, BandProtocol.message(strings.bandPaired, names().short(it), 3)) }
     }
 
@@ -1004,6 +1005,7 @@ class MatchController(
     }
 
     private fun onBandReady(side: Side) {
+        bandNamesSent.remove(side)
         scope.launch {
             // Il braccialetto mostra 3 secondi "PAIRING OK", poi a chi è associato, poi il punteggio.
             delay(3_200)
@@ -1634,6 +1636,8 @@ class MatchController(
                 showMessage(strings.msgBandOff(bandLabel(e.side), e.reason))
             }
             BandProtocol.EVT_POINT -> playerPoint(e.side)
+            // L'orologio usato come telecomando: il punto all'altro giocatore.
+            BandProtocol.EVT_POINT_OTHER -> playerPoint(e.side.other)
             BandProtocol.EVT_UNDO -> playerUndo()
         }
     }
@@ -1696,6 +1700,9 @@ class MatchController(
         rallyStrokes++
     }
 
+    /** Nomi già mandati a ogni braccialetto (per l'orologio): si rimandano solo se cambiano o dopo un ricollegamento. */
+    private val bandNamesSent = java.util.concurrent.ConcurrentHashMap<Side, String>()
+
     /** Invia ai braccialetti il punteggio visto da chi li indossa. */
     private fun pushScore(state: MatchState, t: Transition?, only: Side? = null) {
         if (options.value.mode != PlayMode.BANDS) return
@@ -1703,6 +1710,9 @@ class MatchController(
         for (side in listOf(Side.P1, Side.P2)) {
             if (only != null && side != only) continue
             val o = side.other
+            val n = BandProtocol.names(names().short(side), names().short(o))
+            // A parte dal punteggio: send() tiene solo l'ultimo messaggio e i nomi andrebbero persi.
+            if (bandNamesSent.put(side, n) != n) scope.launch { if (!ble.command(side, n)) bandNamesSent.remove(side, n) }
             val payload = when {
                 state.isFinished -> BandProtocol.message(s.bandGameSetMatch, Reports.resultLine(state, side, s), 15)
                 t?.setWinner != null -> {
