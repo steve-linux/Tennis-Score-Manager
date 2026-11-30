@@ -33,14 +33,20 @@ class WatchBand(
     private val manager = context.getSystemService(BluetoothManager::class.java)
     private var server: BluetoothGattServer? = null
     private val subscribers = mutableSetOf<BluetoothDevice>()
+    /** Telefoni che ascoltano il battito (la sezione «Fasce cardio» di TSM, come per una fascia). */
+    private val heartSubscribers = mutableSetOf<BluetoothDevice>()
     private var seq = 0
     private lateinit var event: BluetoothGattCharacteristic
+    private var heartChar: BluetoothGattCharacteristic? = null
 
     private val advertiseCallback = object : AdvertiseCallback() {}
 
     private val callback = object : BluetoothGattServerCallback() {
         override fun onConnectionStateChange(device: BluetoothDevice, status: Int, newState: Int) {
-            if (newState != android.bluetooth.BluetoothProfile.STATE_CONNECTED) subscribers.remove(device)
+            if (newState != android.bluetooth.BluetoothProfile.STATE_CONNECTED) {
+                subscribers.remove(device)
+                heartSubscribers.remove(device)
+            }
             onLink(subscribers.isNotEmpty() || newState == android.bluetooth.BluetoothProfile.STATE_CONNECTED)
         }
 
@@ -67,11 +73,15 @@ class WatchBand(
                 if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) subscribers += device else subscribers -= device
                 onLink(subscribers.isNotEmpty())
             }
+            if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.HEART_MEASUREMENT) {
+                if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) heartSubscribers += device else heartSubscribers -= device
+            }
             if (responseNeeded) server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
         }
 
         override fun onDescriptorReadRequest(device: BluetoothDevice, requestId: Int, offset: Int, d: BluetoothGattDescriptor) {
-            val on = device in subscribers && d.characteristic.uuid == WatchProtocol.EVENT
+            val on = (device in subscribers && d.characteristic.uuid == WatchProtocol.EVENT) ||
+                (device in heartSubscribers && d.characteristic.uuid == WatchProtocol.HEART_MEASUREMENT)
             server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0,
                 if (on) BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE)
         }
@@ -79,8 +89,11 @@ class WatchBand(
 
     private fun battery(): Int = context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)?.coerceIn(0, 100) ?: 100
 
-    /** false = Bluetooth spento o senza pubblicità (alcuni orologi non la fanno). */
-    fun start(): Boolean {
+    /**
+     * false = Bluetooth spento o senza pubblicità (alcuni orologi non la fanno). [heart] = offrire anche il servizio
+     * cardio standard (c'è il sensore e il permesso): il telefono vede l'orologio anche tra le fasce.
+     */
+    fun start(heart: Boolean): Boolean {
         val adapter = manager?.adapter ?: return false
         if (!adapter.isEnabled) return false
         val advertiser = adapter.bluetoothLeAdvertiser ?: return false
@@ -98,10 +111,20 @@ class WatchBand(
         })
         val level = BluetoothGattCharacteristic(WatchProtocol.BATTERY_LEVEL, BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ)
         s.addService(BluetoothGattService(WatchProtocol.BATTERY_SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply { addCharacteristic(level) })
+        if (heart) {
+            val hr = BluetoothGattCharacteristic(WatchProtocol.HEART_MEASUREMENT, BluetoothGattCharacteristic.PROPERTY_NOTIFY, 0).apply {
+                addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE))
+            }
+            heartChar = hr
+            s.addService(BluetoothGattService(WatchProtocol.HEART_SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply { addCharacteristic(hr) })
+        }
         // Il nome resta quello dell'orologio (es. "Galaxy Watch"): è quello che l'app mostra tra i braccialetti trovati.
         advertiser.startAdvertising(
             AdvertiseSettings.Builder().setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY).setConnectable(true).setTimeout(0).build(),
-            AdvertiseData.Builder().addServiceUuid(ParcelUuid(WatchProtocol.SERVICE)).setIncludeDeviceName(false).build(),
+            // Servizio TSM (128 bit) e, col sensore, quello cardio (16 bit): ci stanno insieme nei 31 byte.
+            AdvertiseData.Builder().addServiceUuid(ParcelUuid(WatchProtocol.SERVICE))
+                .apply { if (heart) addServiceUuid(ParcelUuid(WatchProtocol.HEART_SERVICE)) }
+                .setIncludeDeviceName(false).build(),
             AdvertiseData.Builder().setIncludeDeviceName(true).build(),
             advertiseCallback,
         )
@@ -121,10 +144,22 @@ class WatchBand(
         return true
     }
 
+    /** Battito ai telefoni che lo ascoltano (come una fascia toracica). */
+    fun sendHeart(bpm: Int, contact: Boolean) {
+        val s = server ?: return
+        val c = heartChar ?: return
+        val value = WatchProtocol.heart(bpm, contact)
+        for (d in heartSubscribers.toList()) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) s.notifyCharacteristicChanged(d, c, false, value)
+            else @Suppress("DEPRECATION") { c.value = value; s.notifyCharacteristicChanged(d, c, false) }
+        }
+    }
+
     fun stop() {
         runCatching { manager?.adapter?.bluetoothLeAdvertiser?.stopAdvertising(advertiseCallback) }
         runCatching { server?.close() }
         server = null
         subscribers.clear()
+        heartSubscribers.clear()
     }
 }

@@ -24,6 +24,9 @@ import java.util.UUID
  *   X|<colpo>                                                    cancella gli esempi di quel colpo (firmware 2.4)
  *   A|1 oppure A|0                                               TSM Arena accesa/spenta: SWING e connessione veloce (firmware 2.5)
  *   N|<mio nome>|<nome avversario>                               nomi per i tasti dell'orologio (Wear OS); i braccialetti lo ignorano
+ *   T|<pausa>|<secondi>                                          pausa col conto alla rovescia (solo orologio): C cambio campo, S fine set,
+ *                                                                B tie-break o primo game, W riscaldamento, M medical, T bagno
+ *   R|<risultato>|<1 vinta, 2 persa, 0 non si sa>|<minuti>       fine partita, per il riepilogo sull'orologio
  * "mio" è sempre il giocatore che indossa il braccialetto; servizio 1 = serve lui, 2 = serve l'avversario.
  * I firmware vecchi ignorano i tipi che non conoscono.
  *
@@ -78,6 +81,16 @@ object BandProtocol {
 
     fun point(mine: String, theirs: String, serve: Int, header: String) =
         "P|${clean(mine, 3)}|${clean(theirs, 3)}|$serve|${clean(header)}"
+
+    /** Conto alla rovescia di una pausa sull'orologio ([kind] = una lettera di [TIMER_KINDS]). */
+    fun timer(kind: Char, seconds: Int) = "T|$kind|$seconds"
+
+    /** Lettere delle pause per [timer]. */
+    const val TIMER_KINDS = "CSBWMT"
+
+    /** Fine partita per l'orologio: risultato visto da chi lo porta, vinta o persa, durata. */
+    fun result(result: String, won: Boolean?, minutes: Int) =
+        "R|${clean(result, 28)}|${when (won) { true -> 1; false -> 2; null -> 0 }}|$minutes"
 
     /** Nomi per i due tasti dell'orologio: chi lo porta e l'avversario. */
     fun names(mine: String, theirs: String) = "N|${clean(mine, 14)}|${clean(theirs, 14)}"

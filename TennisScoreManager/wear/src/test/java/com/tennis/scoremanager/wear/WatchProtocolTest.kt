@@ -72,4 +72,29 @@ class WatchProtocolTest {
         assertEquals(15, f.seconds)
         assertEquals("GAME SET MATCH", f.title)
     }
+
+    @Test fun timersResultAndHeart() {
+        assertEquals(Update.Timer('C', 90), WatchProtocol.parse("T|C|90"))
+        assertEquals(Update.Timer('S', 0), WatchProtocol.parse("T|S|0"))
+        assertNull(WatchProtocol.parse("T|CC|90"))
+        assertEquals(Update.Result("6-4 3-6 7-6(5)", true, 84), WatchProtocol.parse("R|6-4 3-6 7-6(5)|1|84"))
+        assertEquals(Update.Result("W.O.", null, 0), WatchProtocol.parse("R|W.O.|0|0"))
+        // Heart Rate Measurement come una fascia: flag contatto riconosciuto (0x04) e presente (0x02)
+        assertArrayEquals(byteArrayOf(0x06, 132.toByte()), WatchProtocol.heart(132, true))
+        assertArrayEquals(byteArrayOf(0x04, 0), WatchProtocol.heart(0, false))
+    }
+
+    @Test fun heartStatsAndTexts() {
+        val h = HeartStats()
+        assertNull(h.average)
+        listOf(120, 140, 0, 300, 160).forEach(h::add)  // 0 e 300 non sono battiti
+        assertEquals(140, h.average)
+        assertEquals(160, h.max)
+        h.reset()
+        assertNull(h.average)
+        assertEquals("52'", durationText(52))
+        assertEquals("1h 04'", durationText(64))
+        assertEquals("1:30", countdownText(90))
+        assertEquals("0:09", countdownText(9))
+    }
 }

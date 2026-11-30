@@ -62,6 +62,8 @@ class WatchScore {
         }
         is Update.Message -> Flash(u.line1, u.line2, "", u.seconds, game = false)
         is Update.Off -> Flash(u.line1, u.line2, "", 5, game = false)
+        // Le pause e il riepilogo li mostra l'attività (contano il tempo e il battito dell'orologio).
+        is Update.Timer, is Update.Result -> null
     }
 
     var lastGameEnd = GameEnd(Winner.UNKNOWN, false)
@@ -77,3 +79,30 @@ class WatchScore {
         return parts.joinToString(" · ")
     }
 }
+
+/** Battito misurato dall'orologio durante una partita: media e massimo per il riepilogo. */
+class HeartStats {
+    private var sum = 0L
+    private var count = 0
+    var max = 0
+        private set
+
+    val average: Int? get() = if (count == 0) null else (sum / count).toInt()
+
+    fun add(bpm: Int) {
+        if (bpm !in 30..240) return
+        sum += bpm
+        count++
+        if (bpm > max) max = bpm
+    }
+
+    fun reset() {
+        sum = 0; count = 0; max = 0
+    }
+}
+
+/** Durata come la scrive un tabellone: 52' oppure 1h 24'. */
+fun durationText(minutes: Int): String = if (minutes < 60) "$minutes'" else "${minutes / 60}h ${"%02d".format(minutes % 60)}'"
+
+/** Conto alla rovescia: 1:24, 0:09. */
+fun countdownText(seconds: Int): String = "${seconds / 60}:${"%02d".format(seconds % 60)}"

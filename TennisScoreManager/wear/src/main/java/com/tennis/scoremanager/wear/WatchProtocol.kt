@@ -9,7 +9,9 @@ import java.util.UUID
  * Lo stesso protocollo dei braccialetti TSM (vedi ble/BandProtocol.kt nell'app e TSM_Band.ino): l'orologio è un
  * braccialetto. Eventi all'app su EVENT come [tipo, sequenza] (senza id di accensione: l'app non chiede conferme);
  * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", "O|..." e, solo per
- * l'orologio, "N|mio nome|nome avversario" per i due tasti.
+ * l'orologio, "N|mio nome|nome avversario" per i due tasti, "T|pausa|secondi" per il conto alla rovescia e
+ * "R|risultato|1 vinta, 2 persa|minuti" per il riepilogo.
+ * In più l'orologio offre il servizio cardio standard (come le fasce): il telefono lo collega da «Fasce cardio».
  */
 object WatchProtocol {
     val SERVICE: UUID = UUID.fromString("7a1e0001-5c3b-4f6e-9d2a-3e7b1c9a0f10")
@@ -18,6 +20,8 @@ object WatchProtocol {
     val BATTERY_SERVICE: UUID = UUID.fromString("0000180f-0000-1000-8000-00805f9b34fb")
     val BATTERY_LEVEL: UUID = UUID.fromString("00002a19-0000-1000-8000-00805f9b34fb")
     val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+    val HEART_SERVICE: UUID = UUID.fromString("0000180d-0000-1000-8000-00805f9b34fb")
+    val HEART_MEASUREMENT: UUID = UUID.fromString("00002a37-0000-1000-8000-00805f9b34fb")
 
     const val EVT_POINT = 1
     const val EVT_UNDO = 2
@@ -25,6 +29,9 @@ object WatchProtocol {
     /** Punto all'avversario di chi porta l'orologio (le app prima di questo telecomando lo ignorano). */
     const val EVT_POINT_OTHER = 5
     const val OFF_KEY = 0
+
+    /** Heart Rate Measurement standard: flag (battito a 8 bit; contatto con la pelle riconosciuto e, se c'è, presente) e battito. */
+    fun heart(bpm: Int, contact: Boolean): ByteArray = byteArrayOf((if (contact) 0x06 else 0x04).toByte(), bpm.coerceIn(0, 255).toByte())
 
     fun event(type: Int, seq: Int, extra: Int? = null): ByteArray =
         if (extra == null) byteArrayOf(type.toByte(), seq.toByte()) else byteArrayOf(type.toByte(), seq.toByte(), extra.toByte())
@@ -39,6 +46,10 @@ object WatchProtocol {
         /** Il telefono chiude il collegamento (braccialetto spento). */
         data class Off(val line1: String, val line2: String) : Update
         data class Names(val mine: String, val theirs: String) : Update
+        /** Pausa col conto alla rovescia: [kind] una lettera di "CSBWMT", [seconds] 0 = finita. */
+        data class Timer(val kind: Char, val seconds: Int) : Update
+        /** Fine partita: risultato visto da chi porta l'orologio, [won] null = non si sa, durata in minuti. */
+        data class Result(val result: String, val won: Boolean?, val minutes: Int) : Update
     }
 
     fun parse(text: String): Update? {
@@ -52,6 +63,8 @@ object WatchProtocol {
             "M", "I" -> if (f.size >= 3) Update.Message(f[1], f[2], (f.getOrNull(3)?.toIntOrNull() ?: 3).coerceIn(1, 30)) else null
             "O" -> Update.Off(f.getOrElse(1) { "" }, f.getOrElse(2) { "" })
             "N" -> if (f.size >= 3) Update.Names(f[1], f[2]) else null
+            "T" -> if (f.size >= 3 && f[1].length == 1) f[2].toIntOrNull()?.let { Update.Timer(f[1][0], it.coerceIn(0, 3600)) } else null
+            "R" -> if (f.size >= 4) Update.Result(f[1], when (f[2]) { "1" -> true; "2" -> false; else -> null }, f[3].toIntOrNull() ?: 0) else null
             else -> null  // H, K, C, U, X, A: per i braccialetti veri, qui non servono
         }
     }

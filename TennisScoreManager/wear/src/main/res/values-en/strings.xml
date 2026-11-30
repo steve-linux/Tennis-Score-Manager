@@ -21,4 +21,14 @@
     <string name="tile_hint">Score points from your wrist</string>
     <string name="tile_open">Open</string>
     <string name="tile_continue">Score</string>
+    <string name="timer_changeover">Changeover</string>
+    <string name="timer_set">Set break</string>
+    <string name="timer_walk">Change ends</string>
+    <string name="timer_warmup">Warm-up</string>
+    <string name="timer_medical">Medical time-out</string>
+    <string name="timer_toilet">Toilet break</string>
+    <string name="result_won">You won!</string>
+    <string name="result_lost">Match over</string>
+    <string name="result_over">Match over</string>
+    <string name="heart_summary">♥︎ avg %1$d · max %2$d</string>
 </resources>

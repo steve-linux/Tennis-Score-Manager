@@ -30,7 +30,9 @@ import kotlin.math.abs
  * L'orologio come telecomando: il punteggio che manda il telefono, due tasti grandi (punto a chi porta l'orologio,
  * punto all'avversario) e uno scorrimento orizzontale per annullare. A fine game lo schermo diventa verde e vibra.
  * Quando il polso si abbassa passa allo schermo a riposo (nero, solo il punteggio) e resta nell'app.
- * Chiudendola il telefono vede il braccialetto spento.
+ * Nelle pause (cambio campo, fine set, riscaldamento) il conto alla rovescia del telefono prende il posto del
+ * punteggio e vibra alla fine; a fine partita resta il riepilogo con durata e battito. Col sensore il battito va
+ * anche al telefono, come da una fascia. Chiudendola il telefono vede il braccialetto spento.
  */
 class WatchActivity : ComponentActivity() {
     private lateinit var band: WatchBand
@@ -38,6 +40,16 @@ class WatchActivity : ComponentActivity() {
     private val ui = Handler(Looper.getMainLooper())
     private var linked = false
     private var ambient = false
+    private lateinit var heart: WatchHeart
+    /** Ultimo battito valido (0 = nessuno) e quelli della partita in corso, per il riepilogo. */
+    private var bpm = 0
+    private val matchHeart = HeartStats()
+    /** Il riepilogo è sullo schermo: il battito dopo la partita non entra nella media. */
+    private var matchOver = false
+    /** Pausa in corso: lettera della pausa e fine (orologio monotono), null = nessuna. */
+    private var timerKind: Char? = null
+    private var timerEnd = 0L
+    private var timerWarned = false
 
     private lateinit var root: FrameLayout
     private lateinit var status: TextView
@@ -54,7 +66,10 @@ class WatchActivity : ComponentActivity() {
     private var statusNote: String? = null
 
     // Su Android 11 (Wear OS 3 dei primi orologi) il Bluetooth non chiede permessi a parte.
-    private val perms = if (android.os.Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT) else emptyArray()
+    private val btPerms = if (android.os.Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT) else emptyArray()
+    // Il battito: da Wear OS 6 (Android 16) c'è il permesso a parte di Health Connect, prima BODY_SENSORS.
+    private val heartPerm = if (android.os.Build.VERSION.SDK_INT >= 36) "android.permission.health.READ_HEART_RATE" else Manifest.permission.BODY_SENSORS
+    private fun granted(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
 
     private val dp get() = resources.displayMetrics.density
 
@@ -70,7 +85,9 @@ class WatchActivity : ComponentActivity() {
         setContentView(buildUi())
         render()
         band = WatchBand(this, onUpdate = { u -> runOnUiThread { onUpdate(u) } }, onLink = { on -> runOnUiThread { linked = on; render() } })
-        if (perms.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) begin() else requestPermissions(perms, 1)
+        heart = WatchHeart(this) { b, contact -> runOnUiThread { onBeat(b, contact) } }
+        val missing = (btPerms + if (heart.available) arrayOf(heartPerm) else emptyArray()).filterNot(::granted)
+        if (missing.isEmpty()) begin() else requestPermissions(missing.toTypedArray(), 1)
         demo(intent)
     }
 
@@ -87,6 +104,7 @@ class WatchActivity : ComponentActivity() {
         if (intent == null || applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
         if (intent.getBooleanExtra("linked", false)) { linked = true; render() }
         intent.getStringExtra("tsm")?.split(';')?.forEach { m -> WatchProtocol.parse(m)?.let(::onUpdate) }
+        intent.getIntExtra("bpm", 0).takeIf { it > 0 }?.let { onBeat(it, true) }
         if (intent.getBooleanExtra("ambient", false)) setAmbient(true)
     }
 
@@ -152,17 +170,114 @@ class WatchActivity : ComponentActivity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         @Suppress("DEPRECATION")
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) begin() else note(getString(R.string.needs_bluetooth), 0)
+        // Senza il permesso del battito il telecomando funziona lo stesso.
+        if (btPerms.all(::granted)) begin() else note(getString(R.string.needs_bluetooth), 0)
     }
 
     private fun begin() {
-        if (!band.start()) note(getString(R.string.no_bluetooth), 0) else render()
+        val withHeart = heart.available && granted(heartPerm) && heart.start()
+        if (!band.start(heart = withHeart)) note(getString(R.string.no_bluetooth), 0) else render()
+    }
+
+    private fun onBeat(b: Int, contact: Boolean) {
+        band.sendHeart(b, contact)
+        bpm = if (contact) b else 0
+        // Conta solo a partita in corso: dal primo punteggio al riepilogo.
+        if (contact && score.board.hasScore && !matchOver) matchHeart.add(b)
+        renderHeart()
+    }
+
+    private fun renderHeart() {
+        hint.text = if (bpm > 0) "♥\uFE0E $bpm" else getString(R.string.swipe_to_undo)
+        hint.setTextColor(if (ambient) GREY_AMBIENT else if (bpm > 0) HEART else GREY)
+    }
+
+    // ------------------------------------------------------------------ pause col conto alla rovescia
+
+    private fun startTimer(kind: Char, seconds: Int) {
+        ui.removeCallbacks(timerTick)
+        if (seconds <= 0) { stopTimer(); return }
+        timerKind = kind
+        timerEnd = android.os.SystemClock.elapsedRealtime() + seconds * 1000L
+        timerWarned = seconds <= 15
+        timerTick.run()
+    }
+
+    private fun stopTimer() {
+        ui.removeCallbacks(timerTick)
+        if (timerKind == null) return
+        timerKind = null
+        render()
+    }
+
+    private fun timerLeft(): Int = ((timerEnd - android.os.SystemClock.elapsedRealtime() + 999) / 1000).toInt().coerceAtLeast(0)
+
+    private val timerTick: Runnable = object : Runnable {
+        override fun run() {
+            if (timerKind == null) return
+            val left = timerLeft()
+            if (left == 0) {
+                // Fine pausa: vibrazione lunga, si torna al punteggio.
+                vibrate(longArrayOf(0, 500, 150, 500))
+                stopTimer()
+                return
+            }
+            if (left <= 15 && !timerWarned) {
+                timerWarned = true
+                vibrate(longArrayOf(0, 80, 100, 80))
+            }
+            render()
+            ui.postDelayed(this, 1000L - (timerEnd - android.os.SystemClock.elapsedRealtime()).mod(1000L))
+        }
+    }
+
+    private fun timerLabel(kind: Char): String = getString(
+        when (kind) {
+            'C' -> R.string.timer_changeover
+            'S' -> R.string.timer_set
+            'W' -> R.string.timer_warmup
+            'M' -> R.string.timer_medical
+            'T' -> R.string.timer_toilet
+            else -> R.string.timer_walk
+        },
+    )
+
+    // ------------------------------------------------------------------ riepilogo
+
+    private fun showResult(r: WatchProtocol.Update.Result) {
+        stopTimer()
+        matchOver = true
+        val parts = mutableListOf<String>()
+        if (r.minutes > 0) parts += durationText(r.minutes)
+        matchHeart.average?.let { parts += getString(R.string.heart_summary, it, matchHeart.max) }
+        val title = getString(
+            when (r.won) {
+                true -> R.string.result_won
+                false -> R.string.result_lost
+                null -> R.string.result_over
+            },
+        )
+        val detail = parts.joinToString(" · ")
+        // Resta finché non si tocca: è il momento di guardarlo, non di segnare.
+        showFlash(title, r.result, detail, 0, game = false, bigSize = 26f)
+        vibrate(longArrayOf(0, 200, 120, 200, 120, 400))
+        ScoreTile.saveText(this, title, r.result, detail)
     }
 
     private fun onUpdate(u: WatchProtocol.Update) {
+        when (u) {
+            is WatchProtocol.Update.Timer -> { startTimer(u.kind, u.seconds); return }
+            is WatchProtocol.Update.Result -> { showResult(u); return }
+            // Un punto nuovo: la pausa è finita e il lampo di fine game (se c'è ancora) ha già detto quello che doveva.
+            is WatchProtocol.Update.Point -> {
+                stopTimer()
+                hideFlash()
+                // Un punto dopo il riepilogo: partita nuova (o fine annullata), il battito riparte da zero.
+                if (matchOver) { matchOver = false; matchHeart.reset() }
+            }
+            else -> {}
+        }
         val f = score.apply(u)
-        // Un punto nuovo: il lampo di fine game (se c'è ancora) ha già detto quello che doveva.
-        if (u is WatchProtocol.Update.Point) hideFlash()
         render()
         ScoreTile.save(this, score.board, score.gamesLine(getString(R.string.set_word)))
         if (f == null) return
@@ -180,9 +295,11 @@ class WatchActivity : ComponentActivity() {
         showFlash(title, f.big, f.line, f.seconds, f.game)
     }
 
-    private fun showFlash(title: String, bigText: String, lineText: String, seconds: Int, game: Boolean) {
+    /** Schermo pieno; [seconds] 0 = resta finché non si tocca. */
+    private fun showFlash(title: String, bigText: String, lineText: String, seconds: Int, game: Boolean, bigSize: Float = 38f) {
         ui.removeCallbacks(hideFlashRunnable)
         flashTitle.text = title; flashTitle.visibility = if (title.isBlank()) View.GONE else View.VISIBLE
+        flashBig.textSize = bigSize
         flashBig.text = bigText
         flashLine.text = lineText; flashLine.visibility = if (lineText.isBlank()) View.GONE else View.VISIBLE
         val fg = if (game) INK else Color.WHITE
@@ -190,7 +307,7 @@ class WatchActivity : ComponentActivity() {
         flash.setBackgroundColor(if (ambient) Color.BLACK else if (game) LIME else BG_FLASH)
         flash.visibility = View.VISIBLE
         if (game) vibrate(longArrayOf(0, 250))
-        ui.postDelayed(hideFlashRunnable, seconds * 1000L)
+        if (seconds > 0) ui.postDelayed(hideFlashRunnable, seconds * 1000L)
     }
 
     private val hideFlashRunnable = Runnable { hideFlash() }
@@ -209,12 +326,14 @@ class WatchActivity : ComponentActivity() {
 
     private fun render() {
         val b = score.board
+        val tk = timerKind
         status.text = statusNote ?: when {
+            tk != null -> timerLabel(tk)
             !linked -> getString(R.string.waiting)
             b.me.isNotBlank() && b.them.isNotBlank() -> "${b.me} – ${b.them}"
             else -> getString(R.string.linked)
         }
-        big.text = if (!b.hasScore) "–" else when (b.serving) {
+        big.text = if (tk != null) countdownText(timerLeft()) else if (!b.hasScore) "–" else when (b.serving) {
             // Il pallino sta dalla parte di chi serve.
             true -> "●${b.myPoints}  ${b.theirPoints}"
             false -> "${b.myPoints}  ${b.theirPoints}●"
@@ -234,8 +353,15 @@ class WatchActivity : ComponentActivity() {
         line.setTextColor(if (on) GREY_AMBIENT else LIME)
         status.setTextColor(if (on) GREY_AMBIENT else GREY)
         keys.visibility = if (on) View.INVISIBLE else View.VISIBLE
-        hint.visibility = if (on) View.INVISIBLE else View.VISIBLE
-        if (on) hideFlash()
+        // A riposo resta il battito (se c'è), non il suggerimento.
+        hint.visibility = if (on && bpm == 0) View.INVISIBLE else View.VISIBLE
+        renderHeart()
+        // Il riepilogo resta anche a riposo; i lampi brevi no.
+        if (on && !matchOver) hideFlash()
+        if (flash.visibility == View.VISIBLE) {
+            flash.setBackgroundColor(if (on) Color.BLACK else BG_FLASH)
+            listOf(flashTitle, flashBig, flashLine).forEach { it.setTextColor(if (on) GREY_AMBIENT else Color.WHITE) }
+        }
     }
 
     // Scorrimento orizzontale = annulla. Lo scorrimento a destra non chiude l'app (windowSwipeToDismiss spento nel tema):
@@ -285,6 +411,7 @@ class WatchActivity : ComponentActivity() {
         ui.removeCallbacksAndMessages(null)
         // Il telefono vede il braccialetto spento (come quando lo si spegne col tasto).
         runCatching { band.send(WatchProtocol.EVT_POWER_OFF, WatchProtocol.OFF_KEY) }
+        heart.stop()
         band.stop()
         ScoreTile.clear(this)
         super.onDestroy()
@@ -298,5 +425,6 @@ class WatchActivity : ComponentActivity() {
         val INK = 0xFF0B1220.toInt()
         val GREY = 0xFF9AA8BD.toInt()
         val GREY_AMBIENT = 0xFFB0B0B0.toInt()
+        val HEART = 0xFFF08A8A.toInt()
     }
 }

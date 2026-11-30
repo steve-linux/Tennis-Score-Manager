@@ -1714,7 +1714,12 @@ class MatchController(
             // A parte dal punteggio: send() tiene solo l'ultimo messaggio e i nomi andrebbero persi.
             if (bandNamesSent.put(side, n) != n) scope.launch { if (!ble.command(side, n)) bandNamesSent.remove(side, n) }
             val payload = when {
-                state.isFinished -> BandProtocol.message(s.bandGameSetMatch, Reports.resultLine(state, side, s), 15)
+                state.isFinished -> {
+                    // Per il riepilogo dell'orologio (i braccialetti lo ignorano): a parte, come i nomi.
+                    val r = BandProtocol.result(Reports.resultLine(state, side, s), state.winner?.let { it == side }, (currentClock() / 60_000).toInt())
+                    if (ble.isReady(side)) scope.launch { ble.command(side, r) }
+                    BandProtocol.message(s.bandGameSetMatch, Reports.resultLine(state, side, s), 15)
+                }
                 t?.setWinner != null -> {
                     val set = state.sets.last()
                     BandProtocol.games(set.games(side), set.games(o), state.setsWon(side), state.setsWon(o), "${s.bandSet} ${state.sets.size}")
@@ -2885,6 +2890,23 @@ class MatchController(
         cdEnd = SystemClock.elapsedRealtime() + seconds * 1000L
         countdown.value = CountdownUi(kind, seconds)
         tvCountdownEnd.value = cdEnd
+        bandTimer(kind, seconds)
+    }
+
+    /** Le pause vere (non lo shot clock di ogni punto) arrivano anche sull'orologio, che le conta e vibra. */
+    private fun bandTimer(kind: CountdownKind, seconds: Int) {
+        if (options.value.mode != PlayMode.BANDS) return
+        val code = when (kind) {
+            CountdownKind.CHANGEOVER -> if (seconds < CHANGEOVER_S) 'B' else 'C'
+            CountdownKind.SET_BREAK -> 'S'
+            CountdownKind.TIEBREAK_BREAK -> 'B'
+            CountdownKind.WARMUP -> 'W'
+            CountdownKind.MEDICAL -> 'M'
+            CountdownKind.TOILET -> 'T'
+            CountdownKind.SHOT_CLOCK -> return
+        }
+        val msg = BandProtocol.timer(code, seconds)
+        Side.entries.forEach { side -> if (ble.isReady(side)) scope.launch { ble.command(side, msg) } }
     }
 
     private fun stopCountdown() {

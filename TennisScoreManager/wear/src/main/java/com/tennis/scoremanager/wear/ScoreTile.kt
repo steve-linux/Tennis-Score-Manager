@@ -66,7 +66,7 @@ class ScoreTile : TileService() {
                 .addContent(text(getString(R.string.tile_hint), 13f, GREY))
         } else {
             p.getString(KEY_NAMES, null)?.takeIf { it.isNotBlank() }?.let { column.addContent(text(it, 13f, GREY)) }
-            column.addContent(text(score, 34f, WHITE, bold = true))
+            column.addContent(text(score, if (score.length > 9) 22f else 34f, WHITE, bold = true))
             p.getString(KEY_GAMES, null)?.takeIf { it.isNotBlank() }?.let { column.addContent(text(it, 13f, LIME)) }
         }
         column.addContent(gap(10f)).addContent(button)
@@ -103,11 +103,15 @@ class ScoreTile : TileService() {
         /** Salva il punteggio per la scorciatoia e le chiede di ridisegnarsi (solo se è cambiato). */
         fun save(context: Context, b: WatchScore.Board, games: String) {
             if (!b.hasScore) return
-            val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            val score = "${b.myPoints}  ${b.theirPoints}"
             val names = if (b.me.isNotBlank() && b.them.isNotBlank()) "${b.me} – ${b.them}" else ""
-            if (p.getString(KEY_SCORE, null) == score && p.getString(KEY_NAMES, null) == names && p.getString(KEY_GAMES, null) == games) return
-            p.edit { putString(KEY_SCORE, score).putString(KEY_NAMES, names).putString(KEY_GAMES, games) }
+            saveText(context, names, "${b.myPoints}  ${b.theirPoints}", games)
+        }
+
+        /** Tre righe libere: in alto [top], grande [score], sotto [bottom] (anche il riepilogo di fine partita). */
+        fun saveText(context: Context, top: String, score: String, bottom: String) {
+            val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            if (p.getString(KEY_SCORE, null) == score && p.getString(KEY_NAMES, null) == top && p.getString(KEY_GAMES, null) == bottom) return
+            p.edit { putString(KEY_SCORE, score).putString(KEY_NAMES, top).putString(KEY_GAMES, bottom) }
             update(context)
         }
 

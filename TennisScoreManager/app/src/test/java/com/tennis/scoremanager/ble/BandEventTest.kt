@@ -39,6 +39,9 @@ class BandEventTest {
         assertEquals("N|DELL'ARCO/L|NICOLO", BandProtocol.names("Dell'Arco|L", "Nicolò"))
         assertEquals("N|ABCDEFGHIJKLMN|X", BandProtocol.names("abcdefghijklmnopq", "x"))
         assertEquals(5, BandProtocol.EVT_POINT_OTHER)
+        assertEquals("T|C|90", BandProtocol.timer('C', 90))
+        assertEquals("R|6-4 3-6 7-6(5)|1|84", BandProtocol.result("6-4 3-6 7-6(5)", true, 84))
+        assertEquals("R|W.O.|0|0", BandProtocol.result("w.o.", null, 0))
     }
 
     @Test
