@@ -119,4 +119,34 @@ class WatchProtocolTest {
         assertEquals("4:05", elapsedText(245))
         assertEquals("1:02:03", elapsedText(3723))
     }
+
+    @Test fun arenaFromThePhone() {
+        assertEquals(Update.Arena(true), WatchProtocol.parse("A|1"))
+        assertEquals(Update.Arena(false), WatchProtocol.parse("A|0"))
+        // SWING come il firmware 2.5: sequenza, °/s, centesimi di g, ms, id di accensione (little endian)
+        val b = WatchProtocol.swing(7, SwingDetector.Swing(1234, 3.5f, 30), 0x12345678)
+        assertArrayEquals(byteArrayOf(7, 0xD2.toByte(), 0x04, 0x5E, 0x01, 30, 0x78, 0x56, 0x34, 0x12), b)
+    }
+
+    @Test fun swingLikeTheFirmware() {
+        val d = SwingDetector()
+        // sotto i 400 °/s niente
+        assertNull(d.sample(0, 300f, 1f))
+        // soglia superata: si aspettano 30 ms raccogliendo i picchi
+        assertNull(d.sample(10, 500f, 1.2f))
+        assertNull(d.sample(20, 1300f, 3.1f))
+        assertNull(d.sample(30, 900f, 2.0f))
+        val sw = d.sample(40, 800f, 1.5f)!!
+        assertEquals(1300, sw.peakGyroDps)
+        assertEquals(3.1f, sw.peakAccelG, 0.001f)
+        assertEquals(30, sw.afterMs)
+        // l'accompagnamento del colpo (mezzo secondo) non conta
+        assertNull(d.sample(100, 1500f, 2f))
+        assertNull(d.sample(530, 1500f, 2f))
+        // dopo sì
+        assertNull(d.sample(600, 1500f, 2f))
+        assertEquals(1500, d.sample(640, 1000f, 1f)!!.peakGyroDps)
+        assertEquals(0.15f, SwingDetector.strength(300), 0.001f)
+        assertEquals(1f, SwingDetector.strength(2000), 0.001f)
+    }
 }

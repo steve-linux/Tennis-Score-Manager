@@ -45,4 +45,9 @@
     <string name="workout_zone">Zona %1$d</string>
     <string name="workout_lap_key">Vuelta</string>
     <string name="workout_pause_key">Pausa</string>
+    <string name="arena_swings">%1$d golpes</string>
+    <string name="arena_hint">Golpea para jugar</string>
+    <string name="arena_last">último golpe %1$d %%</string>
+    <string name="arena_play">Jugar</string>
+    <string name="arena_no_gyro">Sin giroscopio: solo teclas</string>
 </resources>

@@ -55,6 +55,11 @@ class WatchActivity : ComponentActivity() {
     /** Allenamento con la fascia e quando è arrivato (orologio monotono): da lì l'orologio conta i secondi. */
     private var workout: WatchProtocol.Update.Workout? = null
     private var workoutAt = 0L
+    /** TSM Arena aperta sul telefono: l'orologio è la racchetta. */
+    private var arena = false
+    private var arenaSwings = 0
+    private var arenaLast = 0
+    private lateinit var swingSensor: WatchSwingSensor
 
     private lateinit var root: FrameLayout
     private lateinit var status: TextView
@@ -89,8 +94,10 @@ class WatchActivity : ComponentActivity() {
         lifecycle.addObserver(AmbientLifecycleObserver(this, ambientCallback))
         setContentView(buildUi())
         render()
-        band = WatchBand(this, onUpdate = { u -> runOnUiThread { onUpdate(u) } }, onLink = { on -> runOnUiThread { linked = on; render() } })
+        band = WatchBand(this, onUpdate = { u -> runOnUiThread { onUpdate(u) } }, onLink = { on -> runOnUiThread { linked = on; if (!on && arena) setArena(false) else render() } })
         heart = WatchHeart(this) { b, contact -> runOnUiThread { onBeat(b, contact) } }
+        // I campioni arrivano sul thread principale: il colpo parte subito, lo schermo dopo.
+        swingSensor = WatchSwingSensor(this) { sw -> band.sendSwing(sw); onSwing(sw) }
         val missing = (btPerms + if (heart.available) arrayOf(heartPerm) else emptyArray()).filterNot(::granted)
         if (missing.isEmpty()) begin() else requestPermissions(missing.toTypedArray(), 1)
         demo(intent)
@@ -109,6 +116,7 @@ class WatchActivity : ComponentActivity() {
         if (intent == null || applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
         if (intent.getBooleanExtra("linked", false)) { linked = true; render() }
         intent.getStringExtra("tsm")?.split(';')?.forEach { m -> WatchProtocol.parse(m)?.let(::onUpdate) }
+        intent.getIntExtra("swing", 0).takeIf { it > 0 }?.let { onSwing(SwingDetector.Swing(it, 2f, 30)) }
         intent.getIntExtra("bpm", 0).takeIf { it > 0 }?.let { onBeat(it, true) }
         if (intent.getBooleanExtra("ambient", false)) setAmbient(true)
     }
@@ -138,7 +146,7 @@ class WatchActivity : ComponentActivity() {
         meKey = key(LIME, r, s, WatchProtocol.EVT_POINT)
         themKey = key(BLUE, s, r, WatchProtocol.EVT_POINT_OTHER)
         // Il tasto destro: punto all'avversario in partita, Fuori in allenamento (KEY2 del braccialetto).
-        themKey.setOnClickListener { tap(if (training != null) WatchProtocol.EVT_UNDO else WatchProtocol.EVT_POINT_OTHER) }
+        themKey.setOnClickListener { tap(if (training != null || arena) WatchProtocol.EVT_UNDO else WatchProtocol.EVT_POINT_OTHER) }
         keys = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             addView(meKey, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = (2 * dp).toInt() })
@@ -183,7 +191,7 @@ class WatchActivity : ComponentActivity() {
 
     private fun begin() {
         val withHeart = heart.available && granted(heartPerm) && heart.start()
-        if (!band.start(heart = withHeart)) note(getString(R.string.no_bluetooth), 0) else render()
+        if (!band.start(heart = withHeart, swings = swingSensor.available)) note(getString(R.string.no_bluetooth), 0) else render()
     }
 
     private fun onBeat(b: Int, contact: Boolean) {
@@ -249,6 +257,48 @@ class WatchActivity : ComponentActivity() {
             else -> R.string.timer_walk
         },
     )
+
+    // ------------------------------------------------------------------ TSM Arena
+
+    /** Arena accesa: giroscopio al massimo e schermo sempre acceso (a riposo i sensori rallentano). Come il firmware, si spegne alla disconnessione. */
+    private fun setArena(on: Boolean) {
+        if (on == arena) return
+        arena = on
+        if (on) {
+            arenaSwings = 0
+            arenaLast = 0
+            hideFlash()
+            swingSensor.start()
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            if (!swingSensor.available) note(getString(R.string.arena_no_gyro), 0)
+        } else {
+            swingSensor.stop()
+            window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            if (statusNote == getString(R.string.arena_no_gyro)) statusNote = null
+        }
+        render()
+    }
+
+    private fun onSwing(sw: SwingDetector.Swing) {
+        if (!arena) return
+        arenaSwings++
+        arenaLast = Math.round(SwingDetector.strength(sw.peakGyroDps) * 100)
+        vibrate(longArrayOf(0, 20))
+        render()
+    }
+
+    private fun renderArena() {
+        status.text = statusNote ?: getString(R.string.arena)
+        big.text = if (arenaSwings == 0) "–" else getString(R.string.arena_swings, arenaSwings)
+        line.text = if (arenaSwings == 0) getString(R.string.arena_hint) else getString(R.string.arena_last, arenaLast)
+        keys.visibility = if (ambient) View.INVISIBLE else View.VISIBLE
+        meKey.visibility = View.VISIBLE
+        themKey.visibility = View.VISIBLE
+        meKey.text = getString(R.string.arena_play)
+        themKey.text = getString(R.string.workout_pause_key)
+        meKey.background = pill(LIME, 60 * dp, 10 * dp)
+        themKey.background = pill(BLUE, 10 * dp, 60 * dp)
+    }
 
     // ------------------------------------------------------------------ allenamento con la fascia
 
@@ -369,6 +419,7 @@ class WatchActivity : ComponentActivity() {
             WatchProtocol.Update.TrainingOff -> { training = null; render(); return }
             is WatchProtocol.Update.Workout -> { showWorkout(u); return }
             WatchProtocol.Update.WorkoutOff -> { stopWorkout(); return }
+            is WatchProtocol.Update.Arena -> { setArena(u.on); return }
             // Un punto nuovo: la pausa è finita e il lampo di fine game (se c'è ancora) ha già detto quello che doveva.
             is WatchProtocol.Update.Point -> {
                 // Un punto vuol dire partita: l'allenamento (se il telefono non l'ha chiuso) è finito.
@@ -431,6 +482,7 @@ class WatchActivity : ComponentActivity() {
 
     private fun render() {
         val b = score.board
+        if (arena) { renderArena(); return }
         workout?.let { renderWorkout(it); return }
         training?.let { t ->
             val (top, bigText, lineText) = trainingTexts(t)
@@ -501,7 +553,7 @@ class WatchActivity : ComponentActivity() {
             MotionEvent.ACTION_UP -> {
                 val dx = ev.x - downX
                 val dy = ev.y - downY
-                if (!ambient && workout == null && abs(dx) > 48 * dp && abs(dx) > 1.5f * abs(dy)) {
+                if (!ambient && workout == null && !arena && abs(dx) > 48 * dp && abs(dx) > 1.5f * abs(dy)) {
                     // Il tasto sotto il dito non deve contare il punto.
                     ev.action = MotionEvent.ACTION_CANCEL
                     super.dispatchTouchEvent(ev)
@@ -539,6 +591,7 @@ class WatchActivity : ComponentActivity() {
         // Il telefono vede il braccialetto spento (come quando lo si spegne col tasto).
         runCatching { band.send(WatchProtocol.EVT_POWER_OFF, WatchProtocol.OFF_KEY) }
         heart.stop()
+        swingSensor.stop()
         band.stop()
         ScoreTile.clear(this)
         super.onDestroy()

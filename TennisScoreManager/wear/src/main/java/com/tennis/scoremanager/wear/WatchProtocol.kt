@@ -12,13 +12,16 @@ import java.util.UUID
  * l'orologio, "N|mio nome|nome avversario" per i due tasti, "T|pausa|secondi" per il conto alla rovescia e
  * "R|risultato|1 vinta, 2 persa|minuti" per il riepilogo, "W|S o L|colpo|dentro|segnati|colpi|pausa" per l'allenamento
  * col telefono che filma (tasti Dentro/Fuori) e "W|" quando finisce, "F|fase|secondi|giro|secondi del giro|recupero|battito
- * massimo" per l'allenamento con la fascia e "F|" quando finisce.
+ * massimo" per l'allenamento con la fascia e "F|" quando finisce, "A|1"/"A|0" per TSM Arena: lì l'orologio è la racchetta
+ * e manda l'inizio dei colpi su SWING come il firmware 2.5.
  * In più l'orologio offre il servizio cardio standard (come le fasce): il telefono lo collega da «Fasce cardio».
  */
 object WatchProtocol {
     val SERVICE: UUID = UUID.fromString("7a1e0001-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val EVENT: UUID = UUID.fromString("7a1e0002-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val DISPLAY: UUID = UUID.fromString("7a1e0003-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    /** Inizio di un colpo in TSM Arena (come il firmware 2.5): vedi [swing]. */
+    val SWING: UUID = UUID.fromString("7a1e0007-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val BATTERY_SERVICE: UUID = UUID.fromString("0000180f-0000-1000-8000-00805f9b34fb")
     val BATTERY_LEVEL: UUID = UUID.fromString("00002a19-0000-1000-8000-00805f9b34fb")
     val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
@@ -36,6 +39,19 @@ object WatchProtocol {
 
     /** Heart Rate Measurement standard: flag (battito a 8 bit; contatto con la pelle riconosciuto e, se c'è, presente) e battito. */
     fun heart(bpm: Int, contact: Boolean): ByteArray = byteArrayOf((if (contact) 0x06 else 0x04).toByte(), bpm.coerceIn(0, 255).toByte())
+
+    /**
+     * SWING come il firmware: [sequenza, picco °/s (2 byte), picco in centesimi di g (2 byte), ms dalla soglia,
+     * id di accensione (4 byte)], little endian.
+     */
+    fun swing(seq: Int, sw: SwingDetector.Swing, boot: Int): ByteArray {
+        val g = sw.peakGyroDps.coerceIn(0, 65535)
+        val a = Math.round(sw.peakAccelG * 100).coerceIn(0, 65535)
+        return byteArrayOf(
+            seq.toByte(), g.toByte(), (g shr 8).toByte(), a.toByte(), (a shr 8).toByte(), sw.afterMs.coerceIn(0, 255).toByte(),
+            boot.toByte(), (boot shr 8).toByte(), (boot shr 16).toByte(), (boot shr 24).toByte(),
+        )
+    }
 
     fun event(type: Int, seq: Int, extra: Int? = null): ByteArray =
         if (extra == null) byteArrayOf(type.toByte(), seq.toByte()) else byteArrayOf(type.toByte(), seq.toByte(), extra.toByte())
@@ -64,6 +80,8 @@ object WatchProtocol {
          */
         data class Workout(val phase: Char, val elapsedS: Int, val lap: Int, val lapS: Int, val cooldownLeft: Int, val maxBpm: Int) : Update
         data object WorkoutOff : Update
+        /** TSM Arena aperta o chiusa sul telefono. */
+        data class Arena(val on: Boolean) : Update
     }
 
     fun parse(text: String): Update? {
@@ -87,7 +105,8 @@ object WatchProtocol {
                 val n = f.subList(2, 7).map { it.toIntOrNull() ?: return null }
                 Update.Workout(f[1][0], n[0], n[1], n[2], n[3], n[4])
             } else Update.WorkoutOff
-            else -> null  // H, K, C, U, X, A: per i braccialetti veri, qui non servono
+            "A" -> Update.Arena(f.getOrNull(1) == "1")
+            else -> null  // H, K, C, U, X: per i braccialetti veri, qui non servono
         }
     }
 }

@@ -45,4 +45,9 @@
     <string name="workout_zone">Zone %1$d</string>
     <string name="workout_lap_key">Lap</string>
     <string name="workout_pause_key">Pause</string>
+    <string name="arena_swings">%1$d swings</string>
+    <string name="arena_hint">Swing to play</string>
+    <string name="arena_last">last swing %1$d%%</string>
+    <string name="arena_play">Play</string>
+    <string name="arena_no_gyro">No gyroscope: keys only</string>
 </resources>

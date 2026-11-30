@@ -7,6 +7,7 @@ L'appli pour montres Wear OS de Tennis Score Manager : la montre devient la tél
 * Fréquence cardiaque : avec le capteur de la montre, le téléphone la reçoit comme d'une ceinture (graphique, calories, tableau sur la TV).
 * Entraînement au service et leçons filmés par le téléphone : les touches deviennent Dedans et Dehors, avec le décompte au poignet.
 * Entraînement avec la ceinture : temps, tour et zone au poignet, touches Tour et Pause.
+* TSM Arena : la montre sert de raquette pour le tennis sur la TV, comme les bracelets.
 * Résumé de fin de match : résultat, durée, pouls moyen et maximal.
 * Écran de repos qui reste dans l'appli et vignette (tile) avec le score.
 

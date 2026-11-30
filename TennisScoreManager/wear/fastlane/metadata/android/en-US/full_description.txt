@@ -7,6 +7,7 @@ The Wear OS watch app for Tennis Score Manager: your watch becomes the match rem
 * Heart rate: with the watch's sensor the phone receives it like a chest strap's (chart, calories, TV scoreboard).
 * Serve practice and lessons filmed by the phone: the keys become In and Out, with the count on your wrist.
 * Heart rate workout: time, lap and zone on your wrist, with Lap and Pause keys.
+* TSM Arena: the watch is your racket for tennis on the TV, like the wristbands.
 * End-of-match summary: result, duration, average and max heart rate.
 * Resting screen that stays in the app, and a tile with the score.
 
