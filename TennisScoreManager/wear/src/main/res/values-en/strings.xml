@@ -39,4 +39,10 @@
     <string name="training_in_key">In</string>
     <string name="training_out_key">Out</string>
     <string name="training_resume">Resume</string>
+    <string name="workout">Workout</string>
+    <string name="workout_cooldown">Recovery</string>
+    <string name="workout_lap">Lap %1$d · %2$s</string>
+    <string name="workout_zone">Zone %1$d</string>
+    <string name="workout_lap_key">Lap</string>
+    <string name="workout_pause_key">Pause</string>
 </resources>

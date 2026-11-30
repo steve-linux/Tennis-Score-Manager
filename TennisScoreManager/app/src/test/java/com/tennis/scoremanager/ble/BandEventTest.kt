@@ -45,6 +45,8 @@ class BandEventTest {
         assertEquals("W|S|SERVIZIO|12|20|20|0", BandProtocol.training(false, "Servizio", 12, 20, 20, false))
         assertEquals("W|L||3|5|14|1", BandProtocol.training(true, "", 3, 5, 14, true))
         assertEquals("W|", BandProtocol.TRAINING_OFF)
+        assertEquals("F|R|245|3|75|0|178", BandProtocol.workout('R', 245, 3, 75, 0, 178))
+        assertEquals("F|", BandProtocol.WORKOUT_OFF)
     }
 
     @Test

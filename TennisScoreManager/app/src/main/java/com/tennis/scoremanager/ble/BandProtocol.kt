@@ -29,6 +29,8 @@ import java.util.UUID
  *   R|<risultato>|<1 vinta, 2 persa, 0 non si sa>|<minuti>       fine partita, per il riepilogo sull'orologio
  *   W|<S o L>|<colpo>|<dentro>|<segnati>|<colpi>|<pausa 0/1>      allenamento (S) o lezione (L) in corso: l'orologio mostra
  *                                                                Dentro/Fuori al posto dei nomi; "W|" = finito
+ *   F|<R corre, P pausa, C recupero>|<secondi>|<giro>|<secondi del giro>|<recupero che manca>|<battito massimo>
+ *                                                                allenamento con la fascia, per l'orologio; "F|" = finito
  * "mio" è sempre il giocatore che indossa il braccialetto; servizio 1 = serve lui, 2 = serve l'avversario.
  * I firmware vecchi ignorano i tipi che non conoscono.
  *
@@ -93,6 +95,16 @@ object BandProtocol {
      */
     fun training(lesson: Boolean, label: String, inPlay: Int, marked: Int, shots: Int, paused: Boolean) =
         "W|${if (lesson) 'L' else 'S'}|${clean(label, 14)}|$inPlay|$marked|$shots|${if (paused) 1 else 0}"
+
+    /**
+     * Allenamento con la fascia, per l'orologio: mandato a ogni cambio (avvio, pausa, giro, recupero), il tempo lo conta
+     * l'orologio. [maxBpm] 0 = senza scheda (niente zone).
+     */
+    fun workout(phase: Char, elapsedS: Int, lap: Int, lapS: Int, cooldownLeft: Int, maxBpm: Int) =
+        "F|$phase|$elapsedS|$lap|$lapS|$cooldownLeft|$maxBpm"
+
+    /** Allenamento con la fascia finito. */
+    const val WORKOUT_OFF = "F|"
 
     /** Allenamento finito: l'orologio torna ai tasti della partita. */
     const val TRAINING_OFF = "W|"

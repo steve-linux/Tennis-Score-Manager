@@ -6,6 +6,7 @@ L'appli pour montres Wear OS de Tennis Score Manager : la montre devient la tél
 * Pauses avec compte à rebours : changement de côté, fin de set, échauffement, temps médical. La montre vibre avant la fin.
 * Fréquence cardiaque : avec le capteur de la montre, le téléphone la reçoit comme d'une ceinture (graphique, calories, tableau sur la TV).
 * Entraînement au service et leçons filmés par le téléphone : les touches deviennent Dedans et Dehors, avec le décompte au poignet.
+* Entraînement avec la ceinture : temps, tour et zone au poignet, touches Tour et Pause.
 * Résumé de fin de match : résultat, durée, pouls moyen et maximal.
 * Écran de repos qui reste dans l'appli et vignette (tile) avec le score.
 

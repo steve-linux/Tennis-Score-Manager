@@ -11,7 +11,8 @@ import java.util.UUID
  * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", "O|..." e, solo per
  * l'orologio, "N|mio nome|nome avversario" per i due tasti, "T|pausa|secondi" per il conto alla rovescia e
  * "R|risultato|1 vinta, 2 persa|minuti" per il riepilogo, "W|S o L|colpo|dentro|segnati|colpi|pausa" per l'allenamento
- * col telefono che filma (tasti Dentro/Fuori) e "W|" quando finisce.
+ * col telefono che filma (tasti Dentro/Fuori) e "W|" quando finisce, "F|fase|secondi|giro|secondi del giro|recupero|battito
+ * massimo" per l'allenamento con la fascia e "F|" quando finisce.
  * In più l'orologio offre il servizio cardio standard (come le fasce): il telefono lo collega da «Fasce cardio».
  */
 object WatchProtocol {
@@ -57,6 +58,12 @@ object WatchProtocol {
         data class Training(val lesson: Boolean, val label: String, val inPlay: Int, val marked: Int, val shots: Int, val paused: Boolean) : Update
         /** Allenamento finito: tornano i tasti della partita. */
         data object TrainingOff : Update
+        /**
+         * Allenamento con la fascia: [phase] 'R' corre, 'P' pausa, 'C' recupero dopo la fine; tempi al momento del
+         * messaggio (poi li conta l'orologio); [maxBpm] 0 = senza zone.
+         */
+        data class Workout(val phase: Char, val elapsedS: Int, val lap: Int, val lapS: Int, val cooldownLeft: Int, val maxBpm: Int) : Update
+        data object WorkoutOff : Update
     }
 
     fun parse(text: String): Update? {
@@ -76,6 +83,10 @@ object WatchProtocol {
                 val n = f.subList(3, 6).map { it.toIntOrNull() ?: return null }
                 Update.Training(f[1] == "L", f[2], n[0], n[1], n[2], f[6] == "1")
             } else Update.TrainingOff
+            "F" -> if (f.size >= 7 && f[1].length == 1 && f[1][0] in "RPC") {
+                val n = f.subList(2, 7).map { it.toIntOrNull() ?: return null }
+                Update.Workout(f[1][0], n[0], n[1], n[2], n[3], n[4])
+            } else Update.WorkoutOff
             else -> null  // H, K, C, U, X, A: per i braccialetti veri, qui non servono
         }
     }

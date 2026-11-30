@@ -39,4 +39,10 @@
     <string name="training_in_key">Dedans</string>
     <string name="training_out_key">Dehors</string>
     <string name="training_resume">Reprendre</string>
+    <string name="workout">Entraînement</string>
+    <string name="workout_cooldown">Récupération</string>
+    <string name="workout_lap">Tour %1$d · %2$s</string>
+    <string name="workout_zone">Zone %1$d</string>
+    <string name="workout_lap_key">Tour</string>
+    <string name="workout_pause_key">Pause</string>
 </resources>

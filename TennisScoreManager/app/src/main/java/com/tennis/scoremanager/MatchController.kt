@@ -414,6 +414,10 @@ class MatchController(
         // Sul telefono satellite i braccialetti li governa il principale: qui si girano soltanto (vedi PhoneRelay).
         scope.launch { ble.events.collect { if (!relay.isSatellite) onBandEvent(it) } }
         scope.launch { ble.ready.collect { if (!relay.isSatellite) onBandReady(it) } }
+        // Allenamento con la fascia: lo stato all'orologio a ogni cambio (il tempo lo conta lui).
+        scope.launch {
+            workoutArea.workout.ui.map { watchWorkoutKey(it) }.distinctUntilChanged().collect { pushWorkout() }
+        }
         scope.launch { ble.found.collect { if (!relay.isSatellite) autoFill(it) } }
         scope.launch { ble.status.collect { (side, st) -> if (!relay.isSatellite) onBandStatus(side, st) } }
         scope.launch { ble.strokes.collect { if (!relay.isSatellite) onBandStroke(it) } }
@@ -1006,6 +1010,7 @@ class MatchController(
 
     private fun onBandReady(side: Side) {
         bandNamesSent.remove(side)
+        if (workoutArea.workout.active) scope.launch { delay(3_500); pushWorkout(only = side) }
         scope.launch {
             // Il braccialetto mostra 3 secondi "PAIRING OK", poi a chi è associato, poi il punteggio.
             delay(3_200)
@@ -1621,6 +1626,28 @@ class MatchController(
         }
     }
 
+    /** Cosa cambia davvero per l'orologio: fase, giro, inizio del recupero (non i secondi che passano). */
+    private fun watchWorkoutKey(u: com.tennis.scoremanager.workout.WorkoutUi) =
+        "${u.phase}/${u.lap}/${if (u.phase == com.tennis.scoremanager.workout.WorkoutPhase.COOLDOWN) "c" else ""}"
+
+    /** Lo stato dell'allenamento con la fascia ai braccialetti collegati: l'orologio lo mostra, i braccialetti lo ignorano. */
+    private fun pushWorkout(only: Side? = null) {
+        val u = workoutArea.workout.ui.value
+        val msg = when (u.phase) {
+            com.tennis.scoremanager.workout.WorkoutPhase.IDLE -> BandProtocol.WORKOUT_OFF
+            else -> BandProtocol.workout(
+                when (u.phase) {
+                    com.tennis.scoremanager.workout.WorkoutPhase.PAUSED -> 'P'
+                    com.tennis.scoremanager.workout.WorkoutPhase.COOLDOWN -> 'C'
+                    else -> 'R'
+                },
+                u.elapsedS, u.lap, u.lapS, u.cooldownLeft,
+                heartProfiles.value[workoutArea.workoutSide]?.let { com.tennis.scoremanager.data.HeartStats.maxBpm(it.age) } ?: 0,
+            )
+        }
+        Side.entries.forEach { side -> if ((only == null || side == only) && ble.isReady(side)) scope.launch { ble.command(side, msg) } }
+    }
+
     private fun onBandEvent(e: BandEvent) {
         // TSM Arena: i tasti vanno al gioco sulla TV (KEY1 avvia, KEY2 pausa), mai alla partita.
         if (arenaActive) {
@@ -1631,6 +1658,15 @@ class MatchController(
             return
         }
         if (serveTraining) return
+        // Allenamento con la fascia: KEY1 (o Giro sull'orologio) segna il giro, il secondo tasto dell'orologio mette in pausa.
+        val w = workoutArea.workout
+        if (w.active && e.type != BandProtocol.EVT_POWER_OFF) {
+            when (e.type) {
+                BandProtocol.EVT_POINT -> w.lap()
+                BandProtocol.EVT_POINT_OTHER -> if (w.ui.value.phase == com.tennis.scoremanager.workout.WorkoutPhase.PAUSED) w.resume() else w.pause()
+            }
+            return
+        }
         when (e.type) {
             BandProtocol.EVT_POWER_OFF -> if (screen.value == Screen.MATCH && options.value.mode == PlayMode.BANDS) {
                 showMessage(strings.msgBandOff(bandLabel(e.side), e.reason))

@@ -105,4 +105,18 @@ class WatchProtocolTest {
         assertEquals(Update.TrainingOff, WatchProtocol.parse("W|S|X|1"))
         assertNull(WatchProtocol.parse("W|S|SERVIZIO|a|20|20|0"))
     }
+
+    @Test fun workoutFromThePhone() {
+        assertEquals(Update.Workout('R', 245, 3, 75, 0, 178), WatchProtocol.parse("F|R|245|3|75|0|178"))
+        assertEquals(Update.Workout('C', 1800, 5, 10, 60, 0), WatchProtocol.parse("F|C|1800|5|10|60|0"))
+        assertEquals(Update.WorkoutOff, WatchProtocol.parse("F|"))
+        assertNull(WatchProtocol.parse("F|R|x|3|75|0|178"))
+        // Zone come il telefono: 50-60% = 1 ... oltre 90% = 5; sotto il 50% conta come 1
+        assertEquals(1, heartZone(80, 178))
+        assertEquals(3, heartZone(130, 178))
+        assertEquals(5, heartZone(175, 178))
+        assertNull(heartZone(130, 0))
+        assertEquals("4:05", elapsedText(245))
+        assertEquals("1:02:03", elapsedText(3723))
+    }
 }

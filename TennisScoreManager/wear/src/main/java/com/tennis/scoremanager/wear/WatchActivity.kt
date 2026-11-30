@@ -52,6 +52,9 @@ class WatchActivity : ComponentActivity() {
     private var timerWarned = false
     /** Allenamento col telefono che filma: tasti Dentro/Fuori al posto dei nomi; null = partita. */
     private var training: WatchProtocol.Update.Training? = null
+    /** Allenamento con la fascia e quando è arrivato (orologio monotono): da lì l'orologio conta i secondi. */
+    private var workout: WatchProtocol.Update.Workout? = null
+    private var workoutAt = 0L
 
     private lateinit var root: FrameLayout
     private lateinit var status: TextView
@@ -189,6 +192,7 @@ class WatchActivity : ComponentActivity() {
         // Conta solo a partita in corso: dal primo punteggio al riepilogo.
         if (contact && score.board.hasScore && !matchOver) matchHeart.add(b)
         renderHeart()
+        workout?.let { renderWorkout(it) }
     }
 
     private fun renderHeart() {
@@ -246,6 +250,69 @@ class WatchActivity : ComponentActivity() {
         },
     )
 
+    // ------------------------------------------------------------------ allenamento con la fascia
+
+    private fun showWorkout(w: WatchProtocol.Update.Workout) {
+        val before = workout
+        workout = w
+        workoutAt = android.os.SystemClock.elapsedRealtime()
+        stopTimer()
+        hideFlash()
+        // Giro segnato (anche dal telefono): vibrazione corta; pausa e recupero: una più lunga.
+        if (before != null && w.lap > before.lap) vibrate(longArrayOf(0, 60))
+        else if (before != null && before.phase != w.phase) vibrate(longArrayOf(0, 150))
+        ui.removeCallbacks(workoutTick)
+        workoutTick.run()
+    }
+
+    private fun stopWorkout() {
+        ui.removeCallbacks(workoutTick)
+        if (workout == null) return
+        workout = null
+        render()
+    }
+
+    /** Secondi passati da quando è arrivato il messaggio (fermi in pausa). */
+    private fun workoutSince(w: WatchProtocol.Update.Workout): Int =
+        if (w.phase == 'P') 0 else ((android.os.SystemClock.elapsedRealtime() - workoutAt) / 1000).toInt()
+
+    private val workoutTick: Runnable = object : Runnable {
+        override fun run() {
+            val w = workout ?: return
+            render()
+            ScoreTile.saveText(this@WatchActivity, status.text.toString(), big.text.toString(), line.text.toString())
+            if (w.phase != 'P') ui.postDelayed(this, 1000L - (android.os.SystemClock.elapsedRealtime() - workoutAt).mod(1000L))
+        }
+    }
+
+    private fun renderWorkout(w: WatchProtocol.Update.Workout) {
+        val since = workoutSince(w)
+        status.text = statusNote ?: getString(
+            when (w.phase) {
+                'P' -> R.string.training_paused
+                'C' -> R.string.workout_cooldown
+                else -> R.string.workout
+            },
+        )
+        val parts = mutableListOf<String>()
+        if (w.phase == 'C') {
+            big.text = countdownText((w.cooldownLeft - since).coerceAtLeast(0))
+        } else {
+            big.text = elapsedText(w.elapsedS + since)
+            parts += getString(R.string.workout_lap, w.lap, countdownText(w.lapS + since))
+        }
+        heartZone(bpm, w.maxBpm)?.let { parts += getString(R.string.workout_zone, it) }
+        line.text = parts.joinToString(" · ")
+        // In recupero niente tasti: si sta fermi; in pausa solo Riprendi.
+        keys.visibility = if (w.phase == 'C' || ambient) View.INVISIBLE else View.VISIBLE
+        meKey.text = getString(R.string.workout_lap_key)
+        meKey.visibility = if (w.phase == 'P') View.GONE else View.VISIBLE
+        meKey.background = pill(LIME, 60 * dp, 10 * dp)
+        themKey.visibility = View.VISIBLE
+        themKey.text = getString(if (w.phase == 'P') R.string.training_resume else R.string.workout_pause_key)
+        themKey.background = if (w.phase == 'P') pill(LIME, 60 * dp, 60 * dp) else pill(BLUE, 10 * dp, 60 * dp)
+    }
+
     // ------------------------------------------------------------------ allenamento
 
     private fun showTraining(t: WatchProtocol.Update.Training) {
@@ -300,10 +367,14 @@ class WatchActivity : ComponentActivity() {
             is WatchProtocol.Update.Result -> { showResult(u); return }
             is WatchProtocol.Update.Training -> { showTraining(u); return }
             WatchProtocol.Update.TrainingOff -> { training = null; render(); return }
+            is WatchProtocol.Update.Workout -> { showWorkout(u); return }
+            WatchProtocol.Update.WorkoutOff -> { stopWorkout(); return }
             // Un punto nuovo: la pausa è finita e il lampo di fine game (se c'è ancora) ha già detto quello che doveva.
             is WatchProtocol.Update.Point -> {
                 // Un punto vuol dire partita: l'allenamento (se il telefono non l'ha chiuso) è finito.
                 training = null
+                workout = null
+                ui.removeCallbacks(workoutTick)
                 stopTimer()
                 hideFlash()
                 // Un punto dopo il riepilogo: partita nuova (o fine annullata), il battito riparte da zero.
@@ -360,6 +431,7 @@ class WatchActivity : ComponentActivity() {
 
     private fun render() {
         val b = score.board
+        workout?.let { renderWorkout(it); return }
         training?.let { t ->
             val (top, bigText, lineText) = trainingTexts(t)
             status.text = statusNote ?: top
@@ -373,7 +445,10 @@ class WatchActivity : ComponentActivity() {
             meKey.background = pill(LIME, 60 * dp, if (t.paused) 60 * dp else 10 * dp)
             return
         }
+        // Il recupero dell'allenamento con la fascia li aveva nascosti.
+        keys.visibility = if (ambient) View.INVISIBLE else View.VISIBLE
         themKey.visibility = View.VISIBLE
+        meKey.visibility = View.VISIBLE
         themKey.background = pill(BLUE, 10 * dp, 60 * dp)
         meKey.background = pill(LIME, 60 * dp, 10 * dp)
         val tk = timerKind
@@ -406,6 +481,7 @@ class WatchActivity : ComponentActivity() {
         // A riposo resta il battito (se c'è), non il suggerimento.
         hint.visibility = if (on && bpm == 0) View.INVISIBLE else View.VISIBLE
         renderHeart()
+        workout?.let { renderWorkout(it) }
         // Il riepilogo resta anche a riposo; i lampi brevi no.
         if (on && !matchOver) hideFlash()
         if (flash.visibility == View.VISIBLE) {
@@ -425,7 +501,7 @@ class WatchActivity : ComponentActivity() {
             MotionEvent.ACTION_UP -> {
                 val dx = ev.x - downX
                 val dy = ev.y - downY
-                if (!ambient && abs(dx) > 48 * dp && abs(dx) > 1.5f * abs(dy)) {
+                if (!ambient && workout == null && abs(dx) > 48 * dp && abs(dx) > 1.5f * abs(dy)) {
                     // Il tasto sotto il dito non deve contare il punto.
                     ev.action = MotionEvent.ACTION_CANCEL
                     super.dispatchTouchEvent(ev)

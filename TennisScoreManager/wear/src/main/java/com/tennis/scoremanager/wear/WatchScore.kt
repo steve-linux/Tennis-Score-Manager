@@ -63,7 +63,7 @@ class WatchScore {
         is Update.Message -> Flash(u.line1, u.line2, "", u.seconds, game = false)
         is Update.Off -> Flash(u.line1, u.line2, "", 5, game = false)
         // Le pause e il riepilogo li mostra l'attività (contano il tempo e il battito dell'orologio).
-        is Update.Timer, is Update.Result, is Update.Training, Update.TrainingOff -> null
+        is Update.Timer, is Update.Result, is Update.Training, Update.TrainingOff, is Update.Workout, Update.WorkoutOff -> null
     }
 
     var lastGameEnd = GameEnd(Winner.UNKNOWN, false)
@@ -106,3 +106,10 @@ fun durationText(minutes: Int): String = if (minutes < 60) "$minutes'" else "${m
 
 /** Conto alla rovescia: 1:24, 0:09. */
 fun countdownText(seconds: Int): String = "${seconds / 60}:${"%02d".format(seconds % 60)}"
+
+/** Zona del battito (1-5) come nel telefono: 50-60, 60-70, 70-80, 80-90, oltre 90% del massimo; null senza dati. */
+fun heartZone(bpm: Int, maxBpm: Int): Int? =
+    if (bpm <= 0 || maxBpm <= 0) null else ((bpm.toDouble() / maxBpm - 0.5) * 10).toInt().coerceIn(0, 4) + 1
+
+/** Tempo dell'allenamento: 4:05, 1:02:03. */
+fun elapsedText(s: Int): String = if (s < 3600) countdownText(s) else "${s / 3600}:${"%02d".format(s / 60 % 60)}:${"%02d".format(s % 60)}"
