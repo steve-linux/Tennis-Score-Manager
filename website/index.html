@@ -159,6 +159,9 @@ h3{font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
 /* Galleria */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
 .gallery.tall .shot img{aspect-ratio:540/1201}
+.gallery.wide{grid-template-columns:repeat(2,1fr);margin-top:18px}
+.gallery.wide .shot img{aspect-ratio:16/9;object-position:center}
+@media (max-width:640px){.gallery.wide{grid-template-columns:1fr}}
 @media (max-width:960px){.gallery{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}}
 .shot{all:unset;cursor:zoom-in;display:block;width:100%}
@@ -333,6 +336,7 @@ dialog::backdrop{background:rgba(3,6,14,.78);backdrop-filter:blur(4px)}
       <li><button class="shot"><img src="img/novita/circolo-it.jpg" width="540" height="1201" loading="lazy" alt="Circolo, scheda Oggi: campi occupati, quote da incassare e soci da sistemare"><span>Circolo: Oggi</span></button></li>
       <li><button class="shot"><img src="img/novita/planning-it.jpg" width="540" height="1201" loading="lazy" alt="Planning dei campi con le prenotazioni della giornata"><span>Planning dei campi</span></button></li>
     </ul>
+    <ul class="gallery wide"><li><button class="shot"><img src="img/novita/arena-tv-servizio.jpg" width="1280" height="720" loading="lazy" alt="TSM Arena sulla TV: Marco Rossi lancia la palla per servire, coi riflettori e il pubblico"><span>Servizio sotto i riflettori</span></button></li><li><button class="shot"><img src="img/novita/arena-tv-scambio.jpg" width="1280" height="720" loading="lazy" alt="TSM Arena sulla TV: la racchetta segue il braccialetto e il cerchio indica quando colpire"><span>Scambio col braccialetto</span></button></li></ul>
     <p style="max-width:760px;margin:28px auto 0;text-align:center">E ancora: modalità Al sole e tasti più grandi in partita, TSM su Android TV, tabellone in stile Televisione, partita in diretta via link dal server del circolo, widget per la schermata Home e Health Connect.</p>
     <p style="text-align:center;margin-top:12px"><a class="link" href="https://github.com/steve-linux/Tennis-Score-Manager/releases/download/v2.6.0/Manuale_Tennis_Score_Manager.pdf" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> Manuale d'uso illustrato (PDF, in italiano)</a></p>
   </div>
