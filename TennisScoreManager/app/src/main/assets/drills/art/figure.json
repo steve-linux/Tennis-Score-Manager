@@ -1,0 +1,62 @@
+{
+ "vicino-destra-giallo": {
+  "anchor": 0.4288,
+  "height": 1.55,
+  "hitDx": 1.167,
+  "hitZ": 1.127
+ },
+ "vicino-sinistra-giallo": {
+  "anchor": 0.5666,
+  "height": 1.55,
+  "hitDx": -1.148,
+  "hitZ": 1.128
+ },
+ "lontano-sinistra-giallo": {
+  "anchor": 0.5596,
+  "height": 1.55,
+  "hitDx": -0.991,
+  "hitZ": 1.036
+ },
+ "lontano-destra-giallo": {
+  "anchor": 0.4625,
+  "height": 1.55,
+  "hitDx": 0.901,
+  "hitZ": 0.951
+ },
+ "vicino-destra-rosso": {
+  "anchor": 0.4288,
+  "height": 1.55,
+  "hitDx": 1.167,
+  "hitZ": 1.127
+ },
+ "vicino-sinistra-rosso": {
+  "anchor": 0.5844,
+  "height": 1.55,
+  "hitDx": -1.202,
+  "hitZ": 1.239
+ },
+ "lontano-sinistra-rosso": {
+  "anchor": 0.5596,
+  "height": 1.55,
+  "hitDx": -0.991,
+  "hitZ": 1.036
+ },
+ "lontano-destra-rosso": {
+  "anchor": 0.4755,
+  "height": 1.55,
+  "hitDx": 0.871,
+  "hitZ": 0.953
+ },
+ "lontano-lancia": {
+  "anchor": 0.4474,
+  "height": 1.78,
+  "hitDx": -0.771,
+  "hitZ": 1.083
+ },
+ "vicino-lancia": {
+  "anchor": 0.3158,
+  "height": 1.78,
+  "hitDx": 0.815,
+  "hitZ": 1.094
+ }
+}

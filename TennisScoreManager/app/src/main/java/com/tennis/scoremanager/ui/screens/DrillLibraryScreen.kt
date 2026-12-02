@@ -211,7 +211,7 @@ private fun DrillDetail(c: MatchController, item: DrillLibrary.Item, t: DrillLib
                         val title = if (d.frames > 1) listOfNotNull(s.wzStep(n, d.frames), f.orders.takeIf { it.isNotEmpty() }?.let { o -> s.dlShots(o.first(), o.last()) }).joinToString(" · ") else ""
                         com.tennis.scoremanager.tv.TvDrillPage(title, "/drill/$id/${n - 1}.png")
                     }
-                    val images = withContext(Dispatchers.Default) { (1..d.frames).map { n -> com.tennis.scoremanager.ui.drillPng(d.frame(n), 1280, area) } }
+                    val images = withContext(Dispatchers.Default) { (1..d.frames).map { n -> com.tennis.scoremanager.ui.drillPng(d.frame(n), 1280, area, art = com.tennis.scoremanager.ui.DrillArt.load(context)) } }
                     c.showDrillOnTv(com.tennis.scoremanager.tv.TvDrill(id, t.name, meta(s, item), 10, pages, s.dlHow, t.steps), images)
                 }
             }, Modifier.fillMaxWidth())
