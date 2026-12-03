@@ -145,6 +145,10 @@ h3{font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
 
 /* Galleria */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+.gallery.tall .shot img{aspect-ratio:540/1201}
+.gallery.wide{grid-template-columns:repeat(2,1fr);margin-top:18px}
+.gallery.wide .shot img{aspect-ratio:16/9;object-position:center}
+@media (max-width:640px){.gallery.wide{grid-template-columns:1fr}}
 @media (max-width:960px){.gallery{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}}
 .shot{all:unset;cursor:zoom-in;display:block;width:100%}
@@ -298,6 +302,30 @@ dialog::backdrop{background:rgba(3,6,14,.78);backdrop-filter:blur(4px)}
       </ul>
     </div>
     <div class="phone"><img src="../img/partita.jpg" width="720" height="1537" alt="Pantalla de juego: cronómetro, marcador de sets y juegos y las casillas amarilla y roja para asignar el punto"></div>
+  </div>
+</section>
+
+<section id="novita" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Novedades 2.8</div>
+      <h2>Novedades de la 2.8</h2>
+      <p>Un rol a elegir, la colección de ejercicios ilustrados, TSM Arena en la tele, el entrenador y el club. Los nombres y los datos son de ejemplo. Toca una imagen para ampliarla.</p>
+    </div>
+    <ul class="gallery tall">
+      <li><button class="shot"><img src="../img/novita/gioca-es.jpg" width="540" height="1201" loading="lazy" alt="Pantalla Jugar con Primeros pasos, Nuevo partido y los partidos del club"><span>Jugar</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allenati-es.jpg" width="540" height="1201" loading="lazy" alt="Entrenar: elección entre Un golpe y Toda la clase, el golpe y el ejercicio"><span>Entrenamiento de golpes</span></button></li>
+      <li><button class="shot"><img src="../img/novita/raccolta-es.jpg" width="540" height="1201" loading="lazy" alt="Colección de 60 ejercicios ilustrados, con filtros por golpe, nivel y número de jugadores"><span>Colección de ejercicios</span></button></li>
+      <li><button class="shot"><img src="../img/novita/esercizio-es.jpg" width="540" height="1201" loading="lazy" alt="Ejercicio de derecha cruzada en diagonal con el dibujo de la pista en perspectiva"><span>Ejercicio ilustrado</span></button></li>
+      <li><button class="shot"><img src="../img/novita/arena-es.jpg" width="540" height="1201" loading="lazy" alt="TSM Arena: pausa, nuevo partido, volumen y código QR para abrir el juego en la tele"><span>TSM Arena</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allenatore-es.jpg" width="540" height="1201" loading="lazy" alt="Entrenador, pestaña Hoy: agenda de clases, cursos y resumen del mes"><span>Entrenador: Hoy</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allievo-es.jpg" width="540" height="1201" loading="lazy" alt="Ficha de una alumna con los datos de socio y el botón Entrenar golpes"><span>Ficha del alumno</span></button></li>
+      <li><button class="shot"><img src="../img/novita/circolo-es.jpg" width="540" height="1201" loading="lazy" alt="Club, pestaña Hoy: pistas ocupadas, cuotas por cobrar y socios por regularizar"><span>Club: Hoy</span></button></li>
+      <li><button class="shot"><img src="../img/novita/planning-es.jpg" width="540" height="1201" loading="lazy" alt="Planning de pistas con las reservas del día"><span>Planning de pistas</span></button></li>
+    </ul>
+    <ul class="gallery wide"><li><button class="shot"><img src="../img/novita/arena-tv-servizio.jpg" width="1280" height="720" loading="lazy" alt="TSM Arena en la tele: Marco Rossi lanza la bola para sacar, con los focos y el público"><span>Saque bajo los focos</span></button></li><li><button class="shot"><img src="../img/novita/arena-tv-scambio.jpg" width="1280" height="720" loading="lazy" alt="TSM Arena en la tele: la raqueta sigue a la pulsera y el círculo indica cuándo golpear"><span>Peloteo con la pulsera</span></button></li></ul>
+    <p style="max-width:760px;margin:28px auto 0;text-align:center">Además: modo A pleno sol y botones más grandes en el partido, TSM en Android TV, marcador estilo Televisión, partido en directo por enlace desde el servidor del club, widget para la pantalla de inicio y Health Connect.</p>
+    <p style="text-align:center;margin-top:12px"><a class="link" href="https://github.com/steve-linux/Tennis-Score-Manager/releases/download/v2.6.0/Manuale_Tennis_Score_Manager.pdf" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> Manual ilustrado (PDF, solo en italiano)</a></p>
   </div>
 </section>
 

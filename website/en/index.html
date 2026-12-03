@@ -145,6 +145,10 @@ h3{font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
 
 /* Galleria */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+.gallery.tall .shot img{aspect-ratio:540/1201}
+.gallery.wide{grid-template-columns:repeat(2,1fr);margin-top:18px}
+.gallery.wide .shot img{aspect-ratio:16/9;object-position:center}
+@media (max-width:640px){.gallery.wide{grid-template-columns:1fr}}
 @media (max-width:960px){.gallery{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}}
 .shot{all:unset;cursor:zoom-in;display:block;width:100%}
@@ -298,6 +302,30 @@ dialog::backdrop{background:rgba(3,6,14,.78);backdrop-filter:blur(4px)}
       </ul>
     </div>
     <div class="phone"><img src="../img/partita.jpg" width="720" height="1537" alt="Match screen: match clock, set and game score, and the yellow and red boxes to award the point"></div>
+  </div>
+</section>
+
+<section id="novita" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">New in 2.8</div>
+      <h2>What's new in 2.8</h2>
+      <p>One role of your choice, the illustrated drill library, TSM Arena on the TV, coach and club. Names and data are examples. Tap an image to enlarge it.</p>
+    </div>
+    <ul class="gallery tall">
+      <li><button class="shot"><img src="../img/novita/gioca-en.jpg" width="540" height="1201" loading="lazy" alt="Play screen with First steps, New match and club matches"><span>Play</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allenati-en.jpg" width="540" height="1201" loading="lazy" alt="Train: choice between One stroke and The whole lesson, the stroke and the drill"><span>Stroke practice</span></button></li>
+      <li><button class="shot"><img src="../img/novita/raccolta-en.jpg" width="540" height="1201" loading="lazy" alt="Library of 60 illustrated drills, with filters for stroke, level and number of players"><span>Drill library</span></button></li>
+      <li><button class="shot"><img src="../img/novita/esercizio-en.jpg" width="540" height="1201" loading="lazy" alt="Cross-court forehand rally drill with a perspective drawing of the court"><span>Illustrated drill</span></button></li>
+      <li><button class="shot"><img src="../img/novita/arena-en.jpg" width="540" height="1201" loading="lazy" alt="TSM Arena: pause, new game, volume and QR code to open the game on the TV"><span>TSM Arena</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allenatore-en.jpg" width="540" height="1201" loading="lazy" alt="Coach, Today tab: lesson schedule, courses and monthly summary"><span>Coach: Today</span></button></li>
+      <li><button class="shot"><img src="../img/novita/allievo-en.jpg" width="540" height="1201" loading="lazy" alt="A student&#x27;s card with member details and the Practise strokes button"><span>Student card</span></button></li>
+      <li><button class="shot"><img src="../img/novita/circolo-en.jpg" width="540" height="1201" loading="lazy" alt="Club, Today tab: courts in use, fees to collect and members to sort out"><span>Club: Today</span></button></li>
+      <li><button class="shot"><img src="../img/novita/planning-en.jpg" width="540" height="1201" loading="lazy" alt="Court planner with the day&#x27;s bookings"><span>Court planner</span></button></li>
+    </ul>
+    <ul class="gallery wide"><li><button class="shot"><img src="../img/novita/arena-tv-servizio.jpg" width="1280" height="720" loading="lazy" alt="TSM Arena on the TV: Marco Rossi tosses the ball to serve, with floodlights and the crowd"><span>Serving under the lights</span></button></li><li><button class="shot"><img src="../img/novita/arena-tv-scambio.jpg" width="1280" height="720" loading="lazy" alt="TSM Arena on the TV: the racket follows the wristband and the ring shows when to hit"><span>Rally with the wristband</span></button></li></ul>
+    <p style="max-width:760px;margin:28px auto 0;text-align:center">And also: Sunlight mode and bigger buttons during a match, TSM on Android TV, Television-style scoreboard, live match via link from the club server, home screen widget and Health Connect.</p>
+    <p style="text-align:center;margin-top:12px"><a class="link" href="https://github.com/steve-linux/Tennis-Score-Manager/releases/download/v2.6.0/Manuale_Tennis_Score_Manager.pdf" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> Illustrated user manual (PDF, Italian only)</a></p>
   </div>
 </section>
 
