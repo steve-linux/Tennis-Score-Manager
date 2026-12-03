@@ -92,6 +92,21 @@ mkdir -p "$DEST/server/src/main/kotlin/com/tennis/scoremanager/server"
 mkdir -p "$DEST/server/src/main/resources/web"
 mkdir -p "$DEST/server/src/test/kotlin/com/tennis/scoremanager/server"
 mkdir -p "$DEST/wear"
+mkdir -p "$DEST/wear/fastlane/metadata/android/de-DE"
+mkdir -p "$DEST/wear/fastlane/metadata/android/de-DE/changelogs"
+mkdir -p "$DEST/wear/fastlane/metadata/android/en-US"
+mkdir -p "$DEST/wear/fastlane/metadata/android/en-US/changelogs"
+mkdir -p "$DEST/wear/fastlane/metadata/android/en-US/images"
+mkdir -p "$DEST/wear/fastlane/metadata/android/en-US/images/wearScreenshots"
+mkdir -p "$DEST/wear/fastlane/metadata/android/es-ES"
+mkdir -p "$DEST/wear/fastlane/metadata/android/es-ES/changelogs"
+mkdir -p "$DEST/wear/fastlane/metadata/android/fr-FR"
+mkdir -p "$DEST/wear/fastlane/metadata/android/fr-FR/changelogs"
+mkdir -p "$DEST/wear/fastlane/metadata/android/it-IT"
+mkdir -p "$DEST/wear/fastlane/metadata/android/it-IT/changelogs"
+mkdir -p "$DEST/wear/fastlane/metadata/android/it-IT/images/wearScreenshots"
+mkdir -p "$DEST/wear/fastlane/metadata/android/pt-BR"
+mkdir -p "$DEST/wear/fastlane/metadata/android/pt-BR/changelogs"
 mkdir -p "$DEST/wear/src/main"
 mkdir -p "$DEST/wear/src/main/java/com/tennis/scoremanager/wear"
 mkdir -p "$DEST/wear/src/main/res/drawable"
@@ -24226,7 +24241,7 @@ Die günstigste Lösung, damit die Spieler selbst zählen: zwei **Bluetooth-Self
 - **Der Bildschirm muss mit der App im Vordergrund an bleiben** (während des Matches hält die App ihn selbst an). Anders als bei den Armbändern kommen die Tasten einer Bluetooth-Tastatur nur bei der sichtbaren App an: Bei gesperrtem Bildschirm oder einer anderen geöffneten App zählen sie nicht. Bei langen Matches das Telefon laden lassen.
 - Trennt sich eine Fernbedienung während des Matches (aus, leer, zu weit weg), zeigt der orange Kasten *FERNBEDIENUNG 1 GETRENNT* und *VERBUNDEN*, wenn sie zurück ist. Viele Fernbedienungen schlafen nach einigen Minuten ohne Klick ein: Der erste Klick weckt sie und geht manchmal verloren. Sagt die Stimme den Punkt nicht an, noch einmal drücken.
 - Reichweite: etwa zehn Meter, wie Bluetooth-Kopfhörer; mit dem Telefon am Netz, in Platzmitte, sind beide Seiten abgedeckt. Batterie: meist eine Knopfzelle CR2032, die monatelang hält.
-- **Wear-OS-Uhr als Armband**: Die **TSM**-App für die Uhr (Modul `wear`, ohne Google Play Services) erscheint am Telefon als Armband: Man verbindet sie unter **Geräte** wie die anderen, ein Tipp auf **Punkt** gibt dem Träger den Punkt, **Zurück** nimmt den letzten zurück, und der Stand erscheint am Handgelenk. Einmal Vibrieren = angekommen, zweimal = das Telefon hört nicht zu.
+- **Wear-OS-Uhr als Fernbedienung**: Die **TSM**-App für die Uhr (Modul `wear`, ohne Google Play Services) erscheint am Telefon als Armband: Man verbindet sie unter **Geräte** wie die anderen. Sie hat zwei große Tasten mit den Namen: Die grüne gibt dem Träger der Uhr den Punkt, die blaue dem Gegner, so reicht eine Uhr für das ganze Match. Ein **Wischen** nach rechts oder links nimmt den letzten Punkt zurück (zum Verlassen die Taste der Uhr benutzen). Am Handgelenk sieht man den Stand, einen Punkt beim Aufschläger, Spiele und Sätze; am Ende eines Spiels wird der Bildschirm grün und vibriert. Bei gesenktem Handgelenk wechselt sie in den Ruhebildschirm, schwarz mit nur dem Stand, ohne die App zu verlassen. Vom Zifferblatt aus wischend gibt es auch die Kachel **TSM-Spielstand** mit dem Stand und einer Taste zum Öffnen. Man kann den Stand auch **ins Zifferblatt** setzen: Zifferblatt lange gedrückt halten, **Bearbeiten** (oder das Stift-Symbol), einen Platz wählen und dann **TSM-Spielstand**: im kleinen Platz die Punkte des Spiels mit den Spielen darüber (4-3 · 30-15), im langen auch die Namen; ohne Match steht dort der Ball mit TSM, und ein Tippen öffnet die App. Er wird bei jedem Punkt aktualisiert, auch in Pausen, im Training und bei der Zusammenfassung. Einmal Vibrieren = angekommen, zweimal = das Telefon hört nicht zu. Die blaue Taste braucht TSM 2.9 oder neuer auf dem Telefon. **Pausen**: Beim Seitenwechsel, in der Satzpause, beim Einspielen und in medizinischen oder Toilettenpausen ersetzt der Countdown des Telefons den Spielstand; 15 Sekunden vor Ende vibriert die Uhr zweimal, am Ende lang. **Puls**: Hat die Uhr den Sensor (und erlaubt man ihn), erscheint der Puls unten und geht wie von einem Brustgurt ans Telefon: Unter **Brustgurte** erscheint die Uhr bei den gefundenen Gurten und wird dem Träger zugeordnet. **Zusammenfassung**: Am Matchende bleiben Ergebnis, Dauer sowie Durchschnitts- und Maximalpuls am Handgelenk, bis man den Bildschirm berührt. **Training und Unterricht**: Während das Telefon ein Schlagtraining oder eine Unterrichtsstunde filmt, werden die Tasten zu **Drin** und **Aus** (wie KEY1 und KEY2 des Armbands) und statt des Spielstands steht die Zählung da (12/20, 60 %); ein Wischen entfernt den letzten Schlag, in der Pause bleibt nur **Weiter**. Nach dem Training kommen die Match-Tasten zurück. **Training mit dem Brustgurt**: Ist die Uhr auch als Armband verbunden (unter **Geräte**), zeigt sie beim **Training mit dem Brustgurt** Zeit, Runde und Pulszone; **Runde** markiert eine Runde und **Pause** hält die Zeit an (in der Pause bleibt **Weiter**); nach **Ende** zählt sie die Erholungsminute. Nur als Gurt verbunden, sendet die Uhr den Puls, zeigt das Training aber nicht. **TSM Arena**: Die Uhr dient als Schläger wie ein Armband mit Firmware 2.5: Ihr Gyroskop spürt den Beginn jedes Schlags und schickt ihn an das Spiel auf dem Fernseher (eine kurze Vibration bei jedem Schlag, am Handgelenk die Zahl der Schläge und die Stärke des letzten); **Spielen** startet das Match oder die Revanche, **Pause** hält es an, wie KEY1 und KEY2. Der Bildschirm bleibt an, solange Arena offen ist. **Schläge**: Wie ein Armband mit Firmware 2.4 erkennt die Uhr **Vorhand, Rückhand, Aufschlag und Volley** des Trägers und schickt sie ans Telefon (6.4). Die Kalibrierung läuft genauso, über die Einstellungen der Uhr unter **Geräte**, die für die Uhr nur **Schläge** enthalten (Helligkeit, Lautstärke und Abschalten regelt die Uhr selbst): Nach **Kalibrieren** zeigt die Uhr den Schlag und die Beispiele (3/20) und vibriert bei jedem Beispiel. Die Beispiele gehören der Uhr (ihre Sensoren sind anders ausgerichtet als die des Armbands) und bleiben dort gespeichert. Mit eingeschalteter **Schlagerkennung** erscheint der erkannte Schlag kurz oben; der eingeschaltete Sensor braucht etwas mehr Akku.
 
 ### 6.4 Schlagerkennung
 
@@ -24889,7 +24904,7 @@ The cheapest way to let the players score: two **Bluetooth selfie remotes** (the
 - **The screen must stay on with the app in front** (during the match the app keeps it on by itself). Unlike the wristbands, the keys of a Bluetooth keyboard only reach the visible app: with the screen locked or another app open they don't count. For long matches keep the phone charging.
 - If a remote disconnects during the match (switched off, flat, too far) the orange box shows *REMOTE 1 DISCONNECTED*, and *CONNECTED* when it is back. Many remotes go to sleep after a few minutes without clicks: the first click wakes them up and is sometimes lost. If the voice doesn't call the point, press again.
 - Range: about ten metres, like Bluetooth headphones; with the phone near the net, at mid-court, both ends are covered. Battery: usually a CR2032 coin cell that lasts for months.
-- **Wear OS watch as a wristband**: the **TSM** watch app (module `wear`, no Google Play Services) shows up on the phone as a wristband: connect it from **Devices** like the others, a tap on **Point** gives the point to whoever wears it, **Undo** removes the last one, and the score shows on your wrist. One vibration = received, two = the phone isn't listening.
+- **Wear OS watch as a remote**: the **TSM** watch app (module `wear`, no Google Play Services) shows up on the phone as a wristband: connect it from **Devices** like the others. It has two big keys with the names: the green one gives the point to whoever wears the watch, the blue one to the opponent, so one watch is enough to score the whole match. A **swipe** left or right undoes the last point (use the watch button to leave). Your wrist shows the score, a dot for the server, games and sets; at the end of a game the screen turns green and vibrates. With your wrist down it switches to the resting screen, black with just the score, without leaving the app. Swiping from the watch face there's also the **TSM score** tile with the score and a key to open the app. You can also put the score **inside the watch face**: long-press the watch face, **Edit** (or the pencil icon), pick a slot and then **TSM score**: the small slot shows the game points with the games above (4-3 · 30-15), the long one the names too; with no match there's the ball and TSM, and a tap opens the app. It updates at every point, and also during breaks, practice and the summary. One vibration = received, two = the phone isn't listening. The blue key needs TSM 2.9 or later on the phone. **Breaks**: at changeovers, set breaks, warm-up and medical or toilet breaks the phone's countdown takes the place of the score; 15 seconds before the end the watch vibrates twice, and long at the end. **Heart rate**: if the watch has the sensor (and you allow it) the heart rate shows at the bottom and goes to the phone like a chest strap's: in **Heart rate straps** the watch appears among the straps found and you assign it to whoever wears it. **Summary**: at the end of the match the result, duration and average and max heart rate stay on your wrist until you touch the screen. **Practice and lessons**: while the phone films a stroke practice or a lesson, the keys become **In** and **Out** (like the wristband's KEY1 and KEY2) and the count replaces the score (12/20, 60%); a swipe removes the last shot, and while paused only **Resume** remains. When the practice ends the match keys come back. **Heart rate workout**: if the watch is also connected as a wristband (in **Devices**), during a **Heart rate workout** it shows the time, lap and heart rate zone; **Lap** marks a lap and **Pause** stops the clock (while paused, **Resume** remains); after **End** it counts the recovery minute. Connected only as a strap, the watch sends the heart rate but doesn't show the workout. **TSM Arena**: the watch works as a racket like a wristband with firmware 2.5: its gyroscope feels the start of each swing and sends it to the game on the TV (a short vibration for each swing, the swing count and the strength of the last one on your wrist); **Play** starts the match or the rematch and **Pause** stops it, like KEY1 and KEY2. The screen stays on while Arena is open. **Strokes**: like a wristband with firmware 2.4, the watch recognizes the wearer's **forehand, backhand, serve and volley** and sends them to the phone (6.4). Calibration works the same way, from the watch's settings in **Devices**, which for the watch only have **Strokes** (the watch decides brightness, volume and power-off itself): tapping **Calibrate** the watch shows the stroke and the examples (3/20) and vibrates at each example. The examples belong to the watch (its sensors aren't oriented like the wristband's) and stay saved there. With **Stroke recognition** on, the recognized stroke shows at the top for a moment; the sensor uses a little more battery.
 
 ### 6.4 Stroke recognition
 
@@ -25551,7 +25566,7 @@ El sistema más económico para que los jugadores se anoten los puntos: dos **ma
 - **La pantalla debe seguir encendida con la app delante** (durante el partido la app la mantiene encendida sola). A diferencia de las pulseras, las teclas de un teclado Bluetooth solo llegan a la app visible: con la pantalla bloqueada u otra app abierta no cuentan. En partidos largos, deja el teléfono cargando.
 - Si un mando se desconecta durante el partido (apagado, sin pila, demasiado lejos) el recuadro naranja muestra *MANDO 1 DESCONECTADO*, y *CONECTADO* cuando vuelve. Muchos mandos se duermen tras unos minutos sin clics: el primer clic los despierta y a veces se pierde. Si la voz no canta el punto, pulsa otra vez.
 - Alcance: unos diez metros, como unos auriculares Bluetooth; con el teléfono junto a la red, en el centro de la pista, se cubren los dos lados. Pila: normalmente una CR2032, que dura meses.
-- **Reloj Wear OS como pulsera**: la app **TSM** para el reloj (módulo `wear`, sin Google Play Services) aparece en el teléfono como una pulsera: se conecta desde **Dispositivos** como las demás, un toque en **Punto** da el punto a quien lo lleva, **Deshacer** quita el último, y el marcador se ve en la muñeca. Una vibración = recibido, dos = el teléfono no escucha.
+- **Reloj Wear OS como mando**: la app **TSM** para el reloj (módulo `wear`, sin Google Play Services) aparece en el teléfono como una pulsera: se conecta desde **Dispositivos** como las demás. Tiene dos teclas grandes con los nombres: la verde da el punto a quien lleva el reloj, la azul al rival, así basta un reloj para marcar todo el partido. **Deslizar** a la derecha o a la izquierda deshace el último punto (para salir se usa el botón del reloj). En la muñeca se ven el marcador, un punto junto a quien saca, los juegos y los sets; al final de cada juego la pantalla se pone verde y vibra. Con la muñeca abajo pasa a la pantalla en reposo, negra y solo con el marcador, sin salir de la app. Deslizando desde la esfera está también la tarjeta **Marcador TSM** con el marcador y una tecla para abrirla. También se puede poner el marcador **dentro de la esfera**: mantén pulsada la esfera, **Editar** (o el icono del lápiz), elige un hueco y luego **Marcador TSM**: en el hueco pequeño los puntos del juego con los juegos encima (4-3 · 30-15), en el largo también los nombres; sin partido aparece la pelota con TSM, y un toque abre la app. Se actualiza en cada punto, también en las pausas, los entrenamientos y el resumen. Una vibración = recibido, dos = el teléfono no escucha. La tecla azul necesita TSM 2.9 o posterior en el teléfono. **Pausas**: en los cambios de lado, al final de cada set, en el calentamiento y en las pausas médicas o para el baño, la cuenta atrás del teléfono ocupa el lugar del marcador; 15 segundos antes del final el reloj vibra dos veces, y largo al terminar. **Pulso**: si el reloj tiene el sensor (y le das permiso), el pulso se ve abajo y llega al teléfono como el de una banda: en **Bandas de pecho** el reloj aparece entre las bandas encontradas y se asigna a quien lo lleva. **Resumen**: al final del partido quedan en la muñeca el resultado, la duración y el pulso medio y máximo, hasta que tocas la pantalla. **Entrenamiento y clases**: mientras el teléfono graba un entrenamiento de un golpe o una clase, las teclas pasan a ser **Dentro** y **Fuera** (como KEY1 y KEY2 de la pulsera) y en lugar del marcador aparece el recuento (12/20, 60 %); deslizar quita el último golpe y en pausa solo queda **Reanudar**. Al terminar el entrenamiento vuelven las teclas del partido. **Entrenamiento con la banda**: si el reloj está conectado también como pulsera (en **Dispositivos**), durante el **entrenamiento con la banda** muestra el tiempo, la vuelta y la zona de pulso; **Vuelta** marca una vuelta y **Pausa** detiene el tiempo (en pausa queda **Reanudar**); después de **Fin** cuenta el minuto de recuperación. Conectado solo como banda, el reloj envía el pulso pero no muestra el entrenamiento. **TSM Arena**: el reloj hace de raqueta como una pulsera con el firmware 2.5: con el giroscopio nota el inicio de cada golpe y lo envía al juego en la TV (una vibración corta en cada golpe, en la muñeca el número de golpes y la fuerza del último); **Jugar** empieza el partido o la revancha y **Pausa** lo detiene, como KEY1 y KEY2. La pantalla queda encendida mientras Arena está abierta. **Golpes**: como una pulsera con el firmware 2.4, el reloj reconoce **derecha, revés, saque y volea** de quien lo lleva y los envía al teléfono (6.4). La calibración se hace igual, desde los ajustes del reloj en **Dispositivos**, que para el reloj solo tienen **Golpes** (brillo, volumen y apagado los decide el reloj): al tocar **Calibrar** el reloj muestra el golpe y los ejemplos (3/20) y vibra con cada ejemplo. Los ejemplos son del reloj (sus sensores no están orientados como los de la pulsera) y se quedan guardados en él. Con **Reconocimiento de golpes** activado, el golpe reconocido aparece arriba un momento; el sensor encendido gasta un poco más de batería.
 
 ### 6.4 Reconocimiento de golpes
 
@@ -26213,7 +26228,7 @@ La solution la plus économique pour laisser les joueurs marquer : deux **télé
 - **L'écran doit rester allumé avec l'application au premier plan** (pendant le match, l'application le garde allumé toute seule). Contrairement aux bracelets, les touches d'un clavier Bluetooth n'arrivent qu'à l'application visible : écran verrouillé ou autre application ouverte, elles ne comptent pas. Pour les longs matchs, laissez le téléphone en charge.
 - Si une télécommande se déconnecte pendant le match (éteinte, pile vide, trop loin), l'encadré orange affiche *TÉLÉCOMMANDE 1 DÉCONNECTÉE*, puis *CONNECTÉE* à son retour. Beaucoup de télécommandes se mettent en veille après quelques minutes sans clic : le premier clic les réveille et se perd parfois. Si la voix n'annonce pas le point, appuyez de nouveau.
 - Portée : une dizaine de mètres, comme un casque Bluetooth ; avec le téléphone près du filet, au milieu du court, les deux côtés sont couverts. Pile : en général une CR2032, qui dure des mois.
-- **Montre Wear OS comme bracelet** : l'appli **TSM** pour la montre (module `wear`, sans Google Play Services) apparaît sur le téléphone comme un bracelet : on la connecte depuis **Appareils** comme les autres, une touche sur **Point** donne le point à celui qui la porte, **Annuler** enlève le dernier, et le score s'affiche au poignet. Une vibration = reçu, deux = le téléphone n'écoute pas.
+- **Montre Wear OS comme télécommande** : l'appli **TSM** pour la montre (module `wear`, sans Google Play Services) apparaît sur le téléphone comme un bracelet : on la connecte depuis **Appareils** comme les autres. Elle a deux grandes touches avec les noms : la verte donne le point à celui qui porte la montre, la bleue à l'adversaire, donc une seule montre suffit pour tout le match. Un **glissement** à droite ou à gauche annule le dernier point (pour sortir, utilisez le bouton de la montre). Au poignet on voit le score, un point pour le serveur, les jeux et les sets ; en fin de jeu l'écran devient vert et vibre. Poignet baissé, elle passe à l'écran de repos, noir avec seulement le score, sans quitter l'appli. En glissant depuis le cadran, il y a aussi la vignette **Score TSM** avec le score et une touche pour l'ouvrir. On peut aussi mettre le score **dans le cadran** : appui long sur le cadran, **Modifier** (ou l'icône du crayon), choisissez un emplacement puis **Score TSM** : le petit emplacement montre les points du jeu avec les jeux au-dessus (4-3 · 30-15), le long aussi les noms ; sans match il y a la balle et TSM, et un toucher ouvre l'appli. Il se met à jour à chaque point, aussi pendant les pauses, les entraînements et le résumé. Une vibration = reçu, deux = le téléphone n'écoute pas. La touche bleue demande TSM 2.9 ou plus récent sur le téléphone. **Pauses** : aux changements de côté, en fin de set, à l'échauffement et pendant les pauses médicales ou toilettes, le compte à rebours du téléphone prend la place du score ; 15 secondes avant la fin la montre vibre deux fois, et longuement à la fin. **Fréquence cardiaque** : si la montre a le capteur (et que vous l'autorisez), le pouls s'affiche en bas et part vers le téléphone comme celui d'une ceinture : dans **Ceintures cardio** la montre apparaît parmi les ceintures trouvées et s'attribue à celui qui la porte. **Résumé** : en fin de match, le résultat, la durée et le pouls moyen et maximal restent au poignet jusqu'à ce qu'on touche l'écran. **Entraînement et leçons** : pendant que le téléphone filme un entraînement à un coup ou une leçon, les touches deviennent **Dedans** et **Dehors** (comme KEY1 et KEY2 du bracelet) et le décompte remplace le score (12/20, 60 %) ; un glissement enlève le dernier coup, et en pause il ne reste que **Reprendre**. À la fin de l'entraînement les touches du match reviennent. **Entraînement avec la ceinture** : si la montre est aussi connectée comme bracelet (dans **Appareils**), pendant l'**entraînement avec la ceinture** elle affiche le temps, le tour et la zone cardiaque ; **Tour** marque un tour et **Pause** arrête le temps (en pause il reste **Reprendre**) ; après **Fin** elle compte la minute de récupération. Connectée seulement comme ceinture, la montre envoie le pouls mais n'affiche pas l'entraînement. **TSM Arena** : la montre sert de raquette comme un bracelet avec le firmware 2.5 : son gyroscope sent le début de chaque coup et l'envoie au jeu sur la TV (une courte vibration à chaque coup, au poignet le nombre de coups et la force du dernier) ; **Jouer** lance la partie ou la revanche et **Pause** l'arrête, comme KEY1 et KEY2. L'écran reste allumé tant qu'Arena est ouverte. **Coups** : comme un bracelet avec le firmware 2.4, la montre reconnaît le **coup droit, le revers, le service et la volée** de qui la porte et les envoie au téléphone (6.4). Le calibrage se fait de la même façon, depuis les réglages de la montre dans **Appareils**, qui pour la montre n'ont que **Coups** (luminosité, volume et extinction, c'est la montre qui les gère) : en touchant **Calibrer** la montre affiche le coup et les exemples (3/20) et vibre à chaque exemple. Les exemples sont ceux de la montre (ses capteurs ne sont pas orientés comme ceux du bracelet) et y restent enregistrés. Avec **Reconnaissance des coups** activée, le coup reconnu s'affiche un instant en haut ; le capteur allumé consomme un peu plus de batterie.
 
 ### 6.4 Reconnaissance des coups
 
@@ -26875,7 +26890,7 @@ Il sistema più economico per far segnare i punti ai giocatori: due **telecomand
 - **Lo schermo deve restare acceso con l'app davanti** (in partita l'app lo tiene acceso da sola). A differenza dei braccialetti, i tasti di una tastiera Bluetooth arrivano solo all'app visibile: a schermo bloccato o con un'altra app aperta non contano. Per partite lunghe tieni il telefono in carica.
 - Se un telecomando si scollega in partita (spento, scarico, troppo lontano) il riquadro arancione mostra *TELECOMANDO 1 SCOLLEGATO*, e *COLLEGATO* quando torna. Molti telecomandi si addormentano dopo qualche minuto senza clic: il primo clic li risveglia e a volte va perso. Se la voce non dice il punto, premi ancora.
 - Portata: una decina di metri, come le cuffie Bluetooth; col telefono vicino alla rete, a metà campo, si coprono entrambi i lati. Pila: di solito una CR2032, che dura mesi.
-- **Orologio Wear OS come braccialetto**: l'app **TSM** per l'orologio (modulo `wear`, senza Google Play Services) si fa trovare dal telefono come un braccialetto: si collega da **Dispositivi** come gli altri, un tocco su **Punto** dà il punto a chi lo porta, **Annulla** toglie l'ultimo, e sul polso si vede il punteggio. Una vibrazione = arrivato, due = il telefono non ascolta.
+- **Orologio Wear OS come telecomando**: l'app **TSM** per l'orologio (modulo `wear`, senza Google Play Services) si fa trovare dal telefono come un braccialetto: si collega da **Dispositivi** come gli altri. Ha due tasti grandi coi nomi: quello verde dà il punto a chi porta l'orologio, quello blu all'avversario, così basta un orologio per segnare tutta la partita. Uno **scorrimento** a destra o a sinistra annulla l'ultimo punto (per uscire si usa il tasto dell'orologio). Sul polso si vedono il punteggio, il pallino di chi serve, i game e i set; a fine game lo schermo diventa verde e vibra. Col polso giù passa allo schermo a riposo, nero col solo punteggio, senza uscire dall'app. Scorrendo dal quadrante c'è anche la scorciatoia **TSM punteggio** col punteggio e il tasto per aprirla. Si può mettere il punteggio anche **dentro il quadrante**: tenendo premuto il quadrante, **Modifica** (o l'icona della matita), si sceglie uno spazio e poi **TSM punteggio**: nello spazio piccolo i punti del game coi game sopra (4-3 · 30-15), in quello lungo anche i nomi; senza partita c'è la pallina con TSM, e un tocco apre l'app. Si aggiorna a ogni punto, anche durante le pause, gli allenamenti e il riepilogo. Una vibrazione = arrivato, due = il telefono non ascolta. Il tasto blu serve TSM 2.9 o successivo sul telefono. **Pause**: al cambio campo, a fine set, nel riscaldamento e nelle pause mediche o per il bagno il conto alla rovescia del telefono prende il posto del punteggio; a 15 secondi dalla fine l'orologio vibra due volte, alla fine a lungo. **Battito**: se l'orologio ha il sensore (e gli si dà il permesso) il battito si vede in basso e va al telefono come da una fascia: in **Fasce cardio** l'orologio compare tra le fasce trovate e si assegna a chi lo porta. **Riepilogo**: a fine partita restano sul polso il risultato, la durata e il battito medio e massimo, finché non si tocca lo schermo. **Allenamento e lezioni**: mentre il telefono filma l'allenamento a un colpo o una lezione, i tasti diventano **Dentro** e **Fuori** (come KEY1 e KEY2 del braccialetto) e al posto del punteggio c'è il conteggio (12/20, 60%); lo scorrimento toglie l'ultimo colpo, in pausa resta solo **Riprendi**. Chiuso l'allenamento tornano i tasti della partita. **Allenamento con la fascia**: se l'orologio è collegato anche come braccialetto (in **Dispositivi**), durante **Allenamento con la fascia** mostra il tempo, il giro e la zona del battito; **Giro** segna un giro e **Pausa** ferma il tempo (in pausa resta **Riprendi**); dopo **Fine** conta il minuto di recupero. Collegato solo come fascia, l'orologio manda il battito ma non mostra l'allenamento. **TSM Arena**: l'orologio fa da racchetta come un braccialetto col firmware 2.5: col giroscopio sente l'inizio di ogni colpo e lo manda al gioco sulla TV (una vibrazione corta a ogni colpo, sul polso il numero dei colpi e la forza dell'ultimo); **Gioca** avvia la partita o la rivincita e **Pausa** la ferma, come KEY1 e KEY2. Lo schermo resta acceso finché Arena è aperta. **Colpi**: come un braccialetto col firmware 2.4, l'orologio riconosce **dritto, rovescio, servizio e volée** di chi lo porta e li manda al telefono (6.4). La calibrazione si fa allo stesso modo, dalle impostazioni dell'orologio in **Dispositivi**, che per l'orologio hanno solo **Colpi** (luminosità, volume e spegnimento li decide l'orologio): toccando **Calibra** l'orologio mostra il colpo e gli esempi (3/20) e vibra a ogni esempio. Gli esempi sono dell'orologio (i suoi sensori non sono orientati come quelli del braccialetto) e restano salvati lì. Con **Riconoscimento colpi** acceso il colpo riconosciuto compare in alto per un attimo; il sensore acceso consuma un po' di batteria in più.
 
 ### 6.4 Riconoscimento dei colpi
 
@@ -27537,7 +27552,7 @@ O jeito mais barato de deixar os jogadores marcarem os pontos: dois **controles 
 - **A tela precisa ficar acesa com o app na frente** (durante a partida o app a mantém acesa sozinho). Diferente das pulseiras, as teclas de um teclado Bluetooth só chegam ao app visível: com a tela bloqueada ou outro app aberto elas não contam. Em partidas longas, deixe o telefone carregando.
 - Se um controle se desconecta durante a partida (desligado, sem bateria, longe demais) o quadro laranja mostra *CONTROLE 1 DESCONECTADO*, e *CONECTADO* quando volta. Muitos controles dormem depois de alguns minutos sem clique: o primeiro clique os desperta e às vezes se perde. Se a voz não anunciar o ponto, aperte de novo.
 - Alcance: uns dez metros, como um fone Bluetooth; com o telefone perto da rede, no meio da quadra, os dois lados ficam cobertos. Bateria: em geral uma CR2032, que dura meses.
-- **Relógio Wear OS como pulseira**: o app **TSM** para o relógio (módulo `wear`, sem Google Play Services) aparece no telefone como uma pulseira: conecta-se em **Dispositivos** como as outras, um toque em **Ponto** dá o ponto a quem o usa, **Desfazer** tira o último, e o placar aparece no pulso. Uma vibração = recebido, duas = o telefone não está ouvindo.
+- **Relógio Wear OS como controle**: o app **TSM** para o relógio (módulo `wear`, sem Google Play Services) aparece no telefone como uma pulseira: conecta-se em **Dispositivos** como as outras. Tem duas teclas grandes com os nomes: a verde dá o ponto a quem usa o relógio, a azul ao adversário, então basta um relógio para marcar a partida toda. **Deslizar** para a direita ou para a esquerda desfaz o último ponto (para sair, use o botão do relógio). No pulso aparecem o placar, um ponto ao lado de quem saca, os games e os sets; no fim de cada game a tela fica verde e vibra. Com o pulso abaixado, passa para a tela em repouso, preta e só com o placar, sem sair do app. Deslizando a partir do mostrador há também o bloco **Placar TSM** com o placar e uma tecla para abri-lo. Também dá para colocar o placar **dentro do mostrador**: toque e segure o mostrador, **Editar** (ou o ícone do lápis), escolha um espaço e depois **Placar TSM**: no espaço pequeno os pontos do game com os games em cima (4-3 · 30-15), no longo também os nomes; sem partida aparece a bola com TSM, e um toque abre o app. Atualiza a cada ponto, também nas pausas, nos treinos e no resumo. Uma vibração = recebido, duas = o telefone não está ouvindo. A tecla azul precisa do TSM 2.9 ou mais recente no telefone. **Pausas**: nas trocas de lado, no fim de cada set, no aquecimento e nas pausas médicas ou para o banheiro, a contagem regressiva do telefone ocupa o lugar do placar; 15 segundos antes do fim o relógio vibra duas vezes, e longamente no final. **Batimentos**: se o relógio tem o sensor (e você permite), os batimentos aparecem embaixo e vão para o telefone como os de uma cinta: em **Cintas cardíacas** o relógio aparece entre as cintas encontradas e é atribuído a quem o usa. **Resumo**: no fim da partida ficam no pulso o resultado, a duração e os batimentos médio e máximo, até você tocar a tela. **Treino e aulas**: enquanto o telefone filma um treino de golpe ou uma aula, as teclas viram **Dentro** e **Fora** (como KEY1 e KEY2 da pulseira) e no lugar do placar aparece a contagem (12/20, 60%); deslizar tira o último golpe e, em pausa, fica só **Retomar**. Ao terminar o treino voltam as teclas da partida. **Treino com a cinta**: se o relógio também estiver conectado como pulseira (em **Dispositivos**), durante o **treino com a cinta** ele mostra o tempo, a volta e a zona de batimentos; **Volta** marca uma volta e **Pausa** para o tempo (em pausa fica **Retomar**); depois de **Fim** conta o minuto de recuperação. Conectado só como cinta, o relógio envia os batimentos mas não mostra o treino. **TSM Arena**: o relógio funciona como raquete, como uma pulseira com o firmware 2.5: o giroscópio sente o início de cada golpe e o envia ao jogo na TV (uma vibração curta a cada golpe, no pulso o número de golpes e a força do último); **Jogar** começa a partida ou a revanche e **Pausa** a interrompe, como KEY1 e KEY2. A tela fica acesa enquanto o Arena estiver aberto. **Golpes**: como uma pulseira com o firmware 2.4, o relógio reconhece **forehand, backhand, saque e voleio** de quem o usa e os envia ao telefone (6.4). A calibração é igual, pelos ajustes do relógio em **Dispositivos**, que para o relógio têm só **Golpes** (brilho, volume e desligamento quem decide é o relógio): tocando **Calibrar** o relógio mostra o golpe e os exemplos (3/20) e vibra a cada exemplo. Os exemplos são do relógio (os sensores dele não estão orientados como os da pulseira) e ficam salvos nele. Com **Reconhecimento de golpes** ligado, o golpe reconhecido aparece em cima por um instante; o sensor ligado gasta um pouco mais de bateria.
 
 ### 6.4 Reconhecimento de golpes
 
@@ -29580,6 +29595,10 @@ class MatchController(
         // Sul telefono satellite i braccialetti li governa il principale: qui si girano soltanto (vedi PhoneRelay).
         scope.launch { ble.events.collect { if (!relay.isSatellite) onBandEvent(it) } }
         scope.launch { ble.ready.collect { if (!relay.isSatellite) onBandReady(it) } }
+        // Allenamento con la fascia: lo stato all'orologio a ogni cambio (il tempo lo conta lui).
+        scope.launch {
+            workoutArea.workout.ui.map { watchWorkoutKey(it) }.distinctUntilChanged().collect { pushWorkout() }
+        }
         scope.launch { ble.found.collect { if (!relay.isSatellite) autoFill(it) } }
         scope.launch { ble.status.collect { (side, st) -> if (!relay.isSatellite) onBandStatus(side, st) } }
         scope.launch { ble.strokes.collect { if (!relay.isSatellite) onBandStroke(it) } }
@@ -29998,6 +30017,7 @@ class MatchController(
         storage.setBand(true, p2.first, p2.second)
         storage.setBand(false, p1.first, p1.second)
         ble.swapSides()
+        bandNamesSent.clear()
         Side.entries.forEach { ble.send(it, BandProtocol.message(strings.bandPaired, names().short(it), 3)) }
     }
 
@@ -30170,6 +30190,8 @@ class MatchController(
     }
 
     private fun onBandReady(side: Side) {
+        bandNamesSent.remove(side)
+        if (workoutArea.workout.active) scope.launch { delay(3_500); pushWorkout(only = side) }
         scope.launch {
             // Il braccialetto mostra 3 secondi "PAIRING OK", poi a chi è associato, poi il punteggio.
             delay(3_200)
@@ -30785,6 +30807,28 @@ class MatchController(
         }
     }
 
+    /** Cosa cambia davvero per l'orologio: fase, giro, inizio del recupero (non i secondi che passano). */
+    private fun watchWorkoutKey(u: com.tennis.scoremanager.workout.WorkoutUi) =
+        "${u.phase}/${u.lap}/${if (u.phase == com.tennis.scoremanager.workout.WorkoutPhase.COOLDOWN) "c" else ""}"
+
+    /** Lo stato dell'allenamento con la fascia ai braccialetti collegati: l'orologio lo mostra, i braccialetti lo ignorano. */
+    private fun pushWorkout(only: Side? = null) {
+        val u = workoutArea.workout.ui.value
+        val msg = when (u.phase) {
+            com.tennis.scoremanager.workout.WorkoutPhase.IDLE -> BandProtocol.WORKOUT_OFF
+            else -> BandProtocol.workout(
+                when (u.phase) {
+                    com.tennis.scoremanager.workout.WorkoutPhase.PAUSED -> 'P'
+                    com.tennis.scoremanager.workout.WorkoutPhase.COOLDOWN -> 'C'
+                    else -> 'R'
+                },
+                u.elapsedS, u.lap, u.lapS, u.cooldownLeft,
+                heartProfiles.value[workoutArea.workoutSide]?.let { com.tennis.scoremanager.data.HeartStats.maxBpm(it.age) } ?: 0,
+            )
+        }
+        Side.entries.forEach { side -> if ((only == null || side == only) && ble.isReady(side)) scope.launch { ble.command(side, msg) } }
+    }
+
     private fun onBandEvent(e: BandEvent) {
         // TSM Arena: i tasti vanno al gioco sulla TV (KEY1 avvia, KEY2 pausa), mai alla partita.
         if (arenaActive) {
@@ -30795,11 +30839,22 @@ class MatchController(
             return
         }
         if (serveTraining) return
+        // Allenamento con la fascia: KEY1 (o Giro sull'orologio) segna il giro, il secondo tasto dell'orologio mette in pausa.
+        val w = workoutArea.workout
+        if (w.active && e.type != BandProtocol.EVT_POWER_OFF) {
+            when (e.type) {
+                BandProtocol.EVT_POINT -> w.lap()
+                BandProtocol.EVT_POINT_OTHER -> if (w.ui.value.phase == com.tennis.scoremanager.workout.WorkoutPhase.PAUSED) w.resume() else w.pause()
+            }
+            return
+        }
         when (e.type) {
             BandProtocol.EVT_POWER_OFF -> if (screen.value == Screen.MATCH && options.value.mode == PlayMode.BANDS) {
                 showMessage(strings.msgBandOff(bandLabel(e.side), e.reason))
             }
             BandProtocol.EVT_POINT -> playerPoint(e.side)
+            // L'orologio usato come telecomando: il punto all'altro giocatore.
+            BandProtocol.EVT_POINT_OTHER -> playerPoint(e.side.other)
             BandProtocol.EVT_UNDO -> playerUndo()
         }
     }
@@ -30862,6 +30917,9 @@ class MatchController(
         rallyStrokes++
     }
 
+    /** Nomi già mandati a ogni braccialetto (per l'orologio): si rimandano solo se cambiano o dopo un ricollegamento. */
+    private val bandNamesSent = java.util.concurrent.ConcurrentHashMap<Side, String>()
+
     /** Invia ai braccialetti il punteggio visto da chi li indossa. */
     private fun pushScore(state: MatchState, t: Transition?, only: Side? = null) {
         if (options.value.mode != PlayMode.BANDS) return
@@ -30869,8 +30927,16 @@ class MatchController(
         for (side in listOf(Side.P1, Side.P2)) {
             if (only != null && side != only) continue
             val o = side.other
+            val n = BandProtocol.names(names().short(side), names().short(o))
+            // A parte dal punteggio: send() tiene solo l'ultimo messaggio e i nomi andrebbero persi.
+            if (bandNamesSent.put(side, n) != n) scope.launch { if (!ble.command(side, n)) bandNamesSent.remove(side, n) }
             val payload = when {
-                state.isFinished -> BandProtocol.message(s.bandGameSetMatch, Reports.resultLine(state, side, s), 15)
+                state.isFinished -> {
+                    // Per il riepilogo dell'orologio (i braccialetti lo ignorano): a parte, come i nomi.
+                    val r = BandProtocol.result(Reports.resultLine(state, side, s), state.winner?.let { it == side }, (currentClock() / 60_000).toInt())
+                    if (ble.isReady(side)) scope.launch { ble.command(side, r) }
+                    BandProtocol.message(s.bandGameSetMatch, Reports.resultLine(state, side, s), 15)
+                }
                 t?.setWinner != null -> {
                     val set = state.sets.last()
                     BandProtocol.games(set.games(side), set.games(o), state.setsWon(side), state.setsWon(o), "${s.bandSet} ${state.sets.size}")
@@ -32041,6 +32107,23 @@ class MatchController(
         cdEnd = SystemClock.elapsedRealtime() + seconds * 1000L
         countdown.value = CountdownUi(kind, seconds)
         tvCountdownEnd.value = cdEnd
+        bandTimer(kind, seconds)
+    }
+
+    /** Le pause vere (non lo shot clock di ogni punto) arrivano anche sull'orologio, che le conta e vibra. */
+    private fun bandTimer(kind: CountdownKind, seconds: Int) {
+        if (options.value.mode != PlayMode.BANDS) return
+        val code = when (kind) {
+            CountdownKind.CHANGEOVER -> if (seconds < CHANGEOVER_S) 'B' else 'C'
+            CountdownKind.SET_BREAK -> 'S'
+            CountdownKind.TIEBREAK_BREAK -> 'B'
+            CountdownKind.WARMUP -> 'W'
+            CountdownKind.MEDICAL -> 'M'
+            CountdownKind.TOILET -> 'T'
+            CountdownKind.SHOT_CLOCK -> return
+        }
+        val msg = BandProtocol.timer(code, seconds)
+        Side.entries.forEach { side -> if (ble.isReady(side)) scope.launch { ble.command(side, msg) } }
     }
 
     private fun stopCountdown() {
@@ -32600,6 +32683,15 @@ import java.util.UUID
  *   U|                                                           annulla l'ultimo esempio di calibrazione (firmware 2.4)
  *   X|<colpo>                                                    cancella gli esempi di quel colpo (firmware 2.4)
  *   A|1 oppure A|0                                               TSM Arena accesa/spenta: SWING e connessione veloce (firmware 2.5)
+ *   N|<mio nome>|<nome avversario>                               nomi per i tasti dell'orologio (Wear OS); i braccialetti lo ignorano
+ *   T|<pausa>|<secondi>                                          pausa col conto alla rovescia (solo orologio): C cambio campo, S fine set,
+ *                                                                B tie-break o primo game, W riscaldamento, M medical, T bagno
+ *   R|<risultato>|<1 vinta, 2 persa, 0 non si sa>|<minuti>       fine partita, per il riepilogo sull'orologio
+ *   W|<S o L>|<colpo>|<dentro>|<segnati>|<colpi>|<pausa 0/1>      allenamento (S) o lezione (L) in corso: l'orologio mostra
+ *                                                                Dentro/Fuori al posto dei nomi; "W|" = finito
+ *   F|<R corre, P pausa, C recupero>|<secondi>|<giro>|<secondi del giro>|<recupero che manca>|<battito massimo>
+ *                                                                allenamento con la fascia, per l'orologio; "F|" = finito
+ * L'orologio (Wear OS) ha anche CONFIG e STROKE come il firmware 2.5, con "dev=wear" nelle impostazioni.
  * "mio" è sempre il giocatore che indossa il braccialetto; servizio 1 = serve lui, 2 = serve l'avversario.
  * I firmware vecchi ignorano i tipi che non conoscono.
  *
@@ -32629,6 +32721,7 @@ object BandProtocol {
     const val EVT_UNDO = 2       // KEY2 pressione corta: annulla l'ultimo punto
     const val EVT_POWER_OFF = 3  // il braccialetto si spegne (terzo byte: OFF_*)
     const val EVT_BATTERY = 4    // KEY1 pressione lunga: mostra la batteria (solo informativo)
+    const val EVT_POINT_OTHER = 5 // solo l'orologio (Wear OS): punto all'avversario di chi lo porta
 
     // Motivo dello spegnimento (terzo byte di EVT_POWER_OFF)
     const val OFF_KEY = 0        // KEY2 tenuto premuto
@@ -32653,6 +32746,39 @@ object BandProtocol {
 
     fun point(mine: String, theirs: String, serve: Int, header: String) =
         "P|${clean(mine, 3)}|${clean(theirs, 3)}|$serve|${clean(header)}"
+
+    /** Conto alla rovescia di una pausa sull'orologio ([kind] = una lettera di [TIMER_KINDS]). */
+    fun timer(kind: Char, seconds: Int) = "T|$kind|$seconds"
+
+    /**
+     * Allenamento col telefono che filma, per l'orologio: [lesson] = lezione registrata, [label] il colpo allenato,
+     * [inPlay] dentro su [marked] segnati, [shots] colpi in tutto, [paused] telecamera in pausa.
+     */
+    fun training(lesson: Boolean, label: String, inPlay: Int, marked: Int, shots: Int, paused: Boolean) =
+        "W|${if (lesson) 'L' else 'S'}|${clean(label, 14)}|$inPlay|$marked|$shots|${if (paused) 1 else 0}"
+
+    /**
+     * Allenamento con la fascia, per l'orologio: mandato a ogni cambio (avvio, pausa, giro, recupero), il tempo lo conta
+     * l'orologio. [maxBpm] 0 = senza scheda (niente zone).
+     */
+    fun workout(phase: Char, elapsedS: Int, lap: Int, lapS: Int, cooldownLeft: Int, maxBpm: Int) =
+        "F|$phase|$elapsedS|$lap|$lapS|$cooldownLeft|$maxBpm"
+
+    /** Allenamento con la fascia finito. */
+    const val WORKOUT_OFF = "F|"
+
+    /** Allenamento finito: l'orologio torna ai tasti della partita. */
+    const val TRAINING_OFF = "W|"
+
+    /** Lettere delle pause per [timer]. */
+    const val TIMER_KINDS = "CSBWMT"
+
+    /** Fine partita per l'orologio: risultato visto da chi lo porta, vinta o persa, durata. */
+    fun result(result: String, won: Boolean?, minutes: Int) =
+        "R|${clean(result, 28)}|${when (won) { true -> 1; false -> 2; null -> 0 }}|$minutes"
+
+    /** Nomi per i due tasti dell'orologio: chi lo porta e l'avversario. */
+    fun names(mine: String, theirs: String) = "N|${clean(mine, 14)}|${clean(theirs, 14)}"
 
     fun games(myGames: Int, theirGames: Int, mySets: Int, theirSets: Int, header: String) =
         "G|$myGames|$theirGames|$mySets|$theirSets|${clean(header)}"
@@ -32811,6 +32937,11 @@ data class BandSettings(
     val strokeExamples: List<Int>? = null,
     /** Colpo in calibrazione adesso, -1 = nessuno. */
     val calibrating: Int = -1,
+    /**
+     * È un orologio Wear OS ("dev=wear"): luminosità, volume, spegnimento e nome li decide l'orologio, dal telefono
+     * si regolano solo i colpi.
+     */
+    val watch: Boolean = false,
 ) {
     val supportsStrokes: Boolean get() = strokeExamples != null
 
@@ -32896,6 +33027,7 @@ data class BandSettings(
                 strokeExamples = map["swc"]?.split(',')?.map { it.trim().toIntOrNull() ?: 0 }
                     ?.takeIf { it.size == BandProtocol.STROKE_COUNT },
                 calibrating = map["cal"]?.toIntOrNull()?.takeIf { it in 0 until BandProtocol.STROKE_COUNT } ?: -1,
+                watch = map["dev"] == "wear",
             )
         }
     }
@@ -57633,6 +57765,11 @@ fun BandSettingsPanel(c: MatchController, side: Side) {
         if (v != settings) c.writeBandSettings(side, v)
     }
 
+    // Orologio Wear OS: il resto lo decide l'orologio (schermo, volume, spegnimento), qui solo i colpi.
+    if (settings.watch) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { StrokesSection(c, side, settings, draft) { commit(it) } }
+        return
+    }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         NameField(settings.name) { commit(draft.copy(name = it)) }
 
@@ -103336,6 +103473,9 @@ class CameraActivity : ComponentActivity() {
         }
         // La prima volta con questo colpo si mostra subito dove mettere il telefono.
         if (!lessonMode && controller.storage.loadServeSessions().none { it.stroke == stroke }) placementHelp.value = true
+        // L'orologio passa ai tasti dell'allenamento subito e ogni volta che si ricollega.
+        watchTraining(force = true)
+        lifecycleScope.launch { controller.ble.ready.collect { watchTraining(force = true) } }
         lifecycleScope.launch {
             controller.ble.events.collect { e ->
                 // In pausa KEY1 riprende e gli altri tasti non fanno niente (niente colpi segnati per sbaglio).
@@ -103392,6 +103532,24 @@ class CameraActivity : ComponentActivity() {
         val sess = serveSession.value.let { it.copy(serves = transform(it.serves)) }
         serveSession.value = sess
         lifecycleScope.launch(Dispatchers.IO) { persist(sess) }
+        watchTraining()
+    }
+
+    /** Ultimo stato mandato all'orologio: si rimanda solo se cambia (le clip aggiornano i colpi senza cambiare i conti). */
+    private var watchSent: String? = null
+
+    /**
+     * L'orologio (Wear OS) mostra Dentro/Fuori al posto dei nomi e il conteggio; i braccialetti ignorano "W|".
+     * Mandato come comando a parte: send() tiene solo l'ultimo messaggio e lo coprirebbe l'esito del colpo.
+     */
+    private fun watchTraining(force: Boolean = false) {
+        if (!serveMode) return
+        val list = serveSession.value.serves
+        val n = ServeTraining.count(list)
+        val msg = BandProtocol.training(lessonMode, if (lessonMode) "" else strokeLabel(s, trained), n.inPlay, n.total, list.size, trainPaused.value)
+        if (!force && msg == watchSent) return
+        watchSent = msg
+        Side.entries.forEach { side -> if (controller.ble.isReady(side)) lifecycleScope.launch { controller.ble.command(side, msg) } }
     }
 
     /**
@@ -103440,6 +103598,7 @@ class CameraActivity : ComponentActivity() {
         }
         say(if (auto) s.trainSayAutoPaused else s.trainSayPaused)
         bandShow(null, s.trainBandPaused, s.trainBandResume)
+        watchTraining()
     }
 
     /** Riaccende telecamera e memoria: le clip ripartono dai colpi seguenti. */
@@ -103457,6 +103616,7 @@ class CameraActivity : ComponentActivity() {
         }
         startBuffer()
         say(s.trainSayResumed)
+        watchTraining()
         val n = ServeTraining.count(serveSession.value.serves)
         bandShow(band, s.trainBandGo, "${n.inPlay}/${n.total}")
     }
@@ -103835,7 +103995,11 @@ class CameraActivity : ComponentActivity() {
 
     override fun onDestroy() {
         tiltSensor.stop()
-        if (serveMode) endServeTraining()
+        if (serveMode) {
+            endServeTraining()
+            // L'orologio torna ai tasti della partita (l'attività sta chiudendo: niente comandi da aspettare).
+            Side.entries.forEach { side -> if (controller.ble.isReady(side)) controller.ble.send(side, BandProtocol.TRAINING_OFF) }
+        }
         stream?.let { st ->
             if (recorder.fileActive) {
                 recorder.stopFile()
@@ -122308,6 +122472,23 @@ class BandEventTest {
     }
 
     @Test
+    fun watchNamesAndPointToTheOther() {
+        assertEquals("N|ROSSI|BIANCHI / NERI", BandProtocol.names("Rossi", "Bianchi / Neri"))
+        // niente '|' che spezzerebbe i campi, accenti tolti, nomi corti per lo schermo tondo
+        assertEquals("N|DELL'ARCO/L|NICOLO", BandProtocol.names("Dell'Arco|L", "Nicolò"))
+        assertEquals("N|ABCDEFGHIJKLMN|X", BandProtocol.names("abcdefghijklmnopq", "x"))
+        assertEquals(5, BandProtocol.EVT_POINT_OTHER)
+        assertEquals("T|C|90", BandProtocol.timer('C', 90))
+        assertEquals("R|6-4 3-6 7-6(5)|1|84", BandProtocol.result("6-4 3-6 7-6(5)", true, 84))
+        assertEquals("R|W.O.|0|0", BandProtocol.result("w.o.", null, 0))
+        assertEquals("W|S|SERVIZIO|12|20|20|0", BandProtocol.training(false, "Servizio", 12, 20, 20, false))
+        assertEquals("W|L||3|5|14|1", BandProtocol.training(true, "", 3, 5, 14, true))
+        assertEquals("W|", BandProtocol.TRAINING_OFF)
+        assertEquals("F|R|245|3|75|0|178", BandProtocol.workout('R', 245, 3, 75, 0, 178))
+        assertEquals("F|", BandProtocol.WORKOUT_OFF)
+    }
+
+    @Test
     fun helloAndAckMessages() {
         assertEquals("H|1", BandProtocol.HELLO)
         assertEquals("K|0", BandProtocol.ack(0))
@@ -122408,6 +122589,17 @@ class BandSettingsTest {
     fun identifyAndPowerOffMessages() {
         assertEquals("I|GIOCATORE 1|ROSSI|6|FFD600", BandProtocol.identify("Giocatore 1", "Rossi", 6, 0xFFFFD600.toInt()))
         assertEquals("O|FINE PARTITA|6-4 6-3", BandProtocol.powerOff("Fine partita", "6-4 6-3"))
+    }
+
+    @Test fun watchSettings() {
+        // L'orologio Wear OS si presenta come un firmware 2.5 con "dev=wear": colpi e Arena sì, il resto no.
+        val w = BandSettings.parse("fw=2.5;dev=wear;bri=100;pt=3;vol=0;flip=0;pair=30;lost=180;idle=30;sw=1;swd=1;swc=5,3,0,0;cal=1")!!
+        assertTrue(w.watch)
+        assertTrue(w.supportsStrokes)
+        assertTrue(w.supportsArena)
+        assertTrue(w.strokesReady)
+        assertEquals(1, w.calibrating)
+        assertFalse(BandSettings.parse("fw=2.5;bri=20;sw=0;swc=0,0,0,0;cal=-1")!!.watch)
     }
 }
 TSM_EOF
@@ -135726,6 +135918,11 @@ litertFdroid = "1.4.1-fdroid"
 litertApi = "1.4.1"
 media3 = "1.11.1"
 healthConnect = "1.1.0"
+wear = "1.3.0"
+wearTiles = "1.5.0"
+wearProtolayout = "1.3.0"
+concurrentFutures = "1.2.0"
+wearComplications = "1.2.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -135753,6 +135950,12 @@ media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", versi
 media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3" }
 media3-transformer = { group = "androidx.media3", name = "media3-transformer", version.ref = "media3" }
 media3-effect = { group = "androidx.media3", name = "media3-effect", version.ref = "media3" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activityCompose" }
+wear = { group = "androidx.wear", name = "wear", version.ref = "wear" }
+wear-tiles = { group = "androidx.wear.tiles", name = "tiles", version.ref = "wearTiles" }
+wear-protolayout = { group = "androidx.wear.protolayout", name = "protolayout", version.ref = "wearProtolayout" }
+concurrent-futures = { group = "androidx.concurrent", name = "concurrent-futures", version.ref = "concurrentFutures" }
+wear-complications = { group = "androidx.wear.watchface", name = "watchface-complications-data-source-ktx", version.ref = "wearComplications" }
 health-connect = { group = "androidx.health.connect", name = "connect-client", version.ref = "healthConnect" }
 
 [plugins]
@@ -142749,9 +142952,10 @@ cat > "$DEST/wear/build.gradle.kts" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// TSM sull'orologio (Wear OS): l'orologio fa da braccialetto. Annuncia via Bluetooth lo stesso servizio dei
-// braccialetti TSM, così il telefono lo collega come gli altri: un tocco dà il punto, il punteggio arriva sul polso.
-// Niente Google Play Services (per F-Droid): solo il Bluetooth di Android.
+// TSM sull'orologio (Wear OS): l'orologio fa da braccialetto e da telecomando. Annuncia via Bluetooth lo stesso
+// servizio dei braccialetti TSM, così il telefono lo collega come gli altri: due tasti danno il punto all'uno o
+// all'altro, uno scorrimento annulla, il punteggio arriva sul polso. Niente Google Play Services (per F-Droid): solo il
+// Bluetooth di Android e le librerie AndroidX per lo schermo a riposo e la scorciatoia (tile).
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -142768,8 +142972,8 @@ android {
         // Wear OS 3 (Android 11) e successivi.
         minSdk = 30
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     buildTypes {
         release {
@@ -142793,8 +142997,4938 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.androidx.activity)
+    // Schermo a riposo (AmbientLifecycleObserver): resta nell'app col polso giù.
+    implementation(libs.wear)
+    // La scorciatoia scorrendo dal quadrante.
+    implementation(libs.wear.tiles)
+    implementation(libs.wear.protolayout)
+    implementation(libs.concurrent.futures)
+    // Il punteggio dentro il quadrante (complicazione).
+    implementation(libs.wear.complications)
     testImplementation(libs.junit)
 }
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/de-DE/changelogs/2.txt
+cat > "$DEST/wear/fastlane/metadata/android/de-DE/changelogs/2.txt" << 'TSM_EOF'
+Erste Version auf F-Droid. Zwei Tasten für den Punkt an den Träger oder den Gegner, Wischen zum Zurücknehmen, grüner Bildschirm am Spielende, Pausen mit Countdown, Puls ans Telefon wie von einem Brustgurt, Zusammenfassung am Matchende, Tasten Drin/Aus im Training, Runde und Pause beim Pulstraining, Schläger für TSM Arena, Schlagerkennung, Ruhebildschirm und Kachel und Zifferblatt mit dem Stand. Benötigt Tennis Score Manager 2.9 auf dem Telefon.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/de-DE/full_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/de-DE/full_description.txt" << 'TSM_EOF'
+Die Wear-OS-App von Tennis Score Manager: Die Uhr wird zur Fernbedienung für das Match. Benötigt Tennis Score Manager auf dem Telefon (2.9 oder neuer).
+
+* Zwei große Tasten mit den Namen der Spieler: Die eine gibt dem Träger der Uhr den Punkt, die andere dem Gegner. Eine Uhr reicht für das ganze Match.
+* Ein Wischen nimmt den letzten Punkt zurück.
+* Am Handgelenk: der Stand, ein Punkt beim Aufschläger, Spiele und Sätze; am Ende eines Spiels wird der Bildschirm grün und vibriert.
+* Pausen mit Countdown: Seitenwechsel, Satzpause, Einspielen, Medical Time-out. Die Uhr vibriert vor dem Ende.
+* Puls: Mit dem Sensor der Uhr erhält ihn das Telefon wie von einem Brustgurt (Grafik, Kalorien, TV-Anzeigetafel).
+* Aufschlagtraining und Unterricht, vom Telefon gefilmt: Die Tasten werden zu Drin und Aus, mit der Zählung am Handgelenk.
+* Training mit dem Brustgurt: Zeit, Runde und Zone am Handgelenk, Tasten Runde und Pause.
+* TSM Arena: Die Uhr ist der Schläger für Tennis auf dem Fernseher, wie die Armbänder.
+* Schläge: Sie erkennt Vorhand, Rückhand, Aufschlag und Volley des Trägers, nach einer kurzen Kalibrierung vom Telefon aus.
+* Zusammenfassung am Matchende: Ergebnis, Dauer, Durchschnitts- und Maximalpuls.
+* Ruhebildschirm, der in der App bleibt, eine Kachel (Tile) mit dem Stand und der Stand im Zifferblatt (Komplikation).
+
+Sie verbindet sich per Bluetooth mit dem Telefon wie die TSM-Armbänder: ohne Google Play Services, ohne Konto, ohne Internet. Wear OS 3 oder neuer.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/de-DE/short_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/de-DE/short_description.txt" << 'TSM_EOF'
+Tennis- und Padelpunkte am Handgelenk zählen mit Tennis Score Manager
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/de-DE/title.txt
+cat > "$DEST/wear/fastlane/metadata/android/de-DE/title.txt" << 'TSM_EOF'
+TSM Uhr
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/changelogs/2.txt
+cat > "$DEST/wear/fastlane/metadata/android/en-US/changelogs/2.txt" << 'TSM_EOF'
+First release on F-Droid. Two keys to give the point to the wearer or the opponent, swipe to undo, green end-of-game screen, breaks with a countdown, heart rate to the phone like a chest strap, end-of-match summary, In/Out keys in practice, Lap and Pause in heart rate workouts, racket for TSM Arena, stroke recognition, resting screen and a tile and watch face slot with the score. Needs Tennis Score Manager 2.9 on the phone.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/full_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/en-US/full_description.txt" << 'TSM_EOF'
+The Wear OS watch app for Tennis Score Manager: your watch becomes the match remote. Needs Tennis Score Manager on the phone (2.9 or later).
+
+* Two big keys with the players' names: one gives the point to whoever wears the watch, the other to the opponent. One watch is enough to score the whole match.
+* A swipe undoes the last point.
+* On your wrist: the score, a dot for the server, games and sets; at the end of a game the screen turns green and vibrates.
+* Breaks with a countdown: changeover, set break, warm-up, medical time-out. The watch vibrates before the end.
+* Heart rate: with the watch's sensor the phone receives it like a chest strap's (chart, calories, TV scoreboard).
+* Serve practice and lessons filmed by the phone: the keys become In and Out, with the count on your wrist.
+* Heart rate workout: time, lap and zone on your wrist, with Lap and Pause keys.
+* TSM Arena: the watch is your racket for tennis on the TV, like the wristbands.
+* Strokes: it recognizes the wearer's forehand, backhand, serve and volley, after a short calibration from the phone.
+* End-of-match summary: result, duration, average and max heart rate.
+* Resting screen that stays in the app, a tile with the score and the score inside the watch face (complication).
+
+It connects to the phone over Bluetooth like the TSM wristbands: no Google Play Services, no account, no internet. Wear OS 3 or later.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/images/icon.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/en-US/images/icon.png" << 'TSM_EOF'
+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
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/images/wearScreenshots/1.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/en-US/images/wearScreenshots/1.png" << 'TSM_EOF'
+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
+gg==
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/images/wearScreenshots/2.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/en-US/images/wearScreenshots/2.png" << 'TSM_EOF'
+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
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/images/wearScreenshots/3.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/en-US/images/wearScreenshots/3.png" << 'TSM_EOF'
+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
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/images/wearScreenshots/4.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/en-US/images/wearScreenshots/4.png" << 'TSM_EOF'
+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
+53sKDkGePwAAAABJRU5ErkJggg==
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/short_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/en-US/short_description.txt" << 'TSM_EOF'
+Score tennis and padel points from your wrist with Tennis Score Manager
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/en-US/title.txt
+cat > "$DEST/wear/fastlane/metadata/android/en-US/title.txt" << 'TSM_EOF'
+TSM Watch
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/es-ES/changelogs/2.txt
+cat > "$DEST/wear/fastlane/metadata/android/es-ES/changelogs/2.txt" << 'TSM_EOF'
+Primera versión en F-Droid. Dos teclas para dar el punto a quien lleva el reloj o al rival, deslizar para deshacer, pantalla verde de fin de juego, pausas con cuenta atrás, pulso al teléfono como una banda de pecho, resumen al final del partido, teclas Dentro/Fuera en el entrenamiento, Vuelta y Pausa en el entrenamiento con la banda, raqueta para TSM Arena, reconocimiento de golpes, pantalla en reposo y tarjeta y esfera con el marcador. Necesita Tennis Score Manager 2.9 en el teléfono.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/es-ES/full_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/es-ES/full_description.txt" << 'TSM_EOF'
+La app para relojes Wear OS de Tennis Score Manager: el reloj se convierte en el mando del partido. Necesita Tennis Score Manager en el teléfono (2.9 o posterior).
+
+* Dos teclas grandes con los nombres de los jugadores: una da el punto a quien lleva el reloj y la otra al rival. Basta un reloj para marcar todo el partido.
+* Deslizar deshace el último punto.
+* En la muñeca: el marcador, un punto junto a quien saca, los juegos y los sets; al final de cada juego la pantalla se pone verde y vibra.
+* Pausas con cuenta atrás: cambio de lado, descanso de fin de set, calentamiento, tiempo médico. El reloj vibra antes del final.
+* Pulso: con el sensor del reloj el teléfono lo recibe como de una banda de pecho (gráfico, calorías, marcador en la TV).
+* Entrenamiento de saque y clases grabados por el teléfono: las teclas pasan a ser Dentro y Fuera, con el recuento en la muñeca.
+* Entrenamiento con la banda: tiempo, vuelta y zona en la muñeca, teclas Vuelta y Pausa.
+* TSM Arena: el reloj hace de raqueta para el tenis en la TV, como las pulseras.
+* Golpes: reconoce derecha, revés, saque y volea de quien lo lleva, tras una breve calibración desde el teléfono.
+* Resumen al final del partido: resultado, duración, pulso medio y máximo.
+* Pantalla en reposo que se queda en la app, tarjeta (tile) con el marcador y marcador dentro de la esfera (complicación).
+
+Se conecta al teléfono por Bluetooth como las pulseras TSM: sin Google Play Services, sin cuenta, sin internet. Wear OS 3 o posterior.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/es-ES/short_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/es-ES/short_description.txt" << 'TSM_EOF'
+Marca los puntos de tenis y pádel desde la muñeca con Tennis Score Manager
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/es-ES/title.txt
+cat > "$DEST/wear/fastlane/metadata/android/es-ES/title.txt" << 'TSM_EOF'
+TSM Reloj
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/fr-FR/changelogs/2.txt
+cat > "$DEST/wear/fastlane/metadata/android/fr-FR/changelogs/2.txt" << 'TSM_EOF'
+Première version sur F-Droid. Deux touches pour donner le point au porteur ou à l'adversaire, glisser pour annuler, écran vert de fin de jeu, pauses avec compte à rebours, pouls vers le téléphone comme une ceinture, résumé de fin de match, touches Dedans/Dehors à l'entraînement, Tour et Pause à l'entraînement cardio, raquette pour TSM Arena, reconnaissance des coups, écran de repos et vignette et cadran avec le score. Il faut Tennis Score Manager 2.9 sur le téléphone.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/fr-FR/full_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/fr-FR/full_description.txt" << 'TSM_EOF'
+L'appli pour montres Wear OS de Tennis Score Manager : la montre devient la télécommande du match. Il faut Tennis Score Manager sur le téléphone (2.9 ou plus récent).
+
+* Deux grandes touches avec les noms des joueurs : l'une donne le point à celui qui porte la montre, l'autre à l'adversaire. Une seule montre suffit pour tout le match.
+* Un glissement annule le dernier point.
+* Au poignet : le score, un point pour le serveur, les jeux et les sets ; en fin de jeu l'écran devient vert et vibre.
+* Pauses avec compte à rebours : changement de côté, fin de set, échauffement, temps médical. La montre vibre avant la fin.
+* Fréquence cardiaque : avec le capteur de la montre, le téléphone la reçoit comme d'une ceinture (graphique, calories, tableau sur la TV).
+* Entraînement au service et leçons filmés par le téléphone : les touches deviennent Dedans et Dehors, avec le décompte au poignet.
+* Entraînement avec la ceinture : temps, tour et zone au poignet, touches Tour et Pause.
+* TSM Arena : la montre sert de raquette pour le tennis sur la TV, comme les bracelets.
+* Coups : elle reconnaît le coup droit, le revers, le service et la volée de qui la porte, après un court calibrage depuis le téléphone.
+* Résumé de fin de match : résultat, durée, pouls moyen et maximal.
+* Écran de repos qui reste dans l'appli, vignette (tile) avec le score et score dans le cadran (complication).
+
+Elle se connecte au téléphone en Bluetooth comme les bracelets TSM : sans Google Play Services, sans compte, sans internet. Wear OS 3 ou plus récent.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/fr-FR/short_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/fr-FR/short_description.txt" << 'TSM_EOF'
+Marquez les points de tennis et de padel au poignet avec Tennis Score Manager
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/fr-FR/title.txt
+cat > "$DEST/wear/fastlane/metadata/android/fr-FR/title.txt" << 'TSM_EOF'
+TSM Montre
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/changelogs/2.txt
+cat > "$DEST/wear/fastlane/metadata/android/it-IT/changelogs/2.txt" << 'TSM_EOF'
+Prima versione su F-Droid. Due tasti per dare il punto a chi porta l'orologio o all'avversario, scorrimento per annullare, fine game verde, pause col conto alla rovescia, battito al telefono come da una fascia cardio, riepilogo di fine partita, tasti Dentro/Fuori in allenamento, Giro e Pausa nell'allenamento con la fascia, racchetta per TSM Arena, riconoscimento dei colpi, schermo a riposo e scorciatoia e quadrante col punteggio. Serve Tennis Score Manager 2.9 sul telefono.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/full_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/it-IT/full_description.txt" << 'TSM_EOF'
+L'app per orologi Wear OS di Tennis Score Manager: l'orologio diventa il telecomando della partita. Serve Tennis Score Manager sul telefono (2.9 o successivo).
+
+* Due tasti grandi coi nomi dei giocatori: uno dà il punto a chi porta l'orologio, l'altro all'avversario. Basta un orologio per segnare tutta la partita.
+* Uno scorrimento annulla l'ultimo punto.
+* Sul polso il punteggio, il pallino di chi serve, i game e i set; a fine game lo schermo diventa verde e vibra.
+* Pause col conto alla rovescia: cambio campo, fine set, riscaldamento, medical time-out. L'orologio vibra prima della fine.
+* Battito: col sensore dell'orologio il telefono lo riceve come da una fascia cardio (grafico, calorie, tabellone TV).
+* Allenamento al servizio e lezioni filmate dal telefono: i tasti diventano Dentro e Fuori, col conteggio sul polso.
+* Allenamento con la fascia: tempo, giro e zona sul polso, tasti Giro e Pausa.
+* TSM Arena: l'orologio fa da racchetta per il tennis sulla TV, come i braccialetti.
+* Colpi: riconosce dritto, rovescio, servizio e volée di chi lo porta, dopo una breve calibrazione dal telefono.
+* A fine partita il riepilogo: risultato, durata, battito medio e massimo.
+* Schermo a riposo che resta nell'app, scorciatoia (tile) col punteggio e punteggio dentro il quadrante (complicazione).
+
+Si collega al telefono via Bluetooth come i braccialetti TSM: niente Google Play Services, niente account, niente internet. Wear OS 3 o successivo.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/images/wearScreenshots/1.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/it-IT/images/wearScreenshots/1.png" << 'TSM_EOF'
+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
+gg==
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/images/wearScreenshots/2.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/it-IT/images/wearScreenshots/2.png" << 'TSM_EOF'
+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
+AElFTkSuQmCC
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/images/wearScreenshots/3.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/it-IT/images/wearScreenshots/3.png" << 'TSM_EOF'
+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
+YII=
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/images/wearScreenshots/4.png
+base64 -d > "$DEST/wear/fastlane/metadata/android/it-IT/images/wearScreenshots/4.png" << 'TSM_EOF'
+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
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/short_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/it-IT/short_description.txt" << 'TSM_EOF'
+Segna i punti di tennis e padel dal polso con Tennis Score Manager
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/it-IT/title.txt
+cat > "$DEST/wear/fastlane/metadata/android/it-IT/title.txt" << 'TSM_EOF'
+TSM Orologio
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/pt-BR/changelogs/2.txt
+cat > "$DEST/wear/fastlane/metadata/android/pt-BR/changelogs/2.txt" << 'TSM_EOF'
+Primeira versão no F-Droid. Duas teclas para dar o ponto a quem usa o relógio ou ao adversário, deslizar para desfazer, tela verde de fim de game, pausas com contagem regressiva, batimentos para o telefone como uma cinta cardíaca, resumo no fim da partida, teclas Dentro/Fora no treino, Volta e Pausa no treino com a cinta, raquete para o TSM Arena, reconhecimento de golpes, tela em repouso e bloco e mostrador com o placar. Precisa do Tennis Score Manager 2.9 no telefone.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/pt-BR/full_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/pt-BR/full_description.txt" << 'TSM_EOF'
+O app para relógios Wear OS do Tennis Score Manager: o relógio vira o controle da partida. Precisa do Tennis Score Manager no telefone (2.9 ou mais recente).
+
+* Duas teclas grandes com os nomes dos jogadores: uma dá o ponto a quem usa o relógio, a outra ao adversário. Um relógio basta para marcar a partida toda.
+* Deslizar desfaz o último ponto.
+* No pulso: o placar, um ponto ao lado de quem saca, os games e os sets; no fim de cada game a tela fica verde e vibra.
+* Pausas com contagem regressiva: troca de lado, intervalo de fim de set, aquecimento, tempo médico. O relógio vibra antes do fim.
+* Batimentos: com o sensor do relógio o telefone os recebe como de uma cinta cardíaca (gráfico, calorias, placar na TV).
+* Treino de saque e aulas filmados pelo telefone: as teclas viram Dentro e Fora, com a contagem no pulso.
+* Treino com a cinta: tempo, volta e zona no pulso, teclas Volta e Pausa.
+* TSM Arena: o relógio é a raquete para o tênis na TV, como as pulseiras.
+* Golpes: reconhece forehand, backhand, saque e voleio de quem o usa, depois de uma breve calibração pelo telefone.
+* Resumo no fim da partida: resultado, duração, batimentos médio e máximo.
+* Tela em repouso que fica no app, bloco (tile) com o placar e placar dentro do mostrador (complicação).
+
+Conecta-se ao telefone por Bluetooth como as pulseiras TSM: sem Google Play Services, sem conta, sem internet. Wear OS 3 ou mais recente.
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/pt-BR/short_description.txt
+cat > "$DEST/wear/fastlane/metadata/android/pt-BR/short_description.txt" << 'TSM_EOF'
+Marque os pontos de tênis e padel no pulso com o Tennis Score Manager
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/fastlane/metadata/android/pt-BR/title.txt
+cat > "$DEST/wear/fastlane/metadata/android/pt-BR/title.txt" << 'TSM_EOF'
+TSM Relógio
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/src/main/AndroidManifest.xml
@@ -142813,21 +147947,298 @@ cat > "$DEST/wear/src/main/AndroidManifest.xml" << 'TSM_EOF'
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Battito dal sensore dell'orologio, al telefono come una fascia cardio (facoltativo) -->
+    <uses-feature android:name="android.hardware.sensor.heartrate" android:required="false" />
+    <uses-permission android:name="android.permission.BODY_SENSORS" android:maxSdkVersion="35" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <!-- Schermo a riposo senza uscire dall'app -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:icon="@drawable/ic_watch"
         android:label="@string/app_name"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:theme="@style/WatchTheme">
         <!-- Funziona da sola: non serve un'app compagna sul telefono oltre a TSM -->
         <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <!-- Libreria di sistema dell'orologio per lo schermo a riposo (non è Google Play Services) -->
+        <uses-library android:name="com.google.android.wearable" android:required="false" />
         <activity android:name=".WatchActivity" android:exported="true" android:taskAffinity="">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service
+            android:name=".ScoreTile"
+            android:exported="true"
+            android:icon="@drawable/ic_watch"
+            android:label="@string/tile_label"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/ic_watch" />
+        </service>
+        <!-- Il punteggio dentro il quadrante: si sceglie modificando il quadrante (complicazione) -->
+        <service
+            android:name=".ScoreComplication"
+            android:exported="true"
+            android:icon="@drawable/ic_complication"
+            android:label="@string/tile_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT,LONG_TEXT" />
+            <!-- Niente aggiornamenti a orario: li chiede l'app quando cambia il punteggio -->
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0" />
+        </service>
     </application>
 </manifest>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/ScoreComplication.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/ScoreComplication.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import android.app.PendingIntent
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Icon
+import androidx.wear.watchface.complications.data.ComplicationData
+import androidx.wear.watchface.complications.data.ComplicationType
+import androidx.wear.watchface.complications.data.LongTextComplicationData
+import androidx.wear.watchface.complications.data.MonochromaticImage
+import androidx.wear.watchface.complications.data.PlainComplicationText
+import androidx.wear.watchface.complications.data.ShortTextComplicationData
+import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
+import androidx.wear.watchface.complications.datasource.ComplicationRequest
+import androidx.wear.watchface.complications.datasource.SuspendingComplicationDataSourceService
+
+/**
+ * Il punteggio dentro il quadrante (complicazione): nel riquadro piccolo i punti del game ("30-15") coi game sopra
+ * ("4-3"), in quello lungo anche i nomi. Senza partita la pallina e «TSM». Un tocco apre il telecomando. Legge quello
+ * che salva [ScoreTile] (anche allenamento, pause e riepilogo): niente Bluetooth qui, solo le preferenze.
+ */
+class ScoreComplication : SuspendingComplicationDataSourceService() {
+
+    override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? =
+        build(request.complicationType, ScoreTile.saved(this))
+
+    override fun getPreviewData(type: ComplicationType): ComplicationData? =
+        build(type, ScoreTile.Saved("ROSSI – BIANCHI", "30-15", "4-3", "30  15", "4-3"))
+
+    private fun build(type: ComplicationType, s: ScoreTile.Saved?): ComplicationData? {
+        val icon = MonochromaticImage.Builder(Icon.createWithResource(this, R.drawable.ic_complication)).build()
+        val open = PendingIntent.getActivity(
+            this, 0,
+            Intent(this, WatchActivity::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val label = getString(R.string.tile_label)
+        val short: String = s?.short ?: "TSM"
+        val title: String? = s?.shortTitle?.takeIf { it.isNotBlank() }
+        val longText: String = if (s == null) getString(R.string.tile_hint) else listOf(s.short, s.bottom).filter { it.isNotBlank() }.joinToString(" · ")
+        val longTitle: String = s?.top?.takeIf { it.isNotBlank() } ?: "TSM"
+        return when (type) {
+            ComplicationType.SHORT_TEXT -> {
+                val b = ShortTextComplicationData.Builder(plain(short), plain(label)).setMonochromaticImage(icon).setTapAction(open)
+                if (title != null) b.setTitle(plain(title))
+                b.build()
+            }
+            ComplicationType.LONG_TEXT ->
+                LongTextComplicationData.Builder(plain(longText), plain(label)).setMonochromaticImage(icon).setTapAction(open)
+                    .setTitle(plain(longTitle)).build()
+            else -> null
+        }
+    }
+
+    private fun plain(t: String): PlainComplicationText = PlainComplicationText.Builder(t).build()
+
+    companion object {
+        /** Il testo grande dello schermo in poche lettere: "30  15" diventa "30-15". */
+        fun shortText(score: String): String = score.trim().replace(Regex("\\s{2,}"), "-")
+
+        /** Chiede ai quadranti che lo mostrano di ridisegnarlo. */
+        fun update(context: Context) {
+            runCatching {
+                ComplicationDataSourceUpdateRequester.create(context, ComponentName(context, ScoreComplication::class.java)).requestUpdateAll()
+            }.onFailure { android.util.Log.w("ScoreComplication", "aggiornamento non chiesto", it) }
+        }
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/ScoreTile.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/ScoreTile.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import android.content.Context
+import androidx.core.content.edit
+import androidx.concurrent.futures.CallbackToFutureAdapter
+import androidx.wear.protolayout.ActionBuilders
+import androidx.wear.protolayout.ColorBuilders.argb
+import androidx.wear.protolayout.DimensionBuilders.dp
+import androidx.wear.protolayout.DimensionBuilders.expand
+import androidx.wear.protolayout.DimensionBuilders.sp
+import androidx.wear.protolayout.LayoutElementBuilders
+import androidx.wear.protolayout.ModifiersBuilders
+import androidx.wear.protolayout.ResourceBuilders
+import androidx.wear.protolayout.TimelineBuilders
+import androidx.wear.tiles.RequestBuilders
+import androidx.wear.tiles.TileBuilders
+import androidx.wear.tiles.TileService
+import com.google.common.util.concurrent.ListenableFuture
+
+/**
+ * La scorciatoia (tile) di TSM: scorrendo dal quadrante si vede il punteggio della partita in corso e un tocco
+ * apre il telecomando. Senza partita invita ad aprirlo. Il punteggio lo salva [WatchActivity] a ogni messaggio; lo
+ * stesso punteggio va anche nel quadrante ([ScoreComplication]).
+ */
+class ScoreTile : TileService() {
+
+    override fun onTileRequest(requestParams: RequestBuilders.TileRequest): ListenableFuture<TileBuilders.Tile> {
+        val p = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val score = p.getString(KEY_SCORE, null)
+        val open = ModifiersBuilders.Clickable.Builder()
+            .setId("open")
+            .setOnClick(
+                ActionBuilders.LaunchAction.Builder().setAndroidActivity(
+                    ActionBuilders.AndroidActivity.Builder().setPackageName(packageName).setClassName(WatchActivity::class.java.name).build(),
+                ).build(),
+            ).build()
+
+        fun text(t: String, size: Float, color: Int, bold: Boolean = false) = LayoutElementBuilders.Text.Builder()
+            .setText(t)
+            .setMaxLines(1)
+            .setFontStyle(
+                LayoutElementBuilders.FontStyle.Builder().setSize(sp(size)).setColor(argb(color))
+                    .setWeight(if (bold) LayoutElementBuilders.FONT_WEIGHT_BOLD else LayoutElementBuilders.FONT_WEIGHT_NORMAL).build(),
+            ).build()
+
+        fun gap(h: Float) = LayoutElementBuilders.Spacer.Builder().setHeight(dp(h)).build()
+
+        val button = LayoutElementBuilders.Box.Builder()
+            .setWidth(dp(110f)).setHeight(dp(44f))
+            .setModifiers(
+                ModifiersBuilders.Modifiers.Builder().setClickable(open).setBackground(
+                    ModifiersBuilders.Background.Builder().setColor(argb(LIME))
+                        .setCorner(ModifiersBuilders.Corner.Builder().setRadius(dp(22f)).build()).build(),
+                ).build(),
+            )
+            .addContent(text(getString(if (score == null) R.string.tile_open else R.string.tile_continue), 15f, INK, bold = true))
+            .build()
+
+        val column = LayoutElementBuilders.Column.Builder()
+            .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
+        if (score == null) {
+            column.addContent(text("TSM", 22f, WHITE, bold = true))
+                .addContent(gap(4f))
+                .addContent(text(getString(R.string.tile_hint), 13f, GREY))
+        } else {
+            p.getString(KEY_NAMES, null)?.takeIf { it.isNotBlank() }?.let { column.addContent(text(it, 13f, GREY)) }
+            column.addContent(text(score, if (score.length > 9) 22f else 34f, WHITE, bold = true))
+            p.getString(KEY_GAMES, null)?.takeIf { it.isNotBlank() }?.let { column.addContent(text(it, 13f, LIME)) }
+        }
+        column.addContent(gap(10f)).addContent(button)
+
+        val root = LayoutElementBuilders.Box.Builder()
+            .setWidth(expand()).setHeight(expand())
+            .setModifiers(ModifiersBuilders.Modifiers.Builder().setClickable(open).build())
+            .addContent(column.build())
+            .build()
+
+        val tile = TileBuilders.Tile.Builder()
+            .setResourcesVersion(RESOURCES_VERSION)
+            .setTileTimeline(TimelineBuilders.Timeline.fromLayoutElement(root))
+            .build()
+        return CallbackToFutureAdapter.getFuture { it.set(tile) }
+    }
+
+    override fun onTileResourcesRequest(requestParams: RequestBuilders.ResourcesRequest): ListenableFuture<ResourceBuilders.Resources> {
+        val res = ResourceBuilders.Resources.Builder().setVersion(RESOURCES_VERSION).build()
+        return CallbackToFutureAdapter.getFuture { it.set(res) }
+    }
+
+    /** Quello che il quadrante mostra (vedi [saved]). */
+    data class Saved(val top: String, val short: String, val shortTitle: String?, val score: String, val bottom: String)
+
+    companion object {
+        private const val PREFS = "tile"
+        private const val KEY_SCORE = "score"
+        private const val KEY_NAMES = "names"
+        private const val KEY_GAMES = "games"
+        private const val KEY_SHORT = "short"
+        private const val KEY_SHORT_TITLE = "shortTitle"
+        private const val LIVE_MS = 15_000L
+        private const val RESOURCES_VERSION = "1"
+        private const val WHITE = 0xFFFFFFFF.toInt()
+        private const val GREY = 0xFF9AA8BD.toInt()
+        private const val LIME = 0xFFC6F432.toInt()
+        private const val INK = 0xFF0B1220.toInt()
+
+        /** Salva il punteggio per la scorciatoia e il quadrante e chiede di ridisegnarli (solo se è cambiato). */
+        fun save(context: Context, b: WatchScore.Board, games: String) {
+            if (!b.hasScore) return
+            val names = if (b.me.isNotBlank() && b.them.isNotBlank()) "${b.me} – ${b.them}" else ""
+            saveText(
+                context, names, "${b.myPoints}  ${b.theirPoints}", games,
+                short = "${b.myPoints}-${b.theirPoints}", shortTitle = b.games?.let { "${it.first}-${it.second}" },
+            )
+        }
+
+        /**
+         * Tre righe libere: in alto [top], grande [score], sotto [bottom] (anche il riepilogo di fine partita). Per il
+         * quadrante [short] (poche lettere) e [shortTitle]. [live] = testo che cambia ogni secondo (il tempo
+         * dell'allenamento): il quadrante lo riceve ogni [LIVE_MS], non a ogni secondo.
+         */
+        fun saveText(
+            context: Context, top: String, score: String, bottom: String,
+            short: String = ScoreComplication.shortText(score), shortTitle: String? = null, live: Boolean = false,
+        ) {
+            val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            if (p.getString(KEY_SCORE, null) == score && p.getString(KEY_NAMES, null) == top && p.getString(KEY_GAMES, null) == bottom) return
+            p.edit {
+                putString(KEY_SCORE, score).putString(KEY_NAMES, top).putString(KEY_GAMES, bottom)
+                putString(KEY_SHORT, short).putString(KEY_SHORT_TITLE, shortTitle)
+            }
+            update(context, live)
+        }
+
+        /** Partita finita o telecomando chiuso: la scorciatoia torna all'invito. */
+        fun clear(context: Context) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { clear() }
+            update(context, live = false)
+        }
+
+        /** null = nessuna partita: il quadrante mostra solo TSM. */
+        fun saved(context: Context): Saved? {
+            val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val score = p.getString(KEY_SCORE, null) ?: return null
+            return Saved(
+                p.getString(KEY_NAMES, null).orEmpty(), p.getString(KEY_SHORT, null) ?: ScoreComplication.shortText(score),
+                p.getString(KEY_SHORT_TITLE, null), score, p.getString(KEY_GAMES, null).orEmpty(),
+            )
+        }
+
+        private var lastLive = 0L
+
+        private fun update(context: Context, live: Boolean) {
+            runCatching { getUpdater(context).requestUpdate(ScoreTile::class.java) }.onFailure { android.util.Log.w("ScoreTile", "aggiornamento non chiesto", it) }
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (live && now - lastLive < LIVE_MS) return
+            lastLive = now
+            ScoreComplication.update(context)
+        }
+    }
+}
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchActivity.kt
@@ -142838,89 +148249,714 @@ cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchActivity.kt" <
 package com.tennis.scoremanager.wear
 
 import android.Manifest
-import android.app.Activity
+import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.text.TextUtils
 import android.view.Gravity
-import android.view.WindowManager
+import android.view.MotionEvent
+import android.view.View
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.core.content.edit
+import androidx.wear.ambient.AmbientLifecycleObserver
+import kotlin.math.abs
 
 /**
- * Lo schermo dell'orologio: il punteggio che manda il telefono, un tasto grande PUNTO e uno piccolo ANNULLA.
- * Resta acceso finché è aperta (come il telefono in partita); chiudendola il telefono vede il braccialetto spento.
+ * L'orologio come telecomando: il punteggio che manda il telefono, due tasti grandi (punto a chi porta l'orologio,
+ * punto all'avversario) e uno scorrimento orizzontale per annullare. A fine game lo schermo diventa verde e vibra.
+ * Quando il polso si abbassa passa allo schermo a riposo (nero, solo il punteggio) e resta nell'app.
+ * Nelle pause (cambio campo, fine set, riscaldamento) il conto alla rovescia del telefono prende il posto del
+ * punteggio e vibra alla fine; a fine partita resta il riepilogo con durata e battito. Col sensore il battito va
+ * anche al telefono, come da una fascia. Chiudendola il telefono vede il braccialetto spento.
  */
-class WatchActivity : Activity() {
+class WatchActivity : ComponentActivity() {
     private lateinit var band: WatchBand
+    private val score = WatchScore()
+    private val ui = Handler(Looper.getMainLooper())
+    private var linked = false
+    private var ambient = false
+    private lateinit var heart: WatchHeart
+    /** Ultimo battito valido (0 = nessuno) e quelli della partita in corso, per il riepilogo. */
+    private var bpm = 0
+    private val matchHeart = HeartStats()
+    /** Il riepilogo è sullo schermo: il battito dopo la partita non entra nella media. */
+    private var matchOver = false
+    /** Pausa in corso: lettera della pausa e fine (orologio monotono), null = nessuna. */
+    private var timerKind: Char? = null
+    private var timerEnd = 0L
+    private var timerWarned = false
+    /** Allenamento col telefono che filma: tasti Dentro/Fuori al posto dei nomi; null = partita. */
+    private var training: WatchProtocol.Update.Training? = null
+    /** Allenamento con la fascia e quando è arrivato (orologio monotono): da lì l'orologio conta i secondi. */
+    private var workout: WatchProtocol.Update.Workout? = null
+    private var workoutAt = 0L
+    /** TSM Arena aperta sul telefono: l'orologio è la racchetta. */
+    private var arena = false
+    private var arenaSwings = 0
+    private var arenaLast = 0
+    private lateinit var swingSensor: WatchSwingSensor
+    /** Riconoscimento dei colpi come il firmware 2.4: esempi salvati nell'orologio, impostazioni dal telefono. */
+    private val classifier = StrokeClassifier()
+    private var strokesOn = false
+    private var strokeDisplay = true
+    /** Colpo in calibrazione (0-3), -1 = nessuno. */
+    private var calibrating = -1
+    private var strokeIndex = 0
+    private val strokePrefs by lazy { getSharedPreferences("strokes", MODE_PRIVATE) }
+
+    private lateinit var root: FrameLayout
+    private lateinit var status: TextView
     private lateinit var big: TextView
     private lateinit var line: TextView
-    private lateinit var status: TextView
+    private lateinit var keys: LinearLayout
+    private lateinit var meKey: TextView
+    private lateinit var themKey: TextView
+    private lateinit var hint: TextView
+    private lateinit var flash: LinearLayout
+    private lateinit var flashTitle: TextView
+    private lateinit var flashBig: TextView
+    private lateinit var flashLine: TextView
+    private var statusNote: String? = null
+
     // Su Android 11 (Wear OS 3 dei primi orologi) il Bluetooth non chiede permessi a parte.
-    private val perms = if (android.os.Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT) else emptyArray()
+    private val btPerms = if (android.os.Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT) else emptyArray()
+    // Il battito: da Wear OS 6 (Android 16) c'è il permesso a parte di Health Connect, prima BODY_SENSORS.
+    private val heartPerm = if (android.os.Build.VERSION.SDK_INT >= 36) "android.permission.health.READ_HEART_RATE" else Manifest.permission.BODY_SENSORS
+    private fun granted(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
+
+    private val dp get() = resources.displayMetrics.density
+
+    private val ambientCallback = object : AmbientLifecycleObserver.AmbientLifecycleCallback {
+        override fun onEnterAmbient(ambientDetails: AmbientLifecycleObserver.AmbientDetails) = setAmbient(true)
+        override fun onExitAmbient() = setAmbient(false)
+        override fun onUpdateAmbient() {}
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        fun round(color: Int) = GradientDrawable().apply { setColor(color); cornerRadius = 200f }
-        status = TextView(this).apply { setTextColor(Color.parseColor("#9AA8BD")); textSize = 12f; gravity = Gravity.CENTER }
-        big = TextView(this).apply { setTextColor(Color.WHITE); textSize = 34f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; text = "–" }
-        line = TextView(this).apply { setTextColor(Color.parseColor("#C6F432")); textSize = 12f; gravity = Gravity.CENTER; maxLines = 2 }
-        val point = TextView(this).apply {
-            text = getString(R.string.point); textSize = 20f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER
-            setTextColor(Color.parseColor("#15210A")); background = round(Color.parseColor("#C6F432"))
-            setOnClickListener { tap(WatchProtocol.EVT_POINT) }
-        }
-        val undo = TextView(this).apply {
-            text = getString(R.string.undo); textSize = 13f; gravity = Gravity.CENTER
-            setTextColor(Color.WHITE); background = round(Color.parseColor("#1E2940"))
-            setOnClickListener { tap(WatchProtocol.EVT_UNDO) }
-        }
-        val dp = resources.displayMetrics.density
-        setContentView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setBackgroundColor(Color.parseColor("#0B1220"))
-            setPadding((22 * dp).toInt(), (18 * dp).toInt(), (22 * dp).toInt(), (14 * dp).toInt())
-            addView(status)
-            addView(big)
-            addView(line)
-            addView(point, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (64 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
-            addView(undo, LinearLayout.LayoutParams((110 * dp).toInt(), (34 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
-        })
-        band = WatchBand(this, onScreen = { sc -> runOnUiThread { show(sc) } }, onLink = { on -> runOnUiThread { status.text = getString(if (on) R.string.linked else R.string.waiting) } })
-        if (perms.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) begin() else requestPermissions(perms, 1)
+        lifecycle.addObserver(AmbientLifecycleObserver(this, ambientCallback))
+        setContentView(buildUi())
+        render()
+        loadStrokes()
+        band = WatchBand(
+            this,
+            onUpdate = { u -> runOnUiThread { onUpdate(u) } },
+            onLink = { on -> runOnUiThread { onLink(on) } },
+            configText = { WatchProtocol.config(strokesOn, strokeDisplay, classifier.counts(), calibrating) },
+            onConfig = { t -> runOnUiThread { applyConfig(t) } },
+        )
+        heart = WatchHeart(this) { b, contact -> runOnUiThread { onBeat(b, contact) } }
+        // I campioni arrivano sul thread principale: il colpo parte subito, lo schermo dopo.
+        swingSensor = WatchSwingSensor(this, onSwing = { sw -> if (arena) band.sendSwing(sw); onSwing(sw) }, onStroke = ::onStroke)
+        val missing = (btPerms + if (heart.available) arrayOf(heartPerm) else emptyArray()).filterNot(::granted)
+        if (missing.isEmpty()) begin() else requestPermissions(missing.toTypedArray(), 1)
+        demo(intent)
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        demo(intent)
+    }
+
+    /**
+     * Solo nelle build di prova: messaggi del telefono finti da adb, per l'emulatore e le schermate. Es.
+     * adb shell am start -f 0x20000000 -n <pacchetto>/<attività> --ez linked true --es tsm "N|ROSSI|BIANCHI"
+     * (--es config "sw=1" come se il telefono accendesse il riconoscimento dei colpi)
+     */
+    private fun demo(intent: Intent?) {
+        if (intent == null || applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
+        if (intent.getBooleanExtra("linked", false)) { linked = true; render() }
+        intent.getStringExtra("tsm")?.split(';')?.forEach { m -> WatchProtocol.parse(m)?.let(::onUpdate) }
+        intent.getStringExtra("config")?.let(::applyConfig)
+        intent.getIntExtra("swing", 0).takeIf { it > 0 }?.let { onSwing(SwingDetector.Swing(it, 2f, 30)) }
+        intent.getIntExtra("bpm", 0).takeIf { it > 0 }?.let { onBeat(it, true) }
+        if (intent.getBooleanExtra("ambient", false)) setAmbient(true)
+    }
+
+    private fun pill(color: Int, left: Float, right: Float) = GradientDrawable().apply {
+        setColor(color)
+        cornerRadii = floatArrayOf(left, left, right, right, right, right, left, left)
+    }
+
+    private fun text(size: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
+        textSize = size; setTextColor(color); gravity = Gravity.CENTER
+        if (bold) typeface = Typeface.DEFAULT_BOLD
+    }
+
+    private fun buildUi(): View {
+        val r = 60 * dp
+        val s = 10 * dp
+        status = text(12f, GREY).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
+        big = text(34f, Color.WHITE, bold = true).apply { maxLines = 1 }
+        line = text(12f, LIME).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
+        fun key(color: Int, left: Float, right: Float, type: Int) = text(14f, INK, bold = true).apply {
+            background = pill(color, left, right)
+            maxLines = 2; ellipsize = TextUtils.TruncateAt.END
+            setPadding((6 * dp).toInt(), 0, (6 * dp).toInt(), 0)
+            setOnClickListener { tap(type) }
+        }
+        meKey = key(LIME, r, s, WatchProtocol.EVT_POINT)
+        themKey = key(BLUE, s, r, WatchProtocol.EVT_POINT_OTHER)
+        // Il tasto destro: punto all'avversario in partita, Fuori in allenamento (KEY2 del braccialetto).
+        themKey.setOnClickListener { tap(if (training != null || arena) WatchProtocol.EVT_UNDO else WatchProtocol.EVT_POINT_OTHER) }
+        keys = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(meKey, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = (2 * dp).toInt() })
+            addView(themKey, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { marginStart = (2 * dp).toInt() })
+        }
+        hint = text(11f, GREY).apply { text = getString(R.string.swipe_to_undo) }
+        val column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+            // Sullo schermo tondo i bordi in alto e in basso sono stretti: margini più larghi lì.
+            setPadding((22 * dp).toInt(), (20 * dp).toInt(), (22 * dp).toInt(), (14 * dp).toInt())
+            addView(status, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = (14 * dp).toInt(); marginEnd = (14 * dp).toInt() })
+            addView(big)
+            addView(line, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+            addView(keys, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (60 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
+            addView(hint, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = (5 * dp).toInt() })
+        }
+        flashTitle = text(14f, INK)
+        flashBig = text(38f, INK, bold = true).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END }
+        flashLine = text(12f, INK).apply { maxLines = 2 }
+        flash = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; visibility = View.GONE
+            setPadding((24 * dp).toInt(), 0, (24 * dp).toInt(), 0)
+            addView(flashTitle); addView(flashBig); addView(flashLine)
+            // Un tocco lo chiude subito, per segnare il punto dopo senza aspettare.
+            setOnClickListener { hideFlash() }
+        }
+        root = FrameLayout(this).apply {
+            setBackgroundColor(BG)
+            addView(column, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+            addView(flash, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        }
+        return root
+    }
+
+    @Deprecated("Basta questo: l'app non ha frammenti")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        @Suppress("DEPRECATION")
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) begin() else status.text = getString(R.string.needs_bluetooth)
+        // Senza il permesso del battito il telecomando funziona lo stesso.
+        if (btPerms.all(::granted)) begin() else note(getString(R.string.needs_bluetooth), 0)
     }
 
     private fun begin() {
-        status.text = getString(if (band.start()) R.string.waiting else R.string.no_bluetooth)
+        val withHeart = heart.available && granted(heartPerm) && heart.start()
+        if (!band.start(heart = withHeart, swings = swingSensor.available)) note(getString(R.string.no_bluetooth), 0) else render()
+        updateSensor()
     }
 
-    private fun show(sc: WatchProtocol.Screen) {
-        big.text = sc.big
-        line.text = listOfNotNull(sc.line.ifBlank { null }, if (sc.serving == true) "●" else null).joinToString("  ")
+    private fun onLink(on: Boolean) {
+        linked = on
+        // Come il firmware: senza telefono Arena e calibrazione finiscono (il riconoscimento resta come impostato).
+        if (!on && calibrating >= 0) { calibrating = -1; hideFlash(); updateSensor() }
+        if (!on && arena) setArena(false) else render()
     }
 
-    private fun tap(type: Int) {
-        val ok = band.send(type)
-        // Una vibrazione corta se il telefono c'è, due se nessuno ascolta.
-        getSystemService(Vibrator::class.java)?.vibrate(
-            if (ok) VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE) else VibrationEffect.createWaveform(longArrayOf(0, 60, 80, 60), -1),
+    private fun onBeat(b: Int, contact: Boolean) {
+        band.sendHeart(b, contact)
+        bpm = if (contact) b else 0
+        // Conta solo a partita in corso: dal primo punteggio al riepilogo.
+        if (contact && score.board.hasScore && !matchOver) matchHeart.add(b)
+        renderHeart()
+        workout?.let { renderWorkout(it) }
+    }
+
+    private fun renderHeart() {
+        hint.text = if (bpm > 0) "♥\uFE0E $bpm" else getString(R.string.swipe_to_undo)
+        hint.setTextColor(if (ambient) GREY_AMBIENT else if (bpm > 0) HEART else GREY)
+    }
+
+    // ------------------------------------------------------------------ pause col conto alla rovescia
+
+    private fun startTimer(kind: Char, seconds: Int) {
+        ui.removeCallbacks(timerTick)
+        if (seconds <= 0) { stopTimer(); return }
+        timerKind = kind
+        timerEnd = android.os.SystemClock.elapsedRealtime() + seconds * 1000L
+        timerWarned = seconds <= 15
+        timerTick.run()
+    }
+
+    private fun stopTimer() {
+        ui.removeCallbacks(timerTick)
+        if (timerKind == null) return
+        timerKind = null
+        render()
+    }
+
+    private fun timerLeft(): Int = ((timerEnd - android.os.SystemClock.elapsedRealtime() + 999) / 1000).toInt().coerceAtLeast(0)
+
+    private val timerTick: Runnable = object : Runnable {
+        override fun run() {
+            if (timerKind == null) return
+            val left = timerLeft()
+            if (left == 0) {
+                // Fine pausa: vibrazione lunga, si torna al punteggio.
+                vibrate(longArrayOf(0, 500, 150, 500))
+                stopTimer()
+                return
+            }
+            if (left <= 15 && !timerWarned) {
+                timerWarned = true
+                vibrate(longArrayOf(0, 80, 100, 80))
+            }
+            render()
+            ui.postDelayed(this, 1000L - (timerEnd - android.os.SystemClock.elapsedRealtime()).mod(1000L))
+        }
+    }
+
+    private fun timerLabel(kind: Char): String = getString(
+        when (kind) {
+            'C' -> R.string.timer_changeover
+            'S' -> R.string.timer_set
+            'W' -> R.string.timer_warmup
+            'M' -> R.string.timer_medical
+            'T' -> R.string.timer_toilet
+            else -> R.string.timer_walk
+        },
+    )
+
+    // ------------------------------------------------------------------ TSM Arena
+
+    /** Arena accesa: giroscopio al massimo e schermo sempre acceso (a riposo i sensori rallentano). Come il firmware, si spegne alla disconnessione. */
+    private fun setArena(on: Boolean) {
+        if (on == arena) return
+        arena = on
+        if (on) {
+            arenaSwings = 0
+            arenaLast = 0
+            hideFlash()
+            updateSensor()
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            if (!swingSensor.available) note(getString(R.string.arena_no_gyro), 0)
+        } else {
+            updateSensor()
+            window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            if (statusNote == getString(R.string.arena_no_gyro)) statusNote = null
+        }
+        render()
+    }
+
+    // ------------------------------------------------------------------ colpi (come il firmware 2.4)
+
+    /** I sensori girano solo se servono: Arena, riconoscimento acceso o calibrazione. */
+    private fun updateSensor() {
+        if (arena || strokesOn || calibrating >= 0) swingSensor.start() else swingSensor.stop()
+    }
+
+    private fun loadStrokes() {
+        strokesOn = strokePrefs.getBoolean("sw", false)
+        strokeDisplay = strokePrefs.getBoolean("swd", true)
+        strokePrefs.getString("knn", null)?.let { runCatching { classifier.deserialize(android.util.Base64.decode(it, android.util.Base64.NO_WRAP)) } }
+    }
+
+    private fun saveStrokes() {
+        strokePrefs.edit {
+            putBoolean("sw", strokesOn).putBoolean("swd", strokeDisplay)
+            putString("knn", android.util.Base64.encodeToString(classifier.serialize(), android.util.Base64.NO_WRAP))
+        }
+    }
+
+    /** Il telefono ha cambiato le impostazioni (pannello del braccialetto, o l'allenamento che accende i colpi). */
+    private fun applyConfig(text: String) {
+        val (sw, swd) = WatchProtocol.parseConfig(text)
+        strokesOn = sw ?: strokesOn
+        strokeDisplay = swd ?: strokeDisplay
+        saveStrokes()
+        updateSensor()
+        band.publishConfig()
+    }
+
+    private fun strokeName(stroke: Int): String = getString(
+        when (stroke) {
+            STROKE_FOREHAND -> R.string.stroke_forehand
+            STROKE_BACKHAND -> R.string.stroke_backhand
+            STROKE_SERVE -> R.string.stroke_serve
+            else -> R.string.stroke_volley
+        },
+    )
+
+    private fun showCalibration() {
+        showFlash(strokeName(calibrating), "${classifier.count(calibrating)}/${StrokeClassifier.MAX_PER_CLASS}", getString(R.string.calibration), 60, game = false)
+    }
+
+    private fun onCalibration(u: WatchProtocol.Update) {
+        when (u) {
+            is WatchProtocol.Update.Calibrate -> {
+                val was = calibrating
+                calibrating = u.stroke ?: -1
+                if (calibrating >= 0) showCalibration()
+                else if (was >= 0) { hideFlash(); note(getString(R.string.calibration_ok), 1_500) }
+            }
+            WatchProtocol.Update.UndoExample -> if (classifier.removeLast()) { saveStrokes(); if (calibrating >= 0) showCalibration() }
+            is WatchProtocol.Update.ClearExamples -> { classifier.clear(u.stroke); saveStrokes(); if (calibrating >= 0) showCalibration() }
+            else -> return
+        }
+        updateSensor()
+        band.publishConfig()
+    }
+
+    private fun onStroke(sw: StrokeSwing) {
+        if (calibrating >= 0) {
+            classifier.add(calibrating, sw.features)
+            saveStrokes()
+            vibrate(longArrayOf(0, 30))
+            showCalibration()
+            band.publishConfig()
+            return
+        }
+        // In Arena senza calibrazione il colpo resterebbe sempre "?": il gioco usa già SWING.
+        if (!strokesOn && (!arena || !classifier.ready)) return
+        val r = classifier.classify(sw.features)
+        strokeIndex = (strokeIndex + 1) and 0xFFFF
+        band.sendStroke(strokeIndex, r, sw)
+        if (strokeDisplay && linked && r.stroke != STROKE_UNKNOWN && !arena) {
+            note("${strokeName(r.stroke)} ${Math.round(r.confidence * 100)}%", 1_200)
+        }
+    }
+
+    private fun onSwing(sw: SwingDetector.Swing) {
+        if (!arena) return
+        arenaSwings++
+        arenaLast = Math.round(SwingDetector.strength(sw.peakGyroDps) * 100)
+        vibrate(longArrayOf(0, 20))
+        render()
+    }
+
+    private fun renderArena() {
+        status.text = statusNote ?: getString(R.string.arena)
+        big.text = if (arenaSwings == 0) "–" else getString(R.string.arena_swings, arenaSwings)
+        line.text = if (arenaSwings == 0) getString(R.string.arena_hint) else getString(R.string.arena_last, arenaLast)
+        keys.visibility = if (ambient) View.INVISIBLE else View.VISIBLE
+        meKey.visibility = View.VISIBLE
+        themKey.visibility = View.VISIBLE
+        meKey.text = getString(R.string.arena_play)
+        themKey.text = getString(R.string.workout_pause_key)
+        meKey.background = pill(LIME, 60 * dp, 10 * dp)
+        themKey.background = pill(BLUE, 10 * dp, 60 * dp)
+    }
+
+    // ------------------------------------------------------------------ allenamento con la fascia
+
+    private fun showWorkout(w: WatchProtocol.Update.Workout) {
+        val before = workout
+        workout = w
+        workoutAt = android.os.SystemClock.elapsedRealtime()
+        stopTimer()
+        hideFlash()
+        // Giro segnato (anche dal telefono): vibrazione corta; pausa e recupero: una più lunga.
+        if (before != null && w.lap > before.lap) vibrate(longArrayOf(0, 60))
+        else if (before != null && before.phase != w.phase) vibrate(longArrayOf(0, 150))
+        ui.removeCallbacks(workoutTick)
+        workoutTick.run()
+    }
+
+    private fun stopWorkout() {
+        ui.removeCallbacks(workoutTick)
+        if (workout == null) return
+        workout = null
+        render()
+    }
+
+    /** Secondi passati da quando è arrivato il messaggio (fermi in pausa). */
+    private fun workoutSince(w: WatchProtocol.Update.Workout): Int =
+        if (w.phase == 'P') 0 else ((android.os.SystemClock.elapsedRealtime() - workoutAt) / 1000).toInt()
+
+    private val workoutTick: Runnable = object : Runnable {
+        override fun run() {
+            val w = workout ?: return
+            render()
+            ScoreTile.saveText(this@WatchActivity, status.text.toString(), big.text.toString(), line.text.toString(), live = true)
+            if (w.phase != 'P') ui.postDelayed(this, 1000L - (android.os.SystemClock.elapsedRealtime() - workoutAt).mod(1000L))
+        }
+    }
+
+    private fun renderWorkout(w: WatchProtocol.Update.Workout) {
+        val since = workoutSince(w)
+        status.text = statusNote ?: getString(
+            when (w.phase) {
+                'P' -> R.string.training_paused
+                'C' -> R.string.workout_cooldown
+                else -> R.string.workout
+            },
         )
+        val parts = mutableListOf<String>()
+        if (w.phase == 'C') {
+            big.text = countdownText((w.cooldownLeft - since).coerceAtLeast(0))
+        } else {
+            big.text = elapsedText(w.elapsedS + since)
+            parts += getString(R.string.workout_lap, w.lap, countdownText(w.lapS + since))
+        }
+        heartZone(bpm, w.maxBpm)?.let { parts += getString(R.string.workout_zone, it) }
+        line.text = parts.joinToString(" · ")
+        // In recupero niente tasti: si sta fermi; in pausa solo Riprendi.
+        keys.visibility = if (w.phase == 'C' || ambient) View.INVISIBLE else View.VISIBLE
+        meKey.text = getString(R.string.workout_lap_key)
+        meKey.visibility = if (w.phase == 'P') View.GONE else View.VISIBLE
+        meKey.background = pill(LIME, 60 * dp, 10 * dp)
+        themKey.visibility = View.VISIBLE
+        themKey.text = getString(if (w.phase == 'P') R.string.training_resume else R.string.workout_pause_key)
+        themKey.background = if (w.phase == 'P') pill(LIME, 60 * dp, 60 * dp) else pill(BLUE, 10 * dp, 60 * dp)
+    }
+
+    // ------------------------------------------------------------------ allenamento
+
+    private fun showTraining(t: WatchProtocol.Update.Training) {
+        val before = training
+        training = t
+        stopTimer()
+        if (before?.paused != t.paused && before != null) vibrate(longArrayOf(0, 120))
+        render()
+        val (top, bigText, lineText) = trainingTexts(t)
+        ScoreTile.saveText(this, top, bigText, lineText)
+    }
+
+    /** In alto il colpo (o Lezione, o In pausa), grande il conteggio, sotto la percentuale o i colpi segnati. */
+    private fun trainingTexts(t: WatchProtocol.Update.Training): Triple<String, String, String> {
+        val top = when {
+            t.paused -> getString(R.string.training_paused)
+            t.lesson -> getString(R.string.training_lesson)
+            else -> t.label.ifBlank { getString(R.string.training) }
+        }
+        return if (t.lesson) {
+            Triple(top, getString(R.string.training_shots, t.shots), if (t.marked > 0) getString(R.string.training_in, t.inPlay, t.marked) else "")
+        } else {
+            Triple(top, "${t.inPlay}/${t.marked}", if (t.marked > 0) "${Math.round(t.inPlay * 100.0 / t.marked)}%" else "")
+        }
+    }
+
+    // ------------------------------------------------------------------ riepilogo
+
+    private fun showResult(r: WatchProtocol.Update.Result) {
+        stopTimer()
+        matchOver = true
+        val parts = mutableListOf<String>()
+        if (r.minutes > 0) parts += durationText(r.minutes)
+        matchHeart.average?.let { parts += getString(R.string.heart_summary, it, matchHeart.max) }
+        val title = getString(
+            when (r.won) {
+                true -> R.string.result_won
+                false -> R.string.result_lost
+                null -> R.string.result_over
+            },
+        )
+        val detail = parts.joinToString(" · ")
+        // Resta finché non si tocca: è il momento di guardarlo, non di segnare.
+        showFlash(title, r.result, detail, 0, game = false, bigSize = 26f)
+        vibrate(longArrayOf(0, 200, 120, 200, 120, 400))
+        ScoreTile.saveText(this, title, r.result, detail)
+    }
+
+    private fun onUpdate(u: WatchProtocol.Update) {
+        when (u) {
+            is WatchProtocol.Update.Timer -> { startTimer(u.kind, u.seconds); return }
+            is WatchProtocol.Update.Result -> { showResult(u); return }
+            is WatchProtocol.Update.Training -> { showTraining(u); return }
+            WatchProtocol.Update.TrainingOff -> { training = null; render(); return }
+            is WatchProtocol.Update.Workout -> { showWorkout(u); return }
+            WatchProtocol.Update.WorkoutOff -> { stopWorkout(); return }
+            is WatchProtocol.Update.Arena -> { setArena(u.on); return }
+            is WatchProtocol.Update.Calibrate, WatchProtocol.Update.UndoExample, is WatchProtocol.Update.ClearExamples -> { onCalibration(u); return }
+            // Un punto nuovo: la pausa è finita e il lampo di fine game (se c'è ancora) ha già detto quello che doveva.
+            is WatchProtocol.Update.Point -> {
+                // Un punto vuol dire partita: l'allenamento (se il telefono non l'ha chiuso) è finito.
+                training = null
+                workout = null
+                ui.removeCallbacks(workoutTick)
+                stopTimer()
+                hideFlash()
+                // Un punto dopo il riepilogo: partita nuova (o fine annullata), il battito riparte da zero.
+                if (matchOver) { matchOver = false; matchHeart.reset() }
+            }
+            else -> {}
+        }
+        val f = score.apply(u)
+        render()
+        ScoreTile.save(this, score.board, score.gamesLine(getString(R.string.set_word)))
+        if (f == null) return
+        val end = score.lastGameEnd
+        val title = when {
+            !f.game -> f.title
+            end.winner == WatchScore.Winner.UNKNOWN -> getString(if (end.setEnded) R.string.set_title else R.string.game_title)
+            else -> getString(
+                if (end.setEnded) R.string.set_won else R.string.game_won,
+                (if (end.winner == WatchScore.Winner.ME) score.board.me else score.board.them).ifBlank {
+                    getString(if (end.winner == WatchScore.Winner.ME) R.string.me else R.string.them)
+                },
+            )
+        }
+        showFlash(title, f.big, f.line, f.seconds, f.game)
+    }
+
+    /** Schermo pieno; [seconds] 0 = resta finché non si tocca. */
+    private fun showFlash(title: String, bigText: String, lineText: String, seconds: Int, game: Boolean, bigSize: Float = 38f) {
+        ui.removeCallbacks(hideFlashRunnable)
+        flashTitle.text = title; flashTitle.visibility = if (title.isBlank()) View.GONE else View.VISIBLE
+        flashBig.textSize = bigSize
+        flashBig.text = bigText
+        flashLine.text = lineText; flashLine.visibility = if (lineText.isBlank()) View.GONE else View.VISIBLE
+        val fg = if (game) INK else Color.WHITE
+        listOf(flashTitle, flashBig, flashLine).forEach { it.setTextColor(if (ambient) GREY else fg) }
+        flash.setBackgroundColor(if (ambient) Color.BLACK else if (game) LIME else BG_FLASH)
+        flash.visibility = View.VISIBLE
+        if (game) vibrate(longArrayOf(0, 250))
+        if (seconds > 0) ui.postDelayed(hideFlashRunnable, seconds * 1000L)
+    }
+
+    private val hideFlashRunnable = Runnable { hideFlash() }
+
+    private fun hideFlash() {
+        ui.removeCallbacks(hideFlashRunnable)
+        flash.visibility = View.GONE
+    }
+
+    /** Una nota al posto dei nomi in alto: per [ms] millisecondi, o finché non cambia qualcosa se 0. */
+    private fun note(text: String, ms: Long) {
+        statusNote = text
+        render()
+        if (ms > 0) ui.postDelayed({ if (statusNote == text) { statusNote = null; render() } }, ms)
+    }
+
+    private fun render() {
+        val b = score.board
+        if (arena) { renderArena(); return }
+        workout?.let { renderWorkout(it); return }
+        training?.let { t ->
+            val (top, bigText, lineText) = trainingTexts(t)
+            status.text = statusNote ?: top
+            big.text = bigText
+            line.text = lineText
+            meKey.text = getString(if (t.paused) R.string.training_resume else R.string.training_in_key)
+            themKey.text = getString(R.string.training_out_key)
+            themKey.background = pill(RED, 10 * dp, 60 * dp)
+            // In pausa conta solo Riprendi (il telefono ignora gli altri tasti).
+            themKey.visibility = if (t.paused) View.GONE else View.VISIBLE
+            meKey.background = pill(LIME, 60 * dp, if (t.paused) 60 * dp else 10 * dp)
+            return
+        }
+        // Il recupero dell'allenamento con la fascia li aveva nascosti.
+        keys.visibility = if (ambient) View.INVISIBLE else View.VISIBLE
+        themKey.visibility = View.VISIBLE
+        meKey.visibility = View.VISIBLE
+        themKey.background = pill(BLUE, 10 * dp, 60 * dp)
+        meKey.background = pill(LIME, 60 * dp, 10 * dp)
+        val tk = timerKind
+        status.text = statusNote ?: when {
+            tk != null -> timerLabel(tk)
+            !linked -> getString(R.string.waiting)
+            b.me.isNotBlank() && b.them.isNotBlank() -> "${b.me} – ${b.them}"
+            else -> getString(R.string.linked)
+        }
+        big.text = if (tk != null) countdownText(timerLeft()) else if (!b.hasScore) "–" else when (b.serving) {
+            // Il pallino sta dalla parte di chi serve.
+            true -> "●${b.myPoints}  ${b.theirPoints}"
+            false -> "${b.myPoints}  ${b.theirPoints}●"
+            null -> "${b.myPoints}  ${b.theirPoints}"
+        }
+        line.text = score.gamesLine(getString(R.string.set_word))
+        meKey.text = b.me.ifBlank { getString(R.string.me) }
+        themKey.text = b.them.ifBlank { getString(R.string.them) }
+    }
+
+    /** Schermo a riposo: nero, testi grigi e sottili, niente tasti (pochi pixel accesi, niente tocchi per sbaglio). */
+    private fun setAmbient(on: Boolean) {
+        ambient = on
+        root.setBackgroundColor(if (on) Color.BLACK else BG)
+        big.setTextColor(if (on) GREY_AMBIENT else Color.WHITE)
+        big.typeface = if (on) Typeface.DEFAULT else Typeface.DEFAULT_BOLD
+        line.setTextColor(if (on) GREY_AMBIENT else LIME)
+        status.setTextColor(if (on) GREY_AMBIENT else GREY)
+        keys.visibility = if (on) View.INVISIBLE else View.VISIBLE
+        // A riposo resta il battito (se c'è), non il suggerimento.
+        hint.visibility = if (on && bpm == 0) View.INVISIBLE else View.VISIBLE
+        renderHeart()
+        workout?.let { renderWorkout(it) }
+        // Il riepilogo resta anche a riposo; i lampi brevi no.
+        if (on && !matchOver) hideFlash()
+        if (flash.visibility == View.VISIBLE) {
+            flash.setBackgroundColor(if (on) Color.BLACK else BG_FLASH)
+            listOf(flashTitle, flashBig, flashLine).forEach { it.setTextColor(if (on) GREY_AMBIENT else Color.WHITE) }
+        }
+    }
+
+    // Scorrimento orizzontale = annulla. Lo scorrimento a destra non chiude l'app (windowSwipeToDismiss spento nel tema):
+    // a metà partita sarebbe facile farlo per sbaglio.
+    private var downX = 0f
+    private var downY = 0f
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> { downX = ev.x; downY = ev.y }
+            MotionEvent.ACTION_UP -> {
+                val dx = ev.x - downX
+                val dy = ev.y - downY
+                if (!ambient && workout == null && !arena && abs(dx) > 48 * dp && abs(dx) > 1.5f * abs(dy)) {
+                    // Il tasto sotto il dito non deve contare il punto.
+                    ev.action = MotionEvent.ACTION_CANCEL
+                    super.dispatchTouchEvent(ev)
+                    hideFlash()
+                    // In allenamento KEY2 vuol dire «fuori»: l'ultimo colpo si toglie col tasto lungo del braccialetto.
+                    tap(if (training != null) WatchProtocol.EVT_LONG else WatchProtocol.EVT_UNDO, undo = true)
+                    return true
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
+    private fun tap(type: Int, undo: Boolean = false) {
+        val ok = band.send(type)
+        // Una vibrazione corta se il telefono c'è (due per annulla), una lunga doppia se nessuno ascolta.
+        vibrate(
+            when {
+                !ok -> longArrayOf(0, 60, 80, 60)
+                undo -> longArrayOf(0, 30, 60, 30)
+                else -> longArrayOf(0, 40)
+            },
+        )
+        if (!ok) note(getString(R.string.no_phone), 2_000)
+        else if (undo) note(getString(R.string.undone), 1_500)
+    }
+
+    private fun vibrate(pattern: LongArray) {
+        @Suppress("DEPRECATION")
+        getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createWaveform(pattern, -1))
     }
 
     override fun onDestroy() {
+        ui.removeCallbacksAndMessages(null)
         // Il telefono vede il braccialetto spento (come quando lo si spegne col tasto).
         runCatching { band.send(WatchProtocol.EVT_POWER_OFF, WatchProtocol.OFF_KEY) }
+        heart.stop()
+        swingSensor.stop()
         band.stop()
+        ScoreTile.clear(this)
         super.onDestroy()
+    }
+
+    private companion object {
+        val BG = 0xFF0B1220.toInt()
+        val BG_FLASH = 0xFF1E2940.toInt()
+        val LIME = 0xFFC6F432.toInt()
+        val BLUE = 0xFF5B8DEF.toInt()
+        val INK = 0xFF0B1220.toInt()
+        val GREY = 0xFF9AA8BD.toInt()
+        val GREY_AMBIENT = 0xFFB0B0B0.toInt()
+        val HEART = 0xFFF08A8A.toInt()
+        val RED = 0xFFF0866E.toInt()
     }
 }
 TSM_EOF
@@ -142950,32 +148986,60 @@ import android.os.ParcelUuid
 
 /**
  * L'orologio come braccialetto TSM: un server GATT col servizio dei braccialetti e la pubblicità Bluetooth che
- * l'app cerca. [onScreen] riceve quello che il telefono vuole mostrare; [onLink] dice se il telefono è collegato.
+ * l'app cerca. [onUpdate] riceve quello che il telefono vuole mostrare; [onLink] dice se il telefono è collegato.
  * I permessi Bluetooth li chiede l'attività prima di [start].
  */
 @SuppressLint("MissingPermission")
 class WatchBand(
     private val context: Context,
-    private val onScreen: (WatchProtocol.Screen) -> Unit,
+    private val onUpdate: (WatchProtocol.Update) -> Unit,
     private val onLink: (Boolean) -> Unit,
+    /** Impostazioni da far leggere al telefono (CONFIG, come il braccialetto). */
+    private val configText: () -> String = { "" },
+    /** Il telefono ha scritto le impostazioni. */
+    private val onConfig: (String) -> Unit = {},
 ) {
     private val manager = context.getSystemService(BluetoothManager::class.java)
     private var server: BluetoothGattServer? = null
     private val subscribers = mutableSetOf<BluetoothDevice>()
+    /** Telefoni che ascoltano il battito (la sezione «Fasce cardio» di TSM, come per una fascia). */
+    private val heartSubscribers = mutableSetOf<BluetoothDevice>()
+    /** Telefoni che ascoltano l'inizio dei colpi (TSM Arena). */
+    private val swingSubscribers = mutableSetOf<BluetoothDevice>()
+    private var swingChar: BluetoothGattCharacteristic? = null
+    private var swingSeq = 0
+    /** Telefoni che ascoltano i colpi riconosciuti e le impostazioni. */
+    private val strokeSubscribers = mutableSetOf<BluetoothDevice>()
+    private val configSubscribers = mutableSetOf<BluetoothDevice>()
+    private var strokeChar: BluetoothGattCharacteristic? = null
+    private var configChar: BluetoothGattCharacteristic? = null
+    /** MTU per telefono: una notifica più lunga si tronca e il telefono la rilegge intera. */
+    private val mtus = mutableMapOf<BluetoothDevice, Int>()
+    /** Come l'id di accensione del braccialetto: cambia a ogni avvio dell'app. */
+    private val boot = java.security.SecureRandom().nextInt()
     private var seq = 0
     private lateinit var event: BluetoothGattCharacteristic
+    private var heartChar: BluetoothGattCharacteristic? = null
 
     private val advertiseCallback = object : AdvertiseCallback() {}
 
     private val callback = object : BluetoothGattServerCallback() {
         override fun onConnectionStateChange(device: BluetoothDevice, status: Int, newState: Int) {
-            if (newState != android.bluetooth.BluetoothProfile.STATE_CONNECTED) subscribers.remove(device)
+            if (newState != android.bluetooth.BluetoothProfile.STATE_CONNECTED) {
+                subscribers.remove(device)
+                heartSubscribers.remove(device)
+                swingSubscribers.remove(device)
+                strokeSubscribers.remove(device)
+                configSubscribers.remove(device)
+                mtus.remove(device)
+            }
             onLink(subscribers.isNotEmpty() || newState == android.bluetooth.BluetoothProfile.STATE_CONNECTED)
         }
 
         override fun onCharacteristicReadRequest(device: BluetoothDevice, requestId: Int, offset: Int, c: BluetoothGattCharacteristic) {
             val value = when (c.uuid) {
                 WatchProtocol.BATTERY_LEVEL -> byteArrayOf(battery().toByte())
+                WatchProtocol.CONFIG -> configText().toByteArray(Charsets.US_ASCII)
                 else -> ByteArray(0)
             }
             server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, offset, value.drop(offset).toByteArray())
@@ -142984,7 +149048,8 @@ class WatchBand(
         override fun onCharacteristicWriteRequest(
             device: BluetoothDevice, requestId: Int, c: BluetoothGattCharacteristic, preparedWrite: Boolean, responseNeeded: Boolean, offset: Int, value: ByteArray,
         ) {
-            if (c.uuid == WatchProtocol.DISPLAY) WatchProtocol.parse(String(value, Charsets.US_ASCII))?.let(onScreen)
+            if (c.uuid == WatchProtocol.DISPLAY) WatchProtocol.parse(String(value, Charsets.US_ASCII))?.let(onUpdate)
+            if (c.uuid == WatchProtocol.CONFIG) onConfig(String(value, Charsets.US_ASCII))
             if (responseNeeded) server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
         }
 
@@ -142996,20 +149061,43 @@ class WatchBand(
                 if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) subscribers += device else subscribers -= device
                 onLink(subscribers.isNotEmpty())
             }
+            if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.SWING) {
+                if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) swingSubscribers += device else swingSubscribers -= device
+            }
+            if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.STROKE) {
+                if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) strokeSubscribers += device else strokeSubscribers -= device
+            }
+            if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.CONFIG) {
+                if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) configSubscribers += device else configSubscribers -= device
+            }
+            if (d.uuid == WatchProtocol.CCCD && d.characteristic.uuid == WatchProtocol.HEART_MEASUREMENT) {
+                if (value.contentEquals(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)) heartSubscribers += device else heartSubscribers -= device
+            }
             if (responseNeeded) server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, null)
         }
 
         override fun onDescriptorReadRequest(device: BluetoothDevice, requestId: Int, offset: Int, d: BluetoothGattDescriptor) {
-            val on = device in subscribers && d.characteristic.uuid == WatchProtocol.EVENT
+            val on = (device in subscribers && d.characteristic.uuid == WatchProtocol.EVENT) ||
+                (device in heartSubscribers && d.characteristic.uuid == WatchProtocol.HEART_MEASUREMENT) ||
+                (device in swingSubscribers && d.characteristic.uuid == WatchProtocol.SWING) ||
+                (device in strokeSubscribers && d.characteristic.uuid == WatchProtocol.STROKE) ||
+                (device in configSubscribers && d.characteristic.uuid == WatchProtocol.CONFIG)
             server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0,
                 if (on) BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE)
+        }
+
+        override fun onMtuChanged(device: BluetoothDevice, mtu: Int) {
+            mtus[device] = mtu
         }
     }
 
     private fun battery(): Int = context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)?.coerceIn(0, 100) ?: 100
 
-    /** false = Bluetooth spento o senza pubblicità (alcuni orologi non la fanno). */
-    fun start(): Boolean {
+    /**
+     * false = Bluetooth spento o senza pubblicità (alcuni orologi non la fanno). [heart] = offrire anche il servizio
+     * cardio standard (c'è il sensore e il permesso): il telefono vede l'orologio anche tra le fasce.
+     */
+    fun start(heart: Boolean, swings: Boolean): Boolean {
         val adapter = manager?.adapter ?: return false
         if (!adapter.isEnabled) return false
         val advertiser = adapter.bluetoothLeAdvertiser ?: return false
@@ -143021,16 +149109,44 @@ class WatchBand(
         val display = BluetoothGattCharacteristic(
             WatchProtocol.DISPLAY, BluetoothGattCharacteristic.PROPERTY_WRITE or BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE, BluetoothGattCharacteristic.PERMISSION_WRITE,
         )
+        // SWING solo se c'è il giroscopio: il telefono lo attiva da solo se lo trova (come col firmware 2.5).
+        val sw = if (swings) BluetoothGattCharacteristic(WatchProtocol.SWING, BluetoothGattCharacteristic.PROPERTY_NOTIFY, 0).apply {
+            addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE))
+        } else null
+        swingChar = sw
+        // Colpi e impostazioni come il firmware 2.4 (anche questi solo col giroscopio): il telefono mostra la
+        // calibrazione dell'orologio come quella di un braccialetto.
+        val st = if (swings) notifyChar(WatchProtocol.STROKE) else null
+        val cfg = if (swings) BluetoothGattCharacteristic(
+            WatchProtocol.CONFIG,
+            BluetoothGattCharacteristic.PROPERTY_READ or BluetoothGattCharacteristic.PROPERTY_WRITE or BluetoothGattCharacteristic.PROPERTY_NOTIFY,
+            BluetoothGattCharacteristic.PERMISSION_READ or BluetoothGattCharacteristic.PERMISSION_WRITE,
+        ).apply { addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE)) } else null
+        strokeChar = st
+        configChar = cfg
         s.addService(BluetoothGattService(WatchProtocol.SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply {
             addCharacteristic(event)
             addCharacteristic(display)
+            sw?.let { addCharacteristic(it) }
+            cfg?.let { addCharacteristic(it) }
+            st?.let { addCharacteristic(it) }
         })
         val level = BluetoothGattCharacteristic(WatchProtocol.BATTERY_LEVEL, BluetoothGattCharacteristic.PROPERTY_READ, BluetoothGattCharacteristic.PERMISSION_READ)
         s.addService(BluetoothGattService(WatchProtocol.BATTERY_SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply { addCharacteristic(level) })
+        if (heart) {
+            val hr = BluetoothGattCharacteristic(WatchProtocol.HEART_MEASUREMENT, BluetoothGattCharacteristic.PROPERTY_NOTIFY, 0).apply {
+                addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE))
+            }
+            heartChar = hr
+            s.addService(BluetoothGattService(WatchProtocol.HEART_SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY).apply { addCharacteristic(hr) })
+        }
         // Il nome resta quello dell'orologio (es. "Galaxy Watch"): è quello che l'app mostra tra i braccialetti trovati.
         advertiser.startAdvertising(
             AdvertiseSettings.Builder().setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY).setConnectable(true).setTimeout(0).build(),
-            AdvertiseData.Builder().addServiceUuid(ParcelUuid(WatchProtocol.SERVICE)).setIncludeDeviceName(false).build(),
+            // Servizio TSM (128 bit) e, col sensore, quello cardio (16 bit): ci stanno insieme nei 31 byte.
+            AdvertiseData.Builder().addServiceUuid(ParcelUuid(WatchProtocol.SERVICE))
+                .apply { if (heart) addServiceUuid(ParcelUuid(WatchProtocol.HEART_SERVICE)) }
+                .setIncludeDeviceName(false).build(),
             AdvertiseData.Builder().setIncludeDeviceName(true).build(),
             advertiseCallback,
         )
@@ -143050,12 +149166,107 @@ class WatchBand(
         return true
     }
 
+    /** Inizio di un colpo ai telefoni che lo ascoltano (TSM Arena). */
+    fun sendSwing(sw: SwingDetector.Swing) {
+        val s = server ?: return
+        val c = swingChar ?: return
+        swingSeq = (swingSeq + 1) and 0xFF
+        val value = WatchProtocol.swing(swingSeq, sw, boot)
+        for (d in swingSubscribers.toList()) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) s.notifyCharacteristicChanged(d, c, false, value)
+            else @Suppress("DEPRECATION") { c.value = value; s.notifyCharacteristicChanged(d, c, false) }
+        }
+    }
+
+    private fun notifyChar(uuid: java.util.UUID) = BluetoothGattCharacteristic(uuid, BluetoothGattCharacteristic.PROPERTY_NOTIFY, 0).apply {
+        addDescriptor(BluetoothGattDescriptor(WatchProtocol.CCCD, BluetoothGattDescriptor.PERMISSION_READ or BluetoothGattDescriptor.PERMISSION_WRITE))
+    }
+
+    private fun notifyAll(devices: Set<BluetoothDevice>, c: BluetoothGattCharacteristic, value: ByteArray) {
+        val s = server ?: return
+        for (d in devices.toList()) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) s.notifyCharacteristicChanged(d, c, false, value)
+            else @Suppress("DEPRECATION") { c.value = value; s.notifyCharacteristicChanged(d, c, false) }
+        }
+    }
+
+    /** Colpo riconosciuto ai telefoni che lo ascoltano (come il firmware 2.4). */
+    fun sendStroke(index: Int, r: StrokeClassifier.Result, sw: StrokeSwing) {
+        val c = strokeChar ?: return
+        notifyAll(strokeSubscribers, c, WatchProtocol.stroke(index, r, sw, boot))
+    }
+
+    /** Impostazioni cambiate (esempi, calibrazione): il telefono le riceve; se non stanno nell'MTU le rilegge. */
+    fun publishConfig() {
+        val c = configChar ?: return
+        val full = configText().toByteArray(Charsets.US_ASCII)
+        for (d in configSubscribers.toList()) {
+            val max = (mtus[d] ?: 23) - 3
+            notifyAll(setOf(d), c, if (full.size > max) full.copyOf(max) else full)
+        }
+    }
+
+    /** Battito ai telefoni che lo ascoltano (come una fascia toracica). */
+    fun sendHeart(bpm: Int, contact: Boolean) {
+        val s = server ?: return
+        val c = heartChar ?: return
+        val value = WatchProtocol.heart(bpm, contact)
+        for (d in heartSubscribers.toList()) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) s.notifyCharacteristicChanged(d, c, false, value)
+            else @Suppress("DEPRECATION") { c.value = value; s.notifyCharacteristicChanged(d, c, false) }
+        }
+    }
+
     fun stop() {
         runCatching { manager?.adapter?.bluetoothLeAdvertiser?.stopAdvertising(advertiseCallback) }
         runCatching { server?.close() }
         server = null
         subscribers.clear()
+        heartSubscribers.clear()
+        swingSubscribers.clear()
+        strokeSubscribers.clear()
+        configSubscribers.clear()
     }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchHeart.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchHeart.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+
+/**
+ * Il sensore del battito dell'orologio. [onBeat] riceve il battito (0 = non ancora) e se l'orologio tocca la pelle.
+ * Acceso solo mentre l'app è aperta: consuma batteria.
+ */
+class WatchHeart(context: Context, private val onBeat: (bpm: Int, contact: Boolean) -> Unit) : SensorEventListener {
+    private val sensors = context.getSystemService(SensorManager::class.java)
+    private val sensor: Sensor? = sensors?.getDefaultSensor(Sensor.TYPE_HEART_RATE)
+
+    val available: Boolean get() = sensor != null
+
+    /** false = l'orologio non ha il sensore (o manca il permesso: il sistema non lo dà). */
+    fun start(): Boolean = sensor != null && runCatching { sensors!!.registerListener(this, sensor, SensorManager.SENSOR_DELAY_NORMAL) }.getOrDefault(false)
+
+    fun stop() {
+        runCatching { sensors?.unregisterListener(this) }
+    }
+
+    override fun onSensorChanged(event: SensorEvent) {
+        val bpm = event.values.firstOrNull()?.toInt() ?: return
+        // Senza contatto o poco affidabile: il telefono lo scarta come fa con le fasce staccate.
+        onBeat(bpm, event.accuracy >= SensorManager.SENSOR_STATUS_ACCURACY_LOW && bpm > 0)
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }
 TSM_EOF
 
@@ -143071,38 +149282,653 @@ import java.util.UUID
 /**
  * Lo stesso protocollo dei braccialetti TSM (vedi ble/BandProtocol.kt nell'app e TSM_Band.ino): l'orologio è un
  * braccialetto. Eventi all'app su EVENT come [tipo, sequenza] (senza id di accensione: l'app non chiede conferme);
- * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", che qui si mostra.
+ * dall'app su DISPLAY il testo "P|mio|avversario|servizio|intestazione", "G|...", "M|...", "O|..." e, solo per
+ * l'orologio, "N|mio nome|nome avversario" per i due tasti, "T|pausa|secondi" per il conto alla rovescia e
+ * "R|risultato|1 vinta, 2 persa|minuti" per il riepilogo, "W|S o L|colpo|dentro|segnati|colpi|pausa" per l'allenamento
+ * col telefono che filma (tasti Dentro/Fuori) e "W|" quando finisce, "F|fase|secondi|giro|secondi del giro|recupero|battito
+ * massimo" per l'allenamento con la fascia e "F|" quando finisce, "A|1"/"A|0" per TSM Arena: lì l'orologio è la racchetta
+ * e manda l'inizio dei colpi su SWING come il firmware 2.5. Come il firmware 2.4 riconosce anche i colpi (STROKE) e ha le
+ * impostazioni su CONFIG ("dev=wear" dice al telefono che è un orologio); "C|colpo", "U|", "X|colpo" per la calibrazione.
+ * In più l'orologio offre il servizio cardio standard (come le fasce): il telefono lo collega da «Fasce cardio».
  */
 object WatchProtocol {
     val SERVICE: UUID = UUID.fromString("7a1e0001-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val EVENT: UUID = UUID.fromString("7a1e0002-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val DISPLAY: UUID = UUID.fromString("7a1e0003-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    /** Impostazioni come il braccialetto (lettura, scrittura, notifiche): vedi [config]. */
+    val CONFIG: UUID = UUID.fromString("7a1e0005-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    /** Colpo riconosciuto: vedi [stroke]. */
+    val STROKE: UUID = UUID.fromString("7a1e0006-5c3b-4f6e-9d2a-3e7b1c9a0f10")
+    /** Inizio di un colpo in TSM Arena (come il firmware 2.5): vedi [swing]. */
+    val SWING: UUID = UUID.fromString("7a1e0007-5c3b-4f6e-9d2a-3e7b1c9a0f10")
     val BATTERY_SERVICE: UUID = UUID.fromString("0000180f-0000-1000-8000-00805f9b34fb")
     val BATTERY_LEVEL: UUID = UUID.fromString("00002a19-0000-1000-8000-00805f9b34fb")
     val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+    val HEART_SERVICE: UUID = UUID.fromString("0000180d-0000-1000-8000-00805f9b34fb")
+    val HEART_MEASUREMENT: UUID = UUID.fromString("00002a37-0000-1000-8000-00805f9b34fb")
 
     const val EVT_POINT = 1
     const val EVT_UNDO = 2
     const val EVT_POWER_OFF = 3
+    /** KEY1 lungo sul braccialetto: in allenamento il telefono lo usa per togliere l'ultimo colpo. */
+    const val EVT_LONG = 4
+    /** Punto all'avversario di chi porta l'orologio (le app prima di questo telecomando lo ignorano). */
+    const val EVT_POINT_OTHER = 5
     const val OFF_KEY = 0
+
+    /** Heart Rate Measurement standard: flag (battito a 8 bit; contatto con la pelle riconosciuto e, se c'è, presente) e battito. */
+    fun heart(bpm: Int, contact: Boolean): ByteArray = byteArrayOf((if (contact) 0x06 else 0x04).toByte(), bpm.coerceIn(0, 255).toByte())
+
+    /**
+     * SWING come il firmware: [sequenza, picco °/s (2 byte), picco in centesimi di g (2 byte), ms dalla soglia,
+     * id di accensione (4 byte)], little endian.
+     */
+    fun swing(seq: Int, sw: SwingDetector.Swing, boot: Int): ByteArray {
+        val g = sw.peakGyroDps.coerceIn(0, 65535)
+        val a = Math.round(sw.peakAccelG * 100).coerceIn(0, 65535)
+        return byteArrayOf(
+            seq.toByte(), g.toByte(), (g shr 8).toByte(), a.toByte(), (a shr 8).toByte(), sw.afterMs.coerceIn(0, 255).toByte(),
+            boot.toByte(), (boot shr 8).toByte(), (boot shr 16).toByte(), (boot shr 24).toByte(),
+        )
+    }
+
+    /**
+     * STROKE come il firmware 2.4: [indice (2 byte), colpo, confidenza %, picco °/s (2 byte), picco in centesimi di g
+     * (2 byte), id di accensione (4 byte)], little endian.
+     */
+    fun stroke(index: Int, r: StrokeClassifier.Result, sw: StrokeSwing, boot: Int): ByteArray {
+        val g = Math.round(sw.peakGyro).coerceIn(0, 65535)
+        val a = Math.round(sw.peakAccel * 100).coerceIn(0, 65535)
+        return byteArrayOf(
+            index.toByte(), (index shr 8).toByte(), r.stroke.toByte(), Math.round(r.confidence * 100).toByte(),
+            g.toByte(), (g shr 8).toByte(), a.toByte(), (a shr 8).toByte(),
+            boot.toByte(), (boot shr 8).toByte(), (boot shr 16).toByte(), (boot shr 24).toByte(),
+        )
+    }
+
+    /**
+     * CONFIG come lo legge il telefono (BandSettings.parse): firmware 2.5 (colpi e Arena), "dev=wear" perché il
+     * telefono nasconda luminosità, volume e spegnimento (li decide l'orologio), riconoscimento acceso, colpo a
+     * schermo, esempi per colpo e colpo in calibrazione (-1 = nessuno).
+     */
+    fun config(strokes: Boolean, display: Boolean, examples: List<Int>, calibrating: Int): String =
+        "fw=2.5;dev=wear;bri=100;pt=3;vol=0;flip=0;pair=30;lost=180;idle=30" +
+            ";sw=${if (strokes) 1 else 0};swd=${if (display) 1 else 0};swc=${examples.joinToString(",")};cal=$calibrating"
+
+    /** Dalle impostazioni scritte dal telefono servono solo riconoscimento e colpo a schermo (null = non c'è). */
+    fun parseConfig(text: String): Pair<Boolean?, Boolean?> {
+        val map = text.split(';').mapNotNull { p -> p.split('=', limit = 2).takeIf { it.size == 2 }?.let { it[0].trim() to it[1].trim() } }.toMap()
+        return map["sw"]?.let { it == "1" } to map["swd"]?.let { it == "1" }
+    }
 
     fun event(type: Int, seq: Int, extra: Int? = null): ByteArray =
         if (extra == null) byteArrayOf(type.toByte(), seq.toByte()) else byteArrayOf(type.toByte(), seq.toByte(), extra.toByte())
 
-    /** Cosa mostrare: [big] il punteggio grande, [line] la riga sotto, [serving] = serve chi ha l'orologio. */
-    data class Screen(val big: String, val line: String, val serving: Boolean? = null, val seconds: Int = 0)
+    /** Quello che manda il telefono. "Mio" è sempre chi porta l'orologio. */
+    sealed interface Update {
+        /** Punteggio del game; [serving]: true = serve chi ha l'orologio, false = l'avversario, null = non si sa. */
+        data class Point(val mine: String, val theirs: String, val serving: Boolean?, val header: String) : Update
+        /** Fine game (o fine set): game e set dopo quel game. */
+        data class Games(val mine: Int, val theirs: Int, val setsMine: Int, val setsTheirs: Int, val header: String) : Update
+        data class Message(val line1: String, val line2: String, val seconds: Int) : Update
+        /** Il telefono chiude il collegamento (braccialetto spento). */
+        data class Off(val line1: String, val line2: String) : Update
+        data class Names(val mine: String, val theirs: String) : Update
+        /** Pausa col conto alla rovescia: [kind] una lettera di "CSBWMT", [seconds] 0 = finita. */
+        data class Timer(val kind: Char, val seconds: Int) : Update
+        /** Fine partita: risultato visto da chi porta l'orologio, [won] null = non si sa, durata in minuti. */
+        data class Result(val result: String, val won: Boolean?, val minutes: Int) : Update
+        /** Allenamento al servizio/colpo ([lesson] false) o lezione registrata: conteggi e pausa della telecamera. */
+        data class Training(val lesson: Boolean, val label: String, val inPlay: Int, val marked: Int, val shots: Int, val paused: Boolean) : Update
+        /** Allenamento finito: tornano i tasti della partita. */
+        data object TrainingOff : Update
+        /**
+         * Allenamento con la fascia: [phase] 'R' corre, 'P' pausa, 'C' recupero dopo la fine; tempi al momento del
+         * messaggio (poi li conta l'orologio); [maxBpm] 0 = senza zone.
+         */
+        data class Workout(val phase: Char, val elapsedS: Int, val lap: Int, val lapS: Int, val cooldownLeft: Int, val maxBpm: Int) : Update
+        data object WorkoutOff : Update
+        /** Calibrazione di un colpo dal telefono: ogni colpo eseguito diventa un esempio; null = fine. */
+        data class Calibrate(val stroke: Int?) : Update
+        /** Togli l'ultimo esempio (un colpo venuto male). */
+        data object UndoExample : Update
+        /** Cancella gli esempi di quel colpo. */
+        data class ClearExamples(val stroke: Int) : Update
+        /** TSM Arena aperta o chiusa sul telefono. */
+        data class Arena(val on: Boolean) : Update
+    }
 
-    fun parse(text: String): Screen? {
+    fun parse(text: String): Update? {
         val f = text.split('|')
         return when (f.firstOrNull()) {
-            "P" -> if (f.size >= 5) Screen("${f[1]}  ${f[2]}", f[4], serving = when (f[3]) { "1" -> true; "2" -> false; else -> null }) else null
-            "G" -> if (f.size >= 6) Screen("${f[1]}-${f[2]}", "SET ${f[3]}-${f[4]} · ${f[5]}".trim(' ', '·')) else null
-            "M", "I" -> if (f.size >= 3) Screen(f[1], f[2], seconds = f.getOrNull(3)?.toIntOrNull() ?: 3) else null
-            "O" -> Screen(f.getOrElse(1) { "" }, f.getOrElse(2) { "" })
-            else -> null  // H, K, C, U, X, A: per i braccialetti veri, qui non servono
+            "P" -> if (f.size >= 5) Update.Point(f[1], f[2], when (f[3]) { "1" -> true; "2" -> false; else -> null }, f[4]) else null
+            "G" -> if (f.size >= 6) {
+                val n = f.subList(1, 5).map { it.toIntOrNull() ?: return null }
+                Update.Games(n[0], n[1], n[2], n[3], f[5])
+            } else null
+            "M", "I" -> if (f.size >= 3) Update.Message(f[1], f[2], (f.getOrNull(3)?.toIntOrNull() ?: 3).coerceIn(1, 30)) else null
+            "O" -> Update.Off(f.getOrElse(1) { "" }, f.getOrElse(2) { "" })
+            "N" -> if (f.size >= 3) Update.Names(f[1], f[2]) else null
+            "T" -> if (f.size >= 3 && f[1].length == 1) f[2].toIntOrNull()?.let { Update.Timer(f[1][0], it.coerceIn(0, 3600)) } else null
+            "R" -> if (f.size >= 4) Update.Result(f[1], when (f[2]) { "1" -> true; "2" -> false; else -> null }, f[3].toIntOrNull() ?: 0) else null
+            "W" -> if (f.size >= 7 && (f[1] == "S" || f[1] == "L")) {
+                val n = f.subList(3, 6).map { it.toIntOrNull() ?: return null }
+                Update.Training(f[1] == "L", f[2], n[0], n[1], n[2], f[6] == "1")
+            } else Update.TrainingOff
+            "F" -> if (f.size >= 7 && f[1].length == 1 && f[1][0] in "RPC") {
+                val n = f.subList(2, 7).map { it.toIntOrNull() ?: return null }
+                Update.Workout(f[1][0], n[0], n[1], n[2], n[3], n[4])
+            } else Update.WorkoutOff
+            "A" -> Update.Arena(f.getOrNull(1) == "1")
+            "C" -> Update.Calibrate(f.getOrNull(1)?.toIntOrNull()?.takeIf { it in 0 until STROKE_COUNT })
+            "U" -> Update.UndoExample
+            "X" -> f.getOrNull(1)?.toIntOrNull()?.takeIf { it in 0 until STROKE_COUNT }?.let { Update.ClearExamples(it) }
+            else -> null  // H, K: per i braccialetti veri, qui non servono
         }
     }
 }
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchScore.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchScore.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import com.tennis.scoremanager.wear.WatchProtocol.Update
+
+/**
+ * Il punteggio sul polso, messo insieme dai messaggi del telefono (che manda solo il pezzo cambiato: punti, oppure
+ * game e set a fine game). Kotlin puro, per i test.
+ */
+class WatchScore {
+    /** Quello che resta sullo schermo. [games] null = nessun game ancora finito da quando l'orologio è collegato. */
+    data class Board(
+        val me: String = "",
+        val them: String = "",
+        val myPoints: String = "",
+        val theirPoints: String = "",
+        val serving: Boolean? = null,
+        val games: Pair<Int, Int>? = null,
+        val sets: Pair<Int, Int> = 0 to 0,
+        val header: String = "",
+    ) {
+        val hasScore: Boolean get() = myPoints.isNotEmpty() || games != null
+    }
+
+    /** Schermo pieno per qualche secondo: fine game ([game] = true, in verde) o messaggio del telefono. */
+    data class Flash(val title: String, val big: String, val line: String, val seconds: Int, val game: Boolean)
+
+    /** Chi ha vinto il game appena finito: chi porta l'orologio, l'avversario, o non si sa (primo game visto). */
+    enum class Winner { ME, THEM, UNKNOWN }
+
+    data class GameEnd(val winner: Winner, val setEnded: Boolean)
+
+    var board = Board()
+        private set
+
+    /** Applica un messaggio; non null = mostrare quel lampo. [lastGameEnd] dice com'è finito l'ultimo game. */
+    fun apply(u: Update): Flash? = when (u) {
+        is Update.Names -> { board = board.copy(me = u.mine, them = u.theirs); null }
+        is Update.Point -> { board = board.copy(myPoints = u.mine, theirPoints = u.theirs, serving = u.serving, header = u.header); null }
+        is Update.Games -> {
+            val before = board
+            // Collegato a partita iniziata: il primo riepilogo porta i set già giocati, non un set appena finito.
+            val setEnded = before.games != null && u.setsMine + u.setsTheirs > before.sets.first + before.sets.second
+            val winner = when {
+                setEnded && u.setsMine > before.sets.first -> Winner.ME
+                setEnded -> Winner.THEM
+                before.games == null -> Winner.UNKNOWN
+                u.mine > before.games.first -> Winner.ME
+                u.theirs > before.games.second -> Winner.THEM
+                else -> Winner.UNKNOWN
+            }
+            lastGameEnd = GameEnd(winner, setEnded)
+            // Game nuovo: i punti ripartono; il servizio cambia, ma lo dirà il prossimo punto.
+            board = board.copy(
+                myPoints = "0", theirPoints = "0", serving = null,
+                games = if (setEnded) 0 to 0 else u.mine to u.theirs,
+                sets = u.setsMine to u.setsTheirs, header = u.header,
+            )
+            Flash("", "${u.mine}-${u.theirs}", u.header, 3, game = true)
+        }
+        is Update.Message -> Flash(u.line1, u.line2, "", u.seconds, game = false)
+        is Update.Off -> Flash(u.line1, u.line2, "", 5, game = false)
+        // Le pause e il riepilogo li mostra l'attività (contano il tempo e il battito dell'orologio).
+        is Update.Timer, is Update.Result, is Update.Training, Update.TrainingOff, is Update.Workout, Update.WorkoutOff, is Update.Arena,
+        is Update.Calibrate, Update.UndoExample, is Update.ClearExamples -> null
+    }
+
+    var lastGameEnd = GameEnd(Winner.UNKNOWN, false)
+        private set
+
+    /** Riga sotto il punteggio: game del set e set vinti ("4-3 · set 1-0"), più l'intestazione (tie-break, cambio campo). */
+    fun gamesLine(setWord: String): String {
+        val b = board
+        val parts = mutableListOf<String>()
+        b.games?.let { parts += "${it.first}-${it.second}" }
+        if (b.sets.first + b.sets.second > 0) parts += "$setWord ${b.sets.first}-${b.sets.second}"
+        if (b.header.isNotBlank()) parts += b.header
+        return parts.joinToString(" · ")
+    }
+}
+
+/** Battito misurato dall'orologio durante una partita: media e massimo per il riepilogo. */
+class HeartStats {
+    private var sum = 0L
+    private var count = 0
+    var max = 0
+        private set
+
+    val average: Int? get() = if (count == 0) null else (sum / count).toInt()
+
+    fun add(bpm: Int) {
+        if (bpm !in 30..240) return
+        sum += bpm
+        count++
+        if (bpm > max) max = bpm
+    }
+
+    fun reset() {
+        sum = 0; count = 0; max = 0
+    }
+}
+
+/** Durata come la scrive un tabellone: 52' oppure 1h 24'. */
+fun durationText(minutes: Int): String = if (minutes < 60) "$minutes'" else "${minutes / 60}h ${"%02d".format(minutes % 60)}'"
+
+/** Conto alla rovescia: 1:24, 0:09. */
+fun countdownText(seconds: Int): String = "${seconds / 60}:${"%02d".format(seconds % 60)}"
+
+/** Zona del battito (1-5) come nel telefono: 50-60, 60-70, 70-80, 80-90, oltre 90% del massimo; null senza dati. */
+fun heartZone(bpm: Int, maxBpm: Int): Int? =
+    if (bpm <= 0 || maxBpm <= 0) null else ((bpm.toDouble() / maxBpm - 0.5) * 10).toInt().coerceIn(0, 4) + 1
+
+/** Tempo dell'allenamento: 4:05, 1:02:03. */
+fun elapsedText(s: Int): String = if (s < 3600) countdownText(s) else "${s / 3600}:${"%02d".format(s / 60 % 60)}:${"%02d".format(s % 60)}"
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchStrokes.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchStrokes.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.math.max
+import kotlin.math.sqrt
+
+/*
+ * Riconoscimento dei colpi come nei braccialetti dal firmware 2.4: copia in Kotlin di swing_detector.* e
+ * stroke_classifier.* (firmware/TSM_Band, a loro volta copiati da SwingSense). Tenere allineate le versioni: stesse
+ * soglie, stesse feature, stesso k-NN. Gli esempi della calibrazione sono dell'orologio (gli assi del suo sensore non
+ * sono quelli del braccialetto): si calibra dal telefono come un braccialetto. Kotlin puro, per i test.
+ */
+
+/** Un campione: accelerazione in g, rotazione in °/s. */
+data class ImuSample(val ax: Float, val ay: Float, val az: Float, val gx: Float, val gy: Float, val gz: Float)
+
+const val FEATURE_COUNT = 11
+
+/** Colpi nello stesso ordine del firmware (BandProtocol.STROKE_* nel telefono). */
+const val STROKE_FOREHAND = 0
+const val STROKE_BACKHAND = 1
+const val STROKE_SERVE = 2
+const val STROKE_VOLLEY = 3
+const val STROKE_COUNT = 4
+const val STROKE_UNKNOWN = 0xFF
+
+/** Un colpo finito: picco di rotazione (°/s), accelerazione massima (g) e le feature per il classificatore. */
+class StrokeSwing(val peakGyro: Float, val peakAccel: Float, val features: FloatArray)
+
+/**
+ * Come swing::SwingDetector: il colpo comincia sopra [triggerDps], si segue il picco e, [postSamples] campioni
+ * dopo, la finestra [picco - pre, picco + post] diventa un vettore di feature. Campioni a 100 Hz.
+ */
+class StrokeDetector(
+    private val sampleRateHz: Float = 100f,
+    private val triggerDps: Float = 400f,
+    private val minPeakAccelG: Float = 2.5f,
+    private val preSamples: Int = 60,
+    private val postSamples: Int = 40,
+    private val refractorySamples: Int = 50,
+) {
+    private val buf = arrayOfNulls<ImuSample>(BUF_SIZE)
+    private var count = 0L
+    private var inSwing = false
+    private var peakIdx = 0L
+    private var peakVal = 0f
+    private var refractoryUntil = 0L
+
+    fun reset() {
+        count = 0; inSwing = false; peakIdx = 0; peakVal = 0f; refractoryUntil = 0
+    }
+
+    private fun at(i: Long) = buf[(i % BUF_SIZE).toInt()]!!
+
+    /** Non null quando un colpo è completo (e abbastanza forte da essere un colpo vero). */
+    fun push(s: ImuSample): StrokeSwing? {
+        val idx = count++
+        buf[(idx % BUF_SIZE).toInt()] = s
+        val mag = norm(s.gx, s.gy, s.gz)
+        if (!inSwing) {
+            if (mag >= triggerDps && idx >= refractoryUntil && idx >= preSamples) {
+                inSwing = true
+                peakIdx = idx
+                peakVal = mag
+            }
+            return null
+        }
+        if (mag > peakVal) {
+            peakIdx = idx
+            peakVal = mag
+        }
+        if (idx - peakIdx < postSamples) return null
+        inSwing = false
+        refractoryUntil = idx + refractorySamples
+        val sw = features(peakIdx, peakVal)
+        return if (sw.peakAccel >= minPeakAccelG) sw else null
+    }
+
+    // Feature come nel firmware (tutte attorno a ±1..3): postura media nei primi 200 ms (g), rotazione integrata per
+    // asse (centinaia di gradi), rotazione al picco per asse (migliaia di °/s), accelerazione massima (unità di 8 g),
+    // durata sopra metà soglia (unità di 0,5 s).
+    private fun features(peak: Long, peakGyro: Float): StrokeSwing {
+        val start = peak - preSamples
+        val end = peak + postSamples
+        val dt = 1f / sampleRateHz
+        val postureSamples = (0.2f * sampleRateHz).toInt()
+        var pax = 0f; var pay = 0f; var paz = 0f
+        var rx = 0f; var ry = 0f; var rz = 0f
+        var maxAcc = 0f
+        var active = 0
+        for (i in start..end) {
+            val s = at(i)
+            if (i - start < postureSamples) { pax += s.ax; pay += s.ay; paz += s.az }
+            rx += s.gx * dt; ry += s.gy * dt; rz += s.gz * dt
+            maxAcc = max(maxAcc, norm(s.ax, s.ay, s.az))
+            if (norm(s.gx, s.gy, s.gz) > triggerDps * 0.5f) active++
+        }
+        val p = at(peak)
+        return StrokeSwing(
+            peakGyro, maxAcc,
+            floatArrayOf(
+                pax / postureSamples, pay / postureSamples, paz / postureSamples,
+                rx / 100f, ry / 100f, rz / 100f,
+                p.gx / 1000f, p.gy / 1000f, p.gz / 1000f,
+                maxAcc / 8f,
+                active / (0.5f * sampleRateHz),
+            ),
+        )
+    }
+
+    private companion object {
+        const val BUF_SIZE = 128
+        fun norm(x: Float, y: Float, z: Float) = sqrt(x * x + y * y + z * z)
+    }
+}
+
+/**
+ * Come swing::StrokeClassifier: k-NN (k = 3) sulle feature normalizzate, al massimo [MAX_PER_CLASS] esempi per colpo
+ * (oltre si sostituisce il più vecchio), un colpo conta da [MIN_PER_CLASS] esempi, servono almeno due colpi; troppo
+ * lontano da tutti gli esempi = sconosciuto.
+ */
+class StrokeClassifier {
+    data class Result(val stroke: Int, val confidence: Float, val distance: Float)
+
+    private class Example(val stroke: Int, val f: FloatArray)
+
+    private val ex = mutableListOf<Example>()
+    private val std = FloatArray(FEATURE_COUNT) { MIN_STD }
+
+    fun add(stroke: Int, f: FloatArray) {
+        if (stroke !in 0 until STROKE_COUNT || f.size != FEATURE_COUNT) return
+        if (count(stroke) >= MAX_PER_CLASS) ex.removeAt(ex.indexOfFirst { it.stroke == stroke })
+        ex += Example(stroke, f.copyOf())
+        updateStats()
+    }
+
+    fun removeLast(): Boolean {
+        if (ex.isEmpty()) return false
+        ex.removeAt(ex.lastIndex)
+        updateStats()
+        return true
+    }
+
+    fun clear(stroke: Int) {
+        ex.removeAll { it.stroke == stroke }
+        updateStats()
+    }
+
+    fun count(stroke: Int): Int = ex.count { it.stroke == stroke }
+
+    fun counts(): List<Int> = (0 until STROKE_COUNT).map(::count)
+
+    val total: Int get() = ex.size
+
+    val ready: Boolean get() = (0 until STROKE_COUNT).count { count(it) >= MIN_PER_CLASS } >= 2
+
+    private fun updateStats() {
+        val n = ex.size
+        for (k in 0 until FEATURE_COUNT) {
+            var sum = 0f; var sq = 0f
+            for (e in ex) { sum += e.f[k]; sq += e.f[k] * e.f[k] }
+            val v = if (n > 1) (sq - sum * sum / n) / (n - 1) else 0f
+            std[k] = max(sqrt(max(v, 0f)), MIN_STD)
+        }
+    }
+
+    /** Distanza RMS sulle feature normalizzate: 1 = in media una deviazione standard. */
+    private fun distance(a: FloatArray, b: FloatArray): Float {
+        var d = 0f
+        for (k in 0 until FEATURE_COUNT) {
+            val z = (a[k] - b[k]) / std[k]
+            d += z * z
+        }
+        return sqrt(d / FEATURE_COUNT)
+    }
+
+    fun classify(f: FloatArray): Result {
+        if (!ready) return Result(STROKE_UNKNOWN, 0f, Float.POSITIVE_INFINITY)
+        val usable = BooleanArray(STROKE_COUNT) { count(it) >= MIN_PER_CLASS }
+        val nearest = ex.filter { usable[it.stroke] }.map { it.stroke to distance(f, it.f) }.sortedBy { it.second }.take(K)
+        val votes = FloatArray(STROKE_COUNT)
+        var total = 0f
+        for ((s, d) in nearest) {
+            val w = 1f / (d + 0.1f)
+            votes[s] += w
+            total += w
+        }
+        var winner = 0
+        for (s in 1 until STROKE_COUNT) if (votes[s] > votes[winner]) winner = s
+        val best = nearest.first().second
+        return Result(if (best <= REJECT_DISTANCE) winner else STROKE_UNKNOWN, votes[winner] / total, best)
+    }
+
+    /** Stesso formato del firmware ("SWS" 1, numero di esempi, poi colpo + 11 float little endian). */
+    fun serialize(): ByteArray {
+        val b = ByteBuffer.allocate(8 + ex.size * EXAMPLE_SIZE).order(ByteOrder.LITTLE_ENDIAN)
+        b.put(MAGIC).putShort(ex.size.toShort()).putShort(0)
+        for (e in ex) {
+            b.put(e.stroke.toByte())
+            e.f.forEach { b.putFloat(it) }
+        }
+        return b.array()
+    }
+
+    fun deserialize(bytes: ByteArray): Boolean {
+        if (bytes.size < 8 || !bytes.copyOfRange(0, 4).contentEquals(MAGIC)) return false
+        val b = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+        b.position(4)
+        val n = b.short.toInt() and 0xFFFF
+        if (n > MAX_PER_CLASS * STROKE_COUNT || bytes.size < 8 + n * EXAMPLE_SIZE) return false
+        b.position(8)
+        val read = List(n) {
+            val s = b.get().toInt() and 0xFF
+            Example(s, FloatArray(FEATURE_COUNT) { b.float })
+        }
+        if (read.any { it.stroke >= STROKE_COUNT }) return false
+        ex.clear()
+        ex += read
+        updateStats()
+        return true
+    }
+
+    companion object {
+        const val MAX_PER_CLASS = 20
+        const val MIN_PER_CLASS = 3
+        const val K = 3
+        const val REJECT_DISTANCE = 0.9f
+        private const val MIN_STD = 0.1f
+        private const val EXAMPLE_SIZE = 1 + FEATURE_COUNT * 4
+        private val MAGIC = byteArrayOf('S'.code.toByte(), 'W'.code.toByte(), 'S'.code.toByte(), 1)
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/java/com/tennis/scoremanager/wear/WatchSwing.kt
+cat > "$DEST/wear/src/main/java/com/tennis/scoremanager/wear/WatchSwing.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import kotlin.math.sqrt
+
+/**
+ * Inizio di un colpo come nel firmware dei braccialetti (TSM Arena, swing_detector e arenaSample in TSM_Band.ino):
+ * il colpo comincia quando la rotazione supera [triggerDps]; dopo [waitMs] si mandano i picchi raccolti; poi per
+ * [refractoryMs] niente (l'accompagnamento del colpo). Kotlin puro: i campioni arrivano da [WatchSwingSensor] o dai test.
+ */
+class SwingDetector(
+    private val triggerDps: Float = 400f,
+    private val waitMs: Long = 30,
+    private val refractoryMs: Long = 500,
+) {
+    /** Picchi dei primi [afterMs] ms del colpo: rotazione in °/s, accelerazione in g. */
+    data class Swing(val peakGyroDps: Int, val peakAccelG: Float, val afterMs: Int)
+
+    private var startAt = -1L
+    private var quietUntil = 0L
+    private var peakGyro = 0f
+    private var peakAcc = 0f
+
+    /** Un campione ([tMs] orologio monotono): non null quando c'è un colpo da mandare. */
+    fun sample(tMs: Long, gyroDps: Float, accelG: Float): Swing? {
+        if (startAt < 0) {
+            if (tMs < quietUntil || gyroDps < triggerDps) return null
+            startAt = tMs
+            peakGyro = gyroDps
+            peakAcc = accelG
+            return null
+        }
+        peakGyro = maxOf(peakGyro, gyroDps)
+        peakAcc = maxOf(peakAcc, accelG)
+        val after = tMs - startAt
+        if (after < waitMs) return null
+        startAt = -1
+        quietUntil = tMs + refractoryMs
+        return Swing(Math.round(peakGyro), peakAcc, after.coerceAtMost(255).toInt())
+    }
+
+    fun reset() {
+        startAt = -1
+        quietUntil = 0
+    }
+
+    companion object {
+        /** Forza del colpo 0,15..1 come la calcola TSM Arena dal picco di rotazione. */
+        fun strength(peakGyroDps: Int): Float = ((peakGyroDps - 400) / 1200f).coerceIn(0.15f, 1f)
+    }
+}
+
+/**
+ * Giroscopio e accelerometro dell'orologio a 100 Hz, solo quando servono (TSM Arena, riconoscimento dei colpi o
+ * calibrazione): [onSwing] all'inizio di ogni colpo (Arena), [onStroke] a colpo finito, con le feature per il
+ * riconoscimento (come il firmware 2.4).
+ */
+class WatchSwingSensor(
+    context: Context,
+    private val onSwing: (SwingDetector.Swing) -> Unit,
+    private val onStroke: (StrokeSwing) -> Unit = {},
+) : SensorEventListener {
+    private val sensors = context.getSystemService(SensorManager::class.java)
+    private val gyro: Sensor? = sensors?.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
+    private val accel: Sensor? = sensors?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    private val detector = SwingDetector()
+    private val strokes = StrokeDetector()
+    private var accelG = 1f
+    /** Ultima accelerazione in g sui tre assi: ogni campione del giroscopio la porta con sé. */
+    private var ax = 0f
+    private var ay = 0f
+    private var az = 1f
+    private var on = false
+
+    val available: Boolean get() = gyro != null
+
+    fun start() {
+        if (on || gyro == null) return
+        on = true
+        detector.reset()
+        strokes.reset()
+        // 100 Hz come il braccialetto: oltre i 200 Hz Android 12 chiede un permesso in più (HIGH_SAMPLING_RATE_SENSORS).
+        runCatching {
+            sensors?.registerListener(this, gyro, SAMPLE_US)
+            accel?.let { sensors?.registerListener(this, it, SAMPLE_US) }
+        }.onFailure { on = false }
+    }
+
+    fun stop() {
+        if (!on) return
+        on = false
+        runCatching { sensors?.unregisterListener(this) }
+    }
+
+    override fun onSensorChanged(event: SensorEvent) {
+        val v = event.values
+        val mag = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+        when (event.sensor.type) {
+            Sensor.TYPE_ACCELEROMETER -> {
+                accelG = mag / SensorManager.GRAVITY_EARTH
+                ax = v[0] / SensorManager.GRAVITY_EARTH
+                ay = v[1] / SensorManager.GRAVITY_EARTH
+                az = v[2] / SensorManager.GRAVITY_EARTH
+            }
+            Sensor.TYPE_GYROSCOPE -> {
+                // rad/s → °/s, come il braccialetto
+                detector.sample(event.timestamp / 1_000_000, mag * DEG, accelG)?.let(onSwing)
+                strokes.push(ImuSample(ax, ay, az, v[0] * DEG, v[1] * DEG, v[2] * DEG))?.let(onStroke)
+            }
+        }
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+
+    private companion object {
+        const val SAMPLE_US = 10_000
+        const val DEG = 57.29578f
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/drawable/ic_complication.xml
+cat > "$DEST/wear/src/main/res/drawable/ic_complication.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Pallina in un colore solo: il quadrante la colora come vuole -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:pathData="M12,3a9,9 0,1 0,0.01 0z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:pathData="M6.5,5.5c3,3 3,10 0,13M17.5,5.5c-3,3 -3,10 0,13" />
+</vector>
 TSM_EOF
 
 # ---------------------------------------------------------------- wear/src/main/res/drawable/ic_watch.xml
@@ -143124,12 +149950,59 @@ cat > "$DEST/wear/src/main/res/values-de/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Punkt</string>
-    <string name="undo">Zurück</string>
     <string name="waiting">Warte auf das Telefon…</string>
     <string name="linked">Mit dem Telefon verbunden</string>
     <string name="needs_bluetooth">Bluetooth-Berechtigung nötig</string>
     <string name="no_bluetooth">Bluetooth aus oder nicht geeignet</string>
+    <string name="me">Ich</string>
+    <string name="them">Gegner</string>
+    <string name="swipe_to_undo">‹ wischen = rückgängig ›</string>
+    <string name="undone">Rückgängig</string>
+    <string name="no_phone">Das Telefon antwortet nicht</string>
+    <string name="set_word">Satz</string>
+    <string name="game_title">Spiel</string>
+    <string name="set_title">Satz</string>
+    <string name="game_won">Spiel %1$s</string>
+    <string name="set_won">Satz %1$s</string>
+    <string name="tile_label">TSM-Spielstand</string>
+    <string name="tile_hint">Punkte am Handgelenk zählen</string>
+    <string name="tile_open">Öffnen</string>
+    <string name="tile_continue">Zählen</string>
+    <string name="timer_changeover">Seitenwechsel</string>
+    <string name="timer_set">Satzpause</string>
+    <string name="timer_walk">Wechsel</string>
+    <string name="timer_warmup">Einspielen</string>
+    <string name="timer_medical">Medical Time-out</string>
+    <string name="timer_toilet">Toilettenpause</string>
+    <string name="result_won">Gewonnen!</string>
+    <string name="result_lost">Match beendet</string>
+    <string name="result_over">Match beendet</string>
+    <string name="heart_summary">♥︎ Ø %1$d · max. %2$d</string>
+    <string name="training">Training</string>
+    <string name="training_lesson">Unterricht</string>
+    <string name="training_paused">Pausiert</string>
+    <string name="training_shots">%1$d Schläge</string>
+    <string name="training_in">%1$d/%2$d drin</string>
+    <string name="training_in_key">Drin</string>
+    <string name="training_out_key">Aus</string>
+    <string name="training_resume">Weiter</string>
+    <string name="workout">Training</string>
+    <string name="workout_cooldown">Erholung</string>
+    <string name="workout_lap">Runde %1$d · %2$s</string>
+    <string name="workout_zone">Zone %1$d</string>
+    <string name="workout_lap_key">Runde</string>
+    <string name="workout_pause_key">Pause</string>
+    <string name="arena_swings">%1$d Schläge</string>
+    <string name="arena_hint">Schlagen zum Spielen</string>
+    <string name="arena_last">letzter Schlag %1$d %%</string>
+    <string name="arena_play">Spielen</string>
+    <string name="arena_no_gyro">Kein Gyroskop: nur Tasten</string>
+    <string name="stroke_forehand">Vorhand</string>
+    <string name="stroke_backhand">Rückhand</string>
+    <string name="stroke_serve">Aufschlag</string>
+    <string name="stroke_volley">Volley</string>
+    <string name="calibration">Kalibrierung</string>
+    <string name="calibration_ok">Kalibrierung OK</string>
 </resources>
 TSM_EOF
 
@@ -143140,12 +150013,59 @@ cat > "$DEST/wear/src/main/res/values-en/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Point</string>
-    <string name="undo">Undo</string>
     <string name="waiting">Waiting for the phone…</string>
     <string name="linked">Linked to the phone</string>
     <string name="needs_bluetooth">Bluetooth permission needed</string>
     <string name="no_bluetooth">Bluetooth off or not supported</string>
+    <string name="me">Me</string>
+    <string name="them">Opponent</string>
+    <string name="swipe_to_undo">‹ swipe to undo ›</string>
+    <string name="undone">Undone</string>
+    <string name="no_phone">The phone isn\'t answering</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Game</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Game %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">TSM score</string>
+    <string name="tile_hint">Score points from your wrist</string>
+    <string name="tile_open">Open</string>
+    <string name="tile_continue">Score</string>
+    <string name="timer_changeover">Changeover</string>
+    <string name="timer_set">Set break</string>
+    <string name="timer_walk">Change ends</string>
+    <string name="timer_warmup">Warm-up</string>
+    <string name="timer_medical">Medical time-out</string>
+    <string name="timer_toilet">Toilet break</string>
+    <string name="result_won">You won!</string>
+    <string name="result_lost">Match over</string>
+    <string name="result_over">Match over</string>
+    <string name="heart_summary">♥︎ avg %1$d · max %2$d</string>
+    <string name="training">Practice</string>
+    <string name="training_lesson">Lesson</string>
+    <string name="training_paused">Paused</string>
+    <string name="training_shots">%1$d shots</string>
+    <string name="training_in">%1$d/%2$d in</string>
+    <string name="training_in_key">In</string>
+    <string name="training_out_key">Out</string>
+    <string name="training_resume">Resume</string>
+    <string name="workout">Workout</string>
+    <string name="workout_cooldown">Recovery</string>
+    <string name="workout_lap">Lap %1$d · %2$s</string>
+    <string name="workout_zone">Zone %1$d</string>
+    <string name="workout_lap_key">Lap</string>
+    <string name="workout_pause_key">Pause</string>
+    <string name="arena_swings">%1$d swings</string>
+    <string name="arena_hint">Swing to play</string>
+    <string name="arena_last">last swing %1$d%%</string>
+    <string name="arena_play">Play</string>
+    <string name="arena_no_gyro">No gyroscope: keys only</string>
+    <string name="stroke_forehand">Forehand</string>
+    <string name="stroke_backhand">Backhand</string>
+    <string name="stroke_serve">Serve</string>
+    <string name="stroke_volley">Volley</string>
+    <string name="calibration">Calibration</string>
+    <string name="calibration_ok">Calibration OK</string>
 </resources>
 TSM_EOF
 
@@ -143156,12 +150076,59 @@ cat > "$DEST/wear/src/main/res/values-es/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Punto</string>
-    <string name="undo">Deshacer</string>
     <string name="waiting">Esperando el teléfono…</string>
     <string name="linked">Conectado al teléfono</string>
     <string name="needs_bluetooth">Hace falta el permiso Bluetooth</string>
     <string name="no_bluetooth">Bluetooth apagado o no compatible</string>
+    <string name="me">Yo</string>
+    <string name="them">Rival</string>
+    <string name="swipe_to_undo">‹ desliza para deshacer ›</string>
+    <string name="undone">Deshecho</string>
+    <string name="no_phone">El teléfono no responde</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Juego</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Juego %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">Marcador TSM</string>
+    <string name="tile_hint">Marca los puntos desde la muñeca</string>
+    <string name="tile_open">Abrir</string>
+    <string name="tile_continue">Marcar</string>
+    <string name="timer_changeover">Cambio de lado</string>
+    <string name="timer_set">Descanso de fin de set</string>
+    <string name="timer_walk">Cambio</string>
+    <string name="timer_warmup">Calentamiento</string>
+    <string name="timer_medical">Tiempo médico</string>
+    <string name="timer_toilet">Pausa para el baño</string>
+    <string name="result_won">¡Has ganado!</string>
+    <string name="result_lost">Partido terminado</string>
+    <string name="result_over">Partido terminado</string>
+    <string name="heart_summary">♥︎ media %1$d · máx. %2$d</string>
+    <string name="training">Entrenamiento</string>
+    <string name="training_lesson">Clase</string>
+    <string name="training_paused">En pausa</string>
+    <string name="training_shots">%1$d golpes</string>
+    <string name="training_in">%1$d/%2$d dentro</string>
+    <string name="training_in_key">Dentro</string>
+    <string name="training_out_key">Fuera</string>
+    <string name="training_resume">Reanudar</string>
+    <string name="workout">Entrenamiento</string>
+    <string name="workout_cooldown">Recuperación</string>
+    <string name="workout_lap">Vuelta %1$d · %2$s</string>
+    <string name="workout_zone">Zona %1$d</string>
+    <string name="workout_lap_key">Vuelta</string>
+    <string name="workout_pause_key">Pausa</string>
+    <string name="arena_swings">%1$d golpes</string>
+    <string name="arena_hint">Golpea para jugar</string>
+    <string name="arena_last">último golpe %1$d %%</string>
+    <string name="arena_play">Jugar</string>
+    <string name="arena_no_gyro">Sin giroscopio: solo teclas</string>
+    <string name="stroke_forehand">Derecha</string>
+    <string name="stroke_backhand">Revés</string>
+    <string name="stroke_serve">Saque</string>
+    <string name="stroke_volley">Volea</string>
+    <string name="calibration">Calibración</string>
+    <string name="calibration_ok">Calibración OK</string>
 </resources>
 TSM_EOF
 
@@ -143172,12 +150139,59 @@ cat > "$DEST/wear/src/main/res/values-fr/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Point</string>
-    <string name="undo">Annuler</string>
     <string name="waiting">En attente du téléphone…</string>
     <string name="linked">Relié au téléphone</string>
     <string name="needs_bluetooth">Autorisation Bluetooth nécessaire</string>
     <string name="no_bluetooth">Bluetooth éteint ou non compatible</string>
+    <string name="me">Moi</string>
+    <string name="them">Adversaire</string>
+    <string name="swipe_to_undo">‹ glisser pour annuler ›</string>
+    <string name="undone">Annulé</string>
+    <string name="no_phone">Le téléphone ne répond pas</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Jeu</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Jeu %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">Score TSM</string>
+    <string name="tile_hint">Marquez les points au poignet</string>
+    <string name="tile_open">Ouvrir</string>
+    <string name="tile_continue">Marquer</string>
+    <string name="timer_changeover">Changement de côté</string>
+    <string name="timer_set">Pause de fin de set</string>
+    <string name="timer_walk">Changement</string>
+    <string name="timer_warmup">Échauffement</string>
+    <string name="timer_medical">Temps médical</string>
+    <string name="timer_toilet">Pause toilettes</string>
+    <string name="result_won">Victoire !</string>
+    <string name="result_lost">Match terminé</string>
+    <string name="result_over">Match terminé</string>
+    <string name="heart_summary">♥︎ moy. %1$d · max %2$d</string>
+    <string name="training">Entraînement</string>
+    <string name="training_lesson">Leçon</string>
+    <string name="training_paused">En pause</string>
+    <string name="training_shots">%1$d coups</string>
+    <string name="training_in">%1$d/%2$d dedans</string>
+    <string name="training_in_key">Dedans</string>
+    <string name="training_out_key">Dehors</string>
+    <string name="training_resume">Reprendre</string>
+    <string name="workout">Entraînement</string>
+    <string name="workout_cooldown">Récupération</string>
+    <string name="workout_lap">Tour %1$d · %2$s</string>
+    <string name="workout_zone">Zone %1$d</string>
+    <string name="workout_lap_key">Tour</string>
+    <string name="workout_pause_key">Pause</string>
+    <string name="arena_swings">%1$d coups</string>
+    <string name="arena_hint">Frappez pour jouer</string>
+    <string name="arena_last">dernier coup %1$d %%</string>
+    <string name="arena_play">Jouer</string>
+    <string name="arena_no_gyro">Sans gyroscope : touches seulement</string>
+    <string name="stroke_forehand">Coup droit</string>
+    <string name="stroke_backhand">Revers</string>
+    <string name="stroke_serve">Service</string>
+    <string name="stroke_volley">Volée</string>
+    <string name="calibration">Calibrage</string>
+    <string name="calibration_ok">Calibrage OK</string>
 </resources>
 TSM_EOF
 
@@ -143188,12 +150202,59 @@ cat > "$DEST/wear/src/main/res/values-pt/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Ponto</string>
-    <string name="undo">Desfazer</string>
     <string name="waiting">Aguardando o telefone…</string>
     <string name="linked">Conectado ao telefone</string>
     <string name="needs_bluetooth">É preciso a permissão Bluetooth</string>
     <string name="no_bluetooth">Bluetooth desligado ou incompatível</string>
+    <string name="me">Eu</string>
+    <string name="them">Adversário</string>
+    <string name="swipe_to_undo">‹ deslize para desfazer ›</string>
+    <string name="undone">Desfeito</string>
+    <string name="no_phone">O telefone não responde</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Game</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Game %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">Placar TSM</string>
+    <string name="tile_hint">Marque os pontos no pulso</string>
+    <string name="tile_open">Abrir</string>
+    <string name="tile_continue">Marcar</string>
+    <string name="timer_changeover">Troca de lado</string>
+    <string name="timer_set">Intervalo de fim de set</string>
+    <string name="timer_walk">Troca</string>
+    <string name="timer_warmup">Aquecimento</string>
+    <string name="timer_medical">Tempo médico</string>
+    <string name="timer_toilet">Pausa para o banheiro</string>
+    <string name="result_won">Você venceu!</string>
+    <string name="result_lost">Partida encerrada</string>
+    <string name="result_over">Partida encerrada</string>
+    <string name="heart_summary">♥︎ média %1$d · máx. %2$d</string>
+    <string name="training">Treino</string>
+    <string name="training_lesson">Aula</string>
+    <string name="training_paused">Em pausa</string>
+    <string name="training_shots">%1$d golpes</string>
+    <string name="training_in">%1$d/%2$d dentro</string>
+    <string name="training_in_key">Dentro</string>
+    <string name="training_out_key">Fora</string>
+    <string name="training_resume">Retomar</string>
+    <string name="workout">Treino</string>
+    <string name="workout_cooldown">Recuperação</string>
+    <string name="workout_lap">Volta %1$d · %2$s</string>
+    <string name="workout_zone">Zona %1$d</string>
+    <string name="workout_lap_key">Volta</string>
+    <string name="workout_pause_key">Pausa</string>
+    <string name="arena_swings">%1$d golpes</string>
+    <string name="arena_hint">Golpeie para jogar</string>
+    <string name="arena_last">último golpe %1$d%%</string>
+    <string name="arena_play">Jogar</string>
+    <string name="arena_no_gyro">Sem giroscópio: só as teclas</string>
+    <string name="stroke_forehand">Forehand</string>
+    <string name="stroke_backhand">Backhand</string>
+    <string name="stroke_serve">Saque</string>
+    <string name="stroke_volley">Voleio</string>
+    <string name="calibration">Calibração</string>
+    <string name="calibration_ok">Calibração OK</string>
 </resources>
 TSM_EOF
 
@@ -143204,12 +150265,74 @@ cat > "$DEST/wear/src/main/res/values/strings.xml" << 'TSM_EOF'
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <string name="app_name" translatable="false">TSM</string>
-    <string name="point">Punto</string>
-    <string name="undo">Annulla</string>
     <string name="waiting">In attesa del telefono…</string>
     <string name="linked">Collegato al telefono</string>
     <string name="needs_bluetooth">Serve il permesso Bluetooth</string>
     <string name="no_bluetooth">Bluetooth spento o non adatto</string>
+    <string name="me">Io</string>
+    <string name="them">Avversario</string>
+    <string name="swipe_to_undo">‹ scorri per annullare ›</string>
+    <string name="undone">Annullato</string>
+    <string name="no_phone">Il telefono non risponde</string>
+    <string name="set_word">set</string>
+    <string name="game_title">Game</string>
+    <string name="set_title">Set</string>
+    <string name="game_won">Game %1$s</string>
+    <string name="set_won">Set %1$s</string>
+    <string name="tile_label">TSM punteggio</string>
+    <string name="tile_hint">Segna i punti dal polso</string>
+    <string name="tile_open">Apri</string>
+    <string name="tile_continue">Segna</string>
+    <string name="timer_changeover">Cambio campo</string>
+    <string name="timer_set">Pausa di fine set</string>
+    <string name="timer_walk">Cambio</string>
+    <string name="timer_warmup">Riscaldamento</string>
+    <string name="timer_medical">Medical time-out</string>
+    <string name="timer_toilet">Pausa bagno</string>
+    <string name="result_won">Hai vinto!</string>
+    <string name="result_lost">Partita finita</string>
+    <string name="result_over">Partita finita</string>
+    <string name="heart_summary">♥︎ media %1$d · max %2$d</string>
+    <string name="training">Allenamento</string>
+    <string name="training_lesson">Lezione</string>
+    <string name="training_paused">In pausa</string>
+    <string name="training_shots">%1$d colpi</string>
+    <string name="training_in">%1$d/%2$d dentro</string>
+    <string name="training_in_key">Dentro</string>
+    <string name="training_out_key">Fuori</string>
+    <string name="training_resume">Riprendi</string>
+    <string name="workout">Allenamento</string>
+    <string name="workout_cooldown">Recupero</string>
+    <string name="workout_lap">Giro %1$d · %2$s</string>
+    <string name="workout_zone">Zona %1$d</string>
+    <string name="workout_lap_key">Giro</string>
+    <string name="workout_pause_key">Pausa</string>
+    <string name="arena" translatable="false">TSM Arena</string>
+    <string name="arena_swings">%1$d colpi</string>
+    <string name="arena_hint">Colpisci per giocare</string>
+    <string name="arena_last">ultimo colpo %1$d%%</string>
+    <string name="arena_play">Gioca</string>
+    <string name="arena_no_gyro">Senza giroscopio: solo i tasti</string>
+    <string name="stroke_forehand">Dritto</string>
+    <string name="stroke_backhand">Rovescio</string>
+    <string name="stroke_serve">Servizio</string>
+    <string name="stroke_volley">Volée</string>
+    <string name="calibration">Calibrazione</string>
+    <string name="calibration_ok">Calibrazione OK</string>
+</resources>
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/main/res/values/styles.xml
+cat > "$DEST/wear/src/main/res/values/styles.xml" << 'TSM_EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Stefano Spagnolo -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Lo scorrimento verso destra annulla il punto invece di chiudere l'app (a metà partita sarebbe facile farlo per sbaglio). -->
+    <style name="WatchTheme" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowSwipeToDismiss" tools:ignore="WearBackNavigation">false</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
 </resources>
 TSM_EOF
 
@@ -143220,24 +150343,263 @@ cat > "$DEST/wear/src/test/java/com/tennis/scoremanager/wear/WatchProtocolTest.k
 
 package com.tennis.scoremanager.wear
 
+import com.tennis.scoremanager.wear.WatchProtocol.Update
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WatchProtocolTest {
-    @Test fun screensFromThePhone() {
-        assertEquals(WatchProtocol.Screen("30  15", "ROSSI-BIANCHI", serving = true), WatchProtocol.parse("P|30|15|1|ROSSI-BIANCHI"))
-        assertEquals(WatchProtocol.Screen("4-3", "SET 1-0 · CAMBIO CAMPO"), WatchProtocol.parse("G|4|3|1|0|CAMBIO CAMPO"))
-        assertEquals("PALLA BREAK", WatchProtocol.parse("M|PALLA BREAK||3")!!.big)
+    @Test fun messagesFromThePhone() {
+        assertEquals(Update.Point("30", "15", true, "TIE-BREAK"), WatchProtocol.parse("P|30|15|1|TIE-BREAK"))
+        assertEquals(Update.Point("AD", "40", false, ""), WatchProtocol.parse("P|AD|40|2|"))
+        assertEquals(Update.Games(4, 3, 1, 0, "CAMBIO CAMPO"), WatchProtocol.parse("G|4|3|1|0|CAMBIO CAMPO"))
+        assertEquals(Update.Message("PALLA BREAK", "", 3), WatchProtocol.parse("M|PALLA BREAK||3"))
+        assertEquals(Update.Names("ROSSI", "BIANCHI / NERI"), WatchProtocol.parse("N|ROSSI|BIANCHI / NERI"))
         assertNull(WatchProtocol.parse("H|1"))
         assertNull(WatchProtocol.parse("P|30"))
+        assertNull(WatchProtocol.parse("G|4|x|1|0|"))
     }
 
     @Test fun eventsLikeABand() {
         assertArrayEquals(byteArrayOf(1, 7), WatchProtocol.event(WatchProtocol.EVT_POINT, 7))
+        assertArrayEquals(byteArrayOf(5, 9), WatchProtocol.event(WatchProtocol.EVT_POINT_OTHER, 9))
         assertArrayEquals(byteArrayOf(3, 8, 0), WatchProtocol.event(WatchProtocol.EVT_POWER_OFF, 8, WatchProtocol.OFF_KEY))
     }
+
+    @Test fun scoreBuiltFromPieces() {
+        val s = WatchScore()
+        assertFalse(s.board.hasScore)
+        s.apply(Update.Names("ROSSI", "BIANCHI"))
+        assertNull(s.apply(Update.Point("40", "15", true, "")))
+        assertEquals("40", s.board.myPoints)
+        assertEquals(true, s.board.serving)
+
+        // Primo game visto: non si sa chi l'ha vinto, ma lo schermo diventa verde col punteggio dei game.
+        val f1 = s.apply(Update.Games(1, 0, 0, 0, ""))!!
+        assertTrue(f1.game)
+        assertEquals("1-0", f1.big)
+        assertEquals(WatchScore.Winner.UNKNOWN, s.lastGameEnd.winner)
+        assertEquals("0", s.board.myPoints)
+        assertNull(s.board.serving)
+        assertEquals("1-0", s.gamesLine("set"))
+
+        s.apply(Update.Games(1, 1, 0, 0, "CAMBIO CAMPO"))
+        assertEquals(WatchScore.Winner.THEM, s.lastGameEnd.winner)
+        assertEquals("1-1 · CAMBIO CAMPO", s.gamesLine("set"))
+        s.apply(Update.Point("15", "0", false, ""))
+        assertEquals("1-1", s.gamesLine("set"))
+
+        // Fine set: vince chi porta l'orologio, i game del set nuovo ripartono da 0-0.
+        s.apply(Update.Games(6, 4, 1, 0, "SET 2"))
+        assertEquals(WatchScore.GameEnd(WatchScore.Winner.ME, setEnded = true), s.lastGameEnd)
+        assertEquals("0-0 · set 1-0 · SET 2", s.gamesLine("set"))
+    }
+
+    @Test fun linkedInTheMiddleOfTheMatch() {
+        val s = WatchScore()
+        s.apply(Update.Games(4, 3, 1, 0, ""))
+        assertEquals(WatchScore.GameEnd(WatchScore.Winner.UNKNOWN, setEnded = false), s.lastGameEnd)
+        assertEquals("4-3 · set 1-0", s.gamesLine("set"))
+    }
+
+    @Test fun messagesBecomeFlashes() {
+        val s = WatchScore()
+        val f = s.apply(Update.Message("GAME SET MATCH", "6-4 6-3", 15))!!
+        assertFalse(f.game)
+        assertEquals(15, f.seconds)
+        assertEquals("GAME SET MATCH", f.title)
+    }
+
+    @Test fun timersResultAndHeart() {
+        assertEquals(Update.Timer('C', 90), WatchProtocol.parse("T|C|90"))
+        assertEquals(Update.Timer('S', 0), WatchProtocol.parse("T|S|0"))
+        assertNull(WatchProtocol.parse("T|CC|90"))
+        assertEquals(Update.Result("6-4 3-6 7-6(5)", true, 84), WatchProtocol.parse("R|6-4 3-6 7-6(5)|1|84"))
+        assertEquals(Update.Result("W.O.", null, 0), WatchProtocol.parse("R|W.O.|0|0"))
+        // Heart Rate Measurement come una fascia: flag contatto riconosciuto (0x04) e presente (0x02)
+        assertArrayEquals(byteArrayOf(0x06, 132.toByte()), WatchProtocol.heart(132, true))
+        assertArrayEquals(byteArrayOf(0x04, 0), WatchProtocol.heart(0, false))
+    }
+
+    @Test fun heartStatsAndTexts() {
+        val h = HeartStats()
+        assertNull(h.average)
+        listOf(120, 140, 0, 300, 160).forEach(h::add)  // 0 e 300 non sono battiti
+        assertEquals(140, h.average)
+        assertEquals(160, h.max)
+        h.reset()
+        assertNull(h.average)
+        assertEquals("52'", durationText(52))
+        assertEquals("1h 04'", durationText(64))
+        assertEquals("1:30", countdownText(90))
+        assertEquals("0:09", countdownText(9))
+    }
+
+    @Test fun trainingFromThePhone() {
+        assertEquals(Update.Training(false, "SERVIZIO", 12, 20, 20, false), WatchProtocol.parse("W|S|SERVIZIO|12|20|20|0"))
+        assertEquals(Update.Training(true, "", 3, 5, 14, true), WatchProtocol.parse("W|L||3|5|14|1"))
+        assertEquals(Update.TrainingOff, WatchProtocol.parse("W|"))
+        assertEquals(Update.TrainingOff, WatchProtocol.parse("W|S|X|1"))
+        assertNull(WatchProtocol.parse("W|S|SERVIZIO|a|20|20|0"))
+    }
+
+    @Test fun workoutFromThePhone() {
+        assertEquals(Update.Workout('R', 245, 3, 75, 0, 178), WatchProtocol.parse("F|R|245|3|75|0|178"))
+        assertEquals(Update.Workout('C', 1800, 5, 10, 60, 0), WatchProtocol.parse("F|C|1800|5|10|60|0"))
+        assertEquals(Update.WorkoutOff, WatchProtocol.parse("F|"))
+        assertNull(WatchProtocol.parse("F|R|x|3|75|0|178"))
+        // Zone come il telefono: 50-60% = 1 ... oltre 90% = 5; sotto il 50% conta come 1
+        assertEquals(1, heartZone(80, 178))
+        assertEquals(3, heartZone(130, 178))
+        assertEquals(5, heartZone(175, 178))
+        assertNull(heartZone(130, 0))
+        assertEquals("4:05", elapsedText(245))
+        assertEquals("1:02:03", elapsedText(3723))
+    }
+
+    @Test fun arenaFromThePhone() {
+        assertEquals(Update.Arena(true), WatchProtocol.parse("A|1"))
+        assertEquals(Update.Arena(false), WatchProtocol.parse("A|0"))
+        // SWING come il firmware 2.5: sequenza, °/s, centesimi di g, ms, id di accensione (little endian)
+        val b = WatchProtocol.swing(7, SwingDetector.Swing(1234, 3.5f, 30), 0x12345678)
+        assertArrayEquals(byteArrayOf(7, 0xD2.toByte(), 0x04, 0x5E, 0x01, 30, 0x78, 0x56, 0x34, 0x12), b)
+    }
+
+    @Test fun swingLikeTheFirmware() {
+        val d = SwingDetector()
+        // sotto i 400 °/s niente
+        assertNull(d.sample(0, 300f, 1f))
+        // soglia superata: si aspettano 30 ms raccogliendo i picchi
+        assertNull(d.sample(10, 500f, 1.2f))
+        assertNull(d.sample(20, 1300f, 3.1f))
+        assertNull(d.sample(30, 900f, 2.0f))
+        val sw = d.sample(40, 800f, 1.5f)!!
+        assertEquals(1300, sw.peakGyroDps)
+        assertEquals(3.1f, sw.peakAccelG, 0.001f)
+        assertEquals(30, sw.afterMs)
+        // l'accompagnamento del colpo (mezzo secondo) non conta
+        assertNull(d.sample(100, 1500f, 2f))
+        assertNull(d.sample(530, 1500f, 2f))
+        // dopo sì
+        assertNull(d.sample(600, 1500f, 2f))
+        assertEquals(1500, d.sample(640, 1000f, 1f)!!.peakGyroDps)
+        assertEquals(0.15f, SwingDetector.strength(300), 0.001f)
+        assertEquals(1f, SwingDetector.strength(2000), 0.001f)
+    }
+
+    @Test fun watchFaceText() {
+        assertEquals("30-15", ScoreComplication.shortText("30  15"))
+        assertEquals("6-4 3-6", ScoreComplication.shortText("6-4 3-6"))
+        assertEquals("12/20", ScoreComplication.shortText(" 12/20 "))
+    }
+}
+TSM_EOF
+
+# ---------------------------------------------------------------- wear/src/test/java/com/tennis/scoremanager/wear/WatchStrokesTest.kt
+cat > "$DEST/wear/src/test/java/com/tennis/scoremanager/wear/WatchStrokesTest.kt" << 'TSM_EOF'
+// SPDX-FileCopyrightText: 2026 Stefano Spagnolo
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.tennis.scoremanager.wear
+
+import com.tennis.scoremanager.wear.WatchProtocol.Update
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class WatchStrokesTest {
+    private val still = ImuSample(0f, 0f, 1f, 0f, 0f, 0f)
+
+    /** Un colpo finto: [n] campioni di rotazione sull'asse scelto, con la punta in mezzo e un'accelerazione forte. */
+    private fun swing(d: StrokeDetector, axis: Int, peak: Float, accel: Float = 4f, n: Int = 20): StrokeSwing? {
+        var out: StrokeSwing? = null
+        for (i in 0 until n) {
+            val g = peak * (1f - kotlin.math.abs(i - n / 2f) / (n / 2f)) + 450f
+            val a = if (i == n / 2) accel else 1f
+            val s = when (axis) {
+                0 -> ImuSample(0f, 0f, a, g, 0f, 0f)
+                1 -> ImuSample(a, 0f, 0f, 0f, g, 0f)
+                else -> ImuSample(0f, a, 0f, 0f, 0f, -g)
+            }
+            d.push(s)?.let { out = it }
+        }
+        // Dopo il colpo la pausa del firmware (50 campioni dopo la finestra): il prossimo colpo deve arrivare dopo.
+        repeat(120) { d.push(still)?.let { out = it } }
+        return out
+    }
+
+    @Test fun detectorLikeTheFirmware() {
+        val d = StrokeDetector()
+        // Serve prima la storia della finestra (60 campioni): un colpo subito non conta.
+        assertNull(swing(d, 0, 1500f))
+        repeat(60) { d.push(still) }
+        val sw = assertNotNullAndGet(swing(d, 0, 1500f))
+        assertEquals(1950f, sw.peakGyro, 1f)
+        assertEquals(4f, sw.peakAccel, 0.01f)
+        assertEquals(FEATURE_COUNT, sw.features.size)
+        assertEquals(0.5f, sw.features[9], 0.01f)  // 4 g in unità di 8 g
+        // Polso che ruota senza un colpo vero (sotto 2,5 g): niente.
+        assertNull(swing(d, 0, 1500f, accel = 1.5f))
+    }
+
+    @Test fun classifierLearnsFromTheWearer() {
+        val d = StrokeDetector()
+        repeat(60) { d.push(still) }
+        val c = StrokeClassifier()
+        assertFalse(c.ready)
+        repeat(4) { k -> c.add(STROKE_FOREHAND, swing(d, 0, 1400f + k * 50)!!.features) }
+        assertFalse(c.ready)  // un colpo solo non basta
+        repeat(4) { k -> c.add(STROKE_BACKHAND, swing(d, 2, 1400f + k * 50)!!.features) }
+        assertTrue(c.ready)
+        assertEquals(listOf(4, 4, 0, 0), c.counts())
+        assertEquals(STROKE_FOREHAND, c.classify(swing(d, 0, 1480f)!!.features).stroke)
+        assertEquals(STROKE_BACKHAND, c.classify(swing(d, 2, 1480f)!!.features).stroke)
+        // Un movimento diverso da tutti gli esempi resta sconosciuto.
+        assertEquals(STROKE_UNKNOWN, c.classify(swing(d, 1, 1480f)!!.features).stroke)
+
+        // Salvati e riletti uguali (stesso formato del firmware), poi annulla e cancella.
+        val copy = StrokeClassifier()
+        assertTrue(copy.deserialize(c.serialize()))
+        assertEquals(c.counts(), copy.counts())
+        assertTrue(copy.removeLast())
+        assertEquals(listOf(4, 3, 0, 0), copy.counts())
+        copy.clear(STROKE_FOREHAND)
+        assertEquals(listOf(0, 3, 0, 0), copy.counts())
+        assertFalse(StrokeClassifier().deserialize(byteArrayOf(1, 2, 3)))
+    }
+
+    @Test fun atMostTwentyPerStroke() {
+        val c = StrokeClassifier()
+        repeat(25) { c.add(STROKE_SERVE, FloatArray(FEATURE_COUNT) { it.toFloat() }) }
+        assertEquals(StrokeClassifier.MAX_PER_CLASS, c.count(STROKE_SERVE))
+    }
+
+    @Test fun strokeMessages() {
+        assertEquals(Update.Calibrate(2), WatchProtocol.parse("C|2"))
+        assertEquals(Update.Calibrate(null), WatchProtocol.parse("C|"))
+        assertEquals(Update.UndoExample, WatchProtocol.parse("U|"))
+        assertEquals(Update.ClearExamples(1), WatchProtocol.parse("X|1"))
+        assertNull(WatchProtocol.parse("X|9"))
+        // CONFIG come lo legge il telefono, e quello che il telefono scrive
+        assertEquals(
+            "fw=2.5;dev=wear;bri=100;pt=3;vol=0;flip=0;pair=30;lost=180;idle=30;sw=1;swd=0;swc=5,3,0,0;cal=-1",
+            WatchProtocol.config(true, false, listOf(5, 3, 0, 0), -1),
+        )
+        assertEquals(true to false, WatchProtocol.parseConfig("name=X;bri=20;pt=3;sw=1;swd=0"))
+        assertEquals(null to null, WatchProtocol.parseConfig("lang=it"))
+        // STROKE come il firmware 2.4: indice, colpo, %, °/s, centesimi di g, id di accensione
+        val b = WatchProtocol.stroke(258, StrokeClassifier.Result(STROKE_BACKHAND, 0.83f, 0.4f), StrokeSwing(1234f, 3.5f, FloatArray(FEATURE_COUNT)), 0x12345678)
+        assertArrayEquals(byteArrayOf(2, 1, 1, 83, 0xD2.toByte(), 0x04, 0x5E, 0x01, 0x78, 0x56, 0x34, 0x12), b)
+    }
+
+    private fun assertNotNullAndGet(s: StrokeSwing?): StrokeSwing { assertNotNull(s); return s!! }
 }
 TSM_EOF
 
@@ -145923,7 +153285,8 @@ cat > "$FWDIR/stroke_classifier.h" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Copia di SwingSense (firmware/lib/swing): tenere allineate le due versioni.
+// Copia di SwingSense (firmware/lib/swing): tenere allineate le due versioni. Anche l'orologio Wear OS ne ha una
+// copia in Kotlin (TennisScoreManager/wear/.../WatchStrokes.kt).
 
 // Classificatore k-NN dei colpi, allenato direttamente sullo stick.
 //
@@ -146105,7 +153468,8 @@ cat > "$FWDIR/swing_detector.h" << 'TSM_EOF'
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Copia di SwingSense (firmware/lib/swing): tenere allineate le due versioni.
+// Copia di SwingSense (firmware/lib/swing): tenere allineate le due versioni. Anche l'orologio Wear OS ne ha una
+// copia in Kotlin (TennisScoreManager/wear/.../WatchStrokes.kt).
 
 // Rilevamento dei colpi dal flusso IMU ed estrazione delle feature.
 //
@@ -146178,6 +153542,6 @@ class SwingDetector {
 }  // namespace swing
 TSM_EOF
 
-echo ">> Fatto / done: 504 file del progetto / project files in $DEST"
+echo ">> Fatto / done: 546 file del progetto / project files in $DEST"
 echo ">> Sketch del braccialetto / wristband sketch: $FWDIR/TSM_Band.ino"
 echo ">> Ora apri la cartella del progetto con Android Studio / now open the project folder in Android Studio (File > Open)."

@@ -475,6 +475,9 @@ class CameraActivity : ComponentActivity() {
         }
         // La prima volta con questo colpo si mostra subito dove mettere il telefono.
         if (!lessonMode && controller.storage.loadServeSessions().none { it.stroke == stroke }) placementHelp.value = true
+        // L'orologio passa ai tasti dell'allenamento subito e ogni volta che si ricollega.
+        watchTraining(force = true)
+        lifecycleScope.launch { controller.ble.ready.collect { watchTraining(force = true) } }
         lifecycleScope.launch {
             controller.ble.events.collect { e ->
                 // In pausa KEY1 riprende e gli altri tasti non fanno niente (niente colpi segnati per sbaglio).
@@ -531,6 +534,24 @@ class CameraActivity : ComponentActivity() {
         val sess = serveSession.value.let { it.copy(serves = transform(it.serves)) }
         serveSession.value = sess
         lifecycleScope.launch(Dispatchers.IO) { persist(sess) }
+        watchTraining()
+    }
+
+    /** Ultimo stato mandato all'orologio: si rimanda solo se cambia (le clip aggiornano i colpi senza cambiare i conti). */
+    private var watchSent: String? = null
+
+    /**
+     * L'orologio (Wear OS) mostra Dentro/Fuori al posto dei nomi e il conteggio; i braccialetti ignorano "W|".
+     * Mandato come comando a parte: send() tiene solo l'ultimo messaggio e lo coprirebbe l'esito del colpo.
+     */
+    private fun watchTraining(force: Boolean = false) {
+        if (!serveMode) return
+        val list = serveSession.value.serves
+        val n = ServeTraining.count(list)
+        val msg = BandProtocol.training(lessonMode, if (lessonMode) "" else strokeLabel(s, trained), n.inPlay, n.total, list.size, trainPaused.value)
+        if (!force && msg == watchSent) return
+        watchSent = msg
+        Side.entries.forEach { side -> if (controller.ble.isReady(side)) lifecycleScope.launch { controller.ble.command(side, msg) } }
     }
 
     /**
@@ -579,6 +600,7 @@ class CameraActivity : ComponentActivity() {
         }
         say(if (auto) s.trainSayAutoPaused else s.trainSayPaused)
         bandShow(null, s.trainBandPaused, s.trainBandResume)
+        watchTraining()
     }
 
     /** Riaccende telecamera e memoria: le clip ripartono dai colpi seguenti. */
@@ -596,6 +618,7 @@ class CameraActivity : ComponentActivity() {
         }
         startBuffer()
         say(s.trainSayResumed)
+        watchTraining()
         val n = ServeTraining.count(serveSession.value.serves)
         bandShow(band, s.trainBandGo, "${n.inPlay}/${n.total}")
     }
@@ -974,7 +997,11 @@ class CameraActivity : ComponentActivity() {
 
     override fun onDestroy() {
         tiltSensor.stop()
-        if (serveMode) endServeTraining()
+        if (serveMode) {
+            endServeTraining()
+            // L'orologio torna ai tasti della partita (l'attività sta chiudendo: niente comandi da aspettare).
+            Side.entries.forEach { side -> if (controller.ble.isReady(side)) controller.ble.send(side, BandProtocol.TRAINING_OFF) }
+        }
         stream?.let { st ->
             if (recorder.fileActive) {
                 recorder.stopFile()

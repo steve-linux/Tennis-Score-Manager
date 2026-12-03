@@ -22,6 +22,7 @@ App Android per tenere il punteggio del tennis (e del padel, che si conta allo s
 | `deliver/installa_tsm.sh` | Tutto il progetto come blocchi `cat` (alternativa al clone), rigenerabile con `make_installer.py` |
 | `deliver/FDROID.md` | Come pubblicare l'app su F-Droid |
 | `fastlane/metadata/android/` | Testi e icona della scheda di F-Droid, nelle sei lingue |
+| `TennisScoreManager/wear/fastlane/metadata/android/` | La scheda F-Droid dell'app per l'orologio (TSM Orologio), nelle sei lingue |
 | `website/` | Sito [tennis-score-manager.netlify.app](https://tennis-score-manager.netlify.app/) in sei lingue: pagine statiche, nessuna build. Netlify lo pubblica da `main` solo quando lo si chiede: `bash deliver/pubblica_sito.sh` (o un commit con `[sito]` nel messaggio); i commit normali e le anteprime si saltano (`netlify.toml`) |
 
 ## Avvio rapido
@@ -117,6 +118,7 @@ Versioni: Gradle 8.14.3 · Android Gradle Plugin 8.13.2 · Kotlin 2.2.21 · comp
 | Fasce cardio Bluetooth (battito, calorie, zone, grafici) | `app/.../ble/HeartRateProtocol.kt` (+ test), `ble/HeartRateManager.kt`, `data/HeartStats.kt` (Keytel, zone, + test), `ui/HeartSection.kt`, `MatchController.kt` (`flushHeart`), `ui/screens/MatchStatsPanels.kt` (`HeartChart`, `HeartZones`) |
 | Tornei Americano e Mexicano | `app/.../data/Tournament.kt` (turni, coppie, classifica + test), `ui/screens/TournamentScreen.kt`, `MatchController.kt` (`createTournament`, `nextTournamentRound`) |
 | Scheda F-Droid (descrizioni, novità di ogni versione) | `fastlane/metadata/android/<lingua>/`, `changelogs/<versionCode>.txt` |
+| Orologio Wear OS (telecomando, battito, pause, riepilogo, scorciatoia, quadrante, colpi) | `wear/.../WatchActivity.kt` (schermo, gesti, pause, riepilogo), `WatchBand.kt` (server GATT: servizio dei braccialetti e cardio 0x180D), `WatchProtocol.kt` e `WatchScore.kt` (+ test), `WatchHeart.kt`, `ScoreTile.kt`, `ScoreComplication.kt` (punteggio nel quadrante), `WatchStrokes.kt` (riconoscimento dei colpi copiato dal firmware, + test); sul telefono `ble/BandProtocol.kt` (`EVT_POINT_OTHER`, `names`, `timer`, `result`, `BandSettings.watch`), `ui/BandSettingsPanel.kt` (per l'orologio solo i colpi) e `MatchController.kt` (`pushScore`, `bandTimer`); scheda F-Droid in `wear/fastlane/metadata/android/` |
 | Partita in diretta via link (stato del tabellone al server del circolo, pagina /live/CODICE/) | `app/.../club/LiveShare.kt`, `ui/TvSection.kt` (`LiveOnlineCard`), `server/.../Api.kt` (`liveSend`, `liveRead`), `server/.../Main.kt` (pagina `web/live.html`, copiata da `assets/scoreboard.html` in `server/build.gradle.kts`), `assets/scoreboard.html` (`LIVE`) |
 | Stile «Televisione» del tabellone | `assets/scoreboard.html` (`renderTv`, anteprima `?demo=1&style=tv`), `tv/TvModels.kt` (`TvSettings.style`) |
 | Calendario del telefono (.ics di lezioni e prenotazioni) | `data/IcsCalendar.kt` (+ test), `ui/CalendarExport.kt`, `ui/screens/LessonsScreen.kt`, `ui/screens/BookCourtScreen.kt` |

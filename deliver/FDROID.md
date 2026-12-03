@@ -63,3 +63,50 @@ Con `UpdateCheckMode: Tags` e `AutoUpdateMode: Version`, ogni nuovo tag `vX.Y.Z`
 - **Schermate** (facoltative, ma rendono la scheda più chiara): file PNG o JPG presi dal telefono in `fastlane/metadata/android/en-US/images/phoneScreenshots/` con nomi `1.png`, `2.png`… Le altre lingue usano quelle inglesi se non hanno le proprie.
 - **Ogni nuova versione**: aumentare `versionCode` e `versionName` in `app/build.gradle.kts`, scrivere `changelogs/<versionCode>.txt` nelle sei lingue (massimo 500 caratteri), poi il tag `vX.Y.Z`.
 - **Firmware dei braccialetti**: F-Droid distribuisce solo l'app. I braccialetti si programmano dal sorgente con Arduino IDE (guida, capitolo 5).
+
+## 5. L'app per l'orologio (TSM Orologio)
+
+Il modulo `TennisScoreManager/wear` è un'app a parte, con il suo nome del pacchetto `io.github.steve_linux.tsm.wear`: su F-Droid ha una scheda sua, accanto a quella del telefono.
+
+**Cosa è già pronto**
+- Scheda nelle sei lingue in `TennisScoreManager/wear/fastlane/metadata/android/<lingua>/`: titolo, descrizioni, `changelogs/<versionCode>.txt`, icona in `en-US/images/icon.png` e schermate dell'orologio in `images/wearScreenshots/` (inglesi in `en-US`, italiane in `it-IT`; le altre lingue usano quelle inglesi). F-Droid la trova lì perché la build dichiara `subdir: TennisScoreManager/wear` (vedi la loro guida *All About Descriptions, Graphics, and Screenshots*). La scheda del telefono, nella `fastlane/` della radice, resta quella del telefono.
+- Solo librerie libere: AndroidX (`activity`, `wear`, `wear.tiles`, `wear.protolayout`, `concurrent-futures`) e la `listenablefuture` di Guava che le Tiles si portano dietro. Niente Google Play Services: l'orologio parla col telefono solo in Bluetooth.
+- `dependenciesInfo` spento anche in `wear/build.gradle.kts`; la build di rilascio (R8) è provata sull'emulatore.
+
+**Il file per fdroiddata**: `metadata/io.github.steve_linux.tsm.wear.yml`, da aggiungere con una merge request come quello del telefono. La prima versione da compilare è quella del primo tag che contiene la PR dell'orologio (qui sotto `v2.9.0`, con l'orologio alla 1.1, `versionCode` 2):
+
+```yaml
+Categories:
+  - Sports & Health
+License: GPL-3.0-or-later
+AuthorName: Stefano Spagnolo
+SourceCode: https://github.com/steve-linux/Tennis-Score-Manager
+IssueTracker: https://github.com/steve-linux/Tennis-Score-Manager/issues
+
+AutoName: TSM
+
+RepoType: git
+Repo: https://github.com/steve-linux/Tennis-Score-Manager.git
+
+Builds:
+  - versionName: '1.1'
+    versionCode: 2
+    commit: v2.9.0
+    subdir: TennisScoreManager/wear
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.1'
+CurrentVersionCode: 2
+```
+
+Con `UpdateCheckMode: Tags` F-Droid guarda `wear/build.gradle.kts` a ogni nuovo tag `vX.Y.Z` e compila l'orologio solo se il suo `versionCode` è salito: i tag sono gli stessi del telefono, ma l'orologio esce solo quando cambia.
+
+**Da sapere**
+- **Ogni nuova versione dell'orologio**: aumentare `versionCode` e `versionName` in `wear/build.gradle.kts` e scrivere `wear/fastlane/metadata/android/<lingua>/changelogs/<versionCode>.txt` nelle sei lingue, poi il solito tag.
+- **Due app nello stesso repository**: F-Droid avverte che non è un caso del tutto rodato. Se la scheda dell'orologio mostrasse i testi del telefono, chi rivede la merge request può indicare la cartella giusta; i controlli automatici della merge request fanno vedere la scheda prima della pubblicazione.
+- **Installarla sull'orologio**: F-Droid gira anche su Wear OS (scomodo sullo schermo piccolo ma funziona); in alternativa si scarica l'APK da F-Droid sul PC e si installa con `adb install` dopo aver attivato il debug via Wi-Fi sull'orologio (Impostazioni › Opzioni sviluppatore).
+- **Tasto blu, pause e riepilogo** servono Tennis Score Manager 2.9 o successivo sul telefono: con un telefono più vecchio l'orologio fa solo da braccialetto (punto a chi lo porta, annulla).
+
