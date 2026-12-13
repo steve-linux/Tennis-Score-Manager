@@ -110,16 +110,33 @@ object BandProtocol {
     /**
      * Inizio colpo da SWING: [sequenza, picco giroscopio °/s (2 byte), picco accelerazione in centesimi di g (2 byte),
      * ms dalla soglia, id di accensione (4 byte)], little endian. Null se troppo corto.
+     * Dal firmware 2.6 altri 9 byte con segno, negli assi del braccialetto: la verticale prima del colpo (versore
+     * x127), la media del giroscopio (in 16 °/s) e quella dell'accelerometro (in 1/16 g) dalla soglia → [RawSwing.pose].
+     * Sempre dalla 2.6, ~120 ms dalla soglia, un secondo SWING con lo stesso numero ([RawSwing.late]), 28 byte: le
+     * stesse misure su tutto il gesto fino all'impatto, più la media di giroscopio e accelerometro negli ultimi 40 ms
+     * e il giroscopio al picco ([SwingPose.tailGyro], [SwingPose.tailAcc], [SwingPose.peakGyro]).
      */
     fun parseSwing(b: ByteArray): RawSwing? {
         if (b.size < 10) return null
         fun u(i: Int) = b[i].toInt() and 0xFF
+        fun s(i: Int) = b[i].toInt().toDouble()
+        val late = b.size >= 28
+        val pose = if (b.size >= 19) SwingPose(
+            up = listOf(s(10) / 127, s(11) / 127, s(12) / 127),
+            gyro = listOf(s(13) * 16, s(14) * 16, s(15) * 16),
+            acc = listOf(s(16) / 16, s(17) / 16, s(18) / 16),
+            tailGyro = if (late) listOf(s(19) * 16, s(20) * 16, s(21) * 16) else null,
+            tailAcc = if (late) listOf(s(22) / 16, s(23) / 16, s(24) / 16) else null,
+            peakGyro = if (late) listOf(s(25) * 16, s(26) * 16, s(27) * 16) else null,
+        ) else null
         return RawSwing(
             seq = u(0),
             peakGyroDps = u(1) or (u(2) shl 8),
             peakAccelG = (u(3) or (u(4) shl 8)) / 100.0,
             afterMs = u(5),
             boot = u(6).toLong() or (u(7).toLong() shl 8) or (u(8).toLong() shl 16) or (u(9).toLong() shl 24),
+            pose = pose,
+            late = late,
         )
     }
 
@@ -161,13 +178,34 @@ object BandProtocol {
  */
 data class RawBandEvent(val type: Int, val seq: Int, val extra: Int?, val boot: Long?, val ageMs: Int)
 
-/** Inizio di un colpo (TSM Arena): picchi dei primi [afterMs] ms dopo la soglia. */
+/**
+ * Inizio di un colpo (TSM Arena): picchi dei primi [afterMs] ms dopo la soglia. [pose]: com'era il polso (firmware
+ * 2.6), null prima.
+ */
 data class RawSwing(
     val seq: Int,
     val peakGyroDps: Int,
     val peakAccelG: Double,
     val afterMs: Int,
     val boot: Long,
+    val pose: SwingPose? = null,
+    /** Secondo SWING dello stesso colpo (firmware 2.6), a impatto avvenuto: serve per la direzione, non per colpire. */
+    val late: Boolean = false,
+)
+
+/**
+ * Il polso all'inizio di un colpo, negli assi del braccialetto: [up] la verticale verso l'alto prima del colpo
+ * (versore; tutto zero se il braccialetto non l'ha ancora trovata), [gyro] la media del giroscopio in °/s e [acc]
+ * quella dell'accelerometro in g, dalla soglia.
+ */
+data class SwingPose(
+    val up: List<Double>,
+    val gyro: List<Double>,
+    val acc: List<Double>,
+    /** Solo nel secondo SWING: medie negli ultimi 40 ms (l'impatto) e giroscopio al picco. */
+    val tailGyro: List<Double>? = null,
+    val tailAcc: List<Double>? = null,
+    val peakGyro: List<Double>? = null,
 )
 
 /** Colpo riconosciuto dal braccialetto. [stroke]: BandProtocol.STROKE_*; [confidence] 0-100. */
@@ -239,6 +277,9 @@ data class BandSettings(
 
     /** TSM Arena (SWING e "A|"): dal firmware 2.5. */
     val supportsArena: Boolean get() = firmwareAtLeast(2, 5)
+
+    /** TSM Arena con direzione ed effetto decisi col polso (SWING con [SwingPose]): dal firmware 2.6. */
+    val supportsArenaWrist: Boolean get() = firmwareAtLeast(2, 6)
 
     /** Versione del firmware almeno [major].[minor] ("2.4.1" vale come 2.4); vuota o illeggibile = no. */
     fun firmwareAtLeast(major: Int, minor: Int): Boolean {

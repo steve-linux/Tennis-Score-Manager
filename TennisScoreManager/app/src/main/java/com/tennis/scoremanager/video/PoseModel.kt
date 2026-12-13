@@ -37,14 +37,32 @@ object PoseModel {
         data object BadFile : Result()
     }
 
+    /**
+     * MoveNet Lightning float16 (stessa fonte e licenza, più veloce e un po' meno preciso di Thunder):
+     * per gli spostamenti di TSM Arena, che guardano il giocatore dal vivo molte volte al secondo.
+     */
+    object Lightning {
+        const val URL = "https://github.com/steve-linux/Tennis-Score-Manager/releases/download/pose-model-1/movenet_singlepose_lightning_float16_v1.tflite"
+        const val SHA256 = "0fac2226112d0371903ca86e3853cec24ef603a0b2f96f589b180f0ebdd135ab"
+        const val SIZE_BYTES = 4_758_512L
+
+        // La versione float16 (non la int8): su questi telefoni va tre volte più veloce, ~40 ms invece di ~120.
+        fun file(context: Context): File = File(context.filesDir, "pose/movenet_lightning_f16.tflite")
+
+        fun installed(context: Context): Boolean = file(context).let { it.exists() && it.length() == SIZE_BYTES }
+
+        fun download(context: Context, onProgress: (Float) -> Unit): Result = fetch(URL, SHA256, SIZE_BYTES, file(context), onProgress)
+    }
+
     /** Scarica in un file temporaneo, controlla dimensione e sha256, poi lo mette al suo posto. Bloccante: da IO. */
-    fun download(context: Context, onProgress: (Float) -> Unit): Result {
-        val dest = file(context)
+    fun download(context: Context, onProgress: (Float) -> Unit): Result = fetch(URL, SHA256, SIZE_BYTES, file(context), onProgress)
+
+    private fun fetch(url: String, sha256: String, sizeBytes: Long, dest: File, onProgress: (Float) -> Unit): Result {
         dest.parentFile?.mkdirs()
         val tmp = File(dest.parentFile, dest.name + ".part")
         return try {
             val digest = MessageDigest.getInstance("SHA-256")
-            var conn = URL(URL).openConnection() as HttpURLConnection
+            var conn = URL(url).openConnection() as HttpURLConnection
             // GitHub manda a un altro indirizzo per i file delle release: si segue a mano (anche da https a https).
             var hops = 0
             while (conn.responseCode in 300..399 && hops < 5) {
@@ -64,14 +82,14 @@ object PoseModel {
                         out.write(buf, 0, n)
                         digest.update(buf, 0, n)
                         read += n
-                        if (read > SIZE_BYTES) return Result.BadFile
-                        onProgress(read / SIZE_BYTES.toFloat())
+                        if (read > sizeBytes) return Result.BadFile
+                        onProgress(read / sizeBytes.toFloat())
                     }
                 }
             }
             conn.disconnect()
             val hash = digest.digest().joinToString("") { "%02x".format(it) }
-            if (read != SIZE_BYTES || hash != SHA256) return Result.BadFile
+            if (read != sizeBytes || hash != sha256) return Result.BadFile
             if (!tmp.renameTo(dest)) {
                 dest.delete()
                 if (!tmp.renameTo(dest)) return Result.Network

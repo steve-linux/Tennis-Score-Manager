@@ -34,6 +34,10 @@
   appena un colpo comincia (circa 30 ms dopo che il polso supera la soglia, invece dei ~0,5 s di STROKE), accende
   l'IMU anche senza "Riconoscimento colpi" e chiede una connessione veloce (7,5-15 ms, latenza 0). Il colpo
   riconosciuto (STROKE) arriva comunque dopo, se la calibrazione c'è. "A|0" o la disconnessione: tutto come prima.
+  Dalla 2.6 SWING porta anche com'era il polso: dove sta l'alto prima del colpo e la media di giroscopio e
+  accelerometro nei primi ms (l'app ne ricava l'effetto, top o back). Poi, appena passato il picco del colpo
+  (l'impatto: la soglia può scattare già nel caricamento), un secondo SWING con lo stesso numero sui ~110 ms attorno
+  all'impatto, da cui l'app, con la taratura, ricava la direzione (incrociato o lungolinea) e dritto o rovescio.
 
   Librerie (Gestore librerie di Arduino IDE):
     - M5Unified      >= 0.2.12  (installa anche M5GFX)
@@ -52,7 +56,7 @@
 #include "stroke_classifier.h"
 #include "swing_detector.h"
 
-#define FW_VERSION "2.5"
+#define FW_VERSION "2.6"
 
 // ------------------------------------------------------------------ tempi fissi
 static const uint32_t FAST_ADV_MS          = 30UL * 1000UL;        // primi 30 s: advertising veloce
@@ -299,11 +303,29 @@ static uint32_t strokeOffAt = 0;       // displayOffAt dell'ultimo colpo a scher
 
 // TSM Arena (dalla 2.5): vedi in cima
 static const uint8_t  ARENA_WAIT_SAMPLES = 3;  // SWING parte 3 campioni (30 ms) dopo la soglia: picco più vicino a quello vero
+// Il secondo SWING (2.6) parte quando il picco di rotazione è passato da almeno ARENA_AFTER_PEAK campioni, il polso
+// è sceso sotto il 60% del picco e attorno al picco l'accelerazione ha passato ARENA_HIT_G (l'impatto; un picco del
+// caricamento non ce l'ha: si scarta e si aspetta il colpo vero), o comunque dopo ARENA_GIVE_UP campioni dalla
+// soglia. La finestra va da ARENA_BEFORE_PEAK campioni prima del picco a ARENA_AFTER_PEAK dopo; la coda (l'impatto)
+// da 1 prima a ARENA_AFTER_PEAK dopo.
+static const uint8_t  ARENA_BEFORE_PEAK = 8;
+static const uint8_t  ARENA_AFTER_PEAK = 3;
+static const uint8_t  ARENA_GIVE_UP = 80;
+static const float    ARENA_HIT_G = 2.5f;       // come minPeakAccelG del rilevatore dei colpi
+static const uint8_t  ARENA_RING = 32;          // ultimi campioni del colpo (potenza di 2)
 static bool     arenaMode = false;     // "A|1" dall'app; si spegne con "A|0" o alla disconnessione
 static bool     arenaPending = false;  // colpo cominciato, SWING non ancora mandato
 static uint8_t  arenaWait = 0;         // campioni dalla soglia
 static float    arenaGyro = 0.0f;      // picchi da quando il colpo è cominciato
 static float    arenaAcc = 0.0f;
+static float    arenaUp[3] = { 0.0f, 0.0f, 1.0f };  // accelerometro a polso fermo (filtrato): la verticale, verso l'alto
+static float    arenaUpAt[3] = { 0.0f, 0.0f, 1.0f };  // la verticale quando il colpo è cominciato
+static float    arenaGSum[3], arenaASum[3];         // somme di giroscopio e accelerometro dalla soglia
+static uint8_t  arenaN = 0;
+static bool     arenaLate = false;                  // colpo cominciato, secondo SWING non ancora mandato
+static swing::ImuSample arenaRing[ARENA_RING];      // i campioni del colpo, per la finestra attorno al picco
+static uint8_t  arenaPeakAt = 0;                    // campione del picco (dalla soglia)
+static float    arenaPeakMag = 0.0f;
 static uint8_t  swingSeq = 0;
 
 // ------------------------------------------------------------------ cicalino
@@ -917,16 +939,59 @@ static void onSwing(const swing::Swing& sw, uint32_t now) {
   }
 }
 
+static int8_t i8(float v) { return (int8_t)constrain(lroundf(v), -127L, 127L); }
+
 // [sequenza, picco giroscopio °/s (2 byte), picco accelerazione in centesimi di g (2 byte), ms dalla soglia,
 //  id di accensione (4 byte)], little endian. Picchi da quando il polso ha superato la soglia.
+// Dalla 2.6 altri 9 byte con segno: la verticale prima del colpo (versore x127), la media del giroscopio
+// (in 16 °/s) e quella dell'accelerometro (in 1/16 g) dalla soglia, negli assi del braccialetto.
 static void sendSwing(uint8_t afterMs) {
   if (!connected || !swingChr) return;
   const uint16_t gyro = (uint16_t)constrain(lroundf(arenaGyro), 0L, 65535L);
   const uint16_t acc = (uint16_t)constrain(lroundf(arenaAcc * 100.0f), 0L, 65535L);
+  const float n = arenaN ? arenaN : 1;
   swingSeq++;
-  const uint8_t data[10] = {
+  const uint8_t data[19] = {
     swingSeq, (uint8_t)gyro, (uint8_t)(gyro >> 8), (uint8_t)acc, (uint8_t)(acc >> 8), afterMs,
     (uint8_t)bootId, (uint8_t)(bootId >> 8), (uint8_t)(bootId >> 16), (uint8_t)(bootId >> 24),
+    (uint8_t)i8(arenaUpAt[0] * 127), (uint8_t)i8(arenaUpAt[1] * 127), (uint8_t)i8(arenaUpAt[2] * 127),
+    (uint8_t)i8(arenaGSum[0] / n / 16), (uint8_t)i8(arenaGSum[1] / n / 16), (uint8_t)i8(arenaGSum[2] / n / 16),
+    (uint8_t)i8(arenaASum[0] / n * 16), (uint8_t)i8(arenaASum[1] / n * 16), (uint8_t)i8(arenaASum[2] / n * 16),
+  };
+  swingChr->notify(data, sizeof(data), connHandle);
+}
+
+// Secondo SWING (2.6), stesso numero del primo, 28 byte (serve l'MTU grande): come il primo ma sulla finestra attorno
+// al picco (la verticale resta quella di prima del colpo; [afterMs] = ms dalla soglia), più 9 byte con segno: media
+// del giroscopio (16 °/s) e dell'accelerometro (1/16 g) nell'impatto e il giroscopio al picco (16 °/s).
+static void sendSwingLate(uint8_t afterMs) {
+  if (!connected || !swingChr) return;
+  const uint16_t gyro = (uint16_t)constrain(lroundf(arenaGyro), 0L, 65535L);
+  const uint16_t acc = (uint16_t)constrain(lroundf(arenaAcc * 100.0f), 0L, 65535L);
+  const int last = arenaWait;  // ultimo campione nel ring
+  int from = max((int)arenaPeakAt - ARENA_BEFORE_PEAK, max(0, last - ARENA_RING + 1));
+  int to = min((int)arenaPeakAt + ARENA_AFTER_PEAK, last);
+  float g[3] = {0, 0, 0}, a[3] = {0, 0, 0}, tg[3] = {0, 0, 0}, ta[3] = {0, 0, 0};
+  int n = 0, tn = 0;
+  for (int i = from; i <= to; i++) {
+    const swing::ImuSample& s = arenaRing[i & (ARENA_RING - 1)];
+    g[0] += s.gx; g[1] += s.gy; g[2] += s.gz; a[0] += s.ax; a[1] += s.ay; a[2] += s.az; n++;
+    if (i >= (int)arenaPeakAt - 1) {
+      tg[0] += s.gx; tg[1] += s.gy; tg[2] += s.gz; ta[0] += s.ax; ta[1] += s.ay; ta[2] += s.az; tn++;
+    }
+  }
+  if (!n) n = 1;
+  if (!tn) tn = 1;
+  const swing::ImuSample& pk = arenaRing[arenaPeakAt & (ARENA_RING - 1)];
+  const uint8_t data[28] = {
+    swingSeq, (uint8_t)gyro, (uint8_t)(gyro >> 8), (uint8_t)acc, (uint8_t)(acc >> 8), afterMs,
+    (uint8_t)bootId, (uint8_t)(bootId >> 8), (uint8_t)(bootId >> 16), (uint8_t)(bootId >> 24),
+    (uint8_t)i8(arenaUpAt[0] * 127), (uint8_t)i8(arenaUpAt[1] * 127), (uint8_t)i8(arenaUpAt[2] * 127),
+    (uint8_t)i8(g[0] / n / 16), (uint8_t)i8(g[1] / n / 16), (uint8_t)i8(g[2] / n / 16),
+    (uint8_t)i8(a[0] / n * 16), (uint8_t)i8(a[1] / n * 16), (uint8_t)i8(a[2] / n * 16),
+    (uint8_t)i8(tg[0] / tn / 16), (uint8_t)i8(tg[1] / tn / 16), (uint8_t)i8(tg[2] / tn / 16),
+    (uint8_t)i8(ta[0] / tn * 16), (uint8_t)i8(ta[1] / tn * 16), (uint8_t)i8(ta[2] / tn * 16),
+    (uint8_t)i8(pk.gx / 16), (uint8_t)i8(pk.gy / 16), (uint8_t)i8(pk.gz / 16),
   };
   swingChr->notify(data, sizeof(data), connHandle);
 }
@@ -936,19 +1001,64 @@ static void arenaSample(const swing::ImuSample& s, bool started) {
   if (!arenaMode) return;
   const float gyro = sqrtf(s.gx * s.gx + s.gy * s.gy + s.gz * s.gz);
   const float acc = sqrtf(s.ax * s.ax + s.ay * s.ay + s.az * s.az);
+  // A polso quasi fermo l'accelerometro segna solo la gravità: filtrata, è la verticale (in ~0,2 s).
+  if (!arenaLate && !started && gyro < 120.0f && fabsf(acc - 1.0f) < 0.3f) {
+    arenaUp[0] += 0.05f * (s.ax - arenaUp[0]);
+    arenaUp[1] += 0.05f * (s.ay - arenaUp[1]);
+    arenaUp[2] += 0.05f * (s.az - arenaUp[2]);
+  }
   if (started) {
     arenaPending = true;
     arenaWait = 0;
     arenaGyro = gyro;
     arenaAcc = acc;
+    const float u = sqrtf(arenaUp[0] * arenaUp[0] + arenaUp[1] * arenaUp[1] + arenaUp[2] * arenaUp[2]);
+    for (int k = 0; k < 3; k++) arenaUpAt[k] = u > 0.1f ? arenaUp[k] / u : 0.0f;
+    arenaGSum[0] = s.gx; arenaGSum[1] = s.gy; arenaGSum[2] = s.gz;
+    arenaASum[0] = s.ax; arenaASum[1] = s.ay; arenaASum[2] = s.az;
+    arenaN = 1;
+    arenaLate = true;
+    arenaRing[0] = s;
+    arenaPeakAt = 0;
+    arenaPeakMag = gyro;
     return;
   }
-  if (!arenaPending) return;
+  if (!arenaLate) return;
+  ++arenaWait;
+  arenaRing[arenaWait & (ARENA_RING - 1)] = s;
   arenaGyro = max(arenaGyro, gyro);
   arenaAcc = max(arenaAcc, acc);
-  if (++arenaWait >= ARENA_WAIT_SAMPLES) {
+  if (arenaPending) {  // le medie del primo SWING: solo i primi ms
+    arenaGSum[0] += s.gx; arenaGSum[1] += s.gy; arenaGSum[2] += s.gz;
+    arenaASum[0] += s.ax; arenaASum[1] += s.ay; arenaASum[2] += s.az;
+    arenaN++;
+  }
+  if (gyro > arenaPeakMag) {
+    arenaPeakMag = gyro;
+    arenaPeakAt = arenaWait;
+  }
+  if (arenaPending && arenaWait >= ARENA_WAIT_SAMPLES) {
     arenaPending = false;
+    // Il picco del primo SWING è quello dei primi ms, come prima della 2.6.
     sendSwing((uint8_t)(arenaWait * 10));
+  }
+  const int afterPeak = arenaWait - arenaPeakAt;
+  bool send = arenaWait >= ARENA_GIVE_UP;
+  if (!send && afterPeak >= ARENA_AFTER_PEAK && gyro < 0.6f * arenaPeakMag) {
+    float accMax = 0.0f;
+    for (int i = max((int)arenaPeakAt - ARENA_BEFORE_PEAK, max(0, (int)arenaWait - ARENA_RING + 1)); i <= arenaWait; i++) {
+      const swing::ImuSample& r = arenaRing[i & (ARENA_RING - 1)];
+      accMax = max(accMax, sqrtf(r.ax * r.ax + r.ay * r.ay + r.az * r.az));
+    }
+    if (accMax >= ARENA_HIT_G) send = true;
+    else {  // era il caricamento: si ricomincia a cercare il picco da qui
+      arenaPeakMag = gyro;
+      arenaPeakAt = arenaWait;
+    }
+  }
+  if (send) {
+    arenaLate = false;
+    sendSwingLate((uint8_t)min(255, arenaWait * 10));
   }
 }
 
@@ -956,6 +1066,7 @@ static void setArena(bool on) {
   if (on == arenaMode) return;
   arenaMode = on;
   arenaPending = false;
+  arenaLate = false;
   imuUpdateNeeded();
   // Veloce: intervallo 7,5-15 ms senza latenza (consuma di più, solo mentre si gioca). Poi di nuovo come in onConnect.
   if (connected && server && connHandle != BLE_HS_CONN_HANDLE_NONE) {

@@ -1264,6 +1264,37 @@ class MatchController(
      */
     val arenaPaused = MutableStateFlow(false)
 
+    /** Spostamenti con la fotocamera: l'ultima posizione vista (vedi [com.tennis.scoremanager.arena.ArenaTracker]). */
+    val arenaCam = MutableStateFlow<com.tennis.scoremanager.arena.ArenaTracker.Pos?>(null)
+
+    private var camFrames = 0
+    private var camSentAt = 0L
+
+    /**
+     * Anteprima della fotocamera per la TV (dal thread della fotocamera): al massimo 4 immagini al secondo, piccole,
+     * in JPEG; la TV le chiede a /arena/cam.jpg quando le arriva il messaggio "cam".
+     */
+    fun arenaCamFrame(bmp: android.graphics.Bitmap, kp: Array<FloatArray>) {
+        if (!arenaActive || relay.isSatellite) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - camSentAt < 250) return
+        camSentAt = now
+        val jpg = java.io.ByteArrayOutputStream().also { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 60, it) }.toByteArray()
+        tvServer.arenaCamJpeg = jpg
+        tvServer.publishArenaPos(
+            com.tennis.scoremanager.arena.Arena.cam(++camFrames, kp, bmp.width, bmp.height, com.tennis.scoremanager.data.ServePose.MIN_SCORE),
+        )
+    }
+
+    /** Posizione dalla fotocamera: alla schermata del telefono e alla TV. */
+    fun arenaPos(p: com.tennis.scoremanager.arena.ArenaTracker.Pos) {
+        arenaCam.value = p
+        if (arenaActive && !relay.isSatellite) tvServer.publishArenaPos(com.tennis.scoremanager.arena.Arena.pos(p))
+    }
+
+    /** Taratura della direzione col polso in corso (vedi [ArenaCalib]); null = si gioca. */
+    val arenaCalib = MutableStateFlow<ArenaCalib?>(null)
+
     /** Pausa o ripresa della partita di Arena dal telefono. */
     fun arenaPause(on: Boolean) {
         if (!arenaActive) return
@@ -1281,7 +1312,21 @@ class MatchController(
     init {
         scope.launch {
             ble.swings.collect {
-                if (arenaActive && !relay.isSatellite) tvServer.publishArena(com.tennis.scoremanager.arena.Arena.swing(it.side.ordinal + 1, it.swing))
+                if (!arenaActive || relay.isSatellite) return@collect
+                // Durante la taratura della direzione i colpi non vanno al gioco.
+                val cal = arenaCalib.value
+                if (cal != null) {
+                    if (cal.side == it.side) arenaCalibShot(it.swing)
+                    return@collect
+                }
+                // Senza la taratura che serve, Arena è ferma (la TV lo dice).
+                if (arenaBlocked()) return@collect
+                val a = arena.value
+                val msg = if (it.swing.late) {
+                    // Secondo SWING (a impatto avvenuto): direzione e dritto/rovescio, se c'è la taratura.
+                    com.tennis.scoremanager.arena.Arena.aimLate(it.side.ordinal + 1, it.swing, a.aims[arenaAimKey(it.side)], a.wristAim)
+                } else com.tennis.scoremanager.arena.Arena.swing(it.side.ordinal + 1, it.swing, a.spin)
+                msg?.let { m -> tvServer.publishArena(m) }
             }
         }
         scope.launch {
@@ -1324,6 +1369,7 @@ class MatchController(
         if (!arenaActive) return
         arenaActive = false
         arenaPaused.value = false
+        arenaCalib.value = null
         for (side in Side.entries) ble.setArena(side, false)
         tvServer.publishArena(com.tennis.scoremanager.arena.Arena.closed(), keep = true)
         publishTv()
@@ -1342,6 +1388,124 @@ class MatchController(
         arena.value = v
         storage.arena = v
         publishArena()
+    }
+
+    /** Fasi della taratura: la spiegazione, i colpi, il risultato. */
+    enum class CalibPhase { INTRO, SHOTS, DONE }
+
+    /**
+     * Taratura della direzione col polso per il braccialetto [side]: la fase, il gruppo di colpi (Arena.AIM_*) e quanti
+     * ne sono già stati presi; si va da [first] a [last] (tutti e quattro, o solo dritto o rovescio da rifare).
+     * [noPose]: è arrivato un colpo senza le misure del polso (firmware prima della 2.6). [required]: senza, Arena
+     * non parte.
+     */
+    data class ArenaCalib(
+        val side: Side,
+        val key: String,
+        val phase: CalibPhase = CalibPhase.INTRO,
+        val group: Int = 0,
+        val shots: Int = 0,
+        val first: Int = 0,
+        val last: Int = com.tennis.scoremanager.arena.Arena.AIM_BACK_LINE,
+        val noPose: Boolean = false,
+        val required: Boolean = false,
+    )
+
+    /** Chiave della taratura di chi gioca col braccialetto [side]. */
+    fun arenaAimKey(side: Side): String =
+        com.tennis.scoremanager.arena.Arena.aimKey(if (side == Side.P1) arena.value.p1 else arena.value.p2, side.ordinal + 1)
+
+    /** I braccialetti che giocano: P1, e P2 nella partita a due. */
+    fun arenaSidesInPlay(): List<Side> = if (arena.value.twoPlayers) Side.entries else listOf(Side.P1)
+
+    /**
+     * Chi gioca col braccialetto [side] deve fare la taratura prima di giocare: direzione col polso accesa, braccialetto
+     * col firmware 2.6 collegato e dritto o rovescio non tarati. Coi braccialetti vecchi la direzione la decide il tempo.
+     */
+    fun arenaNeedsCalib(side: Side): Boolean {
+        val a = arena.value
+        if (!a.wristAim) return false
+        val st = ble.bands.value[side]?.settings ?: return false
+        if (!st.supportsArenaWrist) return false
+        val aim = a.aims[arenaAimKey(side)]
+        return aim == null || !aim.ready(true) || !aim.ready(false)
+    }
+
+    /** Arena è ferma finché qualcuno che gioca non ha fatto la taratura. */
+    fun arenaBlocked(): Boolean = arenaSidesInPlay().any { arenaNeedsCalib(it) }
+
+    /** Apre la taratura (dalla spiegazione) per chi gioca col braccialetto [side]: non cancella ancora niente. */
+    fun arenaCalibStart(side: Side, required: Boolean = false) {
+        arenaCalib.value = ArenaCalib(side, arenaAimKey(side), required = required)
+    }
+
+    /** Dalla spiegazione ai colpi: la taratura vecchia si cancella e si parte dal dritto incrociato. */
+    fun arenaCalibBegin() {
+        val cal = arenaCalib.value ?: return
+        updateArena { it.copy(aims = it.aims - cal.key) }
+        arenaCalib.value = cal.copy(phase = CalibPhase.SHOTS, group = cal.first, shots = 0, noPose = false)
+    }
+
+    /** Rifà solo il dritto ([fore]) o solo il rovescio, dal risultato. */
+    fun arenaCalibRedo(fore: Boolean) {
+        val cal = arenaCalib.value ?: return
+        val (cross, line) = com.tennis.scoremanager.arena.Arena.groups(fore)
+        updateArena { a ->
+            val old = a.aims[cal.key] ?: return@updateArena a
+            a.copy(aims = a.aims + (cal.key to old.copy(examples = old.examples - cross - line)))
+        }
+        arenaCalib.value = cal.copy(phase = CalibPhase.SHOTS, group = cross, shots = 0, first = cross, last = line, noPose = false)
+    }
+
+    /** Toglie l'ultimo colpo preso (venuto male): si torna indietro di uno, anche al gesto prima. */
+    fun arenaCalibUndo() {
+        val cal = arenaCalib.value ?: return
+        val back = when {
+            cal.phase == CalibPhase.DONE -> cal.copy(phase = CalibPhase.SHOTS, group = cal.last, shots = com.tennis.scoremanager.arena.Arena.AIM_SHOTS - 1)
+            cal.shots > 0 -> cal.copy(shots = cal.shots - 1)
+            cal.group > cal.first -> cal.copy(group = cal.group - 1, shots = com.tennis.scoremanager.arena.Arena.AIM_SHOTS - 1)
+            else -> return
+        }
+        updateArena { a ->
+            val old = a.aims[cal.key] ?: return@updateArena a
+            val list = old.examples[back.group].orEmpty().dropLast(1)
+            a.copy(aims = a.aims + (cal.key to old.copy(examples = old.examples + (back.group to list))))
+        }
+        arenaCalib.value = back.copy(noPose = false)
+    }
+
+    /** Chiude la taratura (anche a metà: quello che è già preso resta). */
+    fun arenaCalibStop() {
+        arenaCalib.value = null
+    }
+
+    /** Toglie la taratura di chi gioca col braccialetto [side]. */
+    fun arenaCalibForget(side: Side) {
+        val key = arenaAimKey(side)
+        updateArena { it.copy(aims = it.aims - key) }
+    }
+
+    private fun arenaCalibShot(sw: com.tennis.scoremanager.ble.RawSwing) {
+        val cal = arenaCalib.value ?: return
+        if (cal.phase != CalibPhase.SHOTS) return
+        // Conta il secondo SWING (tutto il gesto fino all'impatto); il primo serve solo a capire se il firmware è vecchio.
+        if (!sw.late) {
+            if (sw.pose == null) arenaCalib.value = cal.copy(noPose = true)
+            return
+        }
+        val f = sw.pose?.let { com.tennis.scoremanager.arena.Arena.aimFeatures(it) } ?: return
+        updateArena { a ->
+            val old = a.aims[cal.key]?.takeIf { it.v == com.tennis.scoremanager.arena.Arena.AIM_VERSION }
+                ?: com.tennis.scoremanager.arena.ArenaAim(v = com.tennis.scoremanager.arena.Arena.AIM_VERSION)
+            val list = old.examples[cal.group].orEmpty() + listOf(f)
+            a.copy(aims = a.aims + (cal.key to old.copy(examples = old.examples + (cal.group to list))))
+        }
+        val shots = cal.shots + 1
+        arenaCalib.value = when {
+            shots < com.tennis.scoremanager.arena.Arena.AIM_SHOTS -> cal.copy(shots = shots, noPose = false)
+            cal.group < cal.last -> cal.copy(group = cal.group + 1, shots = 0, noPose = false)
+            else -> cal.copy(phase = CalibPhase.DONE, shots = shots, noPose = false)
+        }
     }
 
     /** Indirizzo del gioco da aprire sulla TV (null = nessuna rete locale). */
@@ -1365,6 +1529,7 @@ class MatchController(
         tvServer.publishArena(
             com.tennis.scoremanager.arena.Arena.config(
                 arena.value, options.value.lang.code, arenaName(Side.P1), arenaName(Side.P2), ready(Side.P1), ready(Side.P2),
+                needCal = arenaBlocked(),
             ),
             keep = true,
         )

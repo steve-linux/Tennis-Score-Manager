@@ -260,6 +260,22 @@ class TvServer(context: Context) {
      * TSM Arena: impostazioni del gioco ([keep] = le ricevono anche gli schermi che si collegano dopo) o un colpo,
      * che va solo a chi è collegato adesso. Niente coda lunga: un colpo vecchio non serve più a nessuno.
      */
+    /**
+     * Posizione del giocatore (molte al secondo): in coda ne resta solo l'ultima, così una TV lenta non perde per
+     * strada i colpi (la coda piena si svuota).
+     */
+    /** Ultima immagine della fotocamera degli spostamenti di TSM Arena, piccola (JPEG); null = fotocamera spenta. */
+    @Volatile var arenaCamJpeg: ByteArray? = null
+
+    fun publishArenaPos(json: String) {
+        // Si toglie dalla coda il messaggio dello stesso tipo ("pos" o "cam") non ancora mandato.
+        val type = json.substringBefore(',')
+        for (st in arenaStreams) {
+            st.queue.removeIf { it.startsWith(type) }
+            st.queue.offer(json)
+        }
+    }
+
     fun publishArena(json: String, keep: Boolean = false) {
         if (keep) arenaLatest = json
         for (st in arenaStreams) {
@@ -326,6 +342,9 @@ class TvServer(context: Context) {
                     respond(out, "204 No Content", "text/plain", ByteArray(0), head)
                 }
                 "/arena/events" -> if (head) respond(out, "200 OK", "text/event-stream", ByteArray(0), true) else stream(s, out, arena = true)
+                // Anteprima della fotocamera degli spostamenti (ultima immagine), per il riquadro sulla TV.
+                "/arena/cam.jpg" -> arenaCamJpeg?.let { respond(out, "200 OK", "image/jpeg", it, head) }
+                    ?: respond(out, "404 Not Found", "text/plain", ByteArray(0), head)
                 else -> if (ARENA_FILE.matches(path)) {
                     val m = ARENA_FILE.matchEntire(path)!!
                     val bytes = arenaFiles.getOrPut(m.groupValues[1]) {
@@ -463,7 +482,9 @@ class TvServer(context: Context) {
             while (server != null) {
                 val msg = st.queue.poll(15, TimeUnit.SECONDS)
                 if (msg == STOP) break
-                send(st, out, if (msg == null) ": ping\n\n" else "data: $msg\n\n")
+                // Il ping è un evento con nome (non un commento): le pagine lo vedono e, se non arriva più (telefono
+                // riavviato senza chiudere la connessione), si ricollegano da sole; onmessage lo ignora.
+                send(st, out, if (msg == null) "event: ping\ndata: 1\n\n" else "data: $msg\n\n")
             }
         } catch (e: IOException) {
             // tabellone chiuso o fuori portata: se ne va da solo

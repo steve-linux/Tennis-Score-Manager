@@ -713,7 +713,10 @@ function connect() {
   if (!window.EventSource || LIVE) { poll(); return; }
   if (es) es.close();
   const src = es = new EventSource("events");
-  src.onmessage = e => { retryMs = 2000; try { onState(JSON.parse(e.data)); } catch (err) {} };
+  lastBeat = performance.now();
+  // Ping del telefono ogni 15 s: se non arriva più, la connessione è morta senza chiudersi (vedi sotto).
+  src.addEventListener("ping", () => { lastBeat = performance.now(); });
+  src.onmessage = e => { lastBeat = performance.now(); retryMs = 2000; try { onState(JSON.parse(e.data)); } catch (err) {} };
   src.onerror = () => {
     // Risposta non valida (es. server pieno): l'EventSource si chiude per sempre, si riprova da qui sempre più piano.
     // Gli altri errori (rete) li riprova da solo.
@@ -722,6 +725,12 @@ function connect() {
     retryMs = Math.min(retryMs * 2, 30000);
   };
 }
+// Telefono aggiornato o riavviato senza chiudere la connessione: dopo 40 s di silenzio ci si ricollega.
+let lastBeat = 0;
+setInterval(() => {
+  if (!es || isDemo || LIVE || performance.now() - lastBeat < 40000) return;
+  connect();
+}, 5000);
 function reopen() {
   reopenAt = performance.now();
   if (window.EventSource && !isDemo) connect();

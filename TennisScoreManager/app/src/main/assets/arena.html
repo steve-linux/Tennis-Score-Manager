@@ -5,12 +5,22 @@
 
   TSM Arena: tennis sulla TV coi braccialetti M5StickS3 come racchette.
   La pagina la serve il telefono (TvServer, /arena); impostazioni e colpi arrivano da /arena/events (SSE):
-    {"t":"cfg", lang, level, games, strict, voice, lagMs, two, p1:{name,band}, p2:{name,band}}
-    {"t":"swing", side, s (forza 0..1), gyro, after}   inizio di un colpo (firmware 2.5, SWING)
+    {"t":"cfg", lang, level, games, strict, voice, lagMs, two, p1:{name,band}, p2:{name,band}, needCal (manca la taratura)}
+    {"t":"swing", side, s (forza 0..1), gyro, after, spin?}   inizio di un colpo (firmware 2.5, SWING); dal 2.6 spin
+        (-1 back .. 1 top)
+    {"t":"aim", side, dirF?, dirB?, k?}   firmware 2.6 con la taratura: ~0,1 s dopo il colpo, la direzione decisa col polso
+        per il dritto e per il rovescio (1 incrociato .. -1 lungolinea): la palla appena partita si corregge; k come in
+        "stroke" (0 dritto, 1 rovescio), riconosciuto dalla taratura: vale lui e non il "stroke" che arriva dopo
     {"t":"stroke", side, k (0 dritto, 1 rovescio, 2 servizio, 3 volée, 255 ?), conf, gyro}   colpo riconosciuto, ~0,4 s dopo
     {"t":"key", side, k (1 tasto grande, 2 tasto piccolo)}
+    cfg.mode 1 = lanciapalle (contro il telefono), cfg.drill {kind 0 dritti 1 rovesci 2 alternati 3 a caso, n palle, pace 0-2,
+        target 0 dove vuoi 1 incrociato 2 lungolinea 3 alternati}
+    {"t":"cam", n, ar, kp}   anteprima della fotocamera degli spostamenti: immagine n a /arena/cam.jpg, larghezza/altezza,
+        17 punti del corpo in frazioni dell'immagine (null se non visti)
+    {"t":"pos", side, seen, x}   spostamenti con la fotocamera del telefono (cfg.move 1 aiutati, 2 solo tuoi): dove sta
+        il Giocatore 1 nell'inquadratura, da -0,5 (bordo alla sua sinistra) a 0,5 (alla sua destra)
     {"t":"closed"}
-  Senza internet: niente librerie esterne. Anteprima senza telefono: arena.html?demo=1 (SPAZIO = swing, V = visuale; &gfx=0/1/2, &two=1).
+  Senza internet: niente librerie esterne. Anteprima senza telefono: arena.html?demo=1 (SPAZIO = swing, prima ←/→ = direzione e ↑/↓ = top/back, A/D = spostati con &move=1 o 2, V = visuale; &gfx=0/1/2, &two=1).
   La grafica 3D (three.js) è in arena/arena3d.js, compilata da TennisScoreManager/arena3d/ (vedi build.sh).
   Visuale in prima persona da soli, da dietro (come in TV) in due; tutto disegnato su canvas, senza immagini.
 -->
@@ -64,42 +74,42 @@ const TX = {
   it: { wait: 'Apri TSM Arena sul telefono', waitSub: 'Tennis Score Manager › Allenati › TSM Arena', link: 'Collegamento al telefono…', lost: 'Telefono non raggiungibile: riprovo…', closed: 'TSM Arena è stata chiusa sul telefono',
     start: 'Swing o tasto grande del braccialetto per iniziare', audio: 'Premi OK sul telecomando per attivare l\'audio', bandOn: 'braccialetto collegato', bandOff: 'braccialetto non collegato', cpu: 'Telefono',
     serve: 'swing per servire', second: 'Seconda di servizio', fault: 'FALLO', dfault: 'DOPPIO FALLO', out: 'FUORI!', net: 'RETE!', ace: 'ACE!', winner: 'VINCENTE!', wrong: 'COLPO SBAGLIATO', wasFore: 'era un dritto', wasBack: 'era un rovescio',
-    perfect: 'PERFETTO!', early: 'ANTICIPO', late: 'RITARDO', bomb: 'BOMBA!', deuce: 'PARITÀ', adv: 'VANTAGGIO', game: 'Game', wins: 'vince!', rematch: 'Swing o tasto grande per la rivincita', go: 'VIA!',
+    top: 'TOP', back: 'BACK', needCal: 'Prima la taratura dei colpi', needCalSub: 'Falla sul telefono: TSM Arena › Taratura', reach: 'FUORI POSIZIONE', noCam: 'Non ti vedo: mettiti davanti al telefono', centered: 'Centrato', machine: 'Lanciapalle', drKinds: ['Dritti', 'Rovesci', 'Dritti e rovesci alternati', 'Dritti e rovesci a caso'], drTargets: ['', 'incrociato', 'lungolinea', 'incrociato e lungolinea alternati'], drSide: ['Dritto', 'Rovescio'], drTo: ['', 'incrociato', 'lungolinea'], drBalls: 'palle', drBall: 'Palla', drMiss: 'MANCATA', drIn: 'DENTRO', drOnTarget: 'A SEGNO!', drOffTarget: 'FUORI BERSAGLIO', drDone: 'Serie finita', drStats: ['Palle', 'Colpite', 'In campo', 'A segno'], perfect: 'PERFETTO!', early: 'ANTICIPO', late: 'RITARDO', bomb: 'BOMBA!', deuce: 'PARITÀ', adv: 'VANTAGGIO', game: 'Game', wins: 'vince!', rematch: 'Swing o tasto grande per la rivincita', go: 'VIA!',
     paused: 'PAUSA', pauseHint: 'Tasto piccolo del braccialetto per riprendere', firstTo: n => 'primo a ' + n + ' game', levels: ['Facile', 'Normale', 'Difficile'], keys: 'Senza braccialetto: SPAZIO = swing',
     stats: ['Colpi', 'Perfetti', 'In anticipo', 'In ritardo', 'Colpo sbagliato', 'Velocità max (°/s)'], rally: 'Scambio più lungo',
     say: { pts: ['zero', 'quindici', 'trenta', 'quaranta'], all: 'pari', deuce: 'parità', adv: 'vantaggio', game: 'gioco', match: 'gioco, partita e incontro', fault: 'fallo', dfault: 'doppio fallo', voice: 'it-IT' } },
   en: { wait: 'Open TSM Arena on the phone', waitSub: 'Tennis Score Manager › Train › TSM Arena', link: 'Connecting to the phone…', lost: 'Phone not reachable: retrying…', closed: 'TSM Arena was closed on the phone',
     start: 'Swing or press the big wristband key to start', audio: 'Press OK on the remote to turn on the sound', bandOn: 'wristband connected', bandOff: 'wristband not connected', cpu: 'Phone',
     serve: 'swing to serve', second: 'Second serve', fault: 'FAULT', dfault: 'DOUBLE FAULT', out: 'OUT!', net: 'NET!', ace: 'ACE!', winner: 'WINNER!', wrong: 'WRONG STROKE', wasFore: 'that was a forehand', wasBack: 'that was a backhand',
-    perfect: 'PERFECT!', early: 'EARLY', late: 'LATE', bomb: 'BOMB!', deuce: 'DEUCE', adv: 'ADVANTAGE', game: 'Game', wins: 'wins!', rematch: 'Swing or big key for a rematch', go: 'PLAY!',
+    top: 'TOPSPIN', back: 'SLICE', needCal: 'Calibrate your strokes first', needCalSub: 'Do it on the phone: TSM Arena › Calibrate', reach: 'OUT OF POSITION', noCam: 'Can\'t see you: stand in front of the phone', centered: 'Centred', machine: 'Ball machine', drKinds: ['Forehands', 'Backhands', 'Alternating forehands and backhands', 'Random forehands and backhands'], drTargets: ['', 'cross-court', 'down the line', 'cross-court and down the line in turn'], drSide: ['Forehand', 'Backhand'], drTo: ['', 'cross-court', 'down the line'], drBalls: 'balls', drBall: 'Ball', drMiss: 'MISSED', drIn: 'IN', drOnTarget: 'ON TARGET!', drOffTarget: 'OFF TARGET', drDone: 'Series done', drStats: ['Balls', 'Hit', 'In', 'On target'], perfect: 'PERFECT!', early: 'EARLY', late: 'LATE', bomb: 'BOMB!', deuce: 'DEUCE', adv: 'ADVANTAGE', game: 'Game', wins: 'wins!', rematch: 'Swing or big key for a rematch', go: 'PLAY!',
     paused: 'PAUSE', pauseHint: 'Small wristband key to resume', firstTo: n => 'first to ' + n + (n === 1 ? ' game' : ' games'), levels: ['Easy', 'Normal', 'Hard'], keys: 'No wristband: SPACE = swing',
     stats: ['Strokes', 'Perfect', 'Early', 'Late', 'Wrong stroke', 'Top speed (°/s)'], rally: 'Longest rally',
     say: { pts: ['love', 'fifteen', 'thirty', 'forty'], all: 'all', deuce: 'deuce', adv: 'advantage', game: 'game', match: 'game, set and match', fault: 'fault', dfault: 'double fault', voice: 'en-GB' } },
   fr: { wait: 'Ouvre TSM Arena sur le téléphone', waitSub: 'Tennis Score Manager › S\'entraîner › TSM Arena', link: 'Connexion au téléphone…', lost: 'Téléphone injoignable : nouvel essai…', closed: 'TSM Arena a été fermé sur le téléphone',
     start: 'Swing ou grande touche du bracelet pour commencer', audio: 'Appuie sur OK de la télécommande pour le son', bandOn: 'bracelet connecté', bandOff: 'bracelet non connecté', cpu: 'Téléphone',
     serve: 'swing pour servir', second: 'Deuxième balle', fault: 'FAUTE', dfault: 'DOUBLE FAUTE', out: 'DEHORS !', net: 'FILET !', ace: 'ACE !', winner: 'GAGNANT !', wrong: 'MAUVAIS COUP', wasFore: 'c\'était un coup droit', wasBack: 'c\'était un revers',
-    perfect: 'PARFAIT !', early: 'EN AVANCE', late: 'EN RETARD', bomb: 'BOMBE !', deuce: 'ÉGALITÉ', adv: 'AVANTAGE', game: 'Jeu', wins: 'gagne !', rematch: 'Swing ou grande touche pour la revanche', go: 'JOUEZ !',
+    top: 'LIFT', back: 'SLICE', needCal: 'D\'abord l\'étalonnage des coups', needCalSub: 'Fais-le sur le téléphone : TSM Arena › Étalonner', reach: 'MAL PLACÉ', noCam: 'Je ne te vois pas : mets-toi devant le téléphone', centered: 'Centré', machine: 'Lance-balles', drKinds: ['Coups droits', 'Revers', 'Coups droits et revers alternés', 'Coups droits et revers au hasard'], drTargets: ['', 'croisé', 'long de ligne', 'croisé et long de ligne alternés'], drSide: ['Coup droit', 'Revers'], drTo: ['', 'croisé', 'long de ligne'], drBalls: 'balles', drBall: 'Balle', drMiss: 'RATÉE', drIn: 'DEDANS', drOnTarget: 'DANS LA CIBLE !', drOffTarget: 'HORS CIBLE', drDone: 'Série terminée', drStats: ['Balles', 'Touchées', 'Dedans', 'Dans la cible'], perfect: 'PARFAIT !', early: 'EN AVANCE', late: 'EN RETARD', bomb: 'BOMBE !', deuce: 'ÉGALITÉ', adv: 'AVANTAGE', game: 'Jeu', wins: 'gagne !', rematch: 'Swing ou grande touche pour la revanche', go: 'JOUEZ !',
     paused: 'PAUSE', pauseHint: 'Petite touche du bracelet pour reprendre', firstTo: n => 'premier à ' + n + (n === 1 ? ' jeu' : ' jeux'), levels: ['Facile', 'Moyen', 'Difficile'], keys: 'Sans bracelet : ESPACE = swing',
     stats: ['Coups', 'Parfaits', 'En avance', 'En retard', 'Mauvais coup', 'Vitesse max (°/s)'], rally: 'Plus long échange',
     say: { pts: ['zéro', 'quinze', 'trente', 'quarante'], all: 'partout', deuce: 'égalité', adv: 'avantage', game: 'jeu', match: 'jeu, set et match', fault: 'faute', dfault: 'double faute', voice: 'fr-FR' } },
   de: { wait: 'Öffne TSM Arena am Handy', waitSub: 'Tennis Score Manager › Trainieren › TSM Arena', link: 'Verbindung zum Handy…', lost: 'Handy nicht erreichbar: neuer Versuch…', closed: 'TSM Arena wurde am Handy geschlossen',
     start: 'Schwingen oder große Armbandtaste zum Starten', audio: 'Drücke OK auf der Fernbedienung für den Ton', bandOn: 'Armband verbunden', bandOff: 'Armband nicht verbunden', cpu: 'Handy',
     serve: 'Schwung zum Aufschlag', second: 'Zweiter Aufschlag', fault: 'FEHLER', dfault: 'DOPPELFEHLER', out: 'AUS!', net: 'NETZ!', ace: 'ASS!', winner: 'WINNER!', wrong: 'FALSCHER SCHLAG', wasFore: 'das war eine Vorhand', wasBack: 'das war eine Rückhand',
-    perfect: 'PERFEKT!', early: 'ZU FRÜH', late: 'ZU SPÄT', bomb: 'BOMBE!', deuce: 'EINSTAND', adv: 'VORTEIL', game: 'Spiel', wins: 'gewinnt!', rematch: 'Schwingen oder große Taste für die Revanche', go: 'LOS!',
+    top: 'TOPSPIN', back: 'SLICE', needCal: 'Erst die Schläge einmessen', needCalSub: 'Auf dem Handy: TSM Arena › Einmessen', reach: 'FALSCH POSITIONIERT', noCam: 'Ich sehe dich nicht: stell dich vor das Handy', centered: 'Zentriert', machine: 'Ballmaschine', drKinds: ['Vorhände', 'Rückhände', 'Vor- und Rückhand im Wechsel', 'Vor- und Rückhand zufällig'], drTargets: ['', 'cross', 'longline', 'cross und longline im Wechsel'], drSide: ['Vorhand', 'Rückhand'], drTo: ['', 'cross', 'longline'], drBalls: 'Bälle', drBall: 'Ball', drMiss: 'VERPASST', drIn: 'DRIN', drOnTarget: 'GETROFFEN!', drOffTarget: 'DANEBEN', drDone: 'Serie fertig', drStats: ['Bälle', 'Getroffen', 'Im Feld', 'Im Ziel'], perfect: 'PERFEKT!', early: 'ZU FRÜH', late: 'ZU SPÄT', bomb: 'BOMBE!', deuce: 'EINSTAND', adv: 'VORTEIL', game: 'Spiel', wins: 'gewinnt!', rematch: 'Schwingen oder große Taste für die Revanche', go: 'LOS!',
     paused: 'PAUSE', pauseHint: 'Kleine Armbandtaste zum Fortsetzen', firstTo: n => 'wer zuerst ' + n + (n === 1 ? ' Spiel' : ' Spiele') + ' hat', levels: ['Leicht', 'Mittel', 'Schwer'], keys: 'Ohne Armband: LEERTASTE = Schwung',
     stats: ['Schläge', 'Perfekt', 'Zu früh', 'Zu spät', 'Falscher Schlag', 'Höchsttempo (°/s)'], rally: 'Längster Ballwechsel',
     say: { pts: ['null', 'fünfzehn', 'dreißig', 'vierzig'], all: 'beide', deuce: 'Einstand', adv: 'Vorteil', game: 'Spiel', match: 'Spiel, Satz und Sieg', fault: 'Fehler', dfault: 'Doppelfehler', voice: 'de-DE' } },
   es: { wait: 'Abre TSM Arena en el teléfono', waitSub: 'Tennis Score Manager › Entrenar › TSM Arena', link: 'Conectando con el teléfono…', lost: 'Teléfono no disponible: reintentando…', closed: 'TSM Arena se cerró en el teléfono',
     start: 'Swing o tecla grande de la pulsera para empezar', audio: 'Pulsa OK en el mando para activar el sonido', bandOn: 'pulsera conectada', bandOff: 'pulsera no conectada', cpu: 'Teléfono',
     serve: 'swing para sacar', second: 'Segundo saque', fault: 'FALTA', dfault: 'DOBLE FALTA', out: '¡FUERA!', net: '¡RED!', ace: '¡ACE!', winner: '¡GANADOR!', wrong: 'GOLPE EQUIVOCADO', wasFore: 'era una derecha', wasBack: 'era un revés',
-    perfect: '¡PERFECTO!', early: 'ANTICIPADO', late: 'TARDE', bomb: '¡BOMBAZO!', deuce: 'IGUALES', adv: 'VENTAJA', game: 'Juego', wins: '¡gana!', rematch: 'Swing o tecla grande para la revancha', go: '¡A JUGAR!',
+    top: 'LIFTADO', back: 'CORTADO', needCal: 'Primero la calibración de los golpes', needCalSub: 'Hazla en el teléfono: TSM Arena › Calibrar', reach: 'MAL COLOCADO', noCam: 'No te veo: ponte delante del teléfono', centered: 'Centrado', machine: 'Lanzapelotas', drKinds: ['Derechas', 'Reveses', 'Derechas y reveses alternos', 'Derechas y reveses al azar'], drTargets: ['', 'cruzado', 'paralelo', 'cruzado y paralelo alternos'], drSide: ['Derecha', 'Revés'], drTo: ['', 'cruzado', 'paralelo'], drBalls: 'bolas', drBall: 'Bola', drMiss: 'FALLADA', drIn: 'DENTRO', drOnTarget: '¡AL OBJETIVO!', drOffTarget: 'FUERA DEL OBJETIVO', drDone: 'Serie terminada', drStats: ['Bolas', 'Golpeadas', 'Dentro', 'Al objetivo'], perfect: '¡PERFECTO!', early: 'ANTICIPADO', late: 'TARDE', bomb: '¡BOMBAZO!', deuce: 'IGUALES', adv: 'VENTAJA', game: 'Juego', wins: '¡gana!', rematch: 'Swing o tecla grande para la revancha', go: '¡A JUGAR!',
     paused: 'PAUSA', pauseHint: 'Tecla pequeña de la pulsera para seguir', firstTo: n => 'el primero en ' + n + (n === 1 ? ' juego' : ' juegos'), levels: ['Fácil', 'Medio', 'Difícil'], keys: 'Sin pulsera: ESPACIO = swing',
     stats: ['Golpes', 'Perfectos', 'Anticipados', 'Tarde', 'Golpe equivocado', 'Velocidad máx. (°/s)'], rally: 'Peloteo más largo',
     say: { pts: ['nada', 'quince', 'treinta', 'cuarenta'], all: 'iguales', deuce: 'iguales', adv: 'ventaja', game: 'juego', match: 'juego, set y partido', fault: 'falta', dfault: 'doble falta', voice: 'es-ES' } },
   pt: { wait: 'Abra o TSM Arena no celular', waitSub: 'Tennis Score Manager › Treinar › TSM Arena', link: 'Conectando ao celular…', lost: 'Celular não encontrado: tentando de novo…', closed: 'O TSM Arena foi fechado no celular',
     start: 'Swing ou tecla grande da pulseira para começar', audio: 'Aperte OK no controle remoto para ligar o som', bandOn: 'pulseira conectada', bandOff: 'pulseira não conectada', cpu: 'Celular',
     serve: 'swing para sacar', second: 'Segundo saque', fault: 'FALTA', dfault: 'DUPLA FALTA', out: 'FORA!', net: 'REDE!', ace: 'ACE!', winner: 'WINNER!', wrong: 'GOLPE ERRADO', wasFore: 'era um forehand', wasBack: 'era um backhand',
-    perfect: 'PERFEITO!', early: 'ADIANTADO', late: 'ATRASADO', bomb: 'BOMBA!', deuce: 'IGUAIS', adv: 'VANTAGEM', game: 'Game', wins: 'vence!', rematch: 'Swing ou tecla grande para a revanche', go: 'VALENDO!',
+    top: 'TOPSPIN', back: 'SLICE', needCal: 'Primeiro a calibração dos golpes', needCalSub: 'Faça no celular: TSM Arena › Calibrar', reach: 'FORA DE POSIÇÃO', noCam: 'Não te vejo: fique na frente do celular', centered: 'Centralizado', machine: 'Lançador de bolas', drKinds: ['Forehands', 'Backhands', 'Forehands e backhands alternados', 'Forehands e backhands ao acaso'], drTargets: ['', 'cruzado', 'na paralela', 'cruzado e na paralela alternados'], drSide: ['Forehand', 'Backhand'], drTo: ['', 'cruzado', 'na paralela'], drBalls: 'bolas', drBall: 'Bola', drMiss: 'PERDIDA', drIn: 'DENTRO', drOnTarget: 'NO ALVO!', drOffTarget: 'FORA DO ALVO', drDone: 'Série concluída', drStats: ['Bolas', 'Rebatidas', 'Dentro', 'No alvo'], perfect: 'PERFEITO!', early: 'ADIANTADO', late: 'ATRASADO', bomb: 'BOMBA!', deuce: 'IGUAIS', adv: 'VANTAGEM', game: 'Game', wins: 'vence!', rematch: 'Swing ou tecla grande para a revanche', go: 'VALENDO!',
     paused: 'PAUSA', pauseHint: 'Tecla pequena da pulseira para continuar', firstTo: n => 'quem fizer ' + n + (n === 1 ? ' game' : ' games') + ' primeiro', levels: ['Fácil', 'Médio', 'Difícil'], keys: 'Sem pulseira: ESPAÇO = swing',
     stats: ['Golpes', 'Perfeitos', 'Adiantados', 'Atrasados', 'Golpe errado', 'Velocidade máx. (°/s)'], rally: 'Troca mais longa',
     say: { pts: ['zero', 'quinze', 'trinta', 'quarenta'], all: 'iguais', deuce: 'iguais', adv: 'vantagem', game: 'game', match: 'game, set e partida', fault: 'falta', dfault: 'dupla falta', voice: 'pt-BR' } },
@@ -107,7 +117,7 @@ const TX = {
 let T = TX.it;
 
 /* ----------------------------- Impostazioni dal telefono -------------------------------- */
-const CFG = { level: 2, games: 3, strict: true, voice: true, vol: 80, lagMs: 70, two: false, gfx: 2, p1: { name: 'Rossi', band: false }, p2: { name: '', band: false } };
+const CFG = { level: 2, games: 3, strict: true, voice: true, vol: 80, lagMs: 70, two: false, gfx: 2, needCal: false, move: 0, mode: 0, drill: { kind: 2, n: 20, pace: 1, target: 0 }, p1: { name: 'Rossi', band: false }, p2: { name: '', band: false } };
 let link = DEMO ? 'demo' : 'connecting';   // connecting | ok | lost | closed | demo
 let gotCfg = DEMO;
 
@@ -123,14 +133,24 @@ const LEVELS = {
   3: { spd: 20, noise: 0.5, move: 6.6, react: 0.14, aim: 0.8, srv: 26, err: 0.05 },
 };
 const L = () => LEVELS[CFG.level] || LEVELS[2];
+// Spostamenti con la fotocamera (Giocatore 1 contro il telefono): il telefono manda dove sei nell'inquadratura (-0,5..0,5)
+// e i bordi dell'inquadratura sono le righe laterali, a qualsiasi distanza: al 40% dal centro (il corpo resta dentro
+// l'immagine) si è a 4,6 m, appena fuori dal singolare. Il colpo pieno se si è entro REACH dal punto giusto, debole fino
+// a REACH_WEAK, poi niente.
+const MOVE_GAIN = 4.6 / 0.4, REACH = 0.9, REACH_WEAK = 1.7;
+const camMove = () => CFG.move > 0 && !CFG.two;
+const camFresh = () => S.cam.seen && performance.now() - S.cam.at < 600;
 const human = i => i === 0 || CFG.two;
-const nameOf = i => i === 0 ? (CFG.p1.name || 'P1') : (CFG.two ? (CFG.p2.name || 'P2') : T.cpu);
+const nameOf = i => i === 0 ? (CFG.p1.name || 'P1') : (CFG.two ? (CFG.p2.name || 'P2') : (drill() ? T.machine : T.cpu));
+// Lanciapalle (contro il telefono): una serie di palle da colpire, senza punteggio.
+const drill = () => CFG.mode === 1 && !CFG.two;
 
 const S = {
   phase: 'title', timer: 0, shotT: 0, contact: null, server: 0, pts: [0, 0], games: [0, 0], faults: 0, winner: -1, paused: false,
   msg: '', sub: '', msgT: 0, fb: '', fbT: 0, fbWho: 0, tossBy: -1, tossS: 0.6,
   ball: { x: 0, y: -1, z: 0, vx: 0, vy: 0, vz: 0, bounces: 0, lastHitter: 0, serve: false, netted: false, show: false },
   trail: [], rally: 0, lastHit: null,
+  cam: { seen: false, x: 0, c: 0, at: -1e9 },  // c: il centro, di solito quello dell'inquadratura (freccia su: dove sei)
   st: null,
 };
 const P = [
@@ -144,31 +164,36 @@ const homeZ = i => sideZ(i) * (HL + 0.8);
 const netH = x => 0.914 + 0.156 * Math.min(1, Math.abs(x) / (DW + 0.914));
 const serverXSign = (who, deuce) => (who === 0 ? 1 : -1) * (deuce ? 1 : -1);
 const isDeuceCourt = () => (S.pts[0] + S.pts[1]) % 2 === 0;
+// Effetto della palla, -1 back .. 1 top: col top la palla scende prima (si può tirare più alto sopra la rete) e
+// rimbalza alta; col back galleggia, va più piano e dopo il rimbalzo resta bassa.
+const gEff = sp => G * (1 + (sp > 0 ? 0.55 : 0.35) * (sp || 0));
 
 function stepBall(b, dt) {
   const pz = b.z;
-  b.vy -= G * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+  b.vy -= gEff(b.spin) * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
   let ev = null;
   if (!b.netted && pz * b.z <= 0 && pz !== b.z && b.y < netH(b.x) + R && Math.abs(b.x) < DW + 0.914) {
     b.netted = true; b.z = pz > 0 ? 0.06 : -0.06; b.vz *= -0.15; b.vx *= 0.3; ev = 'net';
   }
   if (b.y < R && b.vy < 0) {
-    b.y = R; b.vy = -b.vy * 0.7; b.vx *= 0.86; b.vz *= 0.86;
+    const sp = b.spin || 0, kh = sp > 0 ? 1 + 0.08 * sp : 1 - 0.05 * sp;
+    b.y = R; b.vy = -b.vy * 0.7 * (sp > 0 ? 1 + 0.3 * sp : 1 + 0.35 * sp); b.vx *= 0.86 * kh; b.vz *= 0.86 * kh;
+    b.spin = sp * 0.4;
     if (b.vy < 0.5) b.vy = 0;
     if (!ev && b.vy > 0) ev = 'bounce';
   }
   return ev;
 }
 
-function solveShot(b, tx, tz, speed, clear) {
-  const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz) || 1;
+function solveShot(b, tx, tz, speed, clear, spin = 0) {
+  const dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz) || 1, g = gEff(spin);
   let vh = speed, out = null;
   for (let i = 0; i < 60; i++) {
-    const T_ = d / vh, vy = (R - b.y + 0.5 * G * T_ * T_) / T_;
-    out = { vx: dx / T_, vy, vz: dz / T_ };
+    const T_ = d / vh, vy = (R - b.y + 0.5 * g * T_ * T_) / T_;
+    out = { vx: dx / T_, vy, vz: dz / T_, spin };
     const tn = -b.z / (dz / T_);
     if (tn > 0 && tn < T_) {
-      const yn = b.y + vy * tn - 0.5 * G * tn * tn;
+      const yn = b.y + vy * tn - 0.5 * g * tn * tn;
       if (yn < netH(b.x + dx * tn / T_) + clear) { vh *= 0.96; continue; }
     }
     break;
@@ -200,6 +225,7 @@ function setupReceive(r) {
     // In prima persona la palla passa più vicina: resta nell'inquadratura fino all'impatto.
     const off = (r === 0 && VIEW === 'fp' ? 0.5 : 0.75) * (p.fore ? 1 : -1) * right;
     p.tx = clamp(c.x - off, -9, 9);
+    p.ix = p.tx;  // il punto giusto per colpire (con la fotocamera l'avatar va dove sei tu)
     p.tz = c.z + sideZ(r) * 0.35;
     p.tz = r === 0 ? clamp(p.tz, -HL - 3.4, -1.5) : clamp(p.tz, 1.5, HL + 3.4);
     p.react = human(r) ? 0 : L().react;
@@ -214,31 +240,75 @@ function launch(who, v, isServe) {
   if (!isServe) S.rally++;
   setupReceive(1 - who);
   const h = P[who];
-  h.tx = clamp(h.x * 0.25, -1, 1); h.tz = homeZ(who); h.react = 0.15;
+  // Dopo il colpo si torna verso il centro e la riga di fondo, tranne il Giocatore 1 con la fotocamera: lì si muove
+  // solo quando ti muovi tu (resta dov'è anche in profondità).
+  if (who === 0 && camMove()) { h.tx = h.x; h.tz = h.z; h.react = 0; }
+  else { h.tx = clamp(h.x * 0.25, -1, 1); h.tz = homeZ(who); h.react = 0.15; }
   sfx('hit', Math.hypot(v.vx, v.vz) / 30);
   if (human(who)) {
     const sp = Math.hypot(v.vx, v.vy, v.vz);
     FX.speed = Math.round(sp * 3.6); FX.speedT = 2.2;
+    if (isServe) FX.spin = '';
     spawnHit(b.x, b.y, b.z, clamp((sp - 13) / 20, 0, 1));
   }
 }
 
-function hitBall(who, tx, tz, speed) { launch(who, solveShot(S.ball, tx, tz, speed, 0.25), false); }
+function hitBall(who, tx, tz, speed, spin = 0) {
+  // Col top la palla passa più alta sopra la rete, col back più bassa.
+  const clear = spin > 0 ? 0.25 + 0.6 * spin : 0.25 + 0.1 * spin;
+  launch(who, solveShot(S.ball, tx, tz, speed, clear, spin), false);
+}
 
-/** Colpo di un giocatore col braccialetto: [o] > 0 in anticipo (palla incrociata), < 0 in ritardo (lungolinea). */
-function humanHit(i, s, tc, gyro) {
+/**
+ * Colpo di un giocatore col braccialetto: [o] > 0 in anticipo (palla incrociata), < 0 in ritardo (lungolinea).
+ * [w] (firmware 2.6): spin -1..1 e, con la taratura, la direzione decisa col polso (dirF/dirB, 1 incrociato): allora
+ * decide il polso e il tempo sposta solo un po' la palla.
+ */
+function humanHit(i, s, tc, gyro, w = {}) {
   const p = P[i];
   const o = clamp((tc - idealTc()) / 0.2, -1.25, 1.25);
   const dir = (p.fore ? -1 : 1) * (i === 0 ? 1 : -1);
-  const tx = dir * o * 3.6 + gauss() * 0.35;
-  const tz = -sideZ(i) * (6.3 + s * 4.3 + gauss() * 0.35);
-  hitBall(i, tx, tz, 13 + s * 17);
+  const wrist = p.fore ? w.dirF : w.dirB;
+  const aim = typeof wrist === 'number' ? wristAim(wrist, o) : o;
+  const spin = clamp(+w.spin || 0, -1, 1);
+  const nx = gauss() * 0.35;
+  const tx = dir * aim * 3.6 + nx;
+  const tz = -sideZ(i) * (6.3 + s * 4.3 + (spin > 0 ? 0.6 * spin : 0) + gauss() * 0.35);
+  const speed = (13 + s * 17) * (spin < 0 ? 1 + 0.18 * spin : 1);
+  hitBall(i, tx, tz, speed, spin);
+  FX.spin = Math.abs(spin) >= 0.35 ? (spin > 0 ? T.top : T.back) : '';
   const st = S.st[i];
   st.hits++; st.maxGyro = Math.max(st.maxGyro, gyro || 0);
   if (Math.abs(o) < 0.3) { st.perfect++; S.fb = T.perfect; } else if (o > 0) { st.early++; S.fb = T.early; } else { st.late++; S.fb = T.late; }
   if (s > 0.85 && Math.abs(o) < 0.5) S.fb = T.bomb;
   S.fbT = 1.1; S.fbWho = i;
-  S.lastHit = { who: i, fore: p.fore, at: performance.now(), checked: false };
+  S.lastHit = { who: i, fore: p.fore, at: performance.now(), checked: false, aimed: typeof wrist === 'number', o, dir, nx, tz, speed, spin };
+  if (drill() && S.dr && S.dr.cur) {  // la macchina non risponde: sta ferma al suo posto
+    S.dr.cur.hit = true; S.contact = null;
+    P[1].tx = 0; P[1].tz = HL + 0.8; P[1].react = 0;
+  }
+}
+
+/** Direzione col polso: il polso decide, il tempo sposta solo un po'. */
+const wristAim = (wrist, o) => clamp(wrist, -1, 1) * 0.85 + o * 0.3;
+
+/**
+ * Direzione decisa col polso ([w].dirF / dirB), che arriva ~0,1 s dopo il colpo (firmware 2.6, a impatto avvenuto):
+ * la palla appena partita cambia rotta verso il nuovo bersaglio, prima di arrivare alla rete.
+ */
+function onAim(i, w) {
+  const h = S.lastHit, b = S.ball;
+  if (typeof w.k === 'number') onStroke(i, w.k);
+  if (!h || h.who !== i || h.aimed || performance.now() - h.at > 600) return;
+  const wrist = h.fore ? w.dirF : w.dirB;
+  if (typeof wrist !== 'number') return;
+  h.aimed = true;
+  if (S.phase !== 'rally' || b.lastHitter !== i || b.bounces > 0 || b.z * sideZ(i) < 0) return;
+  const tx = h.dir * wristAim(wrist, h.o) * 3.6 + h.nx;
+  const clear = h.spin > 0 ? 0.25 + 0.6 * h.spin : 0.25 + 0.1 * h.spin;
+  const v = solveShot(b, tx, h.tz, h.speed, clear, h.spin);
+  b.vx = v.vx; b.vy = v.vy; b.vz = v.vz;
+  setupReceive(1 - i);
 }
 
 function cpuHit() {
@@ -253,7 +323,7 @@ function cpuHit() {
 function toss(who, s, gyro) {
   const p = P[who], b = S.ball;
   // la palla si lancia con la mano sinistra, un po' davanti
-  Object.assign(b, { x: p.x + (who === 0 ? -0.3 : 0.3), y: 1.3, z: p.z - sideZ(who) * 0.35, vx: 0, vy: 5.2, vz: 0, bounces: 0, netted: false, show: true });
+  Object.assign(b, { x: p.x + (who === 0 ? -0.3 : 0.3), y: 1.3, z: p.z - sideZ(who) * 0.35, vx: 0, vy: 5.2, vz: 0, spin: 0, bounces: 0, netted: false, show: true });
   S.phase = 'toss'; S.timer = 0; S.tossBy = who; S.tossS = s;
   p.serveAnim = true; p.swing = -1;
   if (human(who)) { const st = S.st[who]; st.maxGyro = Math.max(st.maxGyro, gyro || 0); }
@@ -339,6 +409,7 @@ function setupServe() {
 }
 
 function startMatch() {
+  if (drill()) { drillStart(); return; }
   Object.assign(S, { pts: [0, 0], games: [0, 0], faults: 0, winner: -1, server: 0, paused: false, rally: 0, longest: 0, st: newStats() });
   P[0].x = 0.9; P[0].z = -HL - 0.25; P[1].x = -2.7; P[1].z = HL + 0.7;
   setupServe();
@@ -346,11 +417,102 @@ function startMatch() {
   ovRender();
 }
 
-/** Inizio di un colpo dal braccialetto [i] (0 = P1, 1 = P2), forza 0..1. */
-function onSwing(i, s, gyro) {
+/* ----------------------------- Lanciapalle -------------------------------- */
+// Ritmo: velocità della palla e pausa tra una palla e l'altra.
+const DR_PACE = [{ spd: 12, gap: 2.6 }, { spd: 15, gap: 2.0 }, { spd: 18.5, gap: 1.5 }];
+
+function drillTitle() {
+  const d = CFG.drill;
+  return T.drKinds[d.kind] + ' · ' + d.n + ' ' + T.drBalls + (d.target ? ' · ' + T.drTargets[d.target] : '');
+}
+
+/** Dritto (1) o rovescio (-1) per la palla [i]. */
+function drillSide(i) {
+  const k = CFG.drill.kind;
+  return k === 0 ? 1 : k === 1 ? -1 : k === 2 ? (i % 2 === 0 ? 1 : -1) : (Math.random() < 0.5 ? 1 : -1);
+}
+
+/** Dove mandarla: 1 incrociato, 2 lungolinea, 0 dove vuoi. */
+function drillTarget(i) {
+  const t = CFG.drill.target;
+  return t === 3 ? (i % 2 === 0 ? 1 : 2) : t;
+}
+
+function drillStart() {
+  Object.assign(S, { pts: [0, 0], games: [0, 0], faults: 0, winner: -1, server: 0, paused: false, rally: 0, longest: 0, st: newStats(), lastHit: null, contact: null });
+  S.dr = { i: 0, n: CFG.drill.n, hit: 0, inCourt: 0, onTarget: 0, cur: null };
+  P[0].tx = 0; P[0].tz = -HL - 0.8; P[1].x = P[1].tx = 0; P[1].z = P[1].tz = HL + 0.8;
+  P.forEach(p => { p.react = 0; p.swing = -1; p.serveAnim = false; });
+  S.phase = 'feed'; S.timer = -0.6; S.ball.show = false; S.trail = [];
+  showMsg(T.go, drillTitle(), 1.6);
+  ovRender();
+}
+
+/** La macchina, dall'altra parte, lancia la palla al dritto o al rovescio (di un destro). */
+function feedBall() {
+  const d = S.dr, side = drillSide(d.i);
+  d.cur = { side, target: drillTarget(d.i), hit: false, done: false };
+  const pace = DR_PACE[CFG.drill.pace] || DR_PACE[1];
+  const b = S.ball;
+  Object.assign(b, { x: rnd(-0.3, 0.3), y: 1.0, z: HL + 0.3, vx: 0, vy: 0, vz: 0, spin: 0, bounces: 0, netted: false, show: true });
+  // La destra del Giocatore 1 è x positivo: lì il dritto.
+  launch(1, solveShot(b, side * rnd(2.0, 3.4), -rnd(HL - 4.2, HL - 2.4), pace.spd + rnd(-1, 1), 0.45), false);
+  P[1].tx = 0; P[1].tz = HL + 0.8; P[1].react = 0;
+  S.rally = 0; S.trail = [];
+}
+
+/** Com'è andata la palla: 'miss' (non presa), 'net', 'out' o 'in' ([on]: nel bersaglio). Poi la prossima. */
+function drillResult(kind, on) {
+  const d = S.dr;
+  if (!d || !d.cur || d.cur.done) return;
+  d.cur.done = true;
+  if (d.cur.hit) d.hit++;
+  if (kind === 'in') { d.inCourt++; if (on) d.onTarget++; }
+  const msg = kind === 'miss' ? T.drMiss : kind === 'net' ? T.net : kind === 'out' ? T.out : (d.cur.target ? (on ? T.drOnTarget : T.drOffTarget) : T.drIn);
+  showMsg(msg, '', 0.9);
+  if (kind === 'in' && (on || !d.cur.target)) sfx('cheer');
+  d.i++;
+  S.contact = null;
+  if (d.i >= d.n) {
+    S.phase = 'over'; S.timer = 0; S.winner = 0; S.ball.show = false;
+    say(T.drDone);
+    ovRender();
+  } else { S.phase = 'feed'; S.timer = 0; }
+}
+
+/** La palla in volo nel lanciapalle: prima quella della macchina, poi quella colpita. */
+function drillRally(dt) {
+  const b = S.ball, d = S.dr;
+  S.shotT += dt;
+  const ev = stepBall(b, dt);
+  S.trail.push({ x: b.x, y: b.y, z: b.z }); if (S.trail.length > 9) S.trail.shift();
+  if (ev === 'bounce') sfx('bounce');
+  if (b.lastHitter === 1) {
+    if (ev === 'net') return drillResult('miss');
+    if (ev === 'bounce' && ++b.bounces >= 2) return drillResult('miss');
+    if (b.z < -HL - 6 || Math.abs(b.x) > 12) return drillResult('miss');
+    return;
+  }
+  if (ev === 'net') { sfx('net'); return drillResult('net'); }
+  if (ev === 'bounce') {
+    if (!(b.z > 0 && Math.abs(b.x) <= HW + R && b.z <= HL + R)) return drillResult('out');
+    let on = false;
+    if (d.cur.target) {
+      // Il colpo vero (dritto o rovescio) decide da che parte è l'incrociato: per un destro, dritto incrociato a x negativo.
+      const fore = S.lastHit ? S.lastHit.fore : d.cur.side > 0;
+      const cross = fore ? -1 : 1, want = d.cur.target === 1 ? cross : -cross;
+      on = b.x * want > 0.3 && b.z > SVC * 0.5;
+    }
+    return drillResult('in', on);
+  }
+  if (b.z > HL + 6 || Math.abs(b.x) > 12) drillResult('out');
+}
+
+/** Inizio di un colpo dal braccialetto [i] (0 = P1, 1 = P2), forza 0..1; [w] come in humanHit. */
+function onSwing(i, s, gyro, w) {
   unlockAudio();
   if (!human(i)) return;
-  if (S.phase === 'title' || S.phase === 'over') { if (gotCfg && (S.phase === 'title' || S.timer > 1.2)) startMatch(); return; }
+  if (S.phase === 'title' || S.phase === 'over') { if (gotCfg && !CFG.needCal && (S.phase === 'title' || S.timer > 1.2)) startMatch(); return; }
   if (S.paused) return;
   const p = P[i];
   if (S.phase === 'serve') { if (S.server === i && S.timer > 0.5) toss(i, s, gyro); return; }
@@ -362,8 +524,18 @@ function onSwing(i, s, gyro) {
   sfx('whoosh');
   if (!c || c.done || c.who !== i) return;
   const tc = c.t - S.shotT, ideal = idealTc();
+  if (tc > ideal + WIN_AFTER || tc < ideal - WIN_BEFORE) return;
+  if (i === 0 && camMove()) {
+    // Con la fotocamera conta dove sei: lontano dal punto giusto il colpo è debole, troppo lontano non c'è.
+    const d = Math.abs(p.x - (p.ix ?? p.x));
+    if (Math.abs(p.z - p.tz) > 1.1 || d > REACH_WEAK) { S.fb = T.reach; S.fbT = 1.1; S.fbWho = i; return; }
+    c.done = true;
+    if (d > REACH) { humanHit(i, s * 0.5, tc + 0.12 * (Math.random() - 0.5), gyro, w); S.fb = T.reach; }
+    else humanHit(i, s, tc, gyro, w);
+    return;
+  }
   const close = Math.hypot(p.x - p.tx, p.z - p.tz) < 1.1;
-  if (tc <= ideal + WIN_AFTER && tc >= ideal - WIN_BEFORE && close) { c.done = true; humanHit(i, s, tc, gyro); }
+  if (close) { c.done = true; humanHit(i, s, tc, gyro, w); }
 }
 
 /** Colpo riconosciuto dal braccialetto (~0,4 s dopo): con "solo il colpo giusto" un dritto al posto del rovescio è punto perso. */
@@ -375,7 +547,7 @@ function onStroke(i, k) {
   const want = h.fore ? 0 : 1;
   if (k === want) return;
   S.st[i].wrong++;
-  if (CFG.strict && S.phase === 'rally' && S.ball.lastHitter === i) {
+  if (CFG.strict && !drill() && S.phase === 'rally' && S.ball.lastHitter === i) {
     pointTo(1 - i, T.wrong, null);
     S.sub = (want === 0 ? T.wasFore : T.wasBack) + '  ·  ' + S.sub;
   }
@@ -396,10 +568,22 @@ function onCtl(a) {
   unlockAudio();
   if (a === 'pause') { if (!['title', 'over'].includes(S.phase)) { S.paused = true; ovRender(); } }
   else if (a === 'resume') { S.paused = false; ovRender(); }
-  else if (a === 'start') { if (gotCfg) startMatch(); }
+  else if (a === 'start') { if (gotCfg && !CFG.needCal) startMatch(); }
+}
+
+/** Con la fotocamera il Giocatore 1 va dove sta davanti alla TV (aiutati: vicino al punto giusto ci va da solo). */
+function camDrive() {
+  if (!camMove() || (S.phase !== 'rally' && S.phase !== 'feed') || !camFresh()) return;
+  const p = P[0];
+  let x = clamp((S.cam.x - S.cam.c) * MOVE_GAIN, -6, 6);
+  const c = S.contact;
+  if (CFG.move === 1 && c && !c.done && c.who === 0 && p.ix !== undefined && Math.abs(x - p.ix) < 1.5) x = p.ix;
+  p.tx = x;
+  p.react = 0;
 }
 
 function movePlayers(dt) {
+  camDrive();
   const fast = S.phase === 'serve' || S.phase === 'point' || S.phase === 'fault';
   P.forEach((p, i) => {
     if (p.swing >= 0) { p.swing += dt; if (p.swing > 0.45) p.swing = -1; }
@@ -438,7 +622,13 @@ function update(dt) {
       if (S.timer >= 0.5) serveHit();
       break;
     }
+    case 'feed': {
+      stepBall(b, dt);
+      if (S.timer >= (DR_PACE[CFG.drill.pace] || DR_PACE[1]).gap) feedBall();
+      break;
+    }
     case 'rally': {
+      if (drill()) { drillRally(dt); break; }
       S.shotT += dt;
       const ev = stepBall(b, dt);
       S.trail.push({ x: b.x, y: b.y, z: b.z }); if (S.trail.length > 9) S.trail.shift();
@@ -549,7 +739,7 @@ function say(text) {
 let CV, CTX, W = 1280, H = 720, FOC = 1, VIEW = 'fp', viewForced = false;
 const CAM = { x: 0, y: 1.75, z: -14, pitch: 0.05 };
 const NEAR = 0.12;
-const FX = { parts: [], flash: 0, shake: 0, speed: 0, speedT: 0, crowd: null, glow: null, t: 0 };
+const FX = { parts: [], flash: 0, shake: 0, speed: 0, speedT: 0, spin: '', crowd: null, glow: null, t: 0 };
 const fp = () => VIEW === 'fp';
 function autoView() { if (!viewForced) VIEW = CFG.two ? 'tv' : 'fp'; }
 
@@ -906,7 +1096,19 @@ function drawHUD() {
   g.strokeStyle = 'rgba(198,244,50,.35)'; g.lineWidth = 0.2 * u; g.stroke();
   g.fillStyle = '#c6f432'; g.fillRect(bx + 34 * u, by, 8 * u, rh * 2 + 1.2 * u);
   g.textBaseline = 'middle';
-  [0, 1].forEach(i => {
+  if (drill()) {
+    const d = S.dr || { i: 0, n: CFG.drill.n, onTarget: 0, inCourt: 0 };
+    const rows = [[nameOf(0) + ' · ' + T.drBall, Math.min(d.i + 1, d.n) + '/' + d.n], [CFG.drill.target ? T.drStats[3] : T.drStats[2], String(CFG.drill.target ? d.onTarget : d.inCourt)]];
+    rows.forEach(([a, v], k) => {
+      const y = by + 0.6 * u + rh * k + rh / 2;
+      g.fillStyle = '#fff'; g.font = `700 ${2.9 * u}px system-ui`; g.textAlign = 'left';
+      g.fillText((a.length > 14 ? a.slice(0, 13) + '…' : a).toUpperCase(), bx + 3 * u, y);
+      g.fillStyle = '#0b1220'; g.font = `800 ${2.6 * u}px system-ui`; g.textAlign = 'center';
+      g.fillText(v, bx + 38 * u, y);
+    });
+    g.textAlign = 'left'; g.font = `500 ${1.8 * u}px system-ui`; g.fillStyle = 'rgba(255,255,255,.6)';
+    g.fillText(drillTitle(), bx, by + rh * 2 + 3.4 * u);
+  } else [0, 1].forEach(i => {
     const y = by + 0.6 * u + rh * i + rh / 2;
     g.fillStyle = P[i].shirt; g.fillRect(bx + 1.2 * u, y - 1.7 * u, 0.8 * u, 3.4 * u);
     g.fillStyle = '#fff'; g.font = `700 ${2.9 * u}px system-ui`; g.textAlign = 'left';
@@ -916,14 +1118,19 @@ function drawHUD() {
     g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.75)'; g.fillText(S.games[i], bx + 30.5 * u, y);
     g.fillStyle = '#0b1220'; g.font = `800 ${2.9 * u}px system-ui`; g.fillText(pointText(i), bx + 38 * u, y);
   });
-  g.textAlign = 'left'; g.font = `500 ${1.8 * u}px system-ui`; g.fillStyle = 'rgba(255,255,255,.6)';
-  g.fillText((CFG.two ? '' : T.levels[CFG.level - 1] + ' · ') + T.firstTo(CFG.games), bx, by + rh * 2 + 3.4 * u);
+  if (!drill()) {
+    g.textAlign = 'left'; g.font = `500 ${1.8 * u}px system-ui`; g.fillStyle = 'rgba(255,255,255,.6)';
+    g.fillText((CFG.two ? '' : T.levels[CFG.level - 1] + ' · ') + T.firstTo(CFG.games), bx, by + rh * 2 + 3.4 * u);
+  }
   // velocità dell'ultimo colpo
   if (FX.speedT > 0) {
     g.globalAlpha = clamp(FX.speedT * 2, 0, 1);
-    g.fillStyle = 'rgba(8,12,24,.85)'; rr(g, bx, by + rh * 2 + 5.5 * u, 17 * u, 5 * u, 1 * u); g.fill();
-    g.fillStyle = '#c6f432'; g.font = `800 ${3 * u}px system-ui`; g.textAlign = 'left';
-    g.fillText(FX.speed + ' km/h', bx + 1.5 * u, by + rh * 2 + 8 * u);
+    // con l'effetto accanto (top o back), se il colpo ne aveva
+    g.font = `800 ${3 * u}px system-ui`; g.textAlign = 'left';
+    const sTxt = FX.speed + ' km/h' + (FX.spin ? ' · ' + FX.spin : '');
+    g.fillStyle = 'rgba(8,12,24,.85)'; rr(g, bx, by + rh * 2 + 5.5 * u, Math.max(17 * u, g.measureText(sTxt).width + 3 * u), 5 * u, 1 * u); g.fill();
+    g.fillStyle = '#c6f432';
+    g.fillText(sTxt, bx + 1.5 * u, by + rh * 2 + 8 * u);
     g.globalAlpha = 1;
   }
   // braccialetti e collegamento
@@ -935,6 +1142,8 @@ function drawHUD() {
   g.fillText(txt, W - 2.5 * u, 4.5 * u);
   let hint = '';
   if (S.phase === 'serve' && human(S.server) && S.timer > 0.5) hint = nameOf(S.server) + ': ' + (S.faults === 1 ? T.second + ' · ' : '') + T.serve;
+  if (drill() && S.dr && S.dr.cur && !S.dr.cur.done && S.dr.cur.target && S.phase === 'rally') hint = T.drSide[S.dr.cur.side > 0 ? 0 : 1] + ' → ' + T.drTo[S.dr.cur.target];
+  if (camMove() && !camFresh() && ['serve', 'rally', 'feed'].includes(S.phase)) hint = '📷 ' + T.noCam;
   if (hint) {
     g.font = `700 ${3 * u}px system-ui`; g.textAlign = 'center';
     const tw = g.measureText(hint).width + 5 * u;
@@ -980,6 +1189,7 @@ function render() {
     CTX.clearRect(0, 0, W, H);
     drawVignette();
     drawHUD();
+    drawCam();
     if (!ok && !/[?&]keep3d=1/.test(location.search)) { gfxFailed[gfxMode] = true; applyGfx(); }
     return;
   }
@@ -998,6 +1208,44 @@ function render() {
   CTX.restore();
   drawVignette();
   drawHUD();
+  drawCam();
+}
+
+/* ----------------------------- Anteprima della fotocamera -------------------------------- */
+// Con gli spostamenti, il telefono manda ogni tanto {"t":"cam", n, ar, kp}: l'immagine si prende da /arena/cam.jpg.
+const PCAM = { img: null, kp: null, ar: 0.75, at: -1e9, loading: false };
+const BONES = [[5, 6], [5, 7], [7, 9], [6, 8], [8, 10], [5, 11], [6, 12], [11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [0, 5], [0, 6]];
+function onCam(d) {
+  PCAM.kp = d.kp; PCAM.ar = +d.ar || 0.75; PCAM.at = performance.now();
+  if (PCAM.loading) return;
+  PCAM.loading = true;
+  const im = new Image();
+  im.onload = () => { PCAM.img = im; PCAM.loading = false; };
+  im.onerror = () => { PCAM.loading = false; };
+  im.src = '/arena/cam.jpg?n=' + (+d.n || 0);
+}
+/** Riquadro in basso a destra, a specchio (ti muovi a destra, ti vedi andare a destra), con lo scheletro. */
+function drawCam() {
+  if (!camMove() || !PCAM.img || performance.now() - PCAM.at > 2000) return;
+  const g = CTX, u = H / 100, ar = PCAM.ar;
+  const h = 24 * u, w = h * ar, x = W - w - 2.5 * u, y = H - h - 3 * u;
+  const ok = camFresh();
+  g.save();
+  g.globalAlpha = 0.92;
+  rr(g, x, y, w, h, 1.2 * u); g.save(); g.clip();
+  g.translate(x + w, y); g.scale(-1, 1);
+  g.drawImage(PCAM.img, 0, 0, w, h);
+  if (PCAM.kp) {
+    g.strokeStyle = g.fillStyle = ok ? '#7dff9c' : '#ffb35c';
+    g.lineWidth = 0.45 * u; g.lineCap = 'round';
+    const pt = i => PCAM.kp[i] && [PCAM.kp[i][0] * w, PCAM.kp[i][1] * h];
+    for (const [a, c] of BONES) { const p1 = pt(a), p2 = pt(c); if (p1 && p2) { g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.stroke(); } }
+    PCAM.kp.forEach((k, i) => { const q = pt(i); if (q) { g.beginPath(); g.arc(q[0], q[1], 0.55 * u, 0, 7); g.fill(); } });
+  }
+  g.restore();
+  g.lineWidth = 0.25 * u; g.strokeStyle = ok ? 'rgba(125,255,156,.8)' : 'rgba(255,179,92,.8)';
+  rr(g, x, y, w, h, 1.2 * u); g.stroke();
+  g.restore();
 }
 
 /* ----------------------------- Grafica 3D (three.js, assets/arena/arena3d.js) -------------------------------- */
@@ -1057,10 +1305,17 @@ function ovRender() {
     html += `<div class="big">${T.wait}</div><div class="mid ball">${T.waitSub}</div><div class="small">${link === 'lost' ? T.lost : T.link}</div>`;
   } else if (S.paused) {
     html += `<div class="big">${T.paused}</div>${playersHtml()}<div class="mid">${T.pauseHint}</div>`;
+  } else if (S.phase === 'over' && drill() && S.dr) {
+    const d = S.dr, st = S.st[0];
+    const rows = [[T.drStats[0], d.n], [T.drStats[1], d.hit], [T.drStats[2], d.inCourt]].concat(CFG.drill.target ? [[T.drStats[3], d.onTarget]] : [])
+      .concat([[T.stats[1], st.perfect], [T.stats[2], st.early], [T.stats[3], st.late], [T.stats[4], st.wrong], [T.stats[5], Math.round(st.maxGyro)]]);
+    html += `<div class="big ball">${T.drDone}</div><div class="mid">${drillTitle()}</div><table>${rows.map(([a, v]) => `<tr><td>${a}</td><td class="n">${v}</td></tr>`).join('')}</table><div class="mid">${T.rematch}</div>`;
   } else if (S.phase === 'over') {
     html += `<div class="big ball">${esc(nameOf(S.winner))} ${T.wins} ${S.games[0]}–${S.games[1]}</div>${statsHtml()}<div class="mid">${T.rematch}</div>`;
+  } else if (S.phase === 'title' && CFG.needCal) {
+    html += `${playersHtml()}<div class="big ball">${T.needCal}</div><div class="mid">${T.needCalSub}</div>`;
   } else if (S.phase === 'title') {
-    html += `${playersHtml()}<div class="big">${T.start}</div><div class="mid">${(CFG.two ? '' : T.levels[CFG.level - 1] + ' · ') + T.firstTo(CFG.games)}</div>
+    html += `${playersHtml()}<div class="big">${T.start}</div><div class="mid">${drill() ? T.machine + ' · ' + drillTitle() : (CFG.two ? '' : T.levels[CFG.level - 1] + ' · ') + T.firstTo(CFG.games)}</div>
       <div class="small">${AC && AC.state === 'running' ? '' : '🔈 ' + T.audio}${DEMO ? '<br>' + T.keys : ''}</div>`;
   } else { ov.classList.add('hide'); return; }
   ov.classList.remove('hide');
@@ -1076,23 +1331,27 @@ function onMessage(d) {
     if (d.rev) REV = d.rev;
     const lang = TX[d.lang] ? d.lang : 'en';
     T = TX[lang]; document.documentElement.lang = lang;
-    const wasTwo = CFG.two;
+    const wasTwo = CFG.two, wasMode = CFG.mode;
     Object.assign(CFG, {
       level: clamp(+d.level || 2, 1, 3), games: clamp(+d.games || 3, 1, 9), strict: d.strict !== false, voice: d.voice !== false,
       vol: d.vol === undefined ? CFG.vol : clamp(+d.vol || 0, 0, 100),
       lagMs: clamp(+d.lagMs || 0, 0, 400), two: !!d.two, p1: d.p1 || CFG.p1, p2: d.p2 || CFG.p2,
-      gfx: d.gfx === undefined ? CFG.gfx : clamp(+d.gfx || 0, 0, 2),
+      gfx: d.gfx === undefined ? CFG.gfx : clamp(+d.gfx || 0, 0, 2), needCal: !!d.needCal, move: clamp(+d.move || 0, 0, 2),
+      mode: clamp(+d.mode || 0, 0, 1), drill: d.drill ? { kind: clamp(+d.drill.kind || 0, 0, 3), n: clamp(+d.drill.n || 20, 1, 99), pace: clamp(+d.drill.pace || 0, 0, 2), target: clamp(+d.drill.target || 0, 0, 3) } : CFG.drill,
     });
     applyGfx();
     applyVol();
     gotCfg = true;
     if (link === 'closed') link = 'ok';
     // Cambiano i giocatori a partita in corso: si ricomincia dalla schermata iniziale.
-    if (wasTwo !== CFG.two && S.phase !== 'title') { S.phase = 'title'; S.paused = false; }
+    if ((wasTwo !== CFG.two || CFG.needCal || wasMode !== CFG.mode) && S.phase !== 'title') { S.phase = 'title'; S.paused = false; }
     ovRender();
-  } else if (d.t === 'swing') onSwing((+d.side || 1) - 1, clamp(+d.s || 0.5, 0.1, 1), +d.gyro || 0);
+  } else if (d.t === 'swing') onSwing((+d.side || 1) - 1, clamp(+d.s || 0.5, 0.1, 1), +d.gyro || 0, { spin: d.spin, dirF: d.dirF, dirB: d.dirB });
+  else if (d.t === 'aim') onAim((+d.side || 1) - 1, { dirF: d.dirF, dirB: d.dirB, k: d.k });
   else if (d.t === 'stroke') onStroke((+d.side || 1) - 1, +d.k);
   else if (d.t === 'key') onKey((+d.side || 1) - 1, +d.k);
+  else if (d.t === 'cam') onCam(d);
+  else if (d.t === 'pos') { S.cam.seen = !!d.seen; S.cam.x = clamp(+d.x || 0, -0.6, 0.6); S.cam.at = performance.now(); }
   else if (d.t === 'ctl') onCtl(d.a);
   else if (d.t === 'closed') {
     link = 'closed'; S.phase = 'title'; S.paused = false; ovRender();
@@ -1100,11 +1359,16 @@ function onMessage(d) {
     if (!DEMO && location.protocol !== 'file:') setTimeout(() => { if (link === 'closed') location.replace('/'); }, 3000);
   }
 }
+// Ultimo segno di vita dal telefono (messaggi o ping ogni 15 s): se tace troppo, la connessione è morta senza chiudersi
+// (telefono aggiornato o riavviato) e ci si ricollega, così arrivano le impostazioni nuove (e la pagina nuova).
+let ES = null, lastBeat = 0;
 function connect() {
   if (DEMO || !window.EventSource) return;
   const es = new EventSource('/arena/events');
-  es.onopen = () => { if (link !== 'closed') link = 'ok'; ovRender(); };
-  es.onmessage = e => { try { onMessage(JSON.parse(e.data)); } catch (x) {} };
+  ES = es; lastBeat = performance.now();
+  es.onopen = () => { lastBeat = performance.now(); if (link !== 'closed') link = 'ok'; ovRender(); };
+  es.addEventListener('ping', () => { lastBeat = performance.now(); });
+  es.onmessage = e => { lastBeat = performance.now(); try { onMessage(JSON.parse(e.data)); } catch (x) {} };
   es.onerror = () => {
     if (link !== 'closed') link = 'lost';
     ovRender();
@@ -1112,19 +1376,33 @@ function connect() {
   };
 }
 
+setInterval(() => {
+  if (DEMO || !ES || link === 'closed' || performance.now() - lastBeat < 40000) return;
+  try { ES.close(); } catch (e) {}
+  link = 'lost'; ovRender();
+  connect();
+}, 5000);
+
 /* ----------------------------- Avvio -------------------------------- */
+// Senza braccialetto: le frecce scelgono direzione (← incrociato, → lungolinea) ed effetto (↑ top, ↓ back) del prossimo SPAZIO.
+let demoW = {};
 function toggleFS() { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} }
 function init() {
   CV = $('#cv'); CTX = CV.getContext('2d');
   resize(); addEventListener('resize', () => { resize(); if (gfxMode !== '2d' && window.Arena3D) Arena3D.resize(); });
-  if (DEMO) { const q = new URLSearchParams(location.search), l = q.get('lang'); onMessage({ t: 'cfg', lang: TX[l] ? l : 'it', level: 2, games: 3, strict: true, voice: true, lagMs: 70, two: q.get('two') === '1', gfx: q.has('gfx') ? +q.get('gfx') : 2, p1: { name: 'Rossi', band: true }, p2: { name: 'Bianchi', band: true } }); }
+  if (DEMO) { const q = new URLSearchParams(location.search), l = q.get('lang'); onMessage({ t: 'cfg', lang: TX[l] ? l : 'it', level: 2, games: 3, strict: true, voice: true, lagMs: 70, move: +(q.get('move') || 0), mode: +(q.get('mode') || 0), drill: { kind: +(q.get('kind') || 2), n: +(q.get('n') || 10), pace: 1, target: +(q.get('target') || 0) }, two: q.get('two') === '1', gfx: q.has('gfx') ? +q.get('gfx') : 2, p1: { name: 'Rossi', band: true }, p2: { name: 'Bianchi', band: true } }); }
   connect();
   ovRender();
   // Telecomando della TV o tastiera: OK/Invio sblocca l'audio; SPAZIO fa da swing (prove senza braccialetto).
   addEventListener('keydown', e => {
     const wasLocked = !AC || AC.state !== 'running';
     unlockAudio();
-    if (e.code === 'Space') { e.preventDefault(); onSwing(0, 0.7, 0); }
+    if (e.code === 'Space') { e.preventDefault(); onSwing(0, 0.7, 0, demoW); demoW = {}; }
+    // Telecomando della TV, freccia su: il centro degli spostamenti con la fotocamera è dove sei adesso.
+    else if (e.key === 'ArrowUp' && !DEMO && camMove()) { if (camFresh()) { S.cam.c = S.cam.x; S.fb = T.centered; S.fbT = 1.1; S.fbWho = 0; } }
+    else if (DEMO && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) demoW.dirF = demoW.dirB = e.key === 'ArrowLeft' ? 1 : -1;
+    else if (DEMO && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) demoW.spin = e.key === 'ArrowUp' ? 1 : -1;
+    else if (DEMO && (e.key === 'a' || e.key === 'd')) Object.assign(S.cam, { seen: true, at: performance.now(), x: clamp(S.cam.x + (e.key === 'd' ? 0.04 : -0.04), -0.5, 0.5) });
     else if (e.key === 'Enter' && !wasLocked) onKey(0, 1);
     else if (e.key === 'p' || e.key === 'P' || e.key === 'MediaPlayPause') onKey(0, 2);
     else if (e.key === 'f' || e.key === 'F') toggleFS();

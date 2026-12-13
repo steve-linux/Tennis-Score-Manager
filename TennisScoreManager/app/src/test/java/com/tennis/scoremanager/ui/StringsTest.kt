@@ -28,6 +28,8 @@ class StringsTest {
                 val name = m.name.removePrefix("get")
                 val text = when (val v = m.invoke(s)) {
                     is String -> v
+                    // elenchi (consigli, voci): controllati riga per riga, uniti
+                    is List<*> -> v.joinToString("\n")
                     is Function1<*, *> -> call({ (v as Function1<Any?, Any?>)(it[0]) }, listOf(listOf(2), listOf("Rossi"), listOf(listOf("Rossi"))))
                     is Function2<*, *, *> -> call(
                         { (v as Function2<Any?, Any?, Any?>)(it[0], it[1]) },

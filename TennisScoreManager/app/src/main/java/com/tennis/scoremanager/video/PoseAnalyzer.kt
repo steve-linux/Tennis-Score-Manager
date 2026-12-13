@@ -33,14 +33,14 @@ import androidx.core.graphics.createBitmap
  * Posizione del corpo con MoveNet SinglePose Thunder (17 punti), tutto sul telefono. Si usa dopo l'allenamento, clip
  * per clip: niente in diretta, così non pesa su batteria e registrazione.
  */
-class PoseAnalyzer(context: Context) : Closeable {
+class PoseAnalyzer(context: Context, modelFile: java.io.File = PoseModel.file(context)) : Closeable {
     private val interpreter: Interpreter
     private val size: Int
     private val uint8: Boolean
 
     init {
         // Il modello scaricato a richiesta (PoseModel), mappato in memoria.
-        val f = PoseModel.file(context)
+        val f = modelFile
         val model = FileInputStream(f).channel.use { it.map(FileChannel.MapMode.READ_ONLY, 0, it.size()) }
         interpreter = Interpreter(model, Interpreter.Options().setNumThreads(4))
         val input = interpreter.getInputTensor(0)

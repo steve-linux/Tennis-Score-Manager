@@ -1287,6 +1287,72 @@ interface Strings {
     val arenaGfxLow: String
     val arenaGfxReal: String
     val arenaGfxHint: String
+    val arenaWrist: String
+    val arenaSpin: String
+    val arenaSpinHint: String
+    val arenaWristAim: String
+    val arenaWristAimHint: String
+    val arenaAimCalibrate: String
+    val arenaAimForget: String
+    val arenaAimNone: String
+    val arenaAimWeak: String
+    val arenaWristOld: String
+    val arenaAimPartial: String
+    val arenaMoveCamera: String
+    val arenaMoveFront: String
+    val arenaMoveBack: String
+    val arenaMoveFrontHint: String
+    val arenaMoveBackHint: String
+    val arenaModeMatch: String
+    val arenaModeDrill: String
+    val arenaDrillHint: String
+    val arenaDrillKind: String
+    val arenaDrillBalls: String
+    val arenaDrillPace: String
+    val arenaDrillTarget: String
+    val arenaDrillTargetHint: String
+    val arenaDrillKinds: List<String>
+    val arenaDrillPaces: List<String>
+    val arenaDrillTargets: List<String>
+    val arenaMove: String
+    val arenaMoveAuto: String
+    val arenaMoveAided: String
+    val arenaMoveOwn: String
+    val arenaMoveHint: String
+    val arenaMoveTwo: String
+    val arenaMoveSetup: String
+    val arenaMoveModel: String
+    val arenaMoveDownload: String
+    val arenaMoveDlFail: String
+    val arenaMoveNoCamera: String
+    val arenaMoveAllow: String
+    val arenaMoveNotSeen: String
+    val arenaMoveSlow: String
+    val arenaMoveFlip: String
+    val arenaMoveFlipHint: String
+    val arenaMoveUnsupported: String
+    val arenaMoveStart: String
+    val arenaMoveSeen: (Int) -> String
+    val arenaMoveDownloading: (Int) -> String
+    val arenaCalTitle: String
+    val arenaCalIntro: String
+    val arenaCalStart: String
+    val arenaCalSkip: String
+    val arenaCalUndo: String
+    val arenaCalCancel: String
+    val arenaCalShotHint: String
+    val arenaCalDoneTitle: String
+    val arenaCalRedo: String
+    val arenaCalPlay: String
+    val arenaCalNeeded: String
+    val arenaCalNeededHint: String
+    val arenaCalTips: List<String>
+    val arenaCalQuality: List<String>
+    val arenaCalStrokes: List<String>
+    val arenaCalStepOf: (Int, Int) -> String
+    val arenaAimStep: (Int) -> String
+    val arenaAimDone: (Boolean, Boolean) -> String
+    val arenaAimShots: (Int, Int) -> String
     val drillNew: String
     val drillsNone: String
     val drillName: String
@@ -4349,7 +4415,7 @@ object ItStrings : Strings {
     override val arenaHard = "Difficile"
     override val arenaGames = "Game per vincere"
     override val arenaStrict = "Conta solo il colpo giusto"
-    override val arenaStrictHint = "Un dritto al posto del rovescio (o il contrario) è punto perso. Serve la calibrazione dei colpi del braccialetto."
+    override val arenaStrictHint = "Un dritto al posto del rovescio (o il contrario) è punto perso. Lo riconosce la taratura dei colpi di Arena o, senza, la calibrazione dei colpi del braccialetto."
     override val arenaVoice = "Voce dell'arbitro"
     override val arenaTvLag = "Ritardo della TV"
     override val arenaLagLow = "Basso"
@@ -4362,6 +4428,72 @@ object ItStrings : Strings {
     override val arenaGfxLow = "3D semplice"
     override val arenaGfxReal = "3D realistica"
     override val arenaGfxHint = "Se la TV va a scatti, il gioco passa da solo a una grafica più leggera (realistica, poi semplice, poi 2D)."
+    override val arenaWrist = "Colpi col polso"
+    override val arenaSpin = "Effetto col polso"
+    override val arenaSpinHint = "Colpo dal basso verso l'alto: la palla parte col top (passa alta sopra la rete e rimbalza alta). Dall'alto verso il basso: col back (bassa e più lenta)."
+    override val arenaWristAim = "Direzione col polso"
+    override val arenaWristAimHint = "Dopo la taratura è il gesto a decidere se la palla va incrociata o lungolinea, e il tempo la sposta solo un po'. Senza taratura decide il tempo."
+    override val arenaAimCalibrate = "Taratura"
+    override val arenaAimForget = "Togli"
+    override val arenaAimNone = "Direzione non tarata"
+    override val arenaAimWeak = "Incrociato e lungolinea si somigliano: rifai la taratura con gesti più diversi."
+    override val arenaWristOld = "Per l'effetto e la direzione col polso serve il firmware 2.6 sul braccialetto."
+    override val arenaAimPartial = "Taratura incompleta: servono almeno 3 colpi incrociati e 3 lungolinea dello stesso colpo. Rifalla fino in fondo almeno per il dritto."
+    override val arenaMoveCamera = "Fotocamera"
+    override val arenaMoveFront = "Davanti"
+    override val arenaMoveBack = "Dietro, più larga"
+    override val arenaMoveFrontHint = "Vedi l'anteprima sul telefono. Il telefono può stare in verticale o in orizzontale: in orizzontale inquadra molto più in largo."
+    override val arenaMoveBackHint = "Inquadra di più (usa il grandangolo, se c'è), ma lo schermo guarda la TV: sistemalo con l'anteprima e poi giralo. Meglio in orizzontale."
+    override val arenaModeMatch = "Partita"
+    override val arenaModeDrill = "Lanciapalle"
+    override val arenaDrillHint = "Al posto della partita, una macchina lancia una serie di palle da colpire: niente punteggio, alla fine la TV dice quante ne hai colpite, quante in campo e quante a segno."
+    override val arenaDrillKind = "Esercizio"
+    override val arenaDrillBalls = "Palle"
+    override val arenaDrillPace = "Ritmo"
+    override val arenaDrillTarget = "Bersaglio"
+    override val arenaDrillTargetHint = "Con un bersaglio la TV dice prima di ogni palla dove mandarla; conta a segno se rimbalza in quella metà campo, oltre metà del campo del servizio."
+    override val arenaDrillKinds = listOf("Dritti", "Rovesci", "Alternati", "A caso")
+    override val arenaDrillPaces = listOf("Lento", "Medio", "Veloce")
+    override val arenaDrillTargets = listOf("Dove vuoi", "Incrociato", "Lungolinea", "Alternati")
+    override val arenaMove = "Spostamenti"
+    override val arenaMoveAuto = "Automatici"
+    override val arenaMoveAided = "Aiutati"
+    override val arenaMoveOwn = "Solo tuoi"
+    override val arenaMoveHint = "Automatici: l'avatar corre da solo verso la palla. Aiutati: ti segue mentre ti sposti davanti alla TV, e vicino alla palla si mette al posto giusto. Solo tuoi: va dove sei tu, e se non arrivi in tempo il colpo è debole o non c'è."
+    override val arenaMoveTwo = "Gli spostamenti con la fotocamera ci sono solo nella partita contro il telefono."
+    override val arenaMoveSetup = "Appoggia il telefono sotto la TV (meglio in orizzontale) rivolto verso di te. I bordi dell'inquadratura sono le righe laterali del campo: mettiti alla distanza in cui l'immagine copre lo spazio che hai per muoverti, con tutto il corpo dentro. Il centro dell'immagine è il centro del campo; per spostarlo dove sei adesso premi la freccia su del telecomando della TV."
+    override val arenaMoveModel = "Serve il riconoscimento del corpo (5 MB, si scarica una volta sola; poi funziona senza internet e l'immagine non lascia il telefono)."
+    override val arenaMoveDownload = "Scarica"
+    override val arenaMoveDlFail = "Scaricamento non riuscito: riprova."
+    override val arenaMoveNoCamera = "Serve il permesso di usare la fotocamera."
+    override val arenaMoveAllow = "Consenti"
+    override val arenaMoveNotSeen = "Non ti vedo: mettiti tutto nell'inquadratura."
+    override val arenaMoveSlow = "Il telefono va piano: l'avatar ti seguirà un po' in ritardo."
+    override val arenaMoveFlip = "Inverti destra e sinistra"
+    override val arenaMoveFlipHint = "Se ti sposti a destra e l'avatar va a sinistra."
+    override val arenaMoveUnsupported = "Questo telefono non può usare il riconoscimento del corpo."
+    override val arenaMoveStart = "Avvia la fotocamera"
+    override val arenaMoveSeen: (Int) -> String = { n: Int -> "Ti vedo · $n immagini al secondo" }
+    override val arenaMoveDownloading: (Int) -> String = { n: Int -> "Scaricamento… $n%" }
+    override val arenaCalTitle = "Taratura dei colpi"
+    override val arenaCalIntro = "Per decidere la direzione col polso, Arena impara come fai i tuoi colpi: 4 gesti, 4 colpi ciascuno. Ci vogliono circa due minuti, una volta sola per ogni giocatore."
+    override val arenaCalStart = "Inizia"
+    override val arenaCalSkip = "Gioca senza direzione col polso"
+    override val arenaCalUndo = "Rifai l'ultimo"
+    override val arenaCalCancel = "Annulla"
+    override val arenaCalShotHint = "Fai il colpo come se mandassi la palla dove indica la freccia."
+    override val arenaCalDoneTitle = "Taratura finita"
+    override val arenaCalRedo = "Rifai"
+    override val arenaCalPlay = "Gioca"
+    override val arenaCalNeeded = "Prima di giocare serve la taratura dei colpi"
+    override val arenaCalNeededHint = "Con la direzione col polso accesa, Arena parte solo dopo la taratura di chi gioca. Se non vuoi farla, gioca senza: la direzione la decide il tempo."
+    override val arenaCalTips = listOf("Braccialetto ben stretto, sul polso della racchetta, come quando giochi.", "Racchetta in mano, senza palla, con spazio intorno.", "Prima di ogni colpo fermati mezzo secondo in posizione di attesa.", "Fai il colpo vero, alla tua velocità: a ogni colpo preso il telefono suona e vibra.")
+    override val arenaCalQuality = listOf("Da rifare: i due gesti si somigliano", "Così così", "Buona")
+    override val arenaCalStrokes = listOf("Dritto", "Rovescio")
+    override val arenaCalStepOf: (Int, Int) -> String = { a: Int, b: Int -> "Gesto $a di $b" }
+    override val arenaAimStep: (Int) -> String = { g: Int -> listOf("Dritto incrociato", "Dritto lungolinea", "Rovescio incrociato", "Rovescio lungolinea").getOrElse(g) { "" } }
+    override val arenaAimDone: (Boolean, Boolean) -> String = { fore: Boolean, back: Boolean -> if (fore && back) "Tarato: dritto e rovescio" else if (fore) "Tarato: dritto" else "Tarato: rovescio" }
+    override val arenaAimShots: (Int, Int) -> String = { a: Int, b: Int -> "Colpo $a di $b" }
     override val drillNew = "Nuovo esercizio"
     override val drillsNone = "Ancora nessun esercizio."
     override val drillName = "Nome dell'esercizio"
@@ -7402,7 +7534,7 @@ object EnStrings : Strings {
     override val arenaHard = "Hard"
     override val arenaGames = "Games to win"
     override val arenaStrict = "Only the right stroke counts"
-    override val arenaStrictHint = "A forehand instead of a backhand (or vice versa) loses the point. Needs the wristband's stroke calibration."
+    override val arenaStrictHint = "A forehand instead of a backhand (or vice versa) loses the point. Recognised by the Arena stroke calibration or, without it, by the wristband's stroke calibration."
     override val arenaVoice = "Umpire voice"
     override val arenaTvLag = "TV delay"
     override val arenaLagLow = "Low"
@@ -7415,6 +7547,72 @@ object EnStrings : Strings {
     override val arenaGfxLow = "Simple 3D"
     override val arenaGfxReal = "Realistic 3D"
     override val arenaGfxHint = "If the TV stutters, the game switches by itself to lighter graphics (realistic, then simple, then 2D)."
+    override val arenaWrist = "Strokes with the wrist"
+    override val arenaSpin = "Spin with the wrist"
+    override val arenaSpinHint = "Swing low to high: the ball goes with topspin (high over the net, high bounce). High to low: with slice (low and slower)."
+    override val arenaWristAim = "Direction with the wrist"
+    override val arenaWristAimHint = "After calibration your swing decides whether the ball goes cross-court or down the line, and timing only nudges it. Without calibration, timing decides."
+    override val arenaAimCalibrate = "Calibrate"
+    override val arenaAimForget = "Remove"
+    override val arenaAimNone = "Direction not calibrated"
+    override val arenaAimWeak = "Cross-court and down the line look alike: calibrate again with more different swings."
+    override val arenaWristOld = "Spin and direction with the wrist need firmware 2.6 on the wristband."
+    override val arenaAimPartial = "Calibration not finished: at least 3 cross-court and 3 down-the-line swings of the same stroke are needed. Do it to the end at least for the forehand."
+    override val arenaMoveCamera = "Camera"
+    override val arenaMoveFront = "Front"
+    override val arenaMoveBack = "Back, wider"
+    override val arenaMoveFrontHint = "You see the preview on the phone. The phone can stand upright or sideways: sideways it frames much wider."
+    override val arenaMoveBackHint = "It frames more (it uses the wide-angle, if there is one), but the screen faces the TV: set it up with the preview, then turn it round. Best sideways."
+    override val arenaModeMatch = "Match"
+    override val arenaModeDrill = "Ball machine"
+    override val arenaDrillHint = "Instead of a match, a machine feeds a series of balls to hit: no score, at the end the TV says how many you hit, how many went in and how many were on target."
+    override val arenaDrillKind = "Drill"
+    override val arenaDrillBalls = "Balls"
+    override val arenaDrillPace = "Pace"
+    override val arenaDrillTarget = "Target"
+    override val arenaDrillTargetHint = "With a target the TV says before each ball where to send it; it counts as on target if it bounces in that half of the court, beyond the middle of the service box."
+    override val arenaDrillKinds = listOf("Forehands", "Backhands", "Alternating", "Random")
+    override val arenaDrillPaces = listOf("Slow", "Medium", "Fast")
+    override val arenaDrillTargets = listOf("Anywhere", "Cross-court", "Down the line", "Alternating")
+    override val arenaMove = "Movement"
+    override val arenaMoveAuto = "Automatic"
+    override val arenaMoveAided = "Assisted"
+    override val arenaMoveOwn = "All yours"
+    override val arenaMoveHint = "Automatic: the avatar runs to the ball by itself. Assisted: it follows you as you move in front of the TV, and near the ball it gets into the right spot. All yours: it goes where you are, and if you don't get there in time the shot is weak or missing."
+    override val arenaMoveTwo = "Camera movement is only available in the match against the phone."
+    override val arenaMoveSetup = "Stand the phone below the TV (sideways is best) facing you. The edges of the frame are the sidelines of the court: stand at the distance where the picture covers the space you have to move in, with all of you inside. The middle of the picture is the middle of the court; to move it to where you are now press the up arrow on the TV remote."
+    override val arenaMoveModel = "Body tracking is needed (5 MB, downloaded once; then it works offline and the picture never leaves the phone)."
+    override val arenaMoveDownload = "Download"
+    override val arenaMoveDlFail = "Download failed: try again."
+    override val arenaMoveNoCamera = "Permission to use the camera is needed."
+    override val arenaMoveAllow = "Allow"
+    override val arenaMoveNotSeen = "Can't see you: get fully into the frame."
+    override val arenaMoveSlow = "The phone is slow: the avatar will follow you with some delay."
+    override val arenaMoveFlip = "Swap right and left"
+    override val arenaMoveFlipHint = "If you move right and the avatar goes left."
+    override val arenaMoveUnsupported = "This phone can't use body tracking."
+    override val arenaMoveStart = "Start the camera"
+    override val arenaMoveSeen: (Int) -> String = { n: Int -> "I can see you · $n frames a second" }
+    override val arenaMoveDownloading: (Int) -> String = { n: Int -> "Downloading… $n%" }
+    override val arenaCalTitle = "Stroke calibration"
+    override val arenaCalIntro = "To pick the direction with your wrist, Arena learns how you hit: 4 swings, 4 shots each. It takes about two minutes, once per player."
+    override val arenaCalStart = "Start"
+    override val arenaCalSkip = "Play without wrist direction"
+    override val arenaCalUndo = "Redo the last one"
+    override val arenaCalCancel = "Cancel"
+    override val arenaCalShotHint = "Swing as if you were sending the ball where the arrow points."
+    override val arenaCalDoneTitle = "Calibration done"
+    override val arenaCalRedo = "Redo"
+    override val arenaCalPlay = "Play"
+    override val arenaCalNeeded = "Calibrate your strokes before playing"
+    override val arenaCalNeededHint = "With wrist direction on, Arena starts only after the player's calibration. If you don't want to do it, play without: timing decides the direction."
+    override val arenaCalTips = listOf("Wristband tight, on the racket wrist, as when you play.", "Racket in hand, no ball, with space around you.", "Before each swing, hold still for half a second in the ready position.", "Swing for real, at your speed: the phone beeps and vibrates at each swing it takes.")
+    override val arenaCalQuality = listOf("Redo: the two swings look alike", "So-so", "Good")
+    override val arenaCalStrokes = listOf("Forehand", "Backhand")
+    override val arenaCalStepOf: (Int, Int) -> String = { a: Int, b: Int -> "Swing $a of $b" }
+    override val arenaAimStep: (Int) -> String = { g: Int -> listOf("Forehand cross-court", "Forehand down the line", "Backhand cross-court", "Backhand down the line").getOrElse(g) { "" } }
+    override val arenaAimDone: (Boolean, Boolean) -> String = { fore: Boolean, back: Boolean -> if (fore && back) "Calibrated: forehand and backhand" else if (fore) "Calibrated: forehand" else "Calibrated: backhand" }
+    override val arenaAimShots: (Int, Int) -> String = { a: Int, b: Int -> "Swing $a of $b" }
     override val drillNew = "New drill"
     override val drillsNone = "No drills yet."
     override val drillName = "Drill name"
