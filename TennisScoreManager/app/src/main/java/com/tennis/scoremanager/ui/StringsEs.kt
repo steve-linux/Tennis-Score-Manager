@@ -91,6 +91,8 @@ object EsStrings : Strings {
     override val hcFailed = "Health Connect no ha aceptado el entrenamiento"
     override val hcSaved = "Guardado en Health Connect"
     override val hcSave = "Guardar en Health Connect"
+    override val hcPrivacyTitle = "Pulso y datos de salud"
+    override val hcPrivacyText = "La banda de pulso mide tu frecuencia cardiaca en los entrenamientos y en los partidos. TSM la guarda en el teléfono, con la estimación de calorías (calculada con la edad, el peso y el sexo de la ficha del jugador). El autor de la app no recibe nada: ni estadísticas ni publicidad.\n\nTSM escribe en Health Connect solo cuando tocas «Guardar en Health Connect»: la sesión de tenis, el pulso y las calorías. No lee ningún dato de Health Connect. Allí los ven las apps que hayas autorizado, como Samsung Health o Google Fit.\n\nEl pulso sale del teléfono solo si compartes algo que lo contiene (informes, highlights, archivo del partido, CSV o copia de seguridad), si conectas un segundo teléfono (pasa de uno a otro por la red local) o con la copia de seguridad de Android, si está activada.\n\nPara borrarlo elimina el entrenamiento o el partido; lo ya guardado en Health Connect se borra desde Health Connect."
     override val workoutHint = "Pulso con la banda de pecho, sin partido: vueltas, VFC y recuperación."
     override val workoutPickStrap = "Elige la banda aquí abajo: moja los electrodos y póntela."
     override val workoutStart = "Iniciar"

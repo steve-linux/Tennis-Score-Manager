@@ -94,6 +94,8 @@ object FrStrings : Strings {
     override val hcFailed = "Health Connect n'a pas accepté l'entraînement"
     override val hcSaved = "Enregistré dans Health Connect"
     override val hcSave = "Enregistrer dans Health Connect"
+    override val hcPrivacyTitle = "Fréquence cardiaque et santé"
+    override val hcPrivacyText = "La ceinture cardio mesure ta fréquence cardiaque pendant les entraînements et les matchs. TSM l'enregistre sur le téléphone, avec l'estimation des calories (calculée d'après l'âge, le poids et le sexe de la fiche du joueur). L'auteur de l'application ne reçoit rien : ni statistiques ni publicité.\n\nTSM écrit dans Health Connect seulement quand tu touches « Enregistrer dans Health Connect » : la séance de tennis, la fréquence cardiaque et les calories. L'application ne lit aucune donnée de Health Connect. Là, les applications que tu as autorisées les voient, comme Samsung Health ou Google Fit.\n\nLa fréquence cardiaque ne quitte le téléphone que si tu partages quelque chose qui la contient (comptes rendus, highlights, fichier du match, CSV ou sauvegarde), si tu relies un second téléphone (elle passe de l'un à l'autre par le réseau local) ou par la sauvegarde Android, si elle est activée.\n\nPour l'effacer, supprime l'entraînement ou le match ; ce qui est déjà dans Health Connect s'efface depuis Health Connect."
     override val workoutHint = "Fréquence cardiaque avec la ceinture, sans match : tours, VFC et récupération."
     override val workoutPickStrap = "Choisissez la ceinture ci-dessous : mouillez les électrodes et mettez-la."
     override val workoutStart = "Démarrer"

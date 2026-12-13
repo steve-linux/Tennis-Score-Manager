@@ -136,11 +136,14 @@
 
         <!-- Sulla TV (Android TV): l'app compare tra le altre e si apre come tabellone, che trova da solo il telefono in
              rete (annuncio _tsm._tcp) e passa a TSM Arena quando il telefono la apre. Niente indirizzi da scrivere. -->
-        <!-- Health Connect chiede all'app perché vuole quei permessi: si apre l'app (i dati restano sul telefono) -->
+        <!-- Health Connect chiede all'app perché vuole quei permessi: si apre l'informativa sul battito -->
+        <activity
+            android:name=".HealthPrivacyActivity"
+            android:exported="false" />
         <activity-alias
             android:name=".HealthRationale"
             android:exported="true"
-            android:targetActivity=".MainActivity">
+            android:targetActivity=".HealthPrivacyActivity">
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
@@ -149,7 +152,7 @@
             android:name=".HealthPermissionUsage"
             android:exported="true"
             android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
-            android:targetActivity=".MainActivity">
+            android:targetActivity=".HealthPrivacyActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
