@@ -15,18 +15,23 @@ import com.tennis.scoremanager.R
 import com.tennis.scoremanager.data.Coaching
 import com.tennis.scoremanager.data.Notices
 import com.tennis.scoremanager.data.Reports
+import com.tennis.scoremanager.data.SeenBooking
 import com.tennis.scoremanager.data.Storage
 import com.tennis.scoremanager.service.RemindersJob
 import com.tennis.scoremanager.ui.stringsFor
 
 /**
- * Il widget della schermata Home: il prossimo impegno (la prossima lezione dell'allenatore o la prossima
+ * Il widget della schermata Home: l'impegno in corso o il prossimo (la lezione dell'allenatore o la prossima
  * prenotazione del campo) e il tasto "Nuova partita". Si aggiorna ogni mezz'ora e ogni volta che si lascia l'app.
  */
 class TsmWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = update(context)
 
     companion object {
+        /** La prenotazione da mostrare: quella in corso (finché non finisce), altrimenti la prima che deve cominciare. */
+        fun nextBooking(all: List<SeenBooking>, now: Long): SeenBooking? =
+            all.filter { it.start > now || it.end > now }.minByOrNull { it.start }
+
         fun update(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, TsmWidget::class.java))
@@ -38,11 +43,12 @@ class TsmWidget : AppWidgetProvider() {
             fun at(t: Long) = "${Notices.day(t, lang)}, ${Reports.time(t, lang)}"
             // La lezione più vicina e la prenotazione più vicina: si mostra quella che viene prima.
             val lesson = Coaching.upcoming(storage.loadCoachBook().lessons, now).firstOrNull()
-            val booking = storage.loadBookingAccounts().flatMap { it.mine?.values.orEmpty() }.filter { it.start > now }.minByOrNull { it.start }
+            val booking = nextBooking(storage.loadBookingAccounts().flatMap { it.mine?.values.orEmpty() }, now)
             val (text, target) = when {
                 lesson != null && (booking == null || lesson.start <= booking.start) ->
-                    s.widgetLesson(listOfNotNull(at(lesson.start), lesson.place.ifBlank { null }).joinToString(" · ")) to "lessons"
-                booking != null -> s.widgetBooking(booking.label) to "book"
+                    listOfNotNull(at(lesson.start), lesson.place.ifBlank { null }).joinToString(" · ")
+                        .let { if (lesson.start <= now) s.widgetLessonNow(it) else s.widgetLesson(it) } to "lessons"
+                booking != null -> (if (booking.start <= now) s.widgetBookingNow(booking.label) else s.widgetBooking(booking.label)) to "book"
                 else -> s.widgetNone to null
             }
             fun open(code: Int, what: String?): PendingIntent = PendingIntent.getActivity(

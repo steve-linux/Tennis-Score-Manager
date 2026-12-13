@@ -2452,6 +2452,8 @@ object FrStrings : Strings {
     override val widgetNone = "Rien de prévu"
     override val widgetBooking: (String) -> String = { x -> "Prochaine réservation : $x" }
     override val widgetLesson: (String) -> String = { x -> "Prochaine leçon : $x" }
+    override val widgetLessonNow: (String) -> String = { x -> "Leçon en cours: $x" }
+    override val widgetBookingNow: (String) -> String = { x -> "Réservation en cours: $x" }
     override val a11yClear = "Effacer le texte"
     override val a11yMenu = "Autres actions"
     override val a11yNext = "Suivant"

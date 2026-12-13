@@ -2523,6 +2523,8 @@ interface Strings {
     val widgetNone: String
     val widgetBooking: (String) -> String
     val widgetLesson: (String) -> String
+    val widgetLessonNow: (String) -> String
+    val widgetBookingNow: (String) -> String
     val a11yClear: String
     val a11yMenu: String
     val a11yNext: String
@@ -5567,6 +5569,8 @@ object ItStrings : Strings {
     override val widgetNone = "Nessun impegno in programma"
     override val widgetBooking: (String) -> String = { x -> "Prossima prenotazione: $x" }
     override val widgetLesson: (String) -> String = { x -> "Prossima lezione: $x" }
+    override val widgetLessonNow: (String) -> String = { x -> "Lezione in corso: $x" }
+    override val widgetBookingNow: (String) -> String = { x -> "Prenotazione in corso: $x" }
     override val a11yClear = "Cancella il testo"
     override val a11yMenu = "Altre azioni"
     override val a11yNext = "Successivo"
@@ -8623,6 +8627,8 @@ object EnStrings : Strings {
     override val widgetNone = "Nothing scheduled"
     override val widgetBooking: (String) -> String = { x -> "Next booking: $x" }
     override val widgetLesson: (String) -> String = { x -> "Next lesson: $x" }
+    override val widgetLessonNow: (String) -> String = { x -> "Lesson in progress: $x" }
+    override val widgetBookingNow: (String) -> String = { x -> "Booking in progress: $x" }
     override val a11yClear = "Clear text"
     override val a11yMenu = "More actions"
     override val a11yNext = "Next"

@@ -2449,6 +2449,8 @@ object DeStrings : Strings {
     override val widgetNone = "Nichts geplant"
     override val widgetBooking: (String) -> String = { x -> "Nächste Buchung: $x" }
     override val widgetLesson: (String) -> String = { x -> "Nächste Stunde: $x" }
+    override val widgetLessonNow: (String) -> String = { x -> "Stunde läuft gerade: $x" }
+    override val widgetBookingNow: (String) -> String = { x -> "Buchung läuft gerade: $x" }
     override val a11yClear = "Text löschen"
     override val a11yMenu = "Weitere Aktionen"
     override val a11yNext = "Weiter"

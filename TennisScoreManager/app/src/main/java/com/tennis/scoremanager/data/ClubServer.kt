@@ -16,7 +16,11 @@ import java.net.URL
  */
 /** Una prenotazione online già vista: come la si descrive nella notifica e quando comincia. */
 @Serializable
-data class SeenBooking(val label: String, val start: Long)
+data class SeenBooking(
+    val label: String, val start: Long,
+    /** La fine, per sapere se è in corso; 0 = non si sa (salvata prima della 2.9). */
+    val end: Long = 0,
+)
 
 /**
  * Un messaggio per Oggi: un giocatore ha prenotato ([cancelled] false) o disdetto online. [label] è "Mario · Campo 2 ·
@@ -204,7 +208,7 @@ object ClubServers {
      * guarda niente promemoria per quelle già dentro le ore) e le prenotazioni sparite che non ha disdetto lui.
      */
     fun myNews(a: BookingAccount, bookings: List<SrvMyBooking>, remindHours: Int, now: Long, label: (SrvMyBooking) -> String): MyNews {
-        val current = bookings.filter { it.start + it.minutes * 60_000L > now }.associate { it.id to SeenBooking(label(it), it.start) }
+        val current = bookings.filter { it.start + it.minutes * 60_000L > now }.associate { it.id to SeenBooking(label(it), it.start, it.start + it.minutes * 60_000L) }
         val window = remindHours * 3_600_000L
         val inWindow = if (remindHours <= 0) emptyMap() else current.filter { (id, b) -> id !in a.reminded && b.start > now && b.start - now <= window }
         val first = a.mine == null
@@ -238,7 +242,7 @@ object ClubServers {
      * appena tolte dalla segreteria.
      */
     fun onlineNews(seen: Map<String, SeenBooking>?, online: List<OnlineBooking>, now: Long, officeCancelled: Set<String> = emptySet(), label: (OnlineBooking) -> String): OnlineNews {
-        val current = online.filter { it.end > now }.associate { it.id to SeenBooking(label(it), it.start) }
+        val current = online.filter { it.end > now }.associate { it.id to SeenBooking(label(it), it.start, it.end) }
         if (seen == null) return OnlineNews(emptyList(), emptyList(), current, null)
         val addedById = current.filterKeys { it !in seen }.entries.sortedBy { it.value.start }
         val ids = online.map { it.id }.toSet()
