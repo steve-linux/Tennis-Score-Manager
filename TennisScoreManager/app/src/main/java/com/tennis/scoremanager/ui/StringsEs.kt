@@ -2450,6 +2450,8 @@ object EsStrings : Strings {
     override val widgetNone = "Nada programado"
     override val widgetBooking: (String) -> String = { x -> "Próxima reserva: $x" }
     override val widgetLesson: (String) -> String = { x -> "Próxima clase: $x" }
+    override val widgetLessonNow: (String) -> String = { x -> "Clase en curso: $x" }
+    override val widgetBookingNow: (String) -> String = { x -> "Reserva en curso: $x" }
     override val a11yClear = "Borrar el texto"
     override val a11yMenu = "Más acciones"
     override val a11yNext = "Siguiente"

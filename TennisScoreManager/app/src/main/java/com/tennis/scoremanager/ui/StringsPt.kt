@@ -2453,6 +2453,8 @@ object PtStrings : Strings {
     override val widgetNone = "Nada programado"
     override val widgetBooking: (String) -> String = { x -> "Próxima reserva: $x" }
     override val widgetLesson: (String) -> String = { x -> "Próxima aula: $x" }
+    override val widgetLessonNow: (String) -> String = { x -> "Aula em andamento: $x" }
+    override val widgetBookingNow: (String) -> String = { x -> "Reserva em andamento: $x" }
     override val a11yClear = "Apagar o texto"
     override val a11yMenu = "Mais ações"
     override val a11yNext = "Próximo"
