@@ -19,6 +19,11 @@ litertFdroid = "1.4.1-fdroid"
 litertApi = "1.4.1"
 media3 = "1.11.1"
 healthConnect = "1.1.0"
+wear = "1.3.0"
+wearTiles = "1.5.0"
+wearProtolayout = "1.3.0"
+concurrentFutures = "1.2.0"
+wearComplications = "1.2.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -46,6 +51,12 @@ media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", versi
 media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3" }
 media3-transformer = { group = "androidx.media3", name = "media3-transformer", version.ref = "media3" }
 media3-effect = { group = "androidx.media3", name = "media3-effect", version.ref = "media3" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activityCompose" }
+wear = { group = "androidx.wear", name = "wear", version.ref = "wear" }
+wear-tiles = { group = "androidx.wear.tiles", name = "tiles", version.ref = "wearTiles" }
+wear-protolayout = { group = "androidx.wear.protolayout", name = "protolayout", version.ref = "wearProtolayout" }
+concurrent-futures = { group = "androidx.concurrent", name = "concurrent-futures", version.ref = "concurrentFutures" }
+wear-complications = { group = "androidx.wear.watchface", name = "watchface-complications-data-source-ktx", version.ref = "wearComplications" }
 health-connect = { group = "androidx.health.connect", name = "connect-client", version.ref = "healthConnect" }
 
 [plugins]

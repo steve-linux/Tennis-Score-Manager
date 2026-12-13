@@ -95,6 +95,11 @@ fun BandSettingsPanel(c: MatchController, side: Side) {
         if (v != settings) c.writeBandSettings(side, v)
     }
 
+    // Orologio Wear OS: il resto lo decide l'orologio (schermo, volume, spegnimento), qui solo i colpi.
+    if (settings.watch) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { StrokesSection(c, side, settings, draft) { commit(it) } }
+        return
+    }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         NameField(settings.name) { commit(draft.copy(name = it)) }
 

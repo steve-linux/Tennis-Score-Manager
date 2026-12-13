@@ -50,4 +50,15 @@ class BandSettingsTest {
         assertEquals("I|GIOCATORE 1|ROSSI|6|FFD600", BandProtocol.identify("Giocatore 1", "Rossi", 6, 0xFFFFD600.toInt()))
         assertEquals("O|FINE PARTITA|6-4 6-3", BandProtocol.powerOff("Fine partita", "6-4 6-3"))
     }
+
+    @Test fun watchSettings() {
+        // L'orologio Wear OS si presenta come un firmware 2.5 con "dev=wear": colpi e Arena sì, il resto no.
+        val w = BandSettings.parse("fw=2.5;dev=wear;bri=100;pt=3;vol=0;flip=0;pair=30;lost=180;idle=30;sw=1;swd=1;swc=5,3,0,0;cal=1")!!
+        assertTrue(w.watch)
+        assertTrue(w.supportsStrokes)
+        assertTrue(w.supportsArena)
+        assertTrue(w.strokesReady)
+        assertEquals(1, w.calibrating)
+        assertFalse(BandSettings.parse("fw=2.5;bri=20;sw=0;swc=0,0,0,0;cal=-1")!!.watch)
+    }
 }

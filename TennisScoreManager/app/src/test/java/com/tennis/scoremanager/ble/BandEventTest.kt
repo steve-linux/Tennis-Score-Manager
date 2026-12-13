@@ -33,6 +33,23 @@ class BandEventTest {
     }
 
     @Test
+    fun watchNamesAndPointToTheOther() {
+        assertEquals("N|ROSSI|BIANCHI / NERI", BandProtocol.names("Rossi", "Bianchi / Neri"))
+        // niente '|' che spezzerebbe i campi, accenti tolti, nomi corti per lo schermo tondo
+        assertEquals("N|DELL'ARCO/L|NICOLO", BandProtocol.names("Dell'Arco|L", "Nicolò"))
+        assertEquals("N|ABCDEFGHIJKLMN|X", BandProtocol.names("abcdefghijklmnopq", "x"))
+        assertEquals(5, BandProtocol.EVT_POINT_OTHER)
+        assertEquals("T|C|90", BandProtocol.timer('C', 90))
+        assertEquals("R|6-4 3-6 7-6(5)|1|84", BandProtocol.result("6-4 3-6 7-6(5)", true, 84))
+        assertEquals("R|W.O.|0|0", BandProtocol.result("w.o.", null, 0))
+        assertEquals("W|S|SERVIZIO|12|20|20|0", BandProtocol.training(false, "Servizio", 12, 20, 20, false))
+        assertEquals("W|L||3|5|14|1", BandProtocol.training(true, "", 3, 5, 14, true))
+        assertEquals("W|", BandProtocol.TRAINING_OFF)
+        assertEquals("F|R|245|3|75|0|178", BandProtocol.workout('R', 245, 3, 75, 0, 178))
+        assertEquals("F|", BandProtocol.WORKOUT_OFF)
+    }
+
+    @Test
     fun helloAndAckMessages() {
         assertEquals("H|1", BandProtocol.HELLO)
         assertEquals("K|0", BandProtocol.ack(0))

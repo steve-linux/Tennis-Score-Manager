@@ -3,10 +3,57 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
 
-    <string name="point">Punkt</string>
-    <string name="undo">Zurück</string>
     <string name="waiting">Warte auf das Telefon…</string>
     <string name="linked">Mit dem Telefon verbunden</string>
     <string name="needs_bluetooth">Bluetooth-Berechtigung nötig</string>
     <string name="no_bluetooth">Bluetooth aus oder nicht geeignet</string>
+    <string name="me">Ich</string>
+    <string name="them">Gegner</string>
+    <string name="swipe_to_undo">‹ wischen = rückgängig ›</string>
+    <string name="undone">Rückgängig</string>
+    <string name="no_phone">Das Telefon antwortet nicht</string>
+    <string name="set_word">Satz</string>
+    <string name="game_title">Spiel</string>
+    <string name="set_title">Satz</string>
+    <string name="game_won">Spiel %1$s</string>
+    <string name="set_won">Satz %1$s</string>
+    <string name="tile_label">TSM-Spielstand</string>
+    <string name="tile_hint">Punkte am Handgelenk zählen</string>
+    <string name="tile_open">Öffnen</string>
+    <string name="tile_continue">Zählen</string>
+    <string name="timer_changeover">Seitenwechsel</string>
+    <string name="timer_set">Satzpause</string>
+    <string name="timer_walk">Wechsel</string>
+    <string name="timer_warmup">Einspielen</string>
+    <string name="timer_medical">Medical Time-out</string>
+    <string name="timer_toilet">Toilettenpause</string>
+    <string name="result_won">Gewonnen!</string>
+    <string name="result_lost">Match beendet</string>
+    <string name="result_over">Match beendet</string>
+    <string name="heart_summary">♥︎ Ø %1$d · max. %2$d</string>
+    <string name="training">Training</string>
+    <string name="training_lesson">Unterricht</string>
+    <string name="training_paused">Pausiert</string>
+    <string name="training_shots">%1$d Schläge</string>
+    <string name="training_in">%1$d/%2$d drin</string>
+    <string name="training_in_key">Drin</string>
+    <string name="training_out_key">Aus</string>
+    <string name="training_resume">Weiter</string>
+    <string name="workout">Training</string>
+    <string name="workout_cooldown">Erholung</string>
+    <string name="workout_lap">Runde %1$d · %2$s</string>
+    <string name="workout_zone">Zone %1$d</string>
+    <string name="workout_lap_key">Runde</string>
+    <string name="workout_pause_key">Pause</string>
+    <string name="arena_swings">%1$d Schläge</string>
+    <string name="arena_hint">Schlagen zum Spielen</string>
+    <string name="arena_last">letzter Schlag %1$d %%</string>
+    <string name="arena_play">Spielen</string>
+    <string name="arena_no_gyro">Kein Gyroskop: nur Tasten</string>
+    <string name="stroke_forehand">Vorhand</string>
+    <string name="stroke_backhand">Rückhand</string>
+    <string name="stroke_serve">Aufschlag</string>
+    <string name="stroke_volley">Volley</string>
+    <string name="calibration">Kalibrierung</string>
+    <string name="calibration_ok">Kalibrierung OK</string>
 </resources>

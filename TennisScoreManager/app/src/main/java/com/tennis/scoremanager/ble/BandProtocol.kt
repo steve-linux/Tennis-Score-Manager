@@ -23,6 +23,15 @@ import java.util.UUID
  *   U|                                                           annulla l'ultimo esempio di calibrazione (firmware 2.4)
  *   X|<colpo>                                                    cancella gli esempi di quel colpo (firmware 2.4)
  *   A|1 oppure A|0                                               TSM Arena accesa/spenta: SWING e connessione veloce (firmware 2.5)
+ *   N|<mio nome>|<nome avversario>                               nomi per i tasti dell'orologio (Wear OS); i braccialetti lo ignorano
+ *   T|<pausa>|<secondi>                                          pausa col conto alla rovescia (solo orologio): C cambio campo, S fine set,
+ *                                                                B tie-break o primo game, W riscaldamento, M medical, T bagno
+ *   R|<risultato>|<1 vinta, 2 persa, 0 non si sa>|<minuti>       fine partita, per il riepilogo sull'orologio
+ *   W|<S o L>|<colpo>|<dentro>|<segnati>|<colpi>|<pausa 0/1>      allenamento (S) o lezione (L) in corso: l'orologio mostra
+ *                                                                Dentro/Fuori al posto dei nomi; "W|" = finito
+ *   F|<R corre, P pausa, C recupero>|<secondi>|<giro>|<secondi del giro>|<recupero che manca>|<battito massimo>
+ *                                                                allenamento con la fascia, per l'orologio; "F|" = finito
+ * L'orologio (Wear OS) ha anche CONFIG e STROKE come il firmware 2.5, con "dev=wear" nelle impostazioni.
  * "mio" è sempre il giocatore che indossa il braccialetto; servizio 1 = serve lui, 2 = serve l'avversario.
  * I firmware vecchi ignorano i tipi che non conoscono.
  *
@@ -52,6 +61,7 @@ object BandProtocol {
     const val EVT_UNDO = 2       // KEY2 pressione corta: annulla l'ultimo punto
     const val EVT_POWER_OFF = 3  // il braccialetto si spegne (terzo byte: OFF_*)
     const val EVT_BATTERY = 4    // KEY1 pressione lunga: mostra la batteria (solo informativo)
+    const val EVT_POINT_OTHER = 5 // solo l'orologio (Wear OS): punto all'avversario di chi lo porta
 
     // Motivo dello spegnimento (terzo byte di EVT_POWER_OFF)
     const val OFF_KEY = 0        // KEY2 tenuto premuto
@@ -76,6 +86,39 @@ object BandProtocol {
 
     fun point(mine: String, theirs: String, serve: Int, header: String) =
         "P|${clean(mine, 3)}|${clean(theirs, 3)}|$serve|${clean(header)}"
+
+    /** Conto alla rovescia di una pausa sull'orologio ([kind] = una lettera di [TIMER_KINDS]). */
+    fun timer(kind: Char, seconds: Int) = "T|$kind|$seconds"
+
+    /**
+     * Allenamento col telefono che filma, per l'orologio: [lesson] = lezione registrata, [label] il colpo allenato,
+     * [inPlay] dentro su [marked] segnati, [shots] colpi in tutto, [paused] telecamera in pausa.
+     */
+    fun training(lesson: Boolean, label: String, inPlay: Int, marked: Int, shots: Int, paused: Boolean) =
+        "W|${if (lesson) 'L' else 'S'}|${clean(label, 14)}|$inPlay|$marked|$shots|${if (paused) 1 else 0}"
+
+    /**
+     * Allenamento con la fascia, per l'orologio: mandato a ogni cambio (avvio, pausa, giro, recupero), il tempo lo conta
+     * l'orologio. [maxBpm] 0 = senza scheda (niente zone).
+     */
+    fun workout(phase: Char, elapsedS: Int, lap: Int, lapS: Int, cooldownLeft: Int, maxBpm: Int) =
+        "F|$phase|$elapsedS|$lap|$lapS|$cooldownLeft|$maxBpm"
+
+    /** Allenamento con la fascia finito. */
+    const val WORKOUT_OFF = "F|"
+
+    /** Allenamento finito: l'orologio torna ai tasti della partita. */
+    const val TRAINING_OFF = "W|"
+
+    /** Lettere delle pause per [timer]. */
+    const val TIMER_KINDS = "CSBWMT"
+
+    /** Fine partita per l'orologio: risultato visto da chi lo porta, vinta o persa, durata. */
+    fun result(result: String, won: Boolean?, minutes: Int) =
+        "R|${clean(result, 28)}|${when (won) { true -> 1; false -> 2; null -> 0 }}|$minutes"
+
+    /** Nomi per i due tasti dell'orologio: chi lo porta e l'avversario. */
+    fun names(mine: String, theirs: String) = "N|${clean(mine, 14)}|${clean(theirs, 14)}"
 
     fun games(myGames: Int, theirGames: Int, mySets: Int, theirSets: Int, header: String) =
         "G|$myGames|$theirGames|$mySets|$theirSets|${clean(header)}"
@@ -234,6 +277,11 @@ data class BandSettings(
     val strokeExamples: List<Int>? = null,
     /** Colpo in calibrazione adesso, -1 = nessuno. */
     val calibrating: Int = -1,
+    /**
+     * È un orologio Wear OS ("dev=wear"): luminosità, volume, spegnimento e nome li decide l'orologio, dal telefono
+     * si regolano solo i colpi.
+     */
+    val watch: Boolean = false,
 ) {
     val supportsStrokes: Boolean get() = strokeExamples != null
 
@@ -319,6 +367,7 @@ data class BandSettings(
                 strokeExamples = map["swc"]?.split(',')?.map { it.trim().toIntOrNull() ?: 0 }
                     ?.takeIf { it.size == BandProtocol.STROKE_COUNT },
                 calibrating = map["cal"]?.toIntOrNull()?.takeIf { it in 0 until BandProtocol.STROKE_COUNT } ?: -1,
+                watch = map["dev"] == "wear",
             )
         }
     }

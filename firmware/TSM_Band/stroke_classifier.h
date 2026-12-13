@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Stefano Spagnolo
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Copia di SwingSense (firmware/lib/swing): tenere allineate le due versioni.
+// Copia di SwingSense (firmware/lib/swing): tenere allineate le due versioni. Anche l'orologio Wear OS ne ha una
+// copia in Kotlin (TennisScoreManager/wear/.../WatchStrokes.kt).
 
 // Classificatore k-NN dei colpi, allenato direttamente sullo stick.
 //
