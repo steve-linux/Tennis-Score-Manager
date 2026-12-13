@@ -91,6 +91,8 @@ object DeStrings : Strings {
     override val hcFailed = "Health Connect hat das Training nicht angenommen"
     override val hcSaved = "In Health Connect gespeichert"
     override val hcSave = "In Health Connect speichern"
+    override val hcPrivacyTitle = "Puls und Gesundheitsdaten"
+    override val hcPrivacyText = "Der Pulsgurt misst deinen Puls beim Training und im Match. TSM speichert ihn auf dem Telefon, mit der Kalorienschätzung (aus Alter, Gewicht und Geschlecht im Spielerprofil). Der Autor der App erhält nichts: keine Statistiken, keine Werbung.\n\nTSM schreibt nur dann in Health Connect, wenn du auf „In Health Connect speichern“ tippst: Tennistraining, Puls und Kalorien. Daten aus Health Connect liest die App nicht. Dort sehen sie die Apps, denen du es erlaubt hast, etwa Samsung Health oder Google Fit.\n\nDer Puls verlässt das Telefon nur, wenn du etwas teilst, das ihn enthält (Berichte, Highlights, Matchdatei, CSV oder Backup), wenn du ein zweites Telefon verbindest (er wird über das lokale Netz übertragen) oder über das Android-Backup, falls es eingeschaltet ist.\n\nZum Löschen lösche das Training oder das Match; bereits in Health Connect gespeicherte Daten löschst du in Health Connect."
     override val workoutHint = "Herzfrequenz mit dem Brustgurt, ohne Match: Runden, HRV und Erholung."
     override val workoutPickStrap = "Wähle unten den Gurt: Elektroden befeuchten und anlegen."
     override val workoutStart = "Starten"

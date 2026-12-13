@@ -103,6 +103,8 @@ interface Strings {
     val hcFailed: String
     val hcSaved: String
     val hcSave: String
+    val hcPrivacyTitle: String
+    val hcPrivacyText: String
     val workoutHint: String
     val workoutPickStrap: String
     val workoutStart: String
@@ -3211,6 +3213,8 @@ object ItStrings : Strings {
     override val hcFailed = "Health Connect non ha accettato l'allenamento"
     override val hcSaved = "Salvato in Health Connect"
     override val hcSave = "Salva in Health Connect"
+    override val hcPrivacyTitle = "Battito e dati salute"
+    override val hcPrivacyText = "La fascia cardio misura il battito durante gli allenamenti e le partite. TSM lo salva sul telefono, con la stima delle calorie (calcolata da età, peso e sesso della scheda del giocatore). L'autore dell'app non riceve nulla: niente statistiche né pubblicità.\n\nIn Health Connect TSM scrive solo quando tocchi «Salva in Health Connect»: sessione di tennis, battito e calorie. Non legge i dati di Health Connect. Lì li vedono le app che hai autorizzato, come Samsung Health o Google Fit.\n\nIl battito esce dal telefono solo se condividi qualcosa che lo contiene (resoconti, highlights, file della partita, CSV o backup), se colleghi un secondo telefono (passa dall'uno all'altro sulla rete locale) o con il backup di Android, se è attivo.\n\nPer cancellarlo elimina l'allenamento o la partita; quello già salvato in Health Connect si cancella da Health Connect."
     override val workoutHint = "Battito con la fascia cardio, senza partita: giri, HRV e recupero."
     override val workoutPickStrap = "Scegli la fascia qui sotto: bagna gli elettrodi e indossala."
     override val workoutStart = "Avvia"
@@ -6264,6 +6268,8 @@ object EnStrings : Strings {
     override val hcFailed = "Health Connect did not accept the workout"
     override val hcSaved = "Saved to Health Connect"
     override val hcSave = "Save to Health Connect"
+    override val hcPrivacyTitle = "Heart rate and health data"
+    override val hcPrivacyText = "The heart rate strap measures your heart rate during workouts and matches. TSM stores it on the phone, with the calorie estimate (worked out from age, weight and sex on the player's profile). The app's author receives nothing: no analytics, no ads.\n\nTSM writes to Health Connect only when you tap \"Save to Health Connect\": the tennis session, heart rate and calories. It does not read any Health Connect data. There, the apps you have allowed can see it, such as Samsung Health or Google Fit.\n\nHeart rate leaves the phone only if you share something that contains it (reports, highlights, match file, CSV or backup), if you link a second phone (it passes between them over the local network) or through Android backup, if it is turned on.\n\nTo delete it, delete the workout or the match; data already saved to Health Connect is deleted from Health Connect."
     override val workoutHint = "Heart rate with the chest strap, no match: laps, HRV and recovery."
     override val workoutPickStrap = "Pick the strap below: wet the electrodes and put it on."
     override val workoutStart = "Start"

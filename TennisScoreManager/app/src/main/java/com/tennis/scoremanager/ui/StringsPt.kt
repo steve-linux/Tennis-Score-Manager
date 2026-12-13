@@ -94,6 +94,8 @@ object PtStrings : Strings {
     override val hcFailed = "O Health Connect não aceitou o treino"
     override val hcSaved = "Salvo no Health Connect"
     override val hcSave = "Salvar no Health Connect"
+    override val hcPrivacyTitle = "Frequência cardíaca e saúde"
+    override val hcPrivacyText = "A cinta cardíaca mede a sua frequência cardíaca nos treinos e nas partidas. O TSM guarda esses dados no celular, com a estimativa das calorias (calculada pela idade, peso e sexo da ficha do jogador). O autor do app não recebe nada: nem estatísticas nem publicidade.\n\nO TSM grava no Health Connect somente quando você toca em «Salvar no Health Connect»: a sessão de tênis, a frequência cardíaca e as calorias. Ele não lê nenhum dado do Health Connect. Lá, os apps que você autorizou podem vê-los, como o Samsung Health ou o Google Fit.\n\nA frequência cardíaca só sai do celular se você compartilhar algo que a contenha (relatórios, highlights, arquivo da partida, CSV ou backup), se conectar um segundo celular (ela passa de um para o outro pela rede local) ou pelo backup do Android, se estiver ativado.\n\nPara apagar, exclua o treino ou a partida; o que já está no Health Connect é apagado no Health Connect."
     override val workoutHint = "Frequência cardíaca com a cinta, sem partida: voltas, VFC e recuperação."
     override val workoutPickStrap = "Escolha a cinta abaixo: molhe os eletrodos e coloque-a."
     override val workoutStart = "Iniciar"
